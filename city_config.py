@@ -292,6 +292,12 @@ class EnergyDemandConfig:
     # industry, freight, transport_other. Without bau_growth a group follows the CETS row in every pathway.
     bau_growth: dict = field(default_factory=dict)
     policy_energy: dict = field(default_factory=dict)
+    # space heating follows the heating degree days of the run (climate response of heat demand): every
+    # household space-heating row and hdd_services_heating_share of the service rows are scaled by
+    # HDD(t) / hdd_reference. Empty trajectory: no scaling (heat demand independent of the climate).
+    heating_degree_days_trajectory: dict = field(default_factory=dict)  # {year: HDD}, interpolated
+    hdd_reference: float | dict = 0.0  # HDD the heating rows refer to: a constant or {year: HDD}, interpolated
+    hdd_services_heating_share: float = 0.0  # share of the service rows that is space heating
 
 
 @dataclass

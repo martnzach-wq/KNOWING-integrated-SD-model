@@ -198,6 +198,24 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
     out["industry_dh"] = series("industry_dh")
     out["industry_fossil"] = series("industry_fossil")
     out["service_biofuel"] = series("service_biofuel")
+    # --- climate response of space heating (heating degree days of the run against the reference) ---
+    hdd_path = getattr(edc, "heating_degree_days_trajectory", None) or {}
+    ref = edc.hdd_reference
+    if hdd_path and (ref if not isinstance(ref, dict) else ref):
+
+        def path(d):
+            pts = sorted(d.items())
+            return np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+
+        hdd = path(hdd_path)
+        f = hdd / (path(ref) if isinstance(ref, dict) else ref)
+        for k in ("hh_heating_biomass", "hh_heating_solar", "hh_heating_dh", "hh_heating_electric",
+                  "hh_heating_fossil"):
+            out[k] = out[k] * f
+        fs = 1 + edc.hdd_services_heating_share * (f - 1)
+        for k in ("service_electric", "service_dh", "service_fossil", "service_biofuel"):
+            out[k] = out[k] * fs
+        out["heating_degree_days"] = hdd
     out["service_solar"] = series("service_solar")
     out["industry_biofuel"] = series("industry_biofuel")
     out["industry_h2"] = series("industry_h2")
