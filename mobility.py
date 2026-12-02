@@ -201,6 +201,19 @@ class MobilityModel:
         self.PI_DistanceAdapt = self.pi
         self.PI_CarPassenger = self.pi
         self.PI_EVAdoption = self.pi
+        # multiples of single levers (strategy dashboards, backcasting); empty: every lever at the scenario PI
+        lp = getattr(m, "lever_pi", None) or {}
+        self.PI_Capacity *= lp.get("capacity", 1.0)
+        self.PI_Parking *= lp.get("parking", 1.0)
+        self.PI_AreaToll *= lp.get("area_toll", 1.0)
+        self.PI_RoadPricing *= lp.get("road_pricing", 1.0)
+        self.PI_Cycling *= lp.get("cycling", 1.0)
+        self.PI_PTTravelTime *= lp.get("pt_traveltime", 1.0)
+        self.PI_DistanceAdapt *= lp.get("distance", 1.0)
+        self.PI_CarPassenger *= lp.get("car_passenger", 1.0)
+        self.PI_EVAdoption *= lp.get("ev", 1.0)
+        self.pi_ev = self.pi * lp.get("ev", 1.0)
+        self.pi_street_green = self.pi * lp.get("street_green", 1.0)
 
         # GC-neutral BaseAttr calibration (see _compute_baseattr_calibration
         # docstring): computed AFTER all the above inputs are ready, since it
@@ -458,7 +471,7 @@ class MobilityModel:
         if m.ev_ban_compliance_by_type is not None:
             comp = np.asarray(m.ev_ban_compliance_by_type)
             ev_gap_factor = (self.coping_dist_t @ comp) / float(self.coping_dist_t[0] @ comp)
-        ev_share = ev_target_bau + (ev_target_pi1 - ev_target_bau) * self.pi * ev_gap_factor
+        ev_share = ev_target_bau + (ev_target_pi1 - ev_target_bau) * self.pi_ev * ev_gap_factor
 
         car_i = MODE_IDX["car"]
         carpass_i = MODE_IDX["car passenger"]
@@ -606,7 +619,7 @@ class MobilityModel:
             pt_cost_internal, pt_cost_od = m.pt_cost_by_zone
             street_green_term = self.street_green[t_idx] if hasattr(self, "street_green") else 0.0
             if m.street_green_by_pi:  # coupled with the capacity measures and scaled by the PI (D55)
-                street_green_term *= self.pi * m.lever_calibration.get("street_green", 1.0)
+                street_green_term *= self.pi_street_green * m.lever_calibration.get("street_green", 1.0)
         else:
             # Tallinn-style: flat per-mode base attractiveness (no zone
             # dimension), attr_distinction implicitly 1.0.

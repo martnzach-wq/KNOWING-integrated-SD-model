@@ -152,6 +152,23 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         pts = sorted(series_.items())
         return pi * np.interp(years, [y for y, _ in pts], [v for _, v in pts])
 
+    def bau_cets(key):
+        """Reference and CETS row of a CETS key (None for overridden or missing rows, or groups without BAU)."""
+        label = CETS_ROWS[key]
+        if label in overrides or label not in raw:
+            return None
+        cets = _interp_to_annual(raw[label])
+        growth = (getattr(edc, "bau_growth", {}) or {}).get(group_of(key))
+        if growth is None:
+            return None
+        return cets[0] * (1 + growth) ** (years - YEARS[0]), cets
+
+    split = getattr(edc, "lever_split", None) or {}
+    split_rows = {}  # group -> {key: (bau, cets)} of the rows the volume / mix split acts on
+    for g in split:
+        rows = {k: bau_cets(k) for k in CETS_ROWS if group_of(k) == g}
+        split_rows[g] = {k: v for k, v in rows.items() if v is not None}
+
     def series(key):
         label = CETS_ROWS[key]
         if label in overrides:
@@ -167,6 +184,15 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         # energy lever (D2.4 Table 14, D58): reference trajectory with the 2019 carrier shares, moved towards
         # the CETS row by the policy intensity
         bau = cets[0] * (1 + growth) ** (years - YEARS[0])
+        if group in split and key in split_rows[group]:
+            # volume / carrier-mix split of the gap (lever_split): exact linear path with both multiples at 1
+            rows = split_rows[group].values()
+            B = sum(r[0] for r in rows)
+            C = sum(r[1] for r in rows)
+            sB = np.divide(bau, B, out=np.zeros(len(YEARS)), where=B > 0)
+            sC = np.divide(cets, C, out=np.zeros(len(YEARS)), where=C > 0)
+            mv, mm = float(split[group].get("volume", 1.0)), float(split[group].get("mix", 1.0))
+            return bau + intensity(group) * (mv * (C - B) * sC + mm * B * (sC - sB))
         return bau + intensity(group) * (cets - bau)
 
     out = {"years": np.array(YEARS), "pi": pi}

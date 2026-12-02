@@ -254,6 +254,10 @@ class MobilityConfig:
     # (area_toll, road_pricing, parking, capacity, cycling, pt_traveltime, distance, car_passenger),
     # fitted to the single-measure effects of the transport domain model; missing keys = 1
     lever_calibration: dict = field(default_factory=dict)
+    # strategy dashboards and backcasting: multiple m of each lever's policy intensity (PI_x = PI x m), keys
+    # capacity, parking, area_toll, road_pricing, cycling, pt_traveltime, distance, car_passenger, ev, street_green;
+    # missing keys = 1 (empty: every lever at the scenario PI)
+    lever_pi: dict = field(default_factory=dict)
     # behaviour model (D1.3): compliance probability per coping type for the parking measure
     # ("Parking spaces are removed to create space for trees and green space", D3.3 Table 30);
     # the parking change acts on each coping type relative to the population-weighted compliance
@@ -298,6 +302,13 @@ class EnergyDemandConfig:
     heating_degree_days_trajectory: dict = field(default_factory=dict)  # {year: HDD}, interpolated
     hdd_reference: float | dict = 0.0  # HDD the heating rows refer to: a constant or {year: HDD}, interpolated
     hdd_services_heating_share: float = 0.0  # share of the service rows that is space heating
+    # strategy dashboards and backcasting: the gap between the reference and the CETS rows of a sector group split
+    # into a volume part (total demand of the group: efficiency, refurbishment) and a carrier-mix part (fuel switch,
+    # electrification), each scaled by its own multiple: {group: {"volume": m, "mix": m}}. Row r of the group:
+    # bau_r + I x (m_volume x (C - B) x sC_r + m_mix x B x (sC_r - sB_r)), B, C the group totals and sB, sC the
+    # shares of the reference and CETS rows; with both multiples 1 this is the linear path bau_r + I x (cets_r -
+    # bau_r) exactly. Empty: no split.
+    lever_split: dict = field(default_factory=dict)
 
 
 @dataclass
