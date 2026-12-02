@@ -156,6 +156,7 @@ def _feature_path(data: MicroclimateData, intensity, years=YEARS, delta=None) ->
 
 
 SEALED, YOUNG, MATURE = (FEATURES.index(f) for f in ("Sealed area percentage", "Young Trees", "Mature Trees"))
+BUILDINGS = FEATURES.index("Buildings height")
 TREE_MATURITY_YEARS = 10  # young trees of the PALM-4U 2030 run appear as mature trees in 2040
 
 
@@ -211,7 +212,8 @@ def lever_intensity(city, pi_scenario: float, removed=(), years=YEARS) -> np.nda
 
     Decoupled (default): tree planting and unsealing follow their own series as share of the pathway
     (policy_plant_trees, policy_unseal; empty: full pathway, given in natural units: none), building heights
-    follow the PI. Coupled (coupling="traffic_calming"): all features follow the PI and drop out with the
+    follow the PI, or the full pathway at every PI with ``development_in_reference`` (urban development part of the
+    reference). Coupled (coupling="traffic_calming"): all features follow the PI and drop out with the
     traffic-calming lever and its companions."""
     mc = city.microclimate
     n = len(years)
@@ -221,6 +223,8 @@ def lever_intensity(city, pi_scenario: float, removed=(), years=YEARS) -> np.nda
         capacity = city.mobility.policy_capacity_adaptation
         if coupled & set(removed) or len(set(capacity.values())) <= 1:
             inten[:] = 0.0
+        if mc.development_in_reference:
+            inten[BUILDINGS] = 1.0
         return inten
     if mc.coupling is not None:
         raise ValueError(f"unknown microclimate coupling {mc.coupling!r}")
@@ -233,6 +237,8 @@ def lever_intensity(city, pi_scenario: float, removed=(), years=YEARS) -> np.nda
     trees = share(mc.policy_plant_trees, mc.plant_trees, "policy_plant_trees")
     inten[YOUNG] = inten[MATURE] = pi_scenario * trees
     inten[SEALED] = pi_scenario * share(mc.policy_unseal, mc.unseal_ha, "policy_unseal")
+    if mc.development_in_reference:
+        inten[BUILDINGS] = 1.0
     return inten
 
 

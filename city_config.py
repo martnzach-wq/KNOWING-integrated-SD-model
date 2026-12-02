@@ -407,6 +407,9 @@ class MicroclimateConfig:
     # scenario rasters; the CDD coupling (beta) is cross-calibrated after the scaling, so the CDD stay unchanged.
     # Empty: the effects of the class-table fit
     output_scale: dict = field(default_factory=dict)
+    # True: building heights follow the PALM-4U pathway at every PI, i.e. the urban development of the scenarios
+    # belongs to the reference and is no measure; False: they follow the PI like the other features
+    development_in_reference: bool = False
 
 
 @dataclass
@@ -658,6 +661,8 @@ TALLINN = CityConfig(
         # three years, residual up to 0.05 K (PALM's daytime cooling is complete by 2030, the class-table fit grows
         # with the trees); CDD unchanged (beta cross-calibrated after the scaling) [T]
         output_scale={"tmax": 0.543, "tmin": 1.203},
+        # the new buildings of the PALM-4U scenarios happen in BAU as well (urban development, not a measure) [A]
+        development_in_reference=True,
     ),
     # Estonian fleet 0.749 kWh/vkm (energy_demand.TallinnConversionFactors); load factor 1.23 (D3.3 MAED-City key measures)
     transport_energy=TransportEnergyConfig(car_fossil_kwh_per_vkm=0.749, car_electric_kwh_per_vkm=0.222, load_factor=1.23, od_energy_share=0.5),
