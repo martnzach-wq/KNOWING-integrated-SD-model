@@ -361,6 +361,10 @@ class EnergySupplyConfig:
     # 0.45 kt/GWh specifically for its single Gas CHP technology (the
     # units are equivalent: 0.45 kt/GWh = 0.45 kg/kWh).
     fossil_power_emission_factor: float = 0.55
+    # Accounting of district heat emissions: DH boilers by fuel input (heat / efficiency; 1.0 = by heat output) and
+    # the fossil part of the waste CHP, t CO2 per GWh of its heat and power output (0 = waste counted as renewable)
+    dh_boiler_efficiency: float = 1.0
+    waste_fossil_ef_t_per_gwh: float = 0.0
     # direct CO2 of fossil fuels (t/GWh): weighted IPCC 2006 defaults over the fuels of the city's
     # MAED-City energy balance (gas 202, gas oil/diesel 267, gasoline 250, jet 257, LPG 227, coal 341);
     # 270 for both is the former uniform value
@@ -625,6 +629,14 @@ TALLINN = CityConfig(
     energy_supply=EnergySupplyConfig(
         xlsx_path=_resolve_data_path("Supply_Data_Tallinn.xlsx"),
         has_district_heating=True,
+        # district heat accounted as in MAED-City (D3.3: 901 kt direct CO2 in 2019): boilers by fuel input [A] and the
+        # fossil part of the Iru waste CHP, calibrated to the 901 kt (379 t/GWh of heat and power output) [A]
+        dh_boiler_efficiency=0.9,
+        waste_fossil_ef_t_per_gwh=379.0,
+        # KNOWING pathway: district heat reaches the IESopt 2050 state by 2040 (fossil-free; the CO2 per capita KPIs of
+        # D3.3 Table 6 imply it); share of the way rising linearly 2019-2040, lever = share x 31 / (t - 2019) [A]
+        policy_supply={"district_heating": {y: min(1.0, (y - 2019) / 21) * 31 / (y - 2019) if y > 2019 else 31 / 21
+                                            for y in range(2019, 2051)}},
         # Evidence-based trajectory (kg CO2/kWh), anchored to actual reported
         # values rather than an EU-average assumption:
         #   2019: ~0.78 (oil-shale-dominated, validated against earlier

@@ -303,7 +303,9 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
     #    still operating, phasing out over the projection -- this is the
     #    main genuinely Tallinn-specific emissions component with no
     #    Granollers equivalent.
-    em_dh = (heat_gas + heat_oil) * esc.fuel_ef_other_t_per_gwh / 1000.0
+    em_dh = (heat_gas + heat_oil) / esc.dh_boiler_efficiency * esc.fuel_ef_other_t_per_gwh / 1000.0
+    #    plus the fossil part of waste incineration (heat and power of the waste CHP), when the city sets a factor
+    em_dh = em_dh + (heat_waste_chp + power_waste_chp_el) * esc.waste_fossil_ef_t_per_gwh / 1000.0
 
     # --- TALLINN-SPECIFIC EXTENSION: biomass/waste CHP heat & power are
     # reported separately as an explicit zero-emission line (rather than
