@@ -285,6 +285,15 @@ def with_class_areas(fit: MicroclimateFit, class_area_pct: dict) -> Microclimate
     return MicroclimateFit(dataclasses.replace(fit.data, area=area), fit.lam, fit.shift)
 
 
+def _with_reference(city, out: dict) -> dict:
+    """cdd_cets from the CDD reference of the cooling rows, where the city sets one (climate members)."""
+    ref = getattr(city.mobility, "cooling_degree_days_reference", None)
+    if ref:
+        ys = sorted(ref)
+        out["cdd_cets"] = np.interp(YEARS, ys, [ref[y] for y in ys])
+    return out
+
+
 def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
     """Microclimate outputs for a city: CDD per year and, where calibrated,
     city-average hot-day temperatures. The coupled levers (capacity
@@ -295,7 +304,7 @@ def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
     if mc is None or mc.calibration_csv is None:
         out = cdd_series(cdd_cets, None, 0.0, 0.0)
         out["years"] = np.array(YEARS)
-        return out
+        return _with_reference(city, out)
     fit = calibrate(load_calibration(mc.calibration_csv))
     beta = mc.beta if mc.beta is not None else cross_calibrate_beta(fit)
     if mc.class_area_pct:
@@ -305,7 +314,7 @@ def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
     out = cdd_series(cdd_cets, fit, intensity, beta, delta=delta)
     out.update({k: v for k, v in city_temperatures(fit, intensity, delta=delta).items() if k in OUTPUTS})
     out.update(years=np.array(YEARS), beta=beta, lam=fit.lam, intensity=intensity)
-    return out
+    return _with_reference(city, out)
 
 
 if __name__ == "__main__":

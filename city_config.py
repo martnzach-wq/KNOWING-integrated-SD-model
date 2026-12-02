@@ -87,6 +87,9 @@ class MobilityConfig:
     cooling_degree_days: float
     # CDD per year from MAED-City (CETS, including the full pathway); None: constant
     cooling_degree_days_trajectory: Optional[dict] = None
+    # CDD the cooling rows of the energy demand refer to (e.g. the CETS path of MAED-City) when the trajectory comes
+    # from another climate run; None: the trajectory itself (cooling follows only the microclimate measures)
+    cooling_degree_days_reference: Optional[dict] = None
 
     # Whether to apply the Granollers-style GC-neutral BaseAttr compensation
     # for the CDD term. Only relevant if cooling_degree_days is high enough
