@@ -306,13 +306,17 @@ def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
         out["years"] = np.array(YEARS)
         return _with_reference(city, out)
     fit = calibrate(load_calibration(mc.calibration_csv))
+    scale = getattr(mc, "output_scale", None) or {}
+    if scale:
+        fit = MicroclimateFit(fit.data, {o: v * float(scale.get(o, 1.0)) for o, v in fit.lam.items()}, fit.shift)
     beta = mc.beta if mc.beta is not None else cross_calibrate_beta(fit)
     if mc.class_area_pct:
         fit = with_class_areas(fit, mc.class_area_pct)
     intensity = lever_intensity(city, pi_scenario, removed)
     delta = natural_unit_delta(fit.data, mc, pi_scenario, removed) if mc.coupling is None else None
     out = cdd_series(cdd_cets, fit, intensity, beta, delta=delta)
-    out.update({k: v for k, v in city_temperatures(fit, intensity, delta=delta).items() if k in OUTPUTS})
+    out.update({k: v for k, v in city_temperatures(fit, intensity, delta=delta).items()
+                if k in OUTPUTS or k in (f"{o}_features" for o in OUTPUTS)})
     out.update(years=np.array(YEARS), beta=beta, lam=fit.lam, intensity=intensity)
     return _with_reference(city, out)
 

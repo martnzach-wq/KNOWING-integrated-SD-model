@@ -403,6 +403,10 @@ class MicroclimateConfig:
     # share of the city area per land-cover class (class name as in the calibration table, % of city area): the
     # calibration (lambda, class shifts, beta) stays that of the table, city averages use these shares (transfer)
     class_area_pct: dict = field(default_factory=dict)
+    # scale of the feature effects per output ({"tmax": k, "tmin": k}), fitted to the domain means of the PALM-4U
+    # scenario rasters; the CDD coupling (beta) is cross-calibrated after the scaling, so the CDD stay unchanged.
+    # Empty: the effects of the class-table fit
+    output_scale: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -648,7 +652,12 @@ TALLINN = CityConfig(
     ),
     # demonstrator runs keep the pathway-design coupling of D2.4 Table 14 (D60)
     microclimate=MicroclimateConfig(
-        calibration_csv=_resolve_data_path("mc4_cal_tallinn.csv"), city_area_km2=159.2, coupling="traffic_calming"
+        calibration_csv=_resolve_data_path("mc4_cal_tallinn.csv"), city_area_km2=159.2, coupling="traffic_calming",
+        # feature effects fitted to the PALM-4U scenario rasters (Zenodo 18256266, domain means 2030/2040/2050 against
+        # the reference, same forcing): Tmax -0.07/-0.07/-0.07 K, Tmin -0.09/-0.11/-0.15 K; least squares over the
+        # three years, residual up to 0.05 K (PALM's daytime cooling is complete by 2030, the class-table fit grows
+        # with the trees); CDD unchanged (beta cross-calibrated after the scaling) [T]
+        output_scale={"tmax": 0.543, "tmin": 1.203},
     ),
     # Estonian fleet 0.749 kWh/vkm (energy_demand.TallinnConversionFactors); load factor 1.23 (D3.3 MAED-City key measures)
     transport_energy=TransportEnergyConfig(car_fossil_kwh_per_vkm=0.749, car_electric_kwh_per_vkm=0.222, load_factor=1.23, od_energy_share=0.5),
