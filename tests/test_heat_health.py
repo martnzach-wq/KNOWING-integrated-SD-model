@@ -120,3 +120,25 @@ def test_care_facilities_and_cool_zones_act_on_their_groups_only(tmp_path):
     assert care.loc[2030, "heat_deaths_65-74"] == ref.loc[2030, "heat_deaths_65-74"]
     assert cz.loc[2030, "heat_deaths_65-74"] < ref.loc[2030, "heat_deaths_65-74"]
     assert cz.loc[2030, "heat_deaths_0-64"] == ref.loc[2030, "heat_deaths_0-64"]
+
+
+def test_cold_deaths_optional_and_falling_with_warming(tmp_path):
+    hh = _config(tmp_path)
+    inp = H.load_inputs(hh)
+    plain = H.run_heat_health(_City("x", hh), inputs=inp)
+    assert "cold_deaths" not in plain.columns
+    T = np.arange(-25.0, 15.0, 0.5)
+    rr = pd.concat([pd.DataFrame({"age": lab, "T": T, "logRR": k * np.clip(10.0 - T, 0, None) / 100})
+                    for lab, k in (("d0", 0.5), ("d6574", 1.0), ("d75", 2.0))])
+    rr.to_csv(tmp_path / "cold.csv", index=False)
+    clim = pd.read_csv(tmp_path / "clim.csv")
+    bins = np.arange(-20.0, 12.0, 1.0)
+    for i, y in enumerate(clim.year):
+        w = np.exp(-0.5 * ((bins - (-2 + 0.2 * (y - 2025))) / 5) ** 2)
+        for b, v in zip(bins, 26 * w / w.sum(), strict=True):
+            clim.loc[i, f"wkc_{b}"] = v
+    clim.to_csv(tmp_path / "clim.csv", index=False)
+    hc = dataclasses.replace(hh, cold_rr_csv=str(tmp_path / "cold.csv"))
+    r = H.run_heat_health(_City("x", hc))
+    assert r.loc[2025, "cold_deaths"] > 0 and r.loc[2035, "cold_deaths"] < r.loc[2025, "cold_deaths"]
+    assert np.allclose(r.heat_deaths, H.run_heat_health(_City("x", hh)).heat_deaths)

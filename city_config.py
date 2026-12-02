@@ -435,6 +435,13 @@ class HeatHealthConfig:
     # age group -> population columns of class_state_csv (exposure weights per class)
     class_population: dict = field(default_factory=lambda: {"0-64": ("pop_0_14", "pop_15_64"), "65-74": ("pop_65p",), "75+": ("pop_65p",)})
     warm_weeks: tuple = (22, 35)  # ISO weeks of the mean weekly baseline deaths
+    # cold-attributable deaths (off by default): DLNM curves of the cold side (columns age, T, logRR; labels as in
+    # age_curves), the cold season (ISO weeks, wrapping the turn of the year) and the climate driver's histogram of
+    # cold-season weekly mean temperatures (columns cold_bin_prefix + lower bin edge, bin width cold_bin_width)
+    cold_rr_csv: Optional[str] = None
+    cold_weeks: tuple = (44, 13)
+    cold_bin_prefix: str = "wkc_"
+    cold_bin_width: float = 1.0
     street_classes: tuple = ()  # classes receiving street trees and street unsealing
     dense_classes: tuple = ()  # classes receiving courtyard trees and courtyard unsealing (split by area)
     street_exposure_share: float = 0.3  # share of residents' outdoor exposure in the adjacent street space

@@ -12,6 +12,8 @@ Chain (annual step, base_year to end_year):
       (explicit parts: cooled care and health facilities, cool zones; the rest as one implementation level),
       passive cooling (shading, building greening) as lower effective temperature, acclimatisation
   -> attributable deaths = baseline weekly deaths x (1 - exp(-modifier x logRR)) x weeks per bin.
+Optionally (cold_rr_csv) cold-attributable deaths of the cold season from a cold-side DLNM curve and the cold-season
+histogram of the climate driver; the heat modifiers do not act on them.
 
 In the base year without measures the module reproduces the DLNM: urban form enters only as the change of
 the class temperatures against the base year. Stocks (AC share, heat-action-plan level, shaded share,
@@ -68,8 +70,23 @@ def load_inputs(hh) -> dict:
     cs = pd.read_csv(hh.class_state_csv, index_col=0)
     lam = json.load(open(hh.lambda_json, encoding="utf-8"))
     lam = lam.get("posterior_mean", lam)
-    return {"T": T, "curves": curves, "week_share": week_share, "rates": rates, "pop": pop, "clim": clim,
-            "cs": cs, "lam": lam}
+    out = {"T": T, "curves": curves, "week_share": week_share, "rates": rates, "pop": pop, "clim": clim,
+           "cs": cs, "lam": lam}
+    if getattr(hh, "cold_rr_csv", None):
+        crr = pd.read_csv(hh.cold_rr_csv)
+        out["Tc"] = crr.loc[crr.age == crr.age.iloc[0], "T"].to_numpy(float)
+        out["cold_curves"] = {g: crr[crr.age == label].logRR.to_numpy(float) for g, (label, _) in hh.age_curves.items()}
+        a, b = hh.cold_weeks
+        cold = wp[(wp.isoweek >= a) | (wp.isoweek <= b)] if a > b else wp[wp.isoweek.between(a, b)]
+        out["cold_week_share"] = {g: float(cold[col].mean()) for g, (_, col) in hh.age_curves.items()}
+    return out
+
+
+def _logrr_cold(T: np.ndarray, y: np.ndarray, Tw: np.ndarray) -> np.ndarray:
+    """Cold-side log-RR: the curve on its grid, linear extrapolation below its lowest temperature, zero above it."""
+    Tc = np.clip(Tw, None, T[-1])
+    slope = (y[10] - y[0]) / (T[10] - T[0])
+    return np.interp(Tc, T, y) + np.where(Tc < T[0], slope * (Tc - T[0]), 0.0)
 
 
 def _logrr(T: np.ndarray, y: np.ndarray, Teff: np.ndarray) -> np.ndarray:
@@ -187,6 +204,16 @@ def run_heat_health(city, population: dict | None = None, inputs: dict | None = 
             yv = curve if hh.draw is None else draws[:, hh.draw]
             af = 1.0 - np.exp(-mod_g[g] * _logrr(inp["T"], yv, Teff))
             out[g] = float(hh.ages_scale * base * (W[g][:, None] * af * nw[None, :]).sum())
+        cold = {}
+        if "cold_curves" in inp:
+            cb = [c for c in clim.columns if str(c).startswith(hh.cold_bin_prefix)]
+            Tcb = np.array([float(c[len(hh.cold_bin_prefix):]) + hh.cold_bin_width / 2 for c in cb])
+            Tcb = Tcb + hh.climate_shift_k
+            ncw = clim.loc[y, cb].to_numpy(float)
+            for g in groups:
+                base = popy[g] * inp["rates"][g] * trend * inp["cold_week_share"][g]
+                af = 1.0 - np.exp(-_logrr_cold(inp["Tc"], inp["cold_curves"][g], Tcb))
+                cold[g] = float(hh.ages_scale * base * (af * ncw).sum())
         hd = float(clim.loc[y, "heat_days"]) + hh.heat_days_shift
         rows.append({"year": y, "heat_deaths": sum(out.values()),
                      **{f"heat_deaths_{g}": v for g, v in out.items()},
@@ -194,7 +221,9 @@ def run_heat_health(city, population: dict | None = None, inputs: dict | None = 
                      "ac_share": ac, "dc_share": dc, "cooled_share": cooled, "hap_level": hap,
                      "care_cooled_share": care, "cool_zone_places": places,
                      "shaded_share": shade, "population_heat": sum(popy.values()),
-                     **{f"dT_exposure_{g}": float(W[g] @ d) for g in groups}})
+                     **{f"dT_exposure_{g}": float(W[g] @ d) for g in groups},
+                     **({"cold_deaths": sum(cold.values()), **{f"cold_deaths_{g}": v for g, v in cold.items()}}
+                        if cold else {})})
         nxt = y + 1
         hap += (series_value(hh.hap_target, nxt, hh.hap0) - hap) / max(hh.hap_tau, 1e-6)
         r = hh.ac_r0 * series_value(hh.ac_growth_mult, nxt, 1.0) * (hd / hh.hd_ref)
