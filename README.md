@@ -1,90 +1,155 @@
-# Granollers Integrated Model
+# KNOWING integrated SD model
 
-Python integrated System Dynamics model for Granollers (Catalonia, Spain), developed for the [KNOWING](https://knowing-climate.eu/) EU Horizon research project (Work Package 2).
+Integrated System Dynamics (SD) model of urban and regional climate-mitigation pathways, developed in Work
+Package 2 of the Horizon Europe project [KNOWING](https://knowing-climate.eu/) (Grant Agreement No. 101056841).
+One code base runs the KNOWING demonstrators Tallinn, Naples and South Westphalia and the transfer case
+Granollers; the city is selected by its configuration only. The sub-models are cross-calibrated against the
+domain models of the demonstrators: ABM light (transport), MAED-City (energy demand), IESopt (energy supply)
+and PALM-4U (urban microclimate).
 
-## What it does
+Python is the main implementation. The Vensim models in this repository (`*.mdl`) are the verified reference
+from which the Python sub-models were ported (see [Relation to the Vensim models](#relation-to-the-vensim-models)).
 
-Couples three submodels into one annual Euler-integrated simulation, 2019–2050:
+## Model structure
 
-1. **Mobility** — logit-based generalised-cost mode choice (car / car-passenger / PT / bike / walk), calibrated against the Granollers PMUS 2009 travel survey
-2. **Energy demand** — sector-level trajectories from `EN_MEADCityInput_0527_v6.xlsx`, with transport energy computed dynamically from the mobility submodel
-3. **Energy supply & emissions** — local PV/CHP generation + declining Spanish grid emission factor (PNIEC) → net grid import and total GHG emissions
+Annual time step, 2019 to 2050, explicit (Euler) integration. Coupling order:
 
-**Current version: v8 · Scenario: PI=1** (all policy interventions fully active by 2050)
+1. **Microclimate** (`microclimate.py`, from `Submodel_MicroClimate_v4.mdl`): urban features per land-cover class
+   (sealed area, building volume, young and mature trees) set the hot-day air temperature; the city-average
+   cooling modifies the cooling degree days (CDD) of the MAED-City pathway. Calibrated on PALM-4U for Tallinn;
+   the other cities use the MAED-City CDD trajectory (or a constant CDD) only.
+2. **Mobility** (`mobility.py`, from `Submodel_Mobility_v10.mdl`): trips per mode (car, car passenger, public
+   transport, bicycle, walk), trip-length class, zone (internal, origin-destination) and behavioural coping type
+   (D1.3). Mode change is driven by the generalised cost (cost, travel time x value of time, attractiveness),
+   either as the pairwise flows of the Vensim model or as partial adjustment to a pivot-point logit. Outputs:
+   passenger distances per resident, modal split and EV fleet share. The CDD act on active modes and public
+   transport.
+3. **Energy demand** (`energy_demand.py`): final energy per sector and carrier from the MAED-City CETS table
+   (`EN_MEADCityInput*.xlsx`); passenger car and public transport energy are recomputed from the mobility output;
+   household cooling scales with the CDD of the run.
+4. **Energy supply** (`energy_supply.py`, from `Submodel_EnergySupply_v4.mdl`): local generation and district
+   heat from the IESopt capacities (`Supply_Data_*.xlsx`), net grid import, and CO2 emissions in five parts
+   (transport fuels, building and industry fuels, local fossil power, grid import, fossil district heat).
 
-## Key results (PI=1, 2019–2050)
+Optional and not calibrated for any demonstrator: **heat-health** (`heat_health.py`, heat-attributable deaths from
+a climate driver, canopy microclimate and age-specific exposure-response curves). No demonstrator configuration
+sets it, so it does not affect the results below.
 
-| Metric | 2019 | 2030 | 2050 |
+The scenario is set by the policy intensity PI (0 = business as usual, BAU; 1 = full KNOWING pathway). Every
+lever follows its own policy series (keyframes 2019, 2030, 2040, 2050 in `city_config.py`) scaled by PI.
+
+## Demonstrators and calibration
+
+| City | Sub-models | Calibration targets | Sources |
 |---|---|---|---|
-| Total emissions (kt CO₂-eq) | 310.8 | 176.4 | 22.4 |
-| Accumulated emissions (Mt CO₂) | — | — | 4.83 |
-| Car km share | 67% | 64% | 16% |
-| Total final energy demand (GWh) | 1 374 | ~1 420 | 1 394 |
-| Electricity demand (GWh) | 644 | 749 | 930 |
-| PV generation (GWh) | ~3 | 44.5 | 119.9 |
-| Grid import (GWh) | 612 | 684 | 816 |
+| Tallinn | microclimate, mobility, energy demand, energy supply | ABM light pathway pkm shares and single-measure effects; MAED-City direct CO2 2019 (901 kt); PALM-4U scenario temperatures; district heat fossil-free by 2040 | D2.4, D3.3, D1.3 |
+| Naples | mobility, energy demand, energy supply | ABM light pathway pkm shares and single-measure effects | D3.4a, D1.3 |
+| South Westphalia | mobility, energy demand, energy supply | ABM light pathway pkm shares and single-measure effects | D3.5, D1.3 |
+| Granollers | mobility, energy demand, energy supply | checkpoints of the standalone v8 model (`granollers_integrated_model.py`); mode-choice scale and lever factors transferred from Tallinn and Naples | D3.4b, D1.3 |
 
-**Emission reduction 2019→2050: 93%**
+Targets, tolerances, achieved values and fit metrics: [`docs/calibration.md`](docs/calibration.md), checked by
+`tests/test_calibration_targets.py`. Source of every city parameter: [`docs/data_provenance.csv`](docs/data_provenance.csv).
 
-## Scenario configuration
+## Installation
 
-Scenarios are controlled via `config.json` in the project root — no code changes needed.
-
-```json
-{
-  "scenario_name": "PI=1",
-  "policies": {
-    "parking":      1,
-    "area_toll":    1,
-    "road_pricing": 1,
-    "pt_time":      1,
-    "ev":           1,
-    "cycling":      1,
-    "car_pass":     1,
-    "capacity":     1,
-    "street_green": 1
-  },
-  "pv_capacity_2050_mwp": 79.9
-}
-```
-
-**Policy values** range from `0` (intervention inactive, BAU) to `1` (fully active by 2050). Intermediate values (e.g. `0.5`) represent partial implementation. Each policy scales the ramp trajectory `RP = [0, 0.5, 0.75, 1.0]` at years `[2019, 2030, 2040, 2050]`.
-
-| Policy key | Description |
-|---|---|
-| `parking` | Parking cost reform |
-| `area_toll` | Area/congestion toll |
-| `road_pricing` | Road pricing per km |
-| `pt_time` | PT travel time improvement |
-| `ev` | EV fleet uptake support |
-| `cycling` | Cycling infrastructure |
-| `car_pass` | Car-passenger incentives |
-| `capacity` | Road capacity management |
-| `street_green` | Street greening (active mode attractiveness) |
-
-**`pv_capacity_2050_mwp`** sets the local PV installed capacity target for 2050 (linearly interpolated from 2 MWp in 2019). The current value of 79.9 MWp follows the Catalonia PLATER plan.
-
-Each run saves its output chart as `granollers_integrated_v8_results_<scenario_name>.png`, so multiple scenarios can be compared without overwriting.
-
-## Requirements
-
-```
-pip install numpy matplotlib openpyxl
-```
-
-## Usage
+Tested with Python 3.11 and 3.13 (lower bounds of the dependencies checked with Python 3.11, numpy 1.24,
+pandas 2.0, openpyxl 3.1, matplotlib 3.7).
 
 ```bash
-python granollers_integrated_model.py
+python -m pip install -r requirements.txt
 ```
 
-Requires `EN_MEADCityInput_0527_v6.xlsx` in the same directory.  
-Outputs: console summary table + `granollers_integrated_v8_results.png`.
+For the tests: `python -m pip install -r requirements-dev.txt`.
 
-## PV capacity assumption (PLATER)
+## Running
 
-PV capacity is set to **79.9 MWp by 2050**, aligned with the Catalonia PLATER territorial renewable energy plan (7.7 MWp non-urbanised land + 4.4 MWp infrastructure + 67.8 MWp buildings). This replaces an earlier 250 MWp assumption.
+```bash
+python scripts/run_model.py --city tallinn --pi 1 --out outputs/tallinn_pi1
+```
 
-## Project context
+`--city` is one of `tallinn`, `granollers`, `naples`, `south_westphalia`; `--pi` is the policy intensity;
+`--pkm-method` selects the trip lengths for transport energy (`mode_specific`, the default, or `centroid`). The
+script writes `microclimate.csv`, `mobility.csv`, `energy_demand.csv` and `energy_supply.csv` (rows = years).
+From Python:
 
-Part of the KNOWING project (Grant Agreement No. 101037293), funded by the European Union's Horizon Europe research and innovation programme.
+```python
+import sys; sys.path.insert(0, "scripts")
+from run_model import run
+frames = run("naples", pi=1.0)  # dict of pandas DataFrames, one per sub-model
+```
+
+### Scenario and lever configuration
+
+All parameters are in `city_config.py` (one `CityConfig` per city). Single levers are varied without editing
+the policy series:
+
+- `MobilityConfig.lever_pi`: multiple of each mobility lever's intensity (PI_x = PI x m), keys `capacity`,
+  `parking`, `area_toll`, `road_pricing`, `cycling`, `pt_traveltime`, `distance`, `car_passenger`, `ev`,
+  `street_green`; missing keys = 1.
+- `EnergyDemandConfig.lever_split`: splits the change of an energy-demand group into a volume part and a
+  carrier-mix part, each with its own multiple (`{"households": {"volume": 1.0, "mix": 0.0}}`).
+- `EnergyDemandConfig.policy_energy`, `EnergySupplyConfig.policy_supply`: intensity series of the energy-demand
+  and supply groups.
+
+`config.json` belongs to the standalone Granollers v8 script `granollers_integrated_model.py` (policy switches
+and PV target of that script); the generic model does not read it.
+
+External city configurations (for instance cities with non-public data) are loaded from the Python files listed
+in the environment variable `KNOWING_CITY_CONFIGS`.
+
+## Tests
+
+```bash
+python -m pytest
+```
+
+- `tests/test_regression.py`: all cities at PI = 0 and PI = 1 reproduce `tests/golden/` (relative tolerance
+  1e-9). A deliberate change of model behaviour regenerates the golden files with `scripts/update_golden.py`
+  in the same commit and is explained in `CHANGELOG.md`.
+- `tests/test_calibration_targets.py`: calibration targets per city.
+- `tests/test_levers.py`: every lever is neutral in BAU and acts in the expected direction at PI = 1.
+- Unit tests of the energy-demand climate response, heat-health, microclimate development and lever multiples.
+
+The tests run on every push (GitHub Actions, `.github/workflows/tests.yml`).
+
+## Results
+
+<!-- results-table:start -->
+| City | Scenario | Emissions 2019 (kt CO2) | 2030 | 2050 | Change 2019-2050 | Cumulative 2019-2050 (Mt CO2) | Final energy 2050 (GWh) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Tallinn | BAU (PI = 0) | 2596.7 | 1416.9 | 1022.8 | -61 % | 47.83 | 9,437 |
+| Tallinn | PI = 1 | 2596.7 | 1164.3 | 145.3 | -94 % | 34.83 | 6,876 |
+| Granollers | BAU (PI = 0) | 311.9 | 197.8 | 47.0 | -85 % | 5.52 | 1,362 |
+| Granollers | PI = 1 | 311.9 | 189.8 | 32.9 | -89 % | 5.20 | 1,348 |
+| Naples | BAU (PI = 0) | 2281.3 | 2351.9 | 2260.4 | -1 % | 74.14 | 8,216 |
+| Naples | PI = 1 | 2281.3 | 1734.6 | 190.7 | -92 % | 43.63 | 5,811 |
+| South Westphalia | BAU (PI = 0) | 10659.6 | 9759.2 | 8627.5 | -19 % | 308.50 | 50,484 |
+| South Westphalia | PI = 1 | 10659.6 | 6371.5 | 229.6 | -98 % | 156.20 | 30,521 |
+
+Generated by `scripts/make_results_table.py` (pkm method `mode_specific`; identical to the golden files in `tests/golden/`). Emissions: direct combustion in transport and buildings, local fossil power, grid import and fossil district heat (`energy_supply.py`).
+<!-- results-table:end -->
+
+## Relation to the Vensim models
+
+The Python sub-models are ports of `Submodel_Mobility_v10.mdl`, `Submodel_EnergySupply_v4.mdl` and
+`Submodel_MicroClimate_v4.mdl`. The deviations found and fixed during the port are listed in
+[`docs/development.md`](docs/development.md), the port verification in
+[`docs/port_verification.md`](docs/port_verification.md). The published Vensim versions are on Zenodo
+(D2.4 Table 21): DOIs to be added.
+
+## Open items
+
+- Naples flooding and South Westphalia land use exist as Vensim models only; a Python port is planned.
+- Heat-health sub-model: not calibrated (candidate: Naples).
+- Granollers: public transport runs above the v8 checkpoints in mid-period (`docs/calibration.md`).
+- Pkm method for transport energy: `mode_specific` and `centroid` give different car shares for Tallinn, Naples
+  and South Westphalia (`docs/calibration.md`); the choice for the paper is open.
+
+## How to cite
+
+See [`CITATION.cff`](CITATION.cff).
+
+## Licence
+
+Code and Vensim models: Apache License 2.0 (`LICENSE`). Data files (`*.xlsx`, `*.csv`, `abm_base_year/`):
+CC BY 4.0. Copyright AIT Austrian Institute of Technology GmbH; see `NOTICE`.

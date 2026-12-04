@@ -10,7 +10,7 @@ MIT lacks; a copyleft licence (GPL-3.0) would restrict that reuse without a bene
 CC BY 4.0 is the licence the Horizon Europe Model Grant Agreement names for open research data.
 
 The KNOWING Consortium Agreement and Data Management Plan were not checked: neither is in the repository, and a
-search of the author's Google Drive (4 December 2026) found neither. The copyright holder in `NOTICE` (AIT
-Austrian Institute of Technology GmbH) is to be confirmed by Martin Zach. Partner input data need no approval
+search of the author's Google Drive (4 December 2026) found neither. Copyright holder: AIT Austrian Institute of
+Technology GmbH (confirmed by Martin Zach, 4 December 2026). Partner input data need no approval
 for redistribution (author's decision, handover of 4 December 2026); whether that covers publication under
 CC BY 4.0 is to be confirmed with the data owners.
