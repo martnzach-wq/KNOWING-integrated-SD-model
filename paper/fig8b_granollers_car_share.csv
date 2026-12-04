@@ -1,65 +1,129 @@
-year,scenario,car_driver_pct,car_driver_and_passenger_pct
-2019,BAU,58.0673,67.3061
-2020,BAU,58.0673,67.3061
-2021,BAU,58.072,67.3115
-2022,BAU,58.0777,67.3181
-2023,BAU,58.0837,67.325
-2024,BAU,58.1048,67.3494
-2025,BAU,58.1294,67.3778
-2026,BAU,58.1548,67.407
-2027,BAU,58.1856,67.4427
-2028,BAU,58.2178,67.4798
-2029,BAU,58.2502,67.5172
-2030,BAU,58.2897,67.5628
-2031,BAU,58.3309,67.6103
-2032,BAU,58.3776,67.6643
-2033,BAU,58.4256,67.7197
-2034,BAU,58.4738,67.7753
-2035,BAU,58.522,67.8309
-2036,BAU,58.57,67.8864
-2037,BAU,58.618,67.9418
-2038,BAU,58.6659,67.9971
-2039,BAU,58.7137,68.0523
-2040,BAU,58.7614,68.1073
-2041,BAU,58.809,68.1623
-2042,BAU,58.8461,68.2051
-2043,BAU,58.8807,68.245
-2044,BAU,58.9147,68.2843
-2045,BAU,58.9485,68.3233
-2046,BAU,58.9822,68.3622
-2047,BAU,59.0159,68.4011
-2048,BAU,59.0495,68.4399
-2049,BAU,59.0831,68.4786
-2050,BAU,59.1166,68.5173
-2019,PI = 1,58.0673,67.3061
-2020,PI = 1,58.0673,67.3061
-2021,PI = 1,57.8761,67.1056
-2022,PI = 1,57.6389,66.8564
-2023,PI = 1,57.3892,66.5939
-2024,PI = 1,57.1505,66.3442
-2025,PI = 1,56.9129,66.0957
-2026,PI = 1,56.674,65.8456
-2027,PI = 1,56.4389,65.5997
-2028,PI = 1,56.2032,65.353
-2029,PI = 1,55.9659,65.1043
-2030,PI = 1,55.7343,64.8621
-2031,PI = 1,55.5024,64.6195
-2032,PI = 1,55.0292,64.1208
-2033,PI = 1,54.4915,63.5523
-2034,PI = 1,53.9301,62.9569
-2035,PI = 1,53.354,62.344
-2036,PI = 1,52.765,61.7153
-2037,PI = 1,52.1832,61.0944
-2038,PI = 1,51.6379,60.5156
-2039,PI = 1,51.0963,59.9403
-2040,PI = 1,50.5507,59.3595
-2041,PI = 1,49.9992,58.7712
-2042,PI = 1,49.8988,58.6669
-2043,PI = 1,49.9033,58.6752
-2044,PI = 1,49.9323,58.7097
-2045,PI = 1,49.9668,58.7503
-2046,PI = 1,50.0027,58.7922
-2047,PI = 1,50.0388,58.8344
-2048,PI = 1,50.075,58.8766
-2049,PI = 1,50.1111,58.9187
-2050,PI = 1,50.1471,58.9608
+variant,year,scenario,car_driver_pct,car_driver_and_passenger_pct
+"transferred, similarity-weighted (D56; current configuration)",2019,BAU,58.0673,67.3061
+"transferred, similarity-weighted (D56; current configuration)",2020,BAU,58.0673,67.3061
+"transferred, similarity-weighted (D56; current configuration)",2021,BAU,58.072,67.3115
+"transferred, similarity-weighted (D56; current configuration)",2022,BAU,58.0777,67.3181
+"transferred, similarity-weighted (D56; current configuration)",2023,BAU,58.0837,67.325
+"transferred, similarity-weighted (D56; current configuration)",2024,BAU,58.1048,67.3494
+"transferred, similarity-weighted (D56; current configuration)",2025,BAU,58.1294,67.3778
+"transferred, similarity-weighted (D56; current configuration)",2026,BAU,58.1548,67.407
+"transferred, similarity-weighted (D56; current configuration)",2027,BAU,58.1856,67.4427
+"transferred, similarity-weighted (D56; current configuration)",2028,BAU,58.2178,67.4798
+"transferred, similarity-weighted (D56; current configuration)",2029,BAU,58.2502,67.5172
+"transferred, similarity-weighted (D56; current configuration)",2030,BAU,58.2897,67.5628
+"transferred, similarity-weighted (D56; current configuration)",2031,BAU,58.3309,67.6103
+"transferred, similarity-weighted (D56; current configuration)",2032,BAU,58.3776,67.6643
+"transferred, similarity-weighted (D56; current configuration)",2033,BAU,58.4256,67.7197
+"transferred, similarity-weighted (D56; current configuration)",2034,BAU,58.4738,67.7753
+"transferred, similarity-weighted (D56; current configuration)",2035,BAU,58.522,67.8309
+"transferred, similarity-weighted (D56; current configuration)",2036,BAU,58.57,67.8864
+"transferred, similarity-weighted (D56; current configuration)",2037,BAU,58.618,67.9418
+"transferred, similarity-weighted (D56; current configuration)",2038,BAU,58.6659,67.9971
+"transferred, similarity-weighted (D56; current configuration)",2039,BAU,58.7137,68.0523
+"transferred, similarity-weighted (D56; current configuration)",2040,BAU,58.7614,68.1073
+"transferred, similarity-weighted (D56; current configuration)",2041,BAU,58.809,68.1623
+"transferred, similarity-weighted (D56; current configuration)",2042,BAU,58.8461,68.2051
+"transferred, similarity-weighted (D56; current configuration)",2043,BAU,58.8807,68.245
+"transferred, similarity-weighted (D56; current configuration)",2044,BAU,58.9147,68.2843
+"transferred, similarity-weighted (D56; current configuration)",2045,BAU,58.9485,68.3233
+"transferred, similarity-weighted (D56; current configuration)",2046,BAU,58.9822,68.3622
+"transferred, similarity-weighted (D56; current configuration)",2047,BAU,59.0159,68.4011
+"transferred, similarity-weighted (D56; current configuration)",2048,BAU,59.0495,68.4399
+"transferred, similarity-weighted (D56; current configuration)",2049,BAU,59.0831,68.4786
+"transferred, similarity-weighted (D56; current configuration)",2050,BAU,59.1166,68.5173
+"transferred, similarity-weighted (D56; current configuration)",2019,PI = 1,58.0673,67.3061
+"transferred, similarity-weighted (D56; current configuration)",2020,PI = 1,58.0673,67.3061
+"transferred, similarity-weighted (D56; current configuration)",2021,PI = 1,57.8761,67.1056
+"transferred, similarity-weighted (D56; current configuration)",2022,PI = 1,57.6389,66.8564
+"transferred, similarity-weighted (D56; current configuration)",2023,PI = 1,57.3892,66.5939
+"transferred, similarity-weighted (D56; current configuration)",2024,PI = 1,57.1505,66.3442
+"transferred, similarity-weighted (D56; current configuration)",2025,PI = 1,56.9129,66.0957
+"transferred, similarity-weighted (D56; current configuration)",2026,PI = 1,56.674,65.8456
+"transferred, similarity-weighted (D56; current configuration)",2027,PI = 1,56.4389,65.5997
+"transferred, similarity-weighted (D56; current configuration)",2028,PI = 1,56.2032,65.353
+"transferred, similarity-weighted (D56; current configuration)",2029,PI = 1,55.9659,65.1043
+"transferred, similarity-weighted (D56; current configuration)",2030,PI = 1,55.7343,64.8621
+"transferred, similarity-weighted (D56; current configuration)",2031,PI = 1,55.5024,64.6195
+"transferred, similarity-weighted (D56; current configuration)",2032,PI = 1,55.0292,64.1208
+"transferred, similarity-weighted (D56; current configuration)",2033,PI = 1,54.4915,63.5523
+"transferred, similarity-weighted (D56; current configuration)",2034,PI = 1,53.9301,62.9569
+"transferred, similarity-weighted (D56; current configuration)",2035,PI = 1,53.354,62.344
+"transferred, similarity-weighted (D56; current configuration)",2036,PI = 1,52.765,61.7153
+"transferred, similarity-weighted (D56; current configuration)",2037,PI = 1,52.1832,61.0944
+"transferred, similarity-weighted (D56; current configuration)",2038,PI = 1,51.6379,60.5156
+"transferred, similarity-weighted (D56; current configuration)",2039,PI = 1,51.0963,59.9403
+"transferred, similarity-weighted (D56; current configuration)",2040,PI = 1,50.5507,59.3595
+"transferred, similarity-weighted (D56; current configuration)",2041,PI = 1,49.9992,58.7712
+"transferred, similarity-weighted (D56; current configuration)",2042,PI = 1,49.8988,58.6669
+"transferred, similarity-weighted (D56; current configuration)",2043,PI = 1,49.9033,58.6752
+"transferred, similarity-weighted (D56; current configuration)",2044,PI = 1,49.9323,58.7097
+"transferred, similarity-weighted (D56; current configuration)",2045,PI = 1,49.9668,58.7503
+"transferred, similarity-weighted (D56; current configuration)",2046,PI = 1,50.0027,58.7922
+"transferred, similarity-weighted (D56; current configuration)",2047,PI = 1,50.0388,58.8344
+"transferred, similarity-weighted (D56; current configuration)",2048,PI = 1,50.075,58.8766
+"transferred, similarity-weighted (D56; current configuration)",2049,PI = 1,50.1111,58.9187
+"transferred, similarity-weighted (D56; current configuration)",2050,PI = 1,50.1471,58.9608
+Tallinn mode-choice parameters,2019,BAU,58.0673,67.3061
+Tallinn mode-choice parameters,2020,BAU,58.0673,67.3061
+Tallinn mode-choice parameters,2021,BAU,58.0802,67.321
+Tallinn mode-choice parameters,2022,BAU,58.0969,67.3403
+Tallinn mode-choice parameters,2023,BAU,58.1149,67.361
+Tallinn mode-choice parameters,2024,BAU,58.1746,67.43
+Tallinn mode-choice parameters,2025,BAU,58.2468,67.5133
+Tallinn mode-choice parameters,2026,BAU,58.3226,67.6008
+Tallinn mode-choice parameters,2027,BAU,58.4139,67.7062
+Tallinn mode-choice parameters,2028,BAU,58.5097,67.8168
+Tallinn mode-choice parameters,2029,BAU,58.6065,67.9285
+Tallinn mode-choice parameters,2030,BAU,58.7226,68.0625
+Tallinn mode-choice parameters,2031,BAU,58.844,68.2027
+Tallinn mode-choice parameters,2032,BAU,58.9809,68.3607
+Tallinn mode-choice parameters,2033,BAU,59.1217,68.5233
+Tallinn mode-choice parameters,2034,BAU,59.2631,68.6865
+Tallinn mode-choice parameters,2035,BAU,59.4041,68.8492
+Tallinn mode-choice parameters,2036,BAU,59.5442,69.0109
+Tallinn mode-choice parameters,2037,BAU,59.6834,69.1716
+Tallinn mode-choice parameters,2038,BAU,59.8217,69.3313
+Tallinn mode-choice parameters,2039,BAU,59.959,69.4898
+Tallinn mode-choice parameters,2040,BAU,60.0955,69.6473
+Tallinn mode-choice parameters,2041,BAU,60.2309,69.8037
+Tallinn mode-choice parameters,2042,BAU,60.3388,69.9282
+Tallinn mode-choice parameters,2043,BAU,60.438,70.0427
+Tallinn mode-choice parameters,2044,BAU,60.5342,70.1538
+Tallinn mode-choice parameters,2045,BAU,60.6292,70.2634
+Tallinn mode-choice parameters,2046,BAU,60.7235,70.3723
+Tallinn mode-choice parameters,2047,BAU,60.8173,70.4805
+Tallinn mode-choice parameters,2048,BAU,60.9105,70.5881
+Tallinn mode-choice parameters,2049,BAU,61.0032,70.6952
+Tallinn mode-choice parameters,2050,BAU,61.0955,70.8017
+Tallinn mode-choice parameters,2019,PI = 1,58.0673,67.3061
+Tallinn mode-choice parameters,2020,PI = 1,58.0673,67.3061
+Tallinn mode-choice parameters,2021,PI = 1,57.9512,67.2305
+Tallinn mode-choice parameters,2022,PI = 1,57.7987,67.1309
+Tallinn mode-choice parameters,2023,PI = 1,57.6339,67.0227
+Tallinn mode-choice parameters,2024,PI = 1,57.5059,66.959
+Tallinn mode-choice parameters,2025,PI = 1,57.3876,66.9075
+Tallinn mode-choice parameters,2026,PI = 1,57.2707,66.8582
+Tallinn mode-choice parameters,2027,PI = 1,57.1675,66.8253
+Tallinn mode-choice parameters,2028,PI = 1,57.0667,66.7956
+Tallinn mode-choice parameters,2029,PI = 1,56.9646,66.7651
+Tallinn mode-choice parameters,2030,PI = 1,56.8799,66.7552
+Tallinn mode-choice parameters,2031,PI = 1,56.7981,66.7494
+Tallinn mode-choice parameters,2032,PI = 1,56.5577,66.6347
+Tallinn mode-choice parameters,2033,PI = 1,56.2562,66.4729
+Tallinn mode-choice parameters,2034,PI = 1,55.9206,66.2797
+Tallinn mode-choice parameters,2035,PI = 1,55.5564,66.0563
+Tallinn mode-choice parameters,2036,PI = 1,55.1614,65.7987
+Tallinn mode-choice parameters,2037,PI = 1,54.7311,65.5003
+Tallinn mode-choice parameters,2038,PI = 1,54.259,65.1531
+Tallinn mode-choice parameters,2039,PI = 1,53.7377,64.7477
+Tallinn mode-choice parameters,2040,PI = 1,53.1588,64.2732
+Tallinn mode-choice parameters,2041,PI = 1,52.5132,63.7179
+Tallinn mode-choice parameters,2042,PI = 1,52.2068,63.4158
+Tallinn mode-choice parameters,2043,PI = 1,51.9884,63.1723
+Tallinn mode-choice parameters,2044,PI = 1,51.7806,62.9272
+Tallinn mode-choice parameters,2045,PI = 1,51.559,62.661
+Tallinn mode-choice parameters,2046,PI = 1,51.3154,62.367
+Tallinn mode-choice parameters,2047,PI = 1,51.0466,62.0421
+Tallinn mode-choice parameters,2048,PI = 1,50.7508,61.6846
+Tallinn mode-choice parameters,2049,PI = 1,50.4269,61.2931
+Tallinn mode-choice parameters,2050,PI = 1,50.0742,60.8667
