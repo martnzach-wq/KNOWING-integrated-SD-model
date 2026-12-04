@@ -7,6 +7,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 ### Added
 
 - `scripts/make_paper_results.py`: data behind the paper figures (`paper/*.csv`) and quick-look plots.
+- `scripts/port_verification.py`, `tests/test_port_verification.py`, `docs/port_verification.md`: the published
+  Zenodo Vensim models run with PySD against the port; `pysd` added to `requirements-dev.txt`.
+- `scripts/fit_granollers.py` and `paper/granollers_recalibration.csv`: fits of the Granollers logit to the v8
+  checkpoints (not used in any configuration).
+
+No change of model behaviour or golden files.
 
 ## 0.9.0 - 2026-12-04
 

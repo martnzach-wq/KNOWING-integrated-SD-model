@@ -14,7 +14,7 @@ import pandas as pd
 
 import calibration_targets as ct
 import make_data_provenance as dp
-from run_model import get_city
+from run_model import ROOT, get_city
 
 OUT = ct.ROOT / "docs" / "calibration.md"
 NAMES = {"tallinn": "Tallinn", "granollers": "Granollers", "naples": "Naples", "south_westphalia": "South Westphalia"}
@@ -107,6 +107,18 @@ def granollers() -> str:
     return md(g, {"target": "{:g}", "model": "{:.1f}", "error_pct": "{:+.1f}"})
 
 
+def granollers_fits() -> str:
+    """Summary of paper/granollers_recalibration.csv (scripts/fit_granollers.py), if it exists."""
+    f = ROOT / "paper" / "granollers_recalibration.csv"
+    if not f.exists():
+        return "Not yet run (`python scripts/fit_granollers.py`)."
+    d = pd.read_csv(f)
+    t = d.pivot_table(index=["kind", "name"], columns="variant", values="value", sort=False)
+    t = t[[c for c in ("transfer", "free", "band") if c in t.columns]]
+    t = t.apply(lambda col: col.map(lambda v: "-" if pd.isna(v) else f"{v:.4g}")).reset_index()
+    return md(t)
+
+
 def superseded() -> str:
     return md(pd.DataFrame([
         dict(target="Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4)", value="20 %",
@@ -178,6 +190,16 @@ the class-R calibration). After 2019 the transferred mode choice does not reprod
 checks are strict `xfail` tests.
 
 {granollers()}
+
+## Granollers: fits to the v8 checkpoints
+
+`scripts/fit_granollers.py` fits the logit scale, adjustment and lever factors of Granollers to the mobility
+checkpoints above (bounded least squares on the log ratios; the transferred configuration and four random starts):
+`free` with lever factors 0.01 to 100, `band` within 0.27 to 3.5 times the transferred factors (D56). The
+configuration `GRANOLLERS` is not changed. Results (`paper/granollers_recalibration.csv`; errors in %, shares at
+PI = 1):
+
+{granollers_fits()}
 
 ## Superseded targets
 

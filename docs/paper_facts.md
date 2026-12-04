@@ -10,8 +10,8 @@ is taken from a generated file (`README.md` results table, `docs/calibration.md`
 - Model code (`city_config.py`, `mobility.py`, `energy_demand.py`, `energy_supply.py`, `microclimate.py`,
   `heat_health.py`) is identical to `dedef08`, the state checked by the handover. Not tagged; `v1.0.0` follows
   once the paper's numbers are final.
-- Tests: 210 passed, 1 skipped (Vensim exports not available), 16 strict `xfail` (superseded targets, Granollers
-  v8 trajectories); GitHub Actions (Python 3.11 and 3.13) green on the pushed commits.
+- Tests: 222 passed, 16 strict `xfail` (superseded targets, Granollers v8 trajectories), with PySD installed
+  (`requirements-dev.txt`; without it the 15 port-verification tests are skipped).
 
 ## 2. Licence
 
@@ -38,18 +38,26 @@ Superseded targets, kept as strict `xfail`: Tallinn car share 20 % in 2050 (mode
 
 ## 4. Port verification
 
-PySD 3.15.0 does not run any of the three Vensim models (`docs/port_verification.md`):
+Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scripts/port_verification.py`):
 
-- `Submodel_Mobility_v10.mdl` fails at translation: `TR ShorterTrips` uses two positions of the dimension
-  `trip length` without a mapped second dimension.
-- `Submodel_EnergySupply_v4.mdl` and `Submodel_MicroClimate_v4.mdl` translate but fail at initialisation: their
-  data variables (8 and 4) come from Vensim data sets (`es4.vdfx`, `ES_inputs.vdfx`, `mc0.vdfx`, `mc1.vdfx`,
-  `mc_cal.vdfx`) that are not in the repository and that PySD cannot read.
-
-Needed from Martin: the input data sets as CSV or tab files, the Vensim run results as CSV (`Reference`, `PI_all`,
-the single-measure runs, `es4`, `mc0`, `mc1`) with city, PI and parameter set of each run, and a decision on a
-PySD-compatible copy of `TR ShorterTrips`. Until then the port is checked only against the Granollers v8
-checkpoints (June 2026) and an earlier Vensim Tallinn car share.
+- The repository `.mdl` files are identical to the published ones; every number of the data files rebuilt from the
+  repository inputs is in the published `.vdfx` data sets (104/104 energy supply, 608/608 microclimate, 86/86
+  mobility).
+- PySD 3.15.0 runs none of the published models: mobility fails at translation (`TR ShorterTrips`), energy supply
+  and microclimate at initialisation (Vensim data sets). PySD-compatible copies (data from CSV, `GET DATA AT TIME`
+  replaced by its value, `TR ShorterTrips` split in two) run for energy supply and microclimate.
+- Microclimate (Python lambda in both): sealed area identical; building volume identical in the PALM-4U years,
+  between them at most 6.2 % in the feature and 0.0004 K; trees differ by design (Vensim keeps the 2019 stock, the
+  port follows PALM-4U, D60: 0.004 to 0.010 K in 2050).
+- Energy supply (Tallinn): installed PV and heat from biomass, waste, gas, oil and heat pumps identical (relative
+  difference below 1e-9); electric boilers 38.6 GWh (port) against 76.8 GWh (Vensim) in 2050, because Vensim adds
+  the scheduled output to a gap computed without it (fixed in `556e322`); PV generation 110.3 against 97.5 GWh
+  (yield of 2019 against the yield of each year); fossil power 0 against 1.15 GWh (phase-out after 10 years
+  against a decaying stock).
+- Mobility: not compared; needs `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration (issue #5).
+- The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421579) differs from the repository
+  in 4 of 21 rows: freight electricity / other split (2050: 43.4 / 8.7 GWh here, 73.5 / -21.4 GWh published, same
+  sum) and two refurbishment rows (issue #6).
 
 ## 5. Levers
 
@@ -90,30 +98,39 @@ exactly by `scripts/run_model.py --pkm-method mode_specific`.
 
 ## 7. Open items and TODOs for Martin
 
-1. **Vensim exports and `TR ShorterTrips`** for the port verification (section 4).
-2. **Fig. 8b.** `paper/fig8b_granollers_car_share.csv` holds two transferred variants (similarity-weighted D56,
-   and Tallinn's parameters). A recalibrated Granollers variant does not exist in the current code: either fit
-   the logit to the v8 checkpoints, or use the class-R state of commit `4bc35fc` (`mode_specific`), which met
-   them (car and active within about 0-9 %, PT +22 % in 2030). Decide which.
-3. **Granollers calibration.** The transfer misses the v8 trajectories after 2019 (section 3); README and
-   `docs/calibration.md` state it as open.
-4. **Review record.** `docs/development.md`, table "AI assistance": state which parts were reviewed and how.
-5. **Licence checks.** Confirm with the data owners that "no approval needed" covers CC BY 4.0; check the KNOWING
-   Consortium Agreement and Data Management Plan (not available here).
-6. **Zenodo DOIs** of the published Vensim models (D2.4 Table 21) for the README; enable the Zenodo-GitHub
-   integration and tag `v1.0.0` when the numbers are final, then re-run `scripts/make_paper_results.py` from the
-   tag.
-7. **Provenance gaps.** `docs/data_provenance.csv`: sources marked TODO (Tallinn 5, Naples 3, South Westphalia 4)
-   and the Granollers primary sources; the decision log D32-D60 (regsim) is not in the repository: publish it or
-   summarise the decisions the paper cites.
-8. **Fit bounds.** Lever factors of 0.01 (South Westphalia road pricing, cycling, car passenger) lie on the lower
-   bound of the fit; confirm from the regsim log whether 100 (Naples cycling, South Westphalia parking) is an
-   upper bound.
-9. **Input data.** The Tallinn CETS row `EN_freight Tr_other` is negative (-38.9 GWh in 2019, +8.7 GWh in 2050);
-   in Tallinn and Granollers the industry carrier rows sum to less than the industry total
-   (`paper/fig6_tallinn_energy_demand.csv`, carrier "not specified"). Check with MAED-City.
-10. **Parameters without effect** under the logit mode choice and fields never read (`docs/development.md`):
-    remove or document in the paper.
-11. **Open model items** (README): Python ports of Naples flooding and South Westphalia land use; heat-health
-    calibration (candidate Naples). The handover also mentions an issue list: GitHub issues were not created;
-    say if they should be.
+GitHub issues of martnzach-wq/KNOWING-integrated-SD-model (#1 is the earlier regsim review):
+
+| Issue | Item |
+|---|---|
+| #2, #3 | Python ports of Naples flooding and South Westphalia land use |
+| #4 | Heat-health calibration (candidate Naples) |
+| #5 | Mobility port verification: `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration |
+| #6 | Energy demand inputs: negative Tallinn freight "other" row, published table differs, industry carriers below total |
+| #7 | Provenance TODOs (18 sources) and the decision log D32-D60 |
+| #8 | Lever factors on the fit bounds |
+| #9 | Parameters without effect under the logit mode choice |
+| #10 | Review record of the AI-assisted work |
+| #11 | Consortium Agreement and Data Management Plan check |
+| #12 | Release v1.0.0 and Zenodo archive |
+
+Fig. 8b (recalibrated variant): see section 8.
+
+## 8. Fig. 8b: recalibrated variant (decision open)
+
+`scripts/fit_granollers.py` fitted the Granollers logit scale, adjustment and lever factors to the v8 mobility
+checkpoints (`paper/granollers_recalibration.csv`, `docs/calibration.md`):
+
+- `free` (lever factors 0.01 to 100): sum of squared log errors 1.05 (transfer 5.94). Off by up to +89 %
+  (active modes 2050), +49 % (car fossil 2040) and +39 % (PT 2025). The fit sets car passenger 39.7, cycling 17.7
+  and capacity 7.7, and puts parking, PT travel time and street greening on the lower bound. At PI = 1 it turns
+  car drivers into car passengers: car-driver pkm share 20.9 % in 2030 and 0.3 % in 2050 (driver + passenger
+  72.8 % and 12.5 %).
+- `band` (0.27 to 3.5 times the transferred factors, D56): sum 2.09. Car fossil +4.7 % in 2030 and +5.0 % in 2040, but
+  +65 % in 2050, PT +80 % in 2030 and active modes +102 % in 2040. Car-driver share at PI = 1: 48.1 % in 2030 and
+  13.9 % in 2050.
+- Transfer (`GRANOLLERS`, Fig. 8b now): car-driver share at PI = 1 50.1 % in 2050
+  (`paper/fig8b_granollers_car_share.csv`).
+
+Neither fit reproduces the v8 trajectories. The v8 pathway (car fossil -97 %, PT -42 % by 2030 and back above
+2019 by 2050, active modes +113 %, 2019-2050) comes from the pairwise-flow model of `granollers_integrated_model.py`
+and is not within reach of the logit mode choice. Neither fit is in a configuration or in Fig. 8b.

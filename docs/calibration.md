@@ -255,6 +255,49 @@ checks are strict `xfail` tests.
 | electricity emissions (kt) | 2040 | 29.1 | 31.1 | +6.7 | pass |
 | electricity emissions (kt) | 2050 | 13.3 | 6.1 | -54.0 | outside tolerance |
 
+## Granollers: fits to the v8 checkpoints
+
+`scripts/fit_granollers.py` fits the logit scale, adjustment and lever factors of Granollers to the mobility
+checkpoints above (bounded least squares on the log ratios; the transferred configuration and four random starts):
+`free` with lever factors 0.01 to 100, `band` within 0.27 to 3.5 times the transferred factors (D56). The
+configuration `GRANOLLERS` is not changed. Results (`paper/granollers_recalibration.csv`; errors in %, shares at
+PI = 1):
+
+| kind | name | transfer | free | band |
+|---|---|---|---|---|
+| fit | sum of squared log errors | 5.936 | 1.054 | 2.085 |
+| fit | starts reaching the optimum (of 5) | - | 3 | 4 |
+| error_pct | car fossil 2019 | 2.542 | 2.542 | 2.542 |
+| error_pct | car fossil 2025 | 15.25 | 12.96 | 12.74 |
+| error_pct | car fossil 2030 | 26.04 | 35.81 | 4.698 |
+| error_pct | car fossil 2040 | 117.7 | 49.48 | 5.047 |
+| error_pct | car fossil 2050 | 569.3 | 13.73 | 64.99 |
+| error_pct | public transport 2019 | 2.866 | 2.866 | 2.866 |
+| error_pct | public transport 2025 | 67.42 | 38.92 | 68.79 |
+| error_pct | public transport 2030 | 94.99 | -7.142 | 79.78 |
+| error_pct | public transport 2040 | 64.35 | 25.39 | 32.76 |
+| error_pct | public transport 2050 | 26.78 | 19.23 | 21.19 |
+| error_pct | active 2019 | 0.4649 | 0.4649 | 0.4649 |
+| error_pct | active 2025 | -12.96 | 12.42 | -5.55 |
+| error_pct | active 2030 | -21.15 | 2.996 | 41.63 |
+| error_pct | active 2040 | -34.18 | 47.69 | 101.7 |
+| error_pct | active 2050 | -45.88 | 88.74 | 97.29 |
+| parameter | logit_scale | - | 0.2448 | 0.3374 |
+| parameter | logit_adjustment | - | 0.2074 | 0.1038 |
+| lever factor | capacity | - | 7.66 | 3.472 |
+| lever factor | parking | - | 0.01024 | 1.45 |
+| lever factor | road_pricing | - | 1.186 | 0.4886 |
+| lever factor | cycling | - | 17.69 | 8.725 |
+| lever factor | pt_traveltime | - | 0.01 | 1.343 |
+| lever factor | car_passenger | - | 39.67 | 0.2371 |
+| lever factor | street_green | - | 0.01001 | - |
+| pkm share PI = 1 (%) | car driver 2019 | - | 58.07 | 58.07 |
+| pkm share PI = 1 (%) | car driver + passenger 2019 | - | 67.31 | 67.31 |
+| pkm share PI = 1 (%) | car driver 2030 | - | 20.92 | 48.12 |
+| pkm share PI = 1 (%) | car driver + passenger 2030 | - | 72.76 | 56 |
+| pkm share PI = 1 (%) | car driver 2050 | - | 0.2591 | 13.93 |
+| pkm share PI = 1 (%) | car driver + passenger 2050 | - | 12.46 | 16.64 |
+
 ## Superseded targets
 
 Kept as strict `xfail` tests.
