@@ -1,0 +1,265 @@
+city,sub_model,parameter,value,unit,type,source,note
+Tallinn,mobility,population_internal,427216,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),"core zones, base year (D52)"
+Tallinn,mobility,population_od,110281,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),"surrounding zones, base year (D52)"
+Tallinn,mobility,initial_trip_length_internal,"(0.992285, 5.69867, 13.63)",km,domain-model output,"ABM light base-year export (abm_base_year/tallinn.json, abm_base_year.py; D47)",class centroids
+Tallinn,mobility,initial_trip_length_od,"(1.6331, 6.31801, 23.1443)",km,domain-model output,ABM light base-year export (abm_base_year/tallinn.json; D47),class centroids
+Tallinn,mobility,initial_trip_rate,table [zone x length class x mode],trips/person/day,domain-model output,ABM light base-year export (abm_base_year/tallinn.json; D47),trips / zone population
+Tallinn,mobility,initial_travel_speed,table [zone x length class x mode],km/h,domain-model output,ABM light base-year export (abm_base_year/tallinn.json; D47),length / door-to-door time
+Tallinn,mobility,coping_type_distribution,"(0.09, 0.17, 0.32, 0.13, 0.13, 0.17)",share,observed,"D3.3 Table 28 / Fig. 73 (KNOWING survey 2023, metropolitan Estonia)",
+Tallinn,mobility,cooling_degree_days,8.6,K d,domain-model output,"MAED-City base year, D3.3 Table 7",
+Tallinn,mobility,cooling_degree_days_trajectory,2019: 8.6; 2050: 15,K d,domain-model output,"MAED-City CETS, D3.3 Table 7",
+Tallinn,mobility,apply_cdd_baseattr_compensation,True,,assumed,mobility._compute_baseattr_calibration,"model option; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Tallinn,mobility,policy_car_costs_fuel,2019: 0.17; 2030: 0.185; 2040: 0.195; 2050: 0.2,EUR/km,assumed,mob_inp10.xlsx (Vensim mobility inputs),
+Tallinn,mobility,policy_car_costs_ev,2019: 0.2; 2030: 0.15; 2040: 0.13; 2050: 0.12,EUR/km,assumed,mob_inp10.xlsx (Vensim mobility inputs),
+Tallinn,mobility,policy_capacity_adaptation,2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.75,factor,domain-model output,D3.3 Table 1 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Tallinn,mobility,policy_parking_cost_adaptation,2019: 1; 2030: 1.1; 2040: 1.2; 2050: 1.3,factor,domain-model output,D3.3 Table 1 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Tallinn,mobility,policy_area_toll,2019: 0; 2030: 10; 2040: 15; 2050: 20,EUR/entry,domain-model output,D3.3 Table 1 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Tallinn,mobility,policy_road_pricing,2019: 0; 2030: 0.1; 2040: 0.3; 2050: 0.5,EUR/km,domain-model output,D3.3 Table 1 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Tallinn,mobility,policy_cycling_attractiveness,2019: 0; 2030: 0.5; 2040: 1.5; 2050: 2.5,utility units,assumed,mob_inp10.xlsx (Vensim mobility inputs),no effect: the cycling lever acts through cycling_resistance_reduction
+Tallinn,mobility,policy_pt_traveltime_adaptation,2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.75,factor,domain-model output,D3.3 Table 1 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Tallinn,mobility,policy_distance_adaptation,2019: 0; 2030: 0.05; 2040: 0.05; 2050: 0.05,share/yr x 10,assumed,mob_inp10.xlsx (Vensim mobility inputs),15-minute city
+Tallinn,mobility,policy_car_passenger_attractiveness,2019: 0; 2030: 0.5; 2040: 1.5; 2050: 2.5,utility units,domain-model output,D3.3 Table 1 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Tallinn,mobility,policy_ev_adoption_adaptation,2019: 1; 2030: 1.2; 2040: 1.2; 2050: 1.2,factor,assumed,mob_inp10.xlsx (Vensim mobility inputs),interpolated but not used by the model
+Tallinn,mobility,pop_net_increase_internal,2019: 2136; 2029: 2136; 2030: 2853.7; 2039: 2853.7; 2040: 3047.9; 2049: 3047.9; 2050: 3047.9,persons/yr,domain-model output,ABM light population scenarios 2030/2040/2050 (abm_light_population.csv),
+Tallinn,mobility,pop_net_increase_od,2019: 0; 2029: 0; 2030: 0; 2039: 0; 2040: 0; 2049: 0; 2050: 0,persons/yr,domain-model output,ABM light population scenarios 2030/2040/2050 (abm_light_population.csv),
+Tallinn,mobility,ev_pi_trajectory,2019: 0.03; 2022: 0.2; 2024: 1; 2030: 18; 2040: 45; 2050: 80,% of fleet,domain-model output,"D3.3 Table 1 (ZEV share 18/45/80 %, D42); 2019-2024: Estonian fleet (elektriauto.ee, EAFO)",
+Tallinn,mobility,ev_bau_trajectory,2019: 0.03; 2050: 0.4,% of fleet,domain-model output,"MAED-City BAU, D3.3 Table 5 (D59)",
+Tallinn,mobility,ev_bau_damping_pivot_year,2026,year,assumed,mobility.py (BAU at half the PI = 1 gain from the pivot year),superseded by ev_bau_trajectory
+Tallinn,mobility,trip_length_by_mode,table [zone x length class x mode],km,domain-model output,ABM light base-year export (abm_base_year/tallinn.json; D47),
+Tallinn,mobility,push_levers_by_compliance,True,,assumed,D48 with the parking compliance per coping type of D3.3 Table 30,model option
+Tallinn,mobility,mode_choice,logit,,assumed,D51,model option: pivot-point logit
+Tallinn,mobility,logit_scale,0.2375,1/EUR,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38)",
+Tallinn,mobility,logit_adjustment,0.6973,share/yr,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38)",
+Tallinn,mobility,road_pricing_od_km,8,km,domain-model output,mean internal car trip of ABM light (D49),
+Tallinn,mobility,road_pricing_km_scale,1.04171,factor,domain-model output,"ABM light in-area car vkm per trip, 2040 (abm_light_pricing_proxies.csv, D53)",8.292 / 7.96
+Tallinn,mobility,shorter_trips_rechoose_mode,True,,assumed,D49,model option
+Tallinn,mobility,value_of_time_profile_scale,0.25,,assumed,D48,+/-5 % spread across coping types
+Tallinn,mobility,travel_time_by_mode,table [zone x length class x mode],h,domain-model output,ABM light base-year export (abm_base_year/tallinn.json; D47),door-to-door
+Tallinn,mobility,attr_distinction,0,,assumed,"D46 (Tallinn), granollers_integrated_model.py v8 (others)","no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Tallinn,mobility,value_of_time_base,11.37,EUR/h,calibrated,joint fit on the ABM light base year (D48),3 x the class-B value of D39
+Tallinn,mobility,mode_change_damping,0.34,factor,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Tallinn,mobility,mode_change_destination_weighting,True,,assumed,D43,"model option; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Tallinn,mobility,mode_change_destination_blend,0.25,,assumed,D43,"Tallinn: bicycle share close to 0 in the base year; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Tallinn,mobility,initial_split_by_coping_type,True,,assumed,D45 with the car odds ratio of coping type A from D1.3 (62 % against 45.7 %),model option
+Tallinn,mobility,attr_offset,"{'car passenger': -5.435, 'public transport': 0.665, 'bicycle': -1.646, 'walk': 5.793}",EUR,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Tallinn,mobility,lever_calibration,"{'capacity': 0.321, 'parking': 0.791, 'area_toll': 0.148, 'road_pricing': 0.259, 'cycling': 1.951, 'pt_traveltime': 0.145, 'distance': 0.417, 'car_passenger': 0.826}",factor,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38)",TR Cal per intervention
+Tallinn,mobility,cycling_resistance_reduction,2019: 0; 2030: 0.15; 2040: 0.45; 2050: 0.575,share,domain-model output,"D3.3 Table 1 (cycling: core network -25/-75/-90 %, citywide -5/-15/-25 %, mean; D41)",
+Tallinn,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075]; bicycle: [2019: 0; 2030: 0.0125; 2040: 0.025; 2050: 0.0375],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
+Tallinn,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1; 2050: 0.15]; bicycle: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
+Tallinn,energy demand,xlsx_path,EN_MEADCityInput.xlsx,,domain-model output,"MAED-City CETS table (Tallinn), D3.3",
+Tallinn,energy demand,bau_growth,"{'households': 0.00164, 'services': 0.00955, 'industry': 0.01367, 'freight': -0.00483, 'transport_other': -0.00483}",1/yr,domain-model output,"MAED-City BAU results, D3.3 section 5.3.3.2 (D58)",annual growth per sector group
+Tallinn,energy supply,xlsx_path,Supply_Data_Tallinn.xlsx,,domain-model output,IESopt capacities and supply (D3.3; table TODO),
+Tallinn,energy supply,policy_supply,district_heating: [series 2019-2050: 2019: 1.476; 2035: 1.476; 2050: 1],share of the 2019-2050 change,assumed,"IESopt district-heat state reached by 2040, implied by the CO2 KPIs of D3.3 Table 6",[A]
+Tallinn,energy supply,grid_emission_factor,2019: 0.78; 2024: 0.42; 2030: 0.2; 2050: 0.02,kg CO2/kWh,assumed,"2019: Elering / Competition Authority; 2024: Ember, Nowtricity; 2030, 2050: Estonia NECP 2025 (desk research)",replaces the .mdl assumption 0.4 -> 0; official projection to be confirmed
+Tallinn,energy supply,dh_boiler_efficiency,0.9,share,assumed,city_config.py [A],district heat boilers by fuel input
+Tallinn,energy supply,waste_fossil_ef_t_per_gwh,379,t CO2/GWh,calibrated,"MAED-City direct CO2 2019 = 901 kt, D3.3",fossil part of the Iru waste CHP
+Tallinn,energy supply,fuel_ef_transport_t_per_gwh,258,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.3 Table 3,
+Tallinn,energy supply,fuel_ef_other_t_per_gwh,211,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.3 Table 3,
+Tallinn,energy demand (transport),car_fossil_kwh_per_vkm,0.749,kWh/vkm,assumed,"ODYSSEE-MURE 2023 (new cars > 6 l/100 km) x 1.3 fleet factor, 9.6 kWh/l",
+Tallinn,energy demand (transport),car_electric_kwh_per_vkm,0.222,kWh/vkm,assumed,emobpy cold-climate EV consumption (22.2 kWh/100 km),
+Tallinn,energy demand (transport),load_factor,1.23,persons/vehicle,domain-model output,"MAED-City key measures, D3.3",
+Tallinn,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-activity method,half of the trips crossing the boundary
+Tallinn,microclimate,calibration_csv,mc4_cal_tallinn.csv,,domain-model output,"PALM-4U land-cover class table (mc4_cal_tallinn.csv), D3.3 / D2.4",
+Tallinn,microclimate,city_area_km2,159.2,km2,observed,TODO,
+Tallinn,microclimate,coupling,traffic_calming,,assumed,"D2.4 Table 14 (pathway coupling of greening with traffic calming, D60)",model option
+Tallinn,microclimate,output_scale,"{'tmax': 0.543, 'tmin': 1.203}",factor,calibrated,"PALM-4U scenario rasters (Zenodo 18256266), domain means 2030/2040/2050",least squares over the three years
+Tallinn,microclimate,development_in_reference,True,,assumed,city_config.py [A],new buildings of the PALM-4U scenarios belong to BAU
+Granollers,mobility,population_internal,60108,persons,observed,EN_MEADCityInput_0527_v6.xlsx row 35 (ICAEN/Ajuntament 2019),
+Granollers,mobility,population_od,45000,persons,assumed,granollers_integrated_model.py (standalone v8),hard-coded in the v8 script
+Granollers,mobility,initial_trip_length_internal,"(0.9, 3.5, 10)",km,observed,"PMUS 2009 travel survey, as transcribed in granollers_integrated_model.py (standalone v8)",primary table to be confirmed
+Granollers,mobility,initial_trip_length_od,"(1.2, 6, 20)",km,observed,"PMUS 2009 travel survey, as transcribed in granollers_integrated_model.py (standalone v8)",primary table to be confirmed
+Granollers,mobility,initial_trip_rate,table [zone x length class x mode],trips/person/day,observed,"PMUS 2009 travel survey, as transcribed in granollers_integrated_model.py (standalone v8)",primary table to be confirmed
+Granollers,mobility,initial_travel_speed,table [zone x length class x mode],km/h,assumed,granollers_integrated_model.py (standalone v8),primary source TODO
+Granollers,mobility,coping_type_distribution,"(0.03, 0.09, 0.09, 0.37, 0.33, 0.1)",share,observed,"D3.4b section 5.3.3 (KNOWING survey 2023, urban Spain)",
+Granollers,mobility,cooling_degree_days,380,K d,observed,PVGIS / Catalan climate data,
+Granollers,mobility,policy_capacity_adaptation,2009: 1; 2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.85,factor,assumed,granollers_integrated_model.py (standalone v8) (CAS),
+Granollers,mobility,policy_parking_cost_adaptation,2009: 1; 2019: 1; 2030: 1.1; 2040: 1.2; 2050: 1.2,factor,assumed,granollers_integrated_model.py (standalone v8) (PAS),
+Granollers,mobility,policy_road_pricing,2009: 0; 2019: 0; 2030: 0.1; 2040: 0.3; 2050: 0.3,EUR/km,assumed,granollers_integrated_model.py (standalone v8) (RPS),
+Granollers,mobility,policy_cycling_attractiveness,2009: 0; 2019: 0; 2030: 0.5; 2040: 1.5; 2050: 1.5,utility units,assumed,granollers_integrated_model.py (standalone v8) (CYS),no effect: the cycling lever acts through cycling_resistance_reduction
+Granollers,mobility,policy_pt_traveltime_adaptation,2009: 1; 2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.85,factor,assumed,granollers_integrated_model.py (standalone v8) (PTS),
+Granollers,mobility,policy_car_passenger_attractiveness,2009: 0; 2019: 0; 2030: 0.5; 2040: 1.5; 2050: 1.5,utility units,assumed,granollers_integrated_model.py (standalone v8) (CPS),
+Granollers,mobility,area_toll_applicable,False,,assumed,granollers_integrated_model.py (standalone v8),city too small for a cordon
+Granollers,mobility,ev_pi_trajectory,2019: 0.2; 2022: 1.5; 2025: 7; 2028: 14; 2030: 20; 2040: 55; 2050: 80,% of fleet,assumed,granollers_integrated_model.py (standalone v8) (EV_PI),no BAU trajectory: BAU follows the same curve
+Granollers,mobility,mode_specific_trip_length,"{'internal': {'car': 3.8, 'car passenger': 3.5, 'public transport': 2.8, 'bicycle': 2.0, 'walk': 0.9}, 'origin destination': {'car': 18.0, 'car passenger': 18.0, 'public transport': 18.0, 'bicycle': 5.0, 'walk': 1.5}}",km,observed,"PMUS 2009 travel survey, as transcribed in granollers_integrated_model.py (standalone v8)",v8 pkm fix; primary table to be confirmed
+Granollers,mobility,trip_length_by_mode,table [zone x length class x mode],km,assumed,derived in city_config._granollers_tables (D55),class centroids scaled to the mode-specific mean length
+Granollers,mobility,push_levers_by_compliance,True,,assumed,"D48, D55",model option
+Granollers,mobility,mode_choice,logit,,assumed,"D51, D55",model option: pivot-point logit
+Granollers,mobility,logit_scale,0.0781,1/EUR,calibrated,"transferred: similarity-weighted mean of the donors Tallinn (0.71) and Naples (0.29), D56",not fitted to Granollers data
+Granollers,mobility,logit_adjustment,0.7671,share/yr,calibrated,"transferred: similarity-weighted mean of the donors Tallinn (0.71) and Naples (0.29), D56",not fitted to Granollers data
+Granollers,mobility,road_pricing_od_km,3.8,km,assumed,mean internal car trip (mode_specific_trip_length),
+Granollers,mobility,shorter_trips_rechoose_mode,True,,assumed,"D49, D55",model option
+Granollers,mobility,street_green_by_pi,True,,assumed,D55,model option
+Granollers,mobility,travel_time_by_mode,table [zone x length class x mode],h,assumed,derived in city_config._granollers_tables (D55),length / speed + access time
+Granollers,mobility,base_attr_by_mode_and_zone,"{'car': (2.0399, 3.2007), 'car passenger': (1.7911, 2.9519), 'public transport': (2.6624, 3.7156), 'bicycle': (4.4269, 7.4929), 'walk': (5.8769, 14.0183)}",EUR,assumed,granollers_integrated_model.py v8 (TR_BaseAttr); start values for the other cities,"no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Granollers,mobility,attr_distinction,0.22142,,assumed,"D46 (Tallinn), granollers_integrated_model.py v8 (others)","no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Granollers,mobility,value_of_time_base,13.5,EUR/h,assumed,"HEATCO D5 Tables 0.3/0.4 (car, short trips), updated to 2019 with GDP elasticity 0.7 and HICP (D52, D55)",literature value transfer
+Granollers,mobility,value_of_time_dist,0.1,EUR/h,assumed,granollers_integrated_model.py (standalone v8),
+Granollers,mobility,policy_street_green,2019: 0; 2030: 0.5; 2040: 0.75; 2050: 1,0-1,assumed,granollers_integrated_model.py (standalone v8) (ramp RP),
+Granollers,mobility,pt_cost_by_zone,"(0, 0.72)",EUR/trip,assumed,granollers_integrated_model.py (standalone v8) (TR_Cost_PT),primary source TODO
+Granollers,mobility,car_cost_per_km_fuel_constant,0.1,EUR/km,assumed,granollers_integrated_model.py (standalone v8),primary source TODO
+Granollers,mobility,car_cost_per_km_ev_constant,0.04,EUR/km,assumed,granollers_integrated_model.py (standalone v8),primary source TODO
+Granollers,mobility,parking_cost_base,0.18,EUR/trip,assumed,granollers_integrated_model.py (standalone v8),primary source TODO
+Granollers,mobility,access_time_by_mode,"{'car': (0.15, 0.15), 'car passenger': (0.1, 0.1), 'public transport': (0.2, 0.2), 'bicycle': (0.0, 0.0), 'walk': (0.0, 0.0)}",h,assumed,granollers_integrated_model.py (standalone v8) (TR_AccessTime),primary source TODO
+Granollers,mobility,mode_change_damping,0.84,factor,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Granollers,mobility,initial_split_by_coping_type,True,,assumed,"D45, D55",model option
+Granollers,mobility,attr_offset,"{'car passenger': -0.0, 'public transport': -1.9, 'bicycle': -3.8, 'walk': -3.8}",EUR,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Granollers,mobility,lever_calibration,"{'capacity': 0.992, 'parking': 5.21, 'road_pricing': 1.802, 'cycling': 3.813, 'pt_traveltime': 1.538, 'car_passenger': 0.758, 'street_green': 0.0}",factor,calibrated,"transferred: fitted to the single-measure effects implied by the donors' semi-elasticities at Granollers' intensities (D55, D56)",street_green = 0 switches street greening off
+Granollers,mobility,cycling_resistance_reduction,2019: 0; 2030: 0.117; 2040: 0.35; 2050: 0.467,share,domain-model output,"mean of the cycling measures of the three ABM light cities (D41, D55)",transferred
+Granollers,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075]; bicycle: [2019: 0; 2030: 0.0125; 2040: 0.025; 2050: 0.0375],share,domain-model output,"ABM light measure tables (D41, D55)",transferred
+Granollers,energy demand,xlsx_path,EN_MEADCityInput_0527_v6.xlsx,,assumed,"EN_MEADCityInput_0527_v6.xlsx: 2019 ICAEN/Ajuntament, IDAE SPAHOUSEC III; trajectory PAESC -40 % by 2030 and net zero 2050",per-row references in columns J/K of the workbook; no MAED-City run for Granollers
+Granollers,energy supply,has_district_heating,False,,observed,granollers_integrated_model.py (standalone v8),no district heating network; not read by the model (district heat follows the supply table)
+Granollers,energy supply,grid_emission_factor,2019: 0.19; 2030: 0.06; 2050: 0.005,kg CO2/kWh,assumed,2019: REE (observed); 2030: PNIEC; 2050: near-zero residual,
+Granollers,energy supply,plater_pv_target_2050,79.9,MWp,assumed,PLATER (Catalonia territorial renewable energy plan),not read by the model; PV capacity comes from the supply table
+Granollers,energy supply,synthetic_supply_data,"{'ES ElectricityCapacity': {'PV': (2.0, 79.9), 'Natural Gas CHP el': (15.0, 2.0)}, 'ES ElectrictitySupply': {'PV': (3.0, 119.85000000000001), 'Natural Gas CHP el': (30.0, 4.0)}, 'ES HeatCapacity': {}, 'ES HeatSupply': {}}",,assumed,granollers_integrated_model.py (standalone v8): PV 2 -> 79.9 MWp (PLATER) at 1.5 GWh/MWp; gas CHP 15 -> 2 MW at 2 GWh/MW,
+Granollers,energy supply,fossil_power_dispatch_mode,fixed_schedule,,assumed,granollers_integrated_model.py (standalone v8),gas CHP runs at its capacity-determined output
+Granollers,energy supply,fossil_power_phases_out_after_10y,False,,assumed,granollers_integrated_model.py (standalone v8),
+Granollers,energy supply,fossil_power_emission_factor,0.45,kg CO2/kWh,assumed,granollers_integrated_model.py (standalone v8),gas CHP
+Granollers,mobility,network_capacity,None,car trips/day,assumed,D55 (common logit settings),"440,000 of the v8 script replaced by None: no congestion speed factor"
+Naples,mobility,population_internal,1065939,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),"core zones, base year (D52); replaces 954,318 of D3.4a Table A-15"
+Naples,mobility,population_od,1888647,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),"surrounding zones, base year (D52)"
+Naples,mobility,initial_trip_length_internal,"(1.04266, 5.68732, 13.979)",km,domain-model output,ABM light base-year export (abm_base_year/naples.json; D52),class centroids
+Naples,mobility,initial_trip_length_od,"(1.04266, 6.99545, 19.9493)",km,domain-model output,ABM light base-year export (abm_base_year/naples.json; D52),class centroids
+Naples,mobility,initial_trip_rate,table [zone x length class x mode],trips/person/day,domain-model output,ABM light base-year export (abm_base_year/naples.json; D52),
+Naples,mobility,initial_travel_speed,table [zone x length class x mode],km/h,domain-model output,ABM light base-year export (abm_base_year/naples.json; D52),
+Naples,mobility,coping_type_distribution,"(0.01, 0.06, 0.14, 0.29, 0.37, 0.14)",share,observed,"D3.4a Fig. A-94 (KNOWING survey 2023, metropolitan Italy)",
+Naples,mobility,cooling_degree_days,326,K d,domain-model output,"MAED-City base year, D3.4a heat-wave table",
+Naples,mobility,cooling_degree_days_trajectory,2019: 326; 2050: 610,K d,domain-model output,"MAED-City CETS 2050, D3.4a",
+Naples,mobility,policy_capacity_adaptation,2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.75,factor,domain-model output,D3.4a Table A-27 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Naples,mobility,policy_parking_cost_adaptation,2019: 1; 2030: 1.1; 2040: 1.2; 2050: 1.3,factor,domain-model output,D3.4a Table A-27 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Naples,mobility,policy_area_toll,2019: 0; 2030: 10; 2040: 15; 2050: 20,EUR/entry,domain-model output,D3.4a Table A-27 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Naples,mobility,policy_road_pricing,2019: 0; 2030: 0.1; 2040: 0.3; 2050: 0.5,EUR/km,domain-model output,D3.4a Table A-27 (ABM light optimised scenario),measure intensity of the domain-model scenario
+Naples,mobility,policy_cycling_attractiveness,2019: 0; 2030: 0.4; 2040: 1.2; 2050: 2,utility units,assumed,Naples PUMS 2021 (12 new routes),no effect: the cycling lever acts through cycling_resistance_reduction
+Naples,mobility,policy_pt_traveltime_adaptation,2019: 1; 2030: 0.9; 2040: 0.85; 2050: 0.75,factor,domain-model output,"D3.4a Table A-27 (2040, 2050); 2030 value 0.90 assumed (metro extensions not quantified)",
+Naples,mobility,policy_distance_adaptation,2019: 0; 2030: 0.05; 2040: 0.05; 2050: 0.05,share/yr x 10,assumed,as Tallinn (15-minute city),
+Naples,mobility,policy_car_passenger_attractiveness,2019: 0; 2030: 0.5; 2040: 1.5; 2050: 2.5,utility units,domain-model output,D3.4a Table A-27 (car occupancy -5/-15/-25 %),
+Naples,mobility,pop_net_increase_internal,2019: -2131.88; 2029: -2131.88; 2030: -2131.88; 2039: -2131.88; 2040: -2131.88; 2049: -2131.88; 2050: -2131.88,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
+Naples,mobility,pop_net_increase_od,2019: -3777.29; 2029: -3777.29; 2030: -3777.29; 2039: -3777.29; 2040: -3777.29; 2049: -3777.29; 2050: -3777.29,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
+Naples,mobility,ev_pi_trajectory,2019: 0.3; 2022: 1; 2025: 4; 2030: 18; 2040: 51; 2050: 85,% of fleet,domain-model output,"D3.4a Table A-27 (ZEV 18/51/85 %); 2019-2025: EAFO, PNIEC 2023",
+Naples,mobility,ev_bau_trajectory,2019: 0.3; 2050: 1,% of fleet,domain-model output,"MAED-City BAU, D3.4a Table A-15 (D59)",
+Naples,mobility,ev_bau_damping_pivot_year,2026,year,assumed,as Tallinn,superseded by ev_bau_trajectory
+Naples,mobility,mode_specific_trip_length,"{'internal': {'car': 4.2, 'car passenger': 4.0, 'public transport': 3.5, 'bicycle': 2.2, 'walk': 0.8}, 'origin destination': {'car': 16.0, 'car passenger': 16.0, 'public transport': 15.0, 'bicycle': 4.5, 'walk': 1.2}}",km,assumed,estimate (city_config.py),used by the mode_specific pkm method; to be replaced by survey values
+Naples,mobility,trip_length_by_mode,table [zone x length class x mode],km,domain-model output,ABM light base-year export (abm_base_year/naples.json; D52),
+Naples,mobility,push_levers_by_compliance,True,,assumed,D48,model option
+Naples,mobility,mode_choice,logit,,assumed,"D51, D52",model option: pivot-point logit
+Naples,mobility,logit_scale,0.0394,1/EUR,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) on the ABM light export (D52)",at its lower bound: scale and lever factors act only as products
+Naples,mobility,logit_adjustment,1,share/yr,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)",at its upper bound 1
+Naples,mobility,road_pricing_od_km,8.4,km,domain-model output,ABM light (D52),in-city part of OD car trips
+Naples,mobility,road_pricing_km_scale,0.845884,factor,domain-model output,"ABM light in-area car vkm per trip (abm_light_pricing_proxies.csv, D53)",6.987 / 8.26
+Naples,mobility,shorter_trips_rechoose_mode,True,,assumed,D49,model option
+Naples,mobility,travel_time_by_mode,table [zone x length class x mode],h,domain-model output,ABM light base-year export (abm_base_year/naples.json; D52),
+Naples,mobility,base_attr_by_mode_and_zone,"{'car': (2.1, 3.3), 'car passenger': (1.8, 3.0), 'public transport': (2.9, 3.9), 'bicycle': (3.8, 6.5), 'walk': (5.5, 12.0)}",EUR,assumed,granollers_integrated_model.py v8 (TR_BaseAttr); start values for the other cities,"no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Naples,mobility,attr_distinction,0.22,,assumed,"D46 (Tallinn), granollers_integrated_model.py v8 (others)","no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Naples,mobility,value_of_time_base,14,EUR/h,assumed,"HEATCO D5 Tables 0.3/0.4 (car, short trips), updated to 2019 with GDP elasticity 0.7 and HICP (D52, D55)",literature value transfer
+Naples,mobility,value_of_time_dist,0.1,EUR/h,assumed,as Granollers v8,
+Naples,mobility,pt_cost_by_zone,"(0, 1.1)",EUR/trip,observed,ANM/EAV flat fare 2019 (OD zone),
+Naples,mobility,car_cost_per_km_fuel_constant,0.12,EUR/km,observed,ACI 2019 (Italian average fuel cost per km),
+Naples,mobility,car_cost_per_km_ev_constant,0.05,EUR/km,assumed,TODO,
+Naples,mobility,parking_cost_base,1,EUR/trip,assumed,estimate (0.5-2 EUR/h urban parking),
+Naples,mobility,access_time_by_mode,"{'car': (0.15, 0.15), 'car passenger': (0.1, 0.1), 'public transport': (0.25, 0.25), 'bicycle': (0.0, 0.0), 'walk': (0.0, 0.0)}",h,assumed,estimate (city_config.py),
+Naples,mobility,mode_change_damping,0.2092,factor,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Naples,mobility,mode_change_destination_weighting,True,,assumed,D43,"model option; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Naples,mobility,initial_split_by_coping_type,True,,assumed,D45,model option
+Naples,mobility,attr_offset,"{'car passenger': 0.08, 'public transport': -3.147, 'bicycle': -7.907, 'walk': -15.0}",EUR,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+Naples,mobility,lever_calibration,"{'capacity': 0.526, 'parking': 10.793, 'area_toll': 0.257, 'road_pricing': 4.522, 'cycling': 100.0, 'pt_traveltime': 1.193, 'distance': 0.319, 'car_passenger': 5.158}",factor,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)",cycling at its bound 100
+Naples,mobility,cycling_resistance_reduction,2019: 0; 2030: 0.05; 2040: 0.15; 2050: 0.25,share,domain-model output,D3.4a Table A-27 (citywide -5/-15/-25 %; D41),
+Naples,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075]; bicycle: [2019: 0; 2030: 0.0125; 2040: 0.025; 2050: 0.0375],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
+Naples,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1; 2050: 0.15]; bicycle: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
+Naples,energy demand,xlsx_path,EN_MEADCityInput_Naples_D34a.xlsx,,domain-model output,"MAED-City results of D3.4a (Tables A-13, A-15, A-16, A-20 to A-22, Fig. A-62), reconstructed by build_naples_d34a_xlsx.py",reconstruction; a draft MAED-City CETS export was used only as a check
+Naples,energy demand,detailed_heating_breakdown,False,,assumed,build_naples_d34a_xlsx.py,not read by the model
+Naples,energy demand,bau_growth,"{'households': -0.01, 'services': 0.008, 'industry': 0.009, 'freight': -0.004, 'transport_other': -0.004}",1/yr,domain-model output,"MAED-City BAU results, D3.4a (D58)",
+Naples,energy supply,xlsx_path,Supply_Data_Naples.xlsx,,domain-model output,"IESopt, D3.4a Tables A-19, A-24, A-25, A-26 (Supply_Data_Naples.xlsx, sheet provenance)",
+Naples,energy supply,grid_emission_factor,2019: 0.362; 2030: 0.15; 2050: 0.01,kg CO2/kWh,assumed,2019: Terna / Nowtricity (observed); 2030: PNIEC 2023; 2050: full decarbonisation,
+Naples,energy supply,plater_pv_target_2050,899,MWp,domain-model output,D3.4a Table A-24,not read by the model; PV capacity comes from the supply table
+Naples,energy supply,fossil_power_dispatch_mode,fixed_schedule,,assumed,as Granollers,
+Naples,energy supply,fossil_power_phases_out_after_10y,False,,assumed,as Granollers,
+Naples,energy supply,fossil_power_emission_factor,0.45,kg CO2/kWh,assumed,as Granollers (gas CHP),
+Naples,energy supply,fuel_ef_transport_t_per_gwh,254,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.4a Table A-13,
+Naples,energy supply,fuel_ef_other_t_per_gwh,205,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.4a Table A-13,
+Naples,energy demand (transport),car_fossil_kwh_per_vkm,0.65,kWh/vkm,assumed,estimate (Italian fleet about 7 l/100 km),
+Naples,energy demand (transport),car_electric_kwh_per_vkm,0.17,kWh/vkm,assumed,estimate,
+Naples,energy demand (transport),load_factor,1.11,persons/vehicle,domain-model output,D3.4a Table A-15,
+Naples,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-activity method,
+Naples,energy demand (transport),non_fossil_fuel_share,2019: 0.031; 2030: 0.057; 2040: 0.15; 2045: 0.22; 2050: 0.32,share,domain-model output,"D3.4a Table A-13 (2019), Fig. A-60 (2030-2050)",
+South Westphalia,mobility,population_internal,1381751,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),"base year (D52); D3.5 Table 11: 1,381,751"
+South Westphalia,mobility,population_od,1315593,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),base year (D52)
+South Westphalia,mobility,initial_trip_length_internal,"(0.98099, 4.19046, 22.8464)",km,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),class centroids
+South Westphalia,mobility,initial_trip_length_od,"(0.98099, 8.12625, 90.2678)",km,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),class centroids
+South Westphalia,mobility,initial_trip_rate,table [zone x length class x mode],trips/person/day,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),
+South Westphalia,mobility,initial_travel_speed,table [zone x length class x mode],km/h,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),
+South Westphalia,mobility,coping_type_distribution,"(0.12, 0.21, 0.27, 0.12, 0.14, 0.15)",share,observed,"D3.5 Fig. 56 (KNOWING survey 2023, rural Germany)",
+South Westphalia,mobility,cooling_degree_days,21,K d,domain-model output,"MAED-City base year, D3.5 Table 13",
+South Westphalia,mobility,cooling_degree_days_trajectory,2019: 21; 2050: 37,K d,domain-model output,"MAED-City CETS 2050, D3.5 Table 13",
+South Westphalia,mobility,policy_capacity_adaptation,2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.75,factor,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
+South Westphalia,mobility,policy_parking_cost_adaptation,2019: 1; 2030: 1.1; 2040: 1.2; 2050: 1.3,factor,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
+South Westphalia,mobility,policy_road_pricing,2019: 0; 2030: 0.05; 2040: 0.15; 2050: 0.25,EUR/km,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
+South Westphalia,mobility,policy_cycling_attractiveness,2019: 0; 2030: 0.5; 2040: 1.5; 2050: 2.5,utility units,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario; no effect: the cycling lever acts through cycling_resistance_reduction
+South Westphalia,mobility,policy_pt_traveltime_adaptation,2019: 1; 2030: 0.95; 2040: 0.85; 2050: 0.75,factor,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
+South Westphalia,mobility,policy_distance_adaptation,2019: 0; 2030: 0.05; 2040: 0.05; 2050: 0.05,share/yr x 10,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
+South Westphalia,mobility,policy_car_passenger_attractiveness,2019: 0; 2030: 0.5; 2040: 1.5; 2050: 2.5,utility units,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
+South Westphalia,mobility,pop_net_increase_internal,2019: -4601.09; 2029: -4601.09; 2030: -4459.49; 2039: -4459.49; 2040: -2172.29; 2049: -2172.29; 2050: -2172.29,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
+South Westphalia,mobility,pop_net_increase_od,2019: -382.142; 2029: -382.142; 2030: -382.142; 2039: -382.142; 2040: -382.142; 2049: -382.142; 2050: -382.142,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
+South Westphalia,mobility,area_toll_applicable,False,,domain-model output,D3.5 Table 23 (no area toll),
+South Westphalia,mobility,ev_pi_trajectory,2019: 0.2; 2030: 19; 2040: 64; 2050: 91,% of fleet,domain-model output,"D3.5 Table 11 (2019: 0.2 %), Table 23 (19/64/91 %)",
+South Westphalia,mobility,ev_bau_trajectory,2019: 0.2; 2050: 0.2,% of fleet,domain-model output,"MAED-City BAU, D3.5 Table 11 (D59)",
+South Westphalia,mobility,ev_bau_damping_pivot_year,2026,year,assumed,as Tallinn,superseded by ev_bau_trajectory
+South Westphalia,mobility,trip_length_by_mode,table [zone x length class x mode],km,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),
+South Westphalia,mobility,push_levers_by_compliance,True,,assumed,D48,model option
+South Westphalia,mobility,mode_choice,logit,,assumed,"D51, D52",model option: pivot-point logit
+South Westphalia,mobility,logit_scale,0.0089,1/EUR,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) on the ABM light export (D52)",close to its lower bound
+South Westphalia,mobility,logit_adjustment,1,share/yr,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)",at its upper bound 1
+South Westphalia,mobility,road_pricing_od_km,8.4,km,domain-model output,ABM light (D52),in-city part of OD car trips
+South Westphalia,mobility,road_pricing_km_scale,1.0644,factor,domain-model output,"ABM light in-area car vkm per trip (abm_light_pricing_proxies.csv, D53)",8.909 / 8.37
+South Westphalia,mobility,shorter_trips_rechoose_mode,True,,assumed,D49,model option
+South Westphalia,mobility,spatial_structure,polycentric_rural,,assumed,D56,polycentric rural; metadata for the donor choice of the transfer (regsim); not read by the model
+South Westphalia,mobility,travel_time_by_mode,table [zone x length class x mode],h,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),
+South Westphalia,mobility,base_attr_by_mode_and_zone,"{'car': (2.04, 3.3), 'car passenger': (1.8, 3.0), 'public transport': (2.66, 3.9), 'bicycle': (4.0, 6.5), 'walk': (5.88, 12.0)}",EUR,assumed,granollers_integrated_model.py v8 (TR_BaseAttr); start values for the other cities,"no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+South Westphalia,mobility,attr_distinction,0.22,,assumed,"D46 (Tallinn), granollers_integrated_model.py v8 (others)","no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+South Westphalia,mobility,value_of_time_base,14,EUR/h,assumed,"HEATCO D5 Tables 0.3/0.4 (car, short trips), updated to 2019 with GDP elasticity 0.7 and HICP (D52, D55)",literature value transfer
+South Westphalia,mobility,value_of_time_dist,0.1,EUR/h,assumed,as Granollers v8,
+South Westphalia,mobility,pt_cost_by_zone,"(2, 3.5)",EUR/trip,assumed,TODO,placeholder
+South Westphalia,mobility,car_cost_per_km_fuel_constant,0.1,EUR/km,assumed,7 l/100 km x 1.40 EUR/l (2019),
+South Westphalia,mobility,car_cost_per_km_ev_constant,0.05,EUR/km,assumed,TODO,
+South Westphalia,mobility,mode_change_damping,0.2682,factor,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+South Westphalia,mobility,mode_change_destination_weighting,True,,assumed,D43,"model option; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+South Westphalia,mobility,initial_split_by_coping_type,True,,assumed,D45,model option
+South Westphalia,mobility,attr_offset,"{'car passenger': 0.405, 'public transport': 0.069, 'bicycle': -6.544, 'walk': -15.0}",EUR,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+South Westphalia,mobility,lever_calibration,"{'capacity': 0.7, 'parking': 100.0, 'road_pricing': 0.01, 'cycling': 0.01, 'pt_traveltime': 7.088, 'distance': 0.811, 'car_passenger': 0.01}",factor,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)","parking, road pricing, cycling and car passenger at their bounds"
+South Westphalia,mobility,cycling_resistance_reduction,2019: 0; 2030: 0.15; 2040: 0.45; 2050: 0.575,share,domain-model output,"D3.5 Table 23 (network -25/-75/-90 %, local -5/-15/-25 %, mean; D41)",
+South Westphalia,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075]; bicycle: [2019: 0; 2030: 0.0125; 2040: 0.025; 2050: 0.0375],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
+South Westphalia,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1; 2050: 0.15]; bicycle: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
+South Westphalia,energy demand,xlsx_path,EN_MEADCityInput_SouthWestphalia.xlsx,,domain-model output,"MAED-City results of D3.5 (Tables 9, 11, 12, 13, 16-18, Fig. 22), reconstructed by build_southwestphalia_xlsx.py",reconstruction; to be replaced by the MAED-City CETS export
+South Westphalia,energy demand,bau_growth,"{'households': -0.00347, 'services': -0.00347, 'industry': 0.00709, 'freight': -0.00151, 'transport_other': -0.00151}",1/yr,domain-model output,"MAED-City BAU results, D3.5 section 5.3.3.2 (D58)",
+South Westphalia,energy supply,xlsx_path,Supply_Data_SouthWestphalia.xlsx,,domain-model output,"IESopt, D3.5 Tables 15-22 (Supply_Data_SouthWestphalia.xlsx, sheet provenance)",
+South Westphalia,energy supply,grid_emission_factor,2019: 0.4; 2030: 0.15; 2050: 0.01,kg CO2/kWh,assumed,"2019: UBA (observed); 2030, 2050 assumed (80 % RE by 2030, climate neutrality 2045)",not from D3.5
+South Westphalia,energy supply,plater_pv_target_2050,7003,MWp,domain-model output,"IESopt, D3.5",not read by the model; PV capacity comes from the supply table
+South Westphalia,energy supply,fuel_ef_transport_t_per_gwh,256,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.5 Table 9,
+South Westphalia,energy supply,fuel_ef_other_t_per_gwh,241,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.5 Table 9,
+South Westphalia,energy demand (transport),car_fossil_kwh_per_vkm,0.69,kWh/vkm,assumed,estimate (German fleet about 7.4 l/100 km),
+South Westphalia,energy demand (transport),car_electric_kwh_per_vkm,0.19,kWh/vkm,assumed,estimate,
+South Westphalia,energy demand (transport),load_factor,1.13,persons/vehicle,domain-model output,D3.5 Table 11,
+South Westphalia,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-activity method,
+South Westphalia,energy demand (transport),non_fossil_fuel_share,2019: 0.042; 2030: 0.05; 2040: 0.1; 2045: 0.26; 2050: 0.3,share,domain-model output,"D3.5 Table 9 (2019), Fig. 22 and Table 18 (2030-2050)",
+all,mobility,parking_compliance_by_type,"(0.1445, 0.2743, 0.3246, 0.3093, 0.4783, 0.4774)",share,observed,"D3.3 Table 30 (compliance with parking removal per coping type, D1.3 behaviour model)",
+all,mobility,ev_ban_compliance_by_type,"(0.1155, 0.296, 0.4465, 0.3854, 0.6111, 0.7005)",share,observed,D3.3 Table 30 (compliance with a ban on combustion-car sales per coping type),
+all,mobility,coping_car_odds_ratio_type_a,1.93,ratio,observed,D1.3 (car use of type A 62 % against 45.7 % mean of six countries),used with initial_split_by_coping_type
+all,mobility,heat_active_per_cdd,5.47945e-05,1/(K d),assumed,Boecker et al. 2019; Hogeweij et al. 2026; Belloc et al. 2025; Renninger et al. 2026 (mobility._heat_transfer),0.02 per hot-day degree day / 365
+all,mobility,heat_pt_per_cdd,2.73973e-05,1/(K d),assumed,half of the active-mode effect (mobility._heat_transfer),
+all,energy supply,"dispatch, emission structure",-,-,assumed,Submodel_EnergySupply_v4.mdl; Granollers v8 ParentModel_Energy_corrected.mdl,
+Tallinn,energy demand,file EN_MEADCityInput.xlsx,-,-,domain-model output,MAED-City CETS export (D3.3),"sheet CETS, keyframes 2019-2050"
+Tallinn,energy supply,file Supply_Data_Tallinn.xlsx,-,-,domain-model output,IESopt capacities and supply 2019 / 2050 (D3.3; table TODO),
+Tallinn,microclimate,file mc4_cal_tallinn.csv,-,-,domain-model output,PALM-4U land-cover class table (D3.3),
+Tallinn,mobility,file abm_base_year/tallinn.json,-,-,domain-model output,ABM light base-year export (abm_base_year.py from ABM_base_year_Tallinn.xlsx),
+Tallinn,mobility,file abm_base_year/abm_light_tallinn.csv,-,-,domain-model output,"ABM light scenario export (reference, all measures, single measures; 2030/2040/2050)",calibration targets
+Tallinn,mobility,"file mob_inputs.csv, mob_inp10.xlsx",-,-,domain-model output,inputs of Submodel_Mobility_v10.mdl,"audit only, not read at run time"
+Granollers,energy demand,file EN_MEADCityInput_0527_v6.xlsx,-,-,assumed,"ICAEN/Ajuntament 2019, IDAE SPAHOUSEC III, PAESC targets (columns J/K of the workbook)",
+Naples,energy demand,file EN_MEADCityInput_Naples_D34a.xlsx,-,-,domain-model output,"D3.4a, reconstructed by build_naples_d34a_xlsx.py",
+Naples,energy demand,file EN_MEADCityInput_Naples.xlsx,-,-,assumed,public-data estimate (build_naples_xlsx.py),"superseded, not read"
+Naples,energy supply,file Supply_Data_Naples.xlsx,-,-,domain-model output,"IESopt, D3.4a Tables A-19, A-24, A-25, A-26",sheet provenance
+Naples,mobility,file abm_base_year/naples.json,-,-,domain-model output,ABM light base-year export,
+Naples,mobility,file abm_base_year/abm_light_naples.csv,-,-,domain-model output,ABM light scenario export,calibration targets
+South Westphalia,energy demand,file EN_MEADCityInput_SouthWestphalia.xlsx,-,-,domain-model output,"D3.5, reconstructed by build_southwestphalia_xlsx.py",sheet provenance
+South Westphalia,energy supply,file Supply_Data_SouthWestphalia.xlsx,-,-,domain-model output,"IESopt, D3.5 Tables 15-22",sheet provenance
+South Westphalia,mobility,file abm_base_year/swf.json,-,-,domain-model output,ABM light base-year export (abm_base_year.py from ABM_base_year_SWF.xlsx),
+South Westphalia,mobility,file abm_base_year/abm_light_swf.csv,-,-,domain-model output,ABM light scenario export,calibration targets
+all,mobility,file abm_base_year/abm_light_population.csv,-,-,observed,ABM light demand inputs (population per zone and scenario year),
+all,mobility,file abm_base_year/abm_light_pricing_proxies.csv,-,-,domain-model output,ABM light in-area car vkm (Visum link filter),
