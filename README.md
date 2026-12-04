@@ -108,7 +108,10 @@ python -m pytest
   1e-9). A deliberate change of model behaviour regenerates the golden files with `scripts/update_golden.py`
   in the same commit and is explained in `CHANGELOG.md`.
 - `tests/test_calibration_targets.py`: calibration targets per city.
-- `tests/test_levers.py`: every lever is neutral in BAU and acts in the expected direction at PI = 1.
+- `tests/test_levers.py`: every lever is neutral in BAU and acts in the expected direction at PI = 1
+  (`docs/levers.md`).
+- `tests/test_port_verification.py`: PySD status of the Vensim models (needs `pip install pysd`; skipped
+  otherwise) and the comparison with Vensim run exports (`docs/port_verification.md`).
 - Unit tests of the energy-demand climate response, heat-health, microclimate development and lever multiples.
 
 The tests run on every push (GitHub Actions, `.github/workflows/tests.yml`).
