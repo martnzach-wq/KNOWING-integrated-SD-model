@@ -68,7 +68,7 @@ GRANOLLERS_REF_MOB = {"car fossil": [4112, 3350, 2587, 773, 111], "public transp
                       "active": [681, 802, 906, 1185, 1453]}  # km per resident and year, PI = 1 (v8)
 GRANOLLERS_V4_EM = [129.4, 83.4, 45.0, 29.1, 13.3]  # kt, electricity only (local fossil power + grid import)
 TOL_GRANOLLERS_2019 = 0.03  # relative
-TOL_GRANOLLERS_TRAJ = 0.09  # relative, "car and active modes within about 0-9 %" (CONTEXT_HANDOFF.md, June 2026)
+TOL_GRANOLLERS_TRAJ = 0.09  # relative, "car and active modes within about 0-9 %" (context handoff of June 2026, docs/development.md)
 
 
 @lru_cache(maxsize=None)
