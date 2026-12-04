@@ -1,0 +1,308 @@
+"""
+make_paper_results.py
+
+Writes the data behind the figures of the paper to paper/ (CSV, long format) and quick-look plots to
+paper/quicklook/. Run it from a clean checkout of the tagged release; paper/README.md records the commit and
+whether the working tree was clean.
+
+    Fig. 4   fig4_tallinn_microclimate.csv     hot-day temperature change against 2019 per urban feature and total
+    Fig. 5   fig5_tallinn_interventions.csv     transport intervention ramps (policy series at PI = 1)
+             fig5_tallinn_car_share.csv         car pkm share, BAU and PI = 1
+    Fig. 6   fig6_tallinn_energy_demand.csv     final energy by sector and carrier
+             fig6_tallinn_supply.csv            electricity and district-heat supply mix
+             fig6_tallinn_emissions.csv         emissions by contribution and cumulative
+    Fig. 8b  fig8b_granollers_car_share.csv     car pkm share with the transferred transport sub-model
+    -        emissions_naples.csv, emissions_south_westphalia.csv   emissions by contribution
+
+Usage: python scripts/make_paper_results.py
+"""
+
+from __future__ import annotations
+
+import subprocess
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from run_model import ROOT, get_city, run  # noqa: E402  (puts the model directory on sys.path)
+
+import microclimate as mcm  # noqa: E402
+from mobility import _interp_series  # noqa: E402
+
+OUT = ROOT / "paper"
+PKM_METHOD = "centroid"
+SCENARIOS = {"BAU": 0.0, "PI = 1": 1.0}
+YEARS = list(range(2019, 2051))
+
+INTERVENTIONS = {  # lever: MobilityConfig field holding its policy series (unit of the series)
+    "capacity": ("policy_capacity_adaptation", "capacity factor (1 = unchanged)"),
+    "parking": ("policy_parking_cost_adaptation", "multiple of the base parking cost added"),
+    "area_toll": ("policy_area_toll", "toll, as in city_config.py"),
+    "road_pricing": ("policy_road_pricing", "charge per km, as in city_config.py"),
+    "cycling": ("cycling_resistance_reduction", "share of perceived cycling time removed"),
+    "pt_traveltime": ("policy_pt_traveltime_adaptation", "PT travel-time factor (1 = unchanged)"),
+    "distance": ("policy_distance_adaptation", "share of trips shortened x 10 (the model divides by 10)"),
+    "car_passenger": ("policy_car_passenger_attractiveness", "attractiveness added"),
+}
+EMISSIONS = {"em_transport": "transport fuels", "em_other": "building and industry fuels",
+             "em_elec_prod": "local fossil power", "em_elec_imp": "grid import", "em_dh": "fossil district heat"}
+SUPPLY = {"power_pv": ("electricity", "PV"), "power_biomass_chp_el": ("electricity", "biomass CHP"),
+          "power_waste_chp_el": ("electricity", "waste CHP"), "power_fossil": ("electricity", "fossil power"),
+          "net_imported_electricity": ("electricity", "net grid import"),
+          "heat_biomass_chp": ("district heat", "biomass CHP"), "heat_waste_chp": ("district heat", "waste CHP"),
+          "heat_gas": ("district heat", "gas boiler"), "heat_oil": ("district heat", "oil boiler"),
+          "heat_pump": ("district heat", "heat pump"), "heat_electric_boiler": ("district heat", "electric boiler")}
+DEMAND = {  # column: (sector, carrier)
+    **{f"hh_{u}_{c}": ("households", c) for u in ("heating", "other") for c in ("biomass", "solar", "dh", "electric", "fossil")},
+    "hh_cooling_electric": ("households", "electric"),
+    **{f"service_{c}": ("services", c) for c in ("electric", "dh", "fossil", "biofuel", "solar")},
+    **{f"industry_{c}": ("industry", c) for c in ("electric", "dh", "fossil", "biofuel", "h2")},
+    "transport_car_fossil": ("passenger transport", "fossil"), "transport_car_electric": ("passenger transport", "electric"),
+    "transport_car_renewable_fuel": ("passenger transport", "biofuel"),
+    "transport_pt_electric": ("passenger transport", "electric"), "transport_other": ("passenger transport", "fossil"),
+    "transport_other_renewable": ("passenger transport", "biofuel"),
+    "freight_fossil": ("freight", "fossil"), "freight_electric": ("freight", "electric"),
+    "freight_other": ("freight", "other"),
+}
+
+
+def frames(city: str) -> dict[str, dict]:
+    return {s: run(city, pi, PKM_METHOD) for s, pi in SCENARIOS.items()}
+
+
+def long(df: pd.DataFrame, cols: dict, name: str, value: str) -> pd.DataFrame:
+    d = df[list(cols)].rename(columns=cols).reset_index().melt(id_vars="year", var_name=name, value_name=value)
+    return d
+
+
+# --- Fig. 4 -------------------------------------------------------------------------------------------------
+def tallinn_microclimate() -> pd.DataFrame:
+    """Temperature change against 2019 per urban feature (linear model: the parts add up to the total)."""
+    city = get_city("tallinn")
+    mc = city.microclimate
+    fit = mcm.calibrate(mcm.load_calibration(mc.calibration_csv))
+    scale = mc.output_scale or {}
+    lam = {o: v * float(scale.get(o, 1.0)) for o, v in fit.lam.items()}
+    if mc.class_area_pct:
+        fit = mcm.with_class_areas(fit, mc.class_area_pct)
+    rows = []
+    for s, pi in SCENARIOS.items():
+        inten = mcm.lever_intensity(city, pi)
+        delta = mcm.natural_unit_delta(fit.data, mc, pi) if mc.coupling is None else None
+        uf = mcm._feature_path(fit.data, inten, delta=delta)  # [class, feature, year]
+        du = np.average(uf - uf[:, :, :1], axis=0, weights=fit.data.area)  # [feature, year]
+        ref = mcm.run_microclimate(city, pi)
+        for o in mcm.OUTPUTS:
+            parts = du * lam[o][:, None]
+            total = ref[f"{o}_features"] - ref[f"{o}_features"][0]
+            assert np.allclose(parts.sum(axis=0), total, atol=1e-12), "feature parts do not add up"
+            for f, feat in enumerate(mcm.FEATURES):
+                rows += [dict(year=y, scenario=s, output=o, feature=feat, dT_K=parts[f, i]) for i, y in enumerate(YEARS)]
+            rows += [dict(year=y, scenario=s, output=o, feature="total", dT_K=total[i]) for i, y in enumerate(YEARS)]
+    return pd.DataFrame(rows)
+
+
+# --- Fig. 5 -------------------------------------------------------------------------------------------------
+def tallinn_interventions(f: dict) -> pd.DataFrame:
+    m = get_city("tallinn").mobility
+    rows = []
+    for lever, (field, unit) in INTERVENTIONS.items():
+        series = _interp_series(getattr(m, field) or {})
+        rows += [dict(year=y, lever=lever, series=field, unit=unit, value_pi1=v) for y, v in zip(YEARS, series, strict=True)]
+    ev = f["PI = 1"]["mobility"]["ev_share_pct"]
+    rows += [dict(year=y, lever="ev", series="ev_share_pct (model output)", unit="% of car fleet", value_pi1=ev[y])
+             for y in YEARS]
+    return pd.DataFrame(rows)
+
+
+def car_share(f: dict) -> pd.DataFrame:
+    rows = []
+    for s, fr in f.items():
+        m = fr["mobility"]
+        drv = 100 * m[f"{PKM_METHOD}.modal_split.car"]
+        tot = drv + 100 * m[f"{PKM_METHOD}.modal_split.car passenger"]
+        rows += [dict(year=y, scenario=s, car_driver_pct=drv[y], car_driver_and_passenger_pct=tot[y]) for y in YEARS]
+    return pd.DataFrame(rows)
+
+
+# --- Fig. 6 -------------------------------------------------------------------------------------------------
+def energy_demand(f: dict) -> pd.DataFrame:
+    out = []
+    for s, fr in f.items():
+        ed = fr["energy_demand"]
+        d = long(ed, {c: c for c in DEMAND}, "column", "GWh")
+        d["sector"] = d["column"].map(lambda c: DEMAND[c][0])
+        d["carrier"] = d["column"].map(lambda c: DEMAND[c][1])
+        # industry total (manufacturing + agriculture + construction) minus the carrier rows of the CETS table
+        rest = ed["total_industry"] - ed[[c for c in DEMAND if c.startswith("industry_")]].sum(axis=1)
+        d = pd.concat([d, pd.DataFrame(dict(year=YEARS, column="total_industry - industry_*", GWh=rest.to_numpy(),
+                                            sector="industry", carrier="not specified"))])
+        d = d.groupby(["year", "sector", "carrier"], as_index=False)["GWh"].sum()
+        tot = d.groupby("year")["GWh"].sum()
+        assert np.allclose(tot.to_numpy(), ed["total_final_energy"].to_numpy(), rtol=1e-12), "carriers do not add up"
+        out.append(d.assign(scenario=s))
+    return pd.concat(out)[["year", "scenario", "sector", "carrier", "GWh"]]
+
+
+def supply(f: dict) -> pd.DataFrame:
+    out = []
+    for s, fr in f.items():
+        d = long(fr["energy_supply"], {c: c for c in SUPPLY}, "column", "GWh")
+        d["system"] = d["column"].map(lambda c: SUPPLY[c][0])
+        d["source"] = d["column"].map(lambda c: SUPPLY[c][1])
+        out.append(d.assign(scenario=s))
+    return pd.concat(out)[["year", "scenario", "system", "source", "GWh"]]
+
+
+def emissions(f: dict) -> pd.DataFrame:
+    out = []
+    for s, fr in f.items():
+        es = fr["energy_supply"]
+        assert np.allclose(es[list(EMISSIONS)].sum(axis=1), es["total_emissions_kt"], rtol=1e-12)
+        d = long(es, EMISSIONS, "contribution", "kt")
+        d = pd.concat([d, pd.DataFrame(dict(year=YEARS, contribution="total", kt=es["total_emissions_kt"].to_numpy()))])
+        d["cumulative_Mt"] = d.groupby("contribution")["kt"].cumsum() / 1000
+        out.append(d.assign(scenario=s))
+    return pd.concat(out)[["year", "scenario", "contribution", "kt", "cumulative_Mt"]]
+
+
+# --- output ---------------------------------------------------------------------------------------------------
+def git_state() -> tuple[str, str, bool]:
+    def g(*a):
+        return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+
+    return g("rev-parse", "--short", "HEAD"), g("describe", "--tags", "--exact-match") or "none", not g(
+        "status", "--porcelain", "--", ".", ":!paper")
+
+
+def quicklook(data: dict[str, pd.DataFrame]) -> None:
+    q = OUT / "quicklook"
+    q.mkdir(exist_ok=True)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+    d = data["fig4_tallinn_microclimate"]
+    for ax, o in zip(axes, mcm.OUTPUTS, strict=True):
+        for feat, g in d[(d.scenario == "PI = 1") & (d.output == o)].groupby("feature"):
+            ax.plot(g.year, g.dT_K, label=feat, lw=2.5 if feat == "total" else 1.2)
+        ax.set_title(f"Tallinn, PI = 1: {o} change against 2019")
+        ax.set_xlabel("year")
+    axes[0].set_ylabel("K")
+    axes[1].legend(fontsize=8)
+    fig.savefig(q / "fig4_tallinn_microclimate.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    d = data["fig5_tallinn_interventions"]
+    for lever, g in d[d.lever != "ev"].groupby("lever"):
+        mx = g.value_pi1.abs().max()
+        axes[0].plot(g.year, g.value_pi1 / mx if mx else g.value_pi1, label=lever)
+    axes[0].set_title("Tallinn interventions at PI = 1 (scaled to their maximum)")
+    axes[0].legend(fontsize=7)
+    d = data["fig5_tallinn_car_share"]
+    for s, g in d.groupby("scenario"):
+        axes[1].plot(g.year, g.car_driver_and_passenger_pct, label=f"{s}, driver + passenger")
+        axes[1].plot(g.year, g.car_driver_pct, ls="--", label=f"{s}, driver")
+    axes[1].set_title("Tallinn car pkm share (%)")
+    axes[1].legend(fontsize=8)
+    fig.savefig(q / "fig5_tallinn_transport.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    d = data["fig6_tallinn_energy_demand"]
+    p = d.groupby(["scenario", "year", "carrier"])["GWh"].sum().unstack()
+    p.loc["PI = 1"].plot(ax=axes[0])  # lines: the CETS row of freight "other" is negative in Tallinn
+    axes[0].set_title("Tallinn final energy by carrier, PI = 1 (GWh)")
+    d = data["fig6_tallinn_emissions"]
+    p = d[(d.scenario == "PI = 1") & (d.contribution != "total")].pivot(index="year", columns="contribution", values="kt")
+    p.plot(ax=axes[1])
+    axes[1].set_title("Tallinn emissions by contribution, PI = 1 (kt)")
+    t = d[d.contribution == "total"]
+    for s, g in t.groupby("scenario"):
+        axes[2].plot(g.year, g.cumulative_Mt, label=s)
+    axes[2].set_title("Tallinn cumulative emissions (Mt)")
+    axes[2].legend()
+    fig.savefig(q / "fig6_tallinn_energy.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    d = data["fig8b_granollers_car_share"]
+    for s, g in d.groupby("scenario"):
+        ax.plot(g.year, g.car_driver_and_passenger_pct, label=f"transferred, {s}")
+    ax.set_title("Granollers car pkm share, driver + passenger (%)")
+    ax.legend()
+    fig.savefig(q / "fig8b_granollers_car_share.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+    for ax, name in zip(axes, ("emissions_naples", "emissions_south_westphalia"), strict=True):
+        d = data[name]
+        for s, g in d[d.contribution == "total"].groupby("scenario"):
+            ax.plot(g.year, g.kt, label=s)
+        ax.set_title(name.replace("emissions_", "").replace("_", " ").title() + ": emissions (kt)")
+        ax.legend()
+    fig.savefig(q / "emissions_naples_south_westphalia.png", dpi=120, bbox_inches="tight")
+    plt.close(fig)
+
+
+def readme(commit: str, tag: str, clean: bool) -> str:
+    return f"""# Paper results
+
+Generated by `scripts/make_paper_results.py` (pkm method `{PKM_METHOD}`) from commit `{commit}`, tag `{tag}`,
+working tree {"clean" if clean else "with uncommitted changes"}. CSV files in long format, one row per year and
+category; quick-look plots in `quicklook/`. For the final figures, re-run from the tagged release.
+
+| File | Figure | Content |
+|---|---|---|
+| `fig4_tallinn_microclimate.csv` | 4 | Hot-day temperature change against 2019 (K), `tmax` and `tmin`, per urban feature and total, BAU and PI = 1. The parts add up to the total (linear feature model). |
+| `fig5_tallinn_interventions.csv` | 5 | Policy series of the transport interventions at PI = 1 (each in its own unit; at PI = x the model applies x times the series, scaled by the lever factor) and the EV fleet share. |
+| `fig5_tallinn_car_share.csv` | 5 | Car pkm share (driver, driver + passenger), BAU and PI = 1. |
+| `fig6_tallinn_energy_demand.csv` | 6 | Final energy by sector and carrier (GWh); industry carriers not given in the CETS table appear as "not specified". |
+| `fig6_tallinn_supply.csv` | 6 | Electricity and district-heat supply by source (GWh). |
+| `fig6_tallinn_emissions.csv` | 6 | Emissions by contribution (kt) and cumulative (Mt), BAU and PI = 1. |
+| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers with the transferred transport sub-model, BAU and PI = 1. |
+| `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
+
+## Fig. 8b: recalibrated variant
+
+The current configuration of Granollers is the transferred variant: mode-choice scale and adjustment from Tallinn
+(0.71) and Naples (0.29), lever factors transferred (D56). A Granollers variant recalibrated on its own targets
+cannot be run from the current configuration. The last state fitted to the v8 checkpoints of
+`granollers_integrated_model.py` is commit `4bc35fc` (pairwise-flow mode change with class-R calibration, run with
+`pkm_method="mode_specific"`). For the figure one of the following is needed:
+
+1. a recalibrated Granollers configuration in the current code: the logit scale, adjustment and lever factors
+   fitted to the v8 checkpoints (as for the ABM light cities), added as a second configuration; or
+2. agreement to show the `4bc35fc` state as the recalibrated variant; it uses an earlier model version and is not
+   reproducible from the tagged release.
+"""
+
+
+def main() -> int:
+    OUT.mkdir(exist_ok=True)
+    t = frames("tallinn")
+    data = {
+        "fig4_tallinn_microclimate": tallinn_microclimate(),
+        "fig5_tallinn_interventions": tallinn_interventions(t),
+        "fig5_tallinn_car_share": car_share(t),
+        "fig6_tallinn_energy_demand": energy_demand(t),
+        "fig6_tallinn_supply": supply(t),
+        "fig6_tallinn_emissions": emissions(t),
+        "fig8b_granollers_car_share": car_share(frames("granollers")),
+        "emissions_naples": emissions(frames("naples")),
+        "emissions_south_westphalia": emissions(frames("south_westphalia")),
+    }
+    for name, d in data.items():
+        d.to_csv(OUT / f"{name}.csv", index=False, float_format="%.6g")
+    quicklook(data)
+    commit, tag, clean = git_state()
+    (OUT / "README.md").write_text(readme(commit, tag, clean), encoding="utf-8")
+    print(f"{len(data)} CSV files and quick-look plots -> {OUT.relative_to(ROOT)} (commit {commit}, tag {tag})")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -4,6 +4,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ## Unreleased
 
+### Added
+
+- `scripts/make_paper_results.py`: data behind the paper figures (`paper/*.csv`) and quick-look plots.
+
 ## 0.9.0 - 2026-12-04
 
 State after the publication preparation (tasks 1-9 of the handover of 4 December 2026). Not tagged; the release
