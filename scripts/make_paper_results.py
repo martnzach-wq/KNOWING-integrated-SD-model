@@ -11,14 +11,18 @@ whether the working tree was clean.
     Fig. 6   fig6_tallinn_energy_demand.csv     final energy by sector and carrier
              fig6_tallinn_supply.csv            electricity and district-heat supply mix
              fig6_tallinn_emissions.csv         emissions by contribution and cumulative
-    Fig. 8b  fig8b_granollers_car_share.csv     car pkm share with the transferred transport sub-model
+    Fig. 8b  fig8b_granollers_car_share.csv     car pkm share of Granollers: similarity-weighted transfer (current
+                                                configuration) and Tallinn's mode-choice parameters
     -        emissions_naples.csv, emissions_south_westphalia.csv   emissions by contribution
+    -        targets_naples.csv, targets_south_westphalia.csv       ABM light pathway targets against the model
 
 Usage: python scripts/make_paper_results.py
 """
 
 from __future__ import annotations
 
+import copy
+import dataclasses
 import subprocess
 
 import matplotlib
@@ -32,6 +36,7 @@ from run_model import ROOT, get_city, run  # noqa: E402  (puts the model directo
 
 import microclimate as mcm  # noqa: E402
 from mobility import _interp_series  # noqa: E402
+import calibration_targets as ct  # noqa: E402
 
 OUT = ROOT / "paper"
 PKM_METHOD = "centroid"
@@ -127,6 +132,30 @@ def car_share(f: dict) -> pd.DataFrame:
         tot = drv + 100 * m[f"{PKM_METHOD}.modal_split.car passenger"]
         rows += [dict(year=y, scenario=s, car_driver_pct=drv[y], car_driver_and_passenger_pct=tot[y]) for y in YEARS]
     return pd.DataFrame(rows)
+
+
+def granollers_tallinn_parameters():
+    """Granollers with Tallinn's calibrated logit scale, adjustment and lever factors (street greening kept off,
+    as in the Granollers configuration; value of time and all city inputs of Granollers)."""
+    g, t = get_city("granollers"), get_city("tallinn").mobility
+    m = copy.copy(g.mobility)
+    m.logit_scale, m.logit_adjustment = t.logit_scale, t.logit_adjustment
+    m.lever_calibration = {**t.lever_calibration, "street_green": g.mobility.lever_calibration.get("street_green", 1.0)}
+    return dataclasses.replace(g, mobility=m)
+
+
+def granollers_car_share() -> pd.DataFrame:
+    a = car_share(frames("granollers")).assign(variant="transferred, similarity-weighted (D56; current configuration)")
+    b = car_share({s: run(granollers_tallinn_parameters(), pi, PKM_METHOD) for s, pi in SCENARIOS.items()}).assign(
+        variant="Tallinn mode-choice parameters")
+    return pd.concat([a, b])[["variant", "year", "scenario", "car_driver_pct", "car_driver_and_passenger_pct"]]
+
+
+def targets(city: str) -> pd.DataFrame:
+    """ABM light pathway pkm shares (targets) against the model, by mode group (%)."""
+    p = ct.pathway_table(city)
+    return p.assign(target_pct=100 * p.target, model_pct=100 * p.model)[
+        ["year", "scenario", "group", "target_pct", "model_pct", "error_pp"]]
 
 
 # --- Fig. 6 -------------------------------------------------------------------------------------------------
@@ -230,10 +259,10 @@ def quicklook(data: dict[str, pd.DataFrame]) -> None:
 
     fig, ax = plt.subplots(figsize=(6, 4))
     d = data["fig8b_granollers_car_share"]
-    for s, g in d.groupby("scenario"):
-        ax.plot(g.year, g.car_driver_and_passenger_pct, label=f"transferred, {s}")
+    for (v, s), g in d.groupby(["variant", "scenario"]):
+        ax.plot(g.year, g.car_driver_and_passenger_pct, label=f"{v.split(' (')[0]}, {s}")
     ax.set_title("Granollers car pkm share, driver + passenger (%)")
-    ax.legend()
+    ax.legend(fontsize=7)
     fig.savefig(q / "fig8b_granollers_car_share.png", dpi=120, bbox_inches="tight")
     plt.close(fig)
 
@@ -263,14 +292,14 @@ category; quick-look plots in `quicklook/`. For the final figures, re-run from t
 | `fig6_tallinn_energy_demand.csv` | 6 | Final energy by sector and carrier (GWh); industry carriers not given in the CETS table appear as "not specified". |
 | `fig6_tallinn_supply.csv` | 6 | Electricity and district-heat supply by source (GWh). |
 | `fig6_tallinn_emissions.csv` | 6 | Emissions by contribution (kt) and cumulative (Mt), BAU and PI = 1. |
-| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers with the transferred transport sub-model, BAU and PI = 1. |
+| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers, BAU and PI = 1, in two variants: the similarity-weighted transfer of the current configuration (Tallinn 0.71, Naples 0.29; D56) and Tallinn's calibrated logit scale, adjustment and lever factors (Granollers street greening kept off, Granollers value of time). |
 | `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
+| `targets_naples.csv`, `targets_south_westphalia.csv` | - | Calibration targets: ABM light pathway pkm shares per mode group against the model (BAU = reference, PI = 1 = all measures). |
 
 ## Fig. 8b: recalibrated variant
 
-The current configuration of Granollers is the transferred variant: mode-choice scale and adjustment from Tallinn
-(0.71) and Naples (0.29), lever factors transferred (D56). A Granollers variant recalibrated on its own targets
-cannot be run from the current configuration. The last state fitted to the v8 checkpoints of
+Both variants in the CSV are transfers: no Granollers variant recalibrated on its own targets can be run from the
+current configuration. The last state fitted to the v8 checkpoints of
 `granollers_integrated_model.py` is commit `4bc35fc` (pairwise-flow mode change with class-R calibration, run with
 `pkm_method="mode_specific"`). For the figure one of the following is needed:
 
@@ -291,9 +320,11 @@ def main() -> int:
         "fig6_tallinn_energy_demand": energy_demand(t),
         "fig6_tallinn_supply": supply(t),
         "fig6_tallinn_emissions": emissions(t),
-        "fig8b_granollers_car_share": car_share(frames("granollers")),
+        "fig8b_granollers_car_share": granollers_car_share(),
         "emissions_naples": emissions(frames("naples")),
         "emissions_south_westphalia": emissions(frames("south_westphalia")),
+        "targets_naples": targets("naples"),
+        "targets_south_westphalia": targets("south_westphalia"),
     }
     for name, d in data.items():
         d.to_csv(OUT / f"{name}.csv", index=False, float_format="%.6g")
