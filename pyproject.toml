@@ -3,6 +3,7 @@
 [project]
 name = "knowing-integrated-sd-model"
 version = "0.9.0"
+license = "Apache-2.0"
 description = "Integrated System Dynamics model (mobility, energy demand, energy supply, microclimate) of the KNOWING demonstrators"
 readme = "README.md"
 requires-python = ">=3.11"
