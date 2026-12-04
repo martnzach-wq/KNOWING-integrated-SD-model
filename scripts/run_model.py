@@ -12,7 +12,7 @@ Writes one CSV per sub-model (rows = years, columns = variables) to the output d
 
 Usage:
     python scripts/run_model.py --city tallinn --pi 1 --out outputs/tallinn_pi1
-    python scripts/run_model.py --city granollers --pi 0 --out outputs/granollers_bau --pkm-method centroid
+    python scripts/run_model.py --city granollers --pi 0 --out outputs/granollers_bau --pkm-method mode_specific
 """
 
 from __future__ import annotations
@@ -88,7 +88,7 @@ def _microclimate_frame(mc: dict) -> pd.DataFrame:
     return df
 
 
-def run(city: str | city_config.CityConfig, pi: float, pkm_method: str = "mode_specific") -> dict[str, pd.DataFrame]:
+def run(city: str | city_config.CityConfig, pi: float, pkm_method: str = "centroid") -> dict[str, pd.DataFrame]:
     """Run the integrated model and return one DataFrame per sub-model (index = year)."""
     cfg = get_city(city) if isinstance(city, str) else city
     mob = run_mobility(cfg, pi_scenario=pi)
@@ -119,8 +119,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--city", required=True, choices=sorted(CITIES))
     p.add_argument("--pi", type=float, required=True, help="policy intensity: 0 = BAU, 1 = full pathway")
     p.add_argument("--out", required=True, help="output directory (created if missing)")
-    p.add_argument("--pkm-method", default="mode_specific", choices=PKM_METHODS,
-                   help="trip lengths for transport energy (default: mode_specific)")
+    p.add_argument("--pkm-method", default="centroid", choices=PKM_METHODS,
+                   help="trip lengths for transport energy: centroid (default; ABM light trip lengths where given, "
+                        "the calibration basis) or mode_specific (lengths derived from speeds)")
     a = p.parse_args(argv)
     frames = run(a.city, a.pi, a.pkm_method)
     for path in write(frames, a.out):

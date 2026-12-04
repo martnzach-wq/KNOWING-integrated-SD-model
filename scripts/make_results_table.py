@@ -17,7 +17,7 @@ from run_model import CITIES, run
 ROOT = Path(__file__).resolve().parents[1]
 START, END = "<!-- results-table:start -->", "<!-- results-table:end -->"
 NAMES = {"tallinn": "Tallinn", "granollers": "Granollers", "naples": "Naples", "south_westphalia": "South Westphalia"}
-PKM_METHOD = "mode_specific"
+PKM_METHOD = "centroid"
 
 
 def table() -> str:
