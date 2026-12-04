@@ -142,7 +142,8 @@ The Python sub-models are ports of `Submodel_Mobility_v10.mdl`, `Submodel_Energy
 
 - Naples flooding and South Westphalia land use exist as Vensim models only; a Python port is planned.
 - Heat-health sub-model: not calibrated (candidate: Naples).
-- Granollers: public transport runs above the v8 checkpoints in mid-period (`docs/calibration.md`).
+- Granollers: after 2019 the transferred mode choice misses the v8 checkpoints (car fossil and public transport
+  above, active modes below; `docs/calibration.md`); recalibration is open.
 
 ## How to cite
 

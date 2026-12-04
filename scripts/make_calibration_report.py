@@ -1,0 +1,197 @@
+"""
+make_calibration_report.py
+
+Writes docs/calibration.md: provenance counts, targets, tolerances, achieved values, calibrated parameters and fit
+metrics of every demonstrator. All numbers come from scripts/calibration_targets.py and
+scripts/make_data_provenance.py; the report is never edited by hand.
+
+Usage: python scripts/make_calibration_report.py
+"""
+
+from __future__ import annotations
+
+import pandas as pd
+
+import calibration_targets as ct
+import make_data_provenance as dp
+from run_model import get_city
+
+OUT = ct.ROOT / "docs" / "calibration.md"
+NAMES = {"tallinn": "Tallinn", "granollers": "Granollers", "naples": "Naples", "south_westphalia": "South Westphalia"}
+
+
+def md(df: pd.DataFrame, fmt: dict | None = None) -> str:
+    fmt = fmt or {}
+    cols = list(df.columns)
+    out = ["| " + " | ".join(cols) + " |", "|" + "|".join("---:" if pd.api.types.is_numeric_dtype(df[c]) else "---"
+                                                          for c in cols) + "|"]
+    for _, r in df.iterrows():
+        cells = []
+        for c in cols:
+            v = r[c]
+            cells.append(fmt.get(c, "{:.2f}").format(v) if isinstance(v, float) else str(v))
+        out.append("| " + " | ".join(cells) + " |")
+    return "\n".join(out)
+
+
+def status(ok: bool) -> str:
+    return "pass" if ok else "outside tolerance"
+
+
+def provenance() -> str:
+    s = dp.summary(dp.rows())
+    df = pd.DataFrame(s).T.reset_index(names="city")
+    return md(df, {})
+
+
+def parameters() -> str:
+    rows = []
+    for city in NAMES:
+        m = get_city(city).mobility
+        lc = ", ".join(f"{k} {v:g}" for k, v in m.lever_calibration.items())
+        rows.append(dict(city=NAMES[city], logit_scale=f"{m.logit_scale:g}", logit_adjustment=f"{m.logit_adjustment:g}",
+                         value_of_time_base=f"{m.value_of_time_base:g}", lever_calibration=lc or "-"))
+    return md(pd.DataFrame(rows))
+
+
+def transport() -> str:
+    parts = []
+    summary = []
+    for city in ct.ABM_FILES:
+        p = ct.pathway_table(city)
+        e = ct.effect_table(city)
+        base = p[p.scenario == "base year"]
+        path = p[p.scenario != "base year"]
+        mp = ct.metrics(path.error_pp, path.target)
+        me = ct.metrics(e.error_pp)
+        summary.append(dict(city=NAMES[city], base_max_pp=float(base.error_pp.abs().max()),
+                            pathway_RMSE_pp=mp["RMSE (pp)"], pathway_MAPE_pct=mp["MAPE (%)"],
+                            pathway_max_pp=mp["max |error| (pp)"], pathway_tol_pp=ct.TOL_PATHWAY_PP[city],
+                            effect_RMSE_pp=me["RMSE (pp)"], effect_max_pp=me["max |error| (pp)"],
+                            effect_tol_pp=ct.TOL_EFFECT_RMSE_PP,
+                            status=status(mp["max |error| (pp)"] <= ct.TOL_PATHWAY_PP[city]
+                                          and me["RMSE (pp)"] <= ct.TOL_EFFECT_RMSE_PP)))
+        pt = p.assign(target=100 * p.target, model=100 * p.model).rename(
+            columns={"target": "ABM light (%)", "model": "model (%)", "error_pp": "error (pp)"})
+        parts.append(f"### {NAMES[city]}: pathway pkm shares\n\n{md(pt)}\n\n"
+                     f"### {NAMES[city]}: single-measure effects on the car-driver pkm share (pp)\n\n"
+                     f"{md(e.rename(columns={'target_pp': 'ABM light (pp)', 'model_pp': 'model (pp)', 'error_pp': 'error (pp)'}))}")
+    return md(pd.DataFrame(summary)) + "\n\n" + "\n\n".join(parts)
+
+
+def tallinn() -> str:
+    co2 = ct.tallinn_direct_co2_2019()
+    dh = ct.tallinn_dh_fossil_heat(1.0)
+    drift = ct.tallinn_bau_drift_pp()
+    rows = pd.DataFrame([
+        dict(target="direct CO2 2019 (kt), MAED-City, D3.3", value=f"{ct.TALLINN_DIRECT_CO2_2019:g}",
+             model=f"{co2:.1f}", tolerance=f"{100 * ct.TOL_DIRECT_CO2:g} %",
+             status=status(abs(co2 / ct.TALLINN_DIRECT_CO2_2019 - 1) <= ct.TOL_DIRECT_CO2)),
+        dict(target="fossil district heat from 2040 at PI = 1 (GWh), D3.3 Table 6", value="0",
+             model=f"{dh.loc[2040:].max():.3g}", tolerance="1e-9", status=status(bool((dh.loc[2040:] <= 1e-9).all()))),
+        dict(target="BAU drift of the car (driver + passenger) pkm share 2019-2023 (pp)", value="0",
+             model=f"{drift:.2f}", tolerance=f"{ct.TOL_BAU_DRIFT_PP:g}", status=status(drift <= ct.TOL_BAU_DRIFT_PP)),
+    ])
+    palm = ct.tallinn_palm_table()
+    cdd = ct.tallinn_cdd_table()
+    return (md(rows) + "\n\nPALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance "
+            f"{ct.TOL_PALM_K:g} K:\n\n" + md(palm, {"target_K": "{:.2f}", "model_K": "{:.3f}", "error_K": "{:.3f}"})
+            + f"\n\nCDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance {ct.TOL_CDD_PP:g} pp:\n\n"
+            + md(cdd))
+
+
+def granollers() -> str:
+    g = ct.granollers_table()
+    g["status"] = [status(abs(e) <= 100 * (ct.TOL_GRANOLLERS_2019 if y == 2019 else ct.TOL_GRANOLLERS_TRAJ))
+                   for e, y in zip(g.error_pct, g.year, strict=True)]
+    return md(g, {"target": "{:g}", "model": "{:.1f}", "error_pct": "{:+.1f}"})
+
+
+def superseded() -> str:
+    return md(pd.DataFrame([
+        dict(target="Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4)", value="20 %",
+             model=f"{100 * ct.tallinn_car_share_2050():.1f} %",
+             replaced_by="ABM light all-measures pathway (table above)"),
+        dict(target="Naples car share 2050 at PI = 1 (calibrate_naples.py)", value="35 %",
+             model=f"{100 * ct.naples_car_share_2050():.1f} %", replaced_by="ABM light all-measures pathway"),
+    ]))
+
+
+def report() -> str:
+    return f"""# Calibration
+
+Generated by `scripts/make_calibration_report.py` from `scripts/calibration_targets.py`; checked by
+`tests/test_calibration_targets.py`. Model values: pkm method `{ct.PKM_METHOD}` (the regression baseline).
+
+## Parameter provenance
+
+Counts of `docs/data_provenance.csv` per city and type ("source TODO": the source column still names a TODO;
+"all": parameters shared by every city).
+
+{provenance()}
+
+## Method
+
+- **Transport (Tallinn, Naples, South Westphalia).** Mode choice is a pivot-point logit around the ABM light base
+  year with partial adjustment. The calibrated parameters are the logit scale, the adjustment rate, the base value
+  of time and one factor per lever (`lever_calibration`). They are fitted jointly to two target
+  sets of the ABM light scenario exports (`abm_base_year/abm_light_*.csv`): the passenger-km shares of the
+  reference (model: PI = 0) and all-measures scenarios (model: PI = 1) in 2030, 2040 and 2050, and the effect of
+  each single measure on the car-driver pkm share (model: PI = 1 with only the corresponding lever active, against
+  all levers off). Factors of 0.01 lie on the lower bound of the fit; whether the factors of 100 lie
+  on an upper bound is to be confirmed from the regsim fit log. The fit itself ran in the regsim
+  workspace (`sd_knowing.recalibrate_joint`); this repository holds the resulting values.
+- **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
+  the base-year split is reproduced exactly rather than fitted.
+- **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
+  waste CHP (379 t/GWh) are set so that the direct CO2 of 2019 matches MAED-City. The urban-feature effects per
+  land-cover class are estimated from the within-class changes 2019 to 2030/2040/2050 of the PALM-4U scenario runs
+  (area-weighted); the CDD coefficient beta is a least-squares fit through the origin to the D3.3 CDD reductions
+  (`microclimate.cross_calibrate_beta`).
+- **Granollers (transfer case).** No ABM light run exists. The logit scale and adjustment are transferred from
+  Tallinn (weight 0.71) and Naples (0.29); value of time from HEATCO (D55, D56). The checkpoints of the standalone
+  v8 model are the reference; they were met by the earlier pairwise-flow (class-R) calibration, whose parameters
+  have no effect under the logit mode choice.
+- **Parameters without effect.** With the logit mode choice, `mode_change_damping`, `attr_offset`,
+  `attr_distinction`, `base_attr_by_mode_and_zone`, the destination weighting and the CDD compensation of the base
+  attractiveness cancel out (see `docs/data_provenance.csv`).
+
+## Calibrated parameters
+
+{parameters()}
+
+## Transport: ABM light targets
+
+Tolerances: base-year shares {ct.TOL_BASE_YEAR:g} (share); pathway shares max |error| per mode group as listed;
+single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to the ABM light share.
+
+{transport()}
+
+## Tallinn: energy and microclimate
+
+{tallinn()}
+
+## Granollers: v8 checkpoints (PI = 1)
+
+Tolerance: {100 * ct.TOL_GRANOLLERS_2019:g} % in 2019, {100 * ct.TOL_GRANOLLERS_TRAJ:g} % afterwards (the fit of
+the class-R calibration). After 2019 the transferred mode choice does not reproduce the v8 trajectories; these
+checks are strict `xfail` tests.
+
+{granollers()}
+
+## Superseded targets
+
+Kept as strict `xfail` tests.
+
+{superseded()}
+"""
+
+
+def main() -> int:
+    OUT.write_text(report(), encoding="utf-8")
+    print(f"-> {OUT.relative_to(ct.ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
