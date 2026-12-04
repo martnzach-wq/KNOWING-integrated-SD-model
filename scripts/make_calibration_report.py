@@ -25,7 +25,7 @@ def md(df: pd.DataFrame, fmt: dict | None = None) -> str:
     cols = list(df.columns)
     out = ["| " + " | ".join(cols) + " |", "|" + "|".join("---:" if pd.api.types.is_numeric_dtype(df[c]) else "---"
                                                           for c in cols) + "|"]
-    for _, r in df.iterrows():
+    for r in df.to_dict("records"):  # keeps integer columns as integers
         cells = []
         for c in cols:
             v = r[c]

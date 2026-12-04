@@ -222,9 +222,9 @@ CDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance 0.5 pp:
 
 | year | target_pct | model_pct | error_pp |
 |---:|---:|---:|---:|
-| 2030.00 | 0.80 | 0.34 | -0.46 |
-| 2040.00 | 1.00 | 0.87 | -0.13 |
-| 2050.00 | 1.20 | 1.39 | 0.19 |
+| 2030 | 0.80 | 0.34 | -0.46 |
+| 2040 | 1.00 | 0.87 | -0.13 |
+| 2050 | 1.20 | 1.39 | 0.19 |
 
 ## Granollers: v8 checkpoints (PI = 1)
 
