@@ -1,73 +1,417 @@
 """
 port_verification.py
 
-Tries to translate and initialise the three Vensim models with PySD (optional dependency: pip install pysd) and
-reports the stage each model reaches. Used by docs/port_verification.md and tests/test_port_verification.py.
-The models are copied to a temporary directory, so PySD writes its translated files outside the repository.
+Runs the published Vensim models with PySD (optional dependency: pip install pysd) and compares them with the
+Python port. Used by docs/port_verification.md and tests/test_port_verification.py.
 
-Usage: python scripts/port_verification.py   (updates the status table in docs/port_verification.md)
+PySD-compatible copies. The models are copied to a temporary directory (PySD writes its translated files next to
+the model) and changed in three ways that keep their equations:
+- data files: the Vensim data sets (.vdfx) are rebuilt as CSV from the files they were imported from, which are in
+  this repository (Supply_Data_Tallinn.xlsx, mc4_cal_tallinn.csv, mob_inp10.xlsx);
+- GET DATA AT TIME(var, t), which PySD 3.15 does not implement, is replaced by the constant it evaluates to
+  (a constant array where var carries a whole subscript range);
+- TR ShorterTrips[mode,medium,short,...] and [mode,long,medium,...] use two positions of the dimension
+  trip length; they are renamed to TR ShorterTrips MediumToShort and TR ShorterTrips LongToMedium.
+
+Comparisons (identical inputs and parameters on both sides):
+- Microclimate: urban features per land-cover class and their contribution to the city-average hot-day
+  temperature, with the lambda of the Python fit set in the Vensim model.
+- Energy supply: supply, imports and heat by source, Python fed with the core demand of the Vensim data set and
+  the Vensim supply configuration (full supply lever, no district-heat fuel accounting).
+
+Usage: python scripts/port_verification.py [--zenodo DIR]
+    --zenodo DIR  directory with the Zenodo records of the Vensim models (one subdirectory per record id);
+                  checks that the repository inputs hold the numbers of the published .vdfx data sets.
 """
 
 from __future__ import annotations
 
+import argparse
+import copy
+import csv
+import dataclasses
+import re
 import shutil
+import sys
 import tempfile
 import warnings
+from functools import cache
 from pathlib import Path
 
+import numpy as np
+import pandas as pd
+
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 MODELS = ["Submodel_Mobility_v10.mdl", "Submodel_EnergySupply_v4.mdl", "Submodel_MicroClimate_v4.mdl"]
 DOC = ROOT / "docs" / "port_verification.md"
-START, END = "<!-- pysd-status:start -->", "<!-- pysd-status:end -->"
-# stage at which PySD fails with the repository as it is (checked by tests/test_port_verification.py)
-EXPECTED = {"Submodel_Mobility_v10.mdl": "translation", "Submodel_EnergySupply_v4.mdl": "initialisation",
-            "Submodel_MicroClimate_v4.mdl": "initialisation"}
+YEARS = np.arange(2019, 2051)
+# stage at which PySD fails (checked by tests/test_port_verification.py): models as published / PySD copies
+EXPECTED = {
+    "Submodel_Mobility_v10.mdl": ("translation", "data files"),
+    "Submodel_EnergySupply_v4.mdl": ("initialisation", "-"),
+    "Submodel_MicroClimate_v4.mdl": ("initialisation", "-"),
+}
+ZENODO = {"Submodel_Mobility_v10.mdl": "18420490", "Submodel_EnergySupply_v4.mdl": "18421634",
+          "Submodel_MicroClimate_v4.mdl": "18420255"}
 
 
-def check(model: str) -> dict:
-    """Stage reached by PySD: 'translation', 'initialisation' or 'run' (the first that fails), or 'ok'."""
+# --- data files -----------------------------------------------------------------------------------------------
+def _norm(s) -> str:
+    return " ".join(str(s).split()).lower()
+
+
+def _text(mdl: Path) -> str:
+    """Model text with line continuations joined."""
+    return re.sub(r"\\\n[ \t]*", "", mdl.read_text(encoding="latin-1").replace("\r", ""))
+
+
+def ranges(mdl: Path) -> dict[str, list[str]]:
+    """Subscript ranges of a model: normalised name -> elements as spelled in the model."""
+    out = {}
+    for m in re.finditer(r"^([^\n~=:]+?):\s*\n?([^~]*?)~", _text(mdl).split("\\\\\\---///")[0], re.MULTILINE):
+        body = m.group(2)
+        if "(" in body or "=" in body or "->" in body or not body.strip():
+            continue
+        out[_norm(m.group(1))] = [" ".join(e.split()) for e in body.split(",") if e.strip()]
+    return out
+
+
+def _elements(mdl: Path) -> dict[str, str]:
+    return {_norm(e): e for els in ranges(mdl).values() for e in els}
+
+
+def _write(path: Path, times, rows) -> Path:
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Time", *times])
+        for k, v in rows:
+            w.writerow([k, *v])
+    return path
+
+
+def supply_data(out: Path, xlsx: str = "Supply_Data_Tallinn.xlsx") -> Path:
+    import openpyxl
+
+    el = _elements(ROOT / "Submodel_EnergySupply_v4.mdl")
+    rows, times = [], None
+    for r in openpyxl.load_workbook(ROOT / xlsx, data_only=True).active.iter_rows(values_only=True):
+        r = [c for c in r if c is not None]
+        if not r:
+            continue
+        if r[0] == "Time":
+            times = r[1:]
+        elif isinstance(r[1], str):
+            rows.append((f"{r[0]}[{el.get(_norm(r[1]), r[1])}]", r[2:]))
+        else:
+            rows.append((r[0], r[1:]))
+    return _write(out / "es_inputs.csv", times, rows)
+
+
+def microclimate_data(out: Path) -> Path:
+    el = _elements(ROOT / "Submodel_MicroClimate_v4.mdl")
+    rows, times = [], None
+    with open(ROOT / "mc4_cal_tallinn.csv", encoding="latin-1") as fh:
+        for r in csv.reader(fh, delimiter=";"):
+            if not r or not r[0]:
+                continue
+            if r[0] == "Time":
+                times = [x for x in r[1:] if x]
+                continue
+            subs = [s for s in r[1:6] if s]
+            vals = [float(x.replace(",", ".")) for x in r[6:] if x]
+            rows.append((r[0] + ("[" + ",".join(el.get(_norm(s), s) for s in subs) + "]" if subs else ""), vals))
+    return _write(out / "mc_inputs.csv", times, rows)
+
+
+def mobility_data(out: Path) -> Path:
+    import openpyxl
+
+    el = _elements(ROOT / "Submodel_Mobility_v10.mdl")
+    ws = openpyxl.load_workbook(ROOT / "mob_inp10.xlsx", data_only=True).active
+    times = [ws.cell(1, c).value for c in range(8, 13)]  # 2009, 2019, 2030, 2040, 2050
+    rows = []
+    for r in range(2, 22):  # SimYear ... CopingTypesDistribution (the rows below are notes)
+        name, sub = ws.cell(r, 2).value, ws.cell(r, 4).value
+        vals = ["" if ws.cell(r, c).value is None else ws.cell(r, c).value for c in range(8, 13)]
+        rows.append((name + (f"[{el.get(_norm(sub), sub)}]" if sub else ""), vals))
+    return _write(out / "mob_inputs_data.csv", times, rows)
+
+
+DATA = {"Submodel_EnergySupply_v4.mdl": supply_data, "Submodel_MicroClimate_v4.mdl": microclimate_data,
+        "Submodel_Mobility_v10.mdl": mobility_data}
+
+
+# --- PySD-compatible copies -------------------------------------------------------------------------------------
+def _data_value(data_csv: Path, key: str, t: float) -> float:
+    with open(data_csv) as fh:
+        rows = list(csv.reader(fh))
+    times = [float(x) for x in rows[0][1:]]
+    for r in rows[1:]:
+        if _norm(r[0]) == _norm(key):
+            pts = [(a, float(b)) for a, b in zip(times, r[1:], strict=True) if b != ""]
+            return float(np.interp(t, [a for a, _ in pts], [b for _, b in pts]))
+    raise KeyError(key)
+
+
+def replace_get_data_at_time(text: str, data_csv: Path, rg: dict) -> str:
+    """GET DATA AT TIME(var, t) -> the constant it evaluates to; SUM over a subrange -> the summed constant;
+    a whole subscript range -> a new constant array GDAT <var> <t>."""
+    new = {}
+
+    def split(var):
+        m = re.match(r"\s*([^\[]+?)\s*(\[(.*)\])?\s*$", var)
+        return m.group(1), (m.group(3) or "").strip()
+
+    def lit(x):
+        return repr(round(x, 12))
+
+    def sum_repl(m):
+        name, sub = split(m.group(1))
+        return lit(sum(_data_value(data_csv, f"{name}[{e}]", float(m.group(2))) for e in rg[_norm(sub.rstrip("!"))]))
+
+    def repl(m):
+        name, sub = split(m.group(1))
+        t = float(m.group(2))
+        if not sub:
+            return lit(_data_value(data_csv, name, t))
+        if _norm(sub) in rg:
+            v = f"GDAT {name} {int(t)}"
+            vals = ",".join(lit(_data_value(data_csv, f"{name}[{e}]", t)) for e in rg[_norm(sub)])
+            new[v] = f"{v}[{sub}]=\n\t{vals}\n\t~\t\n\t~\tvalue of the data variable at that time, evaluated for PySD\t|\n"
+            return f"{v}[{sub}]"
+        return lit(_data_value(data_csv, f"{name}[{sub}]", t))
+
+    text = re.sub(r"SUM\(\s*GET DATA AT TIME\(\s*([^,]+?)\s*,\s*([\d.]+)\s*\)\s*\)", sum_repl, text)
+    text = re.sub(r"GET DATA AT TIME\(\s*([^,]+?)\s*,\s*([\d.]+)\s*\)", repl, text)
+    if new:
+        text = text.replace("{UTF-8}\n", "{UTF-8}\n" + "\n".join(new.values()) + "\n", 1)
+    return text
+
+
+def split_shorter_trips(text: str) -> str:
+    return (text.replace("TR ShorterTrips[mode,medium,short,", "TR ShorterTrips MediumToShort[mode,")
+                .replace("TR ShorterTrips[mode,long,medium,", "TR ShorterTrips LongToMedium[mode,"))
+
+
+def prepare(model: str, tmp: Path, pysd_copy: bool) -> tuple[Path, list[str]]:
+    """Copy of the model in ``tmp`` (as published, or the PySD-compatible copy) and its data files."""
+    src = ROOT / model
+    if model.startswith("Submodel_Mobility"):
+        shutil.copy(ROOT / "mob_inputs.csv", tmp / "mob_inputs.csv")  # GET DIRECT CONSTANTS
+    if not pysd_copy:
+        shutil.copy(src, tmp / model)
+        return tmp / model, []
+    data = DATA[model](tmp)
+    text = replace_get_data_at_time(_text(src), data, ranges(src))
+    if model.startswith("Submodel_Mobility"):
+        text = split_shorter_trips(text)
+    assert "GET DATA AT TIME" not in text
+    path = tmp / f"pysd_{model}"
+    path.write_text(text, encoding="latin-1")
+    return path, [str(data)]
+
+
+# --- PySD status ------------------------------------------------------------------------------------------------
+def _err(e: Exception) -> str:
+    return f"{type(e).__name__}: {e}".split("\n")[0].replace("|", "/")[:160]
+
+
+def check(model: str, pysd_copy: bool = False) -> dict:
+    """First stage at which PySD fails ('translation', 'data files', 'initialisation', 'run'), or '-'."""
     import pysd
 
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / model
-        shutil.copy(ROOT / model, path)
-        if model.startswith("Submodel_Mobility"):
-            shutil.copy(ROOT / "mob_inputs.csv", Path(tmp) / "mob_inputs.csv")
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
+    with tempfile.TemporaryDirectory() as t, warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        path, data = prepare(model, Path(t), pysd_copy)
+        try:
+            m = pysd.read_vensim(str(path), initialize=False)
+        except Exception as e:  # noqa: BLE001 - the error is the result
+            return dict(model=model, failed_at="translation", error=_err(e))
+        if data:
             try:
-                m = pysd.read_vensim(str(path), initialize=False)
-            except Exception as e:  # noqa: BLE001 - the error is the result
-                return dict(model=model, failed_at="translation", error=f"{type(e).__name__}: {e}".split("\n")[0])
-            try:
-                m.initialize()
+                m = pysd.load(m.py_model_file, data_files=data, initialize=False)
             except Exception as e:  # noqa: BLE001
-                return dict(model=model, failed_at="initialisation", error=f"{type(e).__name__}: {e}".split("\n")[0])
-            try:
-                m.run()
-            except Exception as e:  # noqa: BLE001
-                return dict(model=model, failed_at="run", error=f"{type(e).__name__}: {e}".split("\n")[0])
+                return dict(model=model, failed_at="data files", error=_err(e))
+        try:
+            m.initialize()
+        except Exception as e:  # noqa: BLE001
+            return dict(model=model, failed_at="initialisation", error=_err(e))
+        try:
+            m.run()
+        except Exception as e:  # noqa: BLE001
+            return dict(model=model, failed_at="run", error=_err(e))
     return dict(model=model, failed_at="-", error="-")
 
 
-def table() -> str:
+@cache
+def pysd_run(model: str) -> pd.DataFrame:
+    """Run of the PySD-compatible copy with its own parameters."""
     import pysd
 
-    lines = [f"PySD {pysd.__version__}, generated by `scripts/port_verification.py`.", "",
-             "| Model | Fails at | Error |", "|---|---|---|"]
-    for model in MODELS:
-        r = check(model)
-        lines.append(f"| `{r['model']}` | {r['failed_at']} | `{r['error']}` |")
-    return "\n".join(lines) + "\n"
+    with tempfile.TemporaryDirectory() as t, warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        path, data = prepare(model, Path(t), True)
+        return pysd.read_vensim(str(path), data_files=data).run()
 
 
-def main() -> int:
-    text = table()
-    print(text)
+# --- microclimate -----------------------------------------------------------------------------------------------
+def microclimate_comparison() -> pd.DataFrame:
+    import pysd
+    import xarray as xr
+
+    import microclimate as mcm
+
+    data = mcm.load_calibration(ROOT / "mc4_cal_tallinn.csv")
+    fit = mcm.calibrate(data)
+    model = "Submodel_MicroClimate_v4.mdl"
+    with tempfile.TemporaryDirectory() as t, warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        path, files = prepare(model, Path(t), True)
+        m = pysd.read_vensim(str(path), data_files=files)
+        sd = m.components._subscript_dict
+        lam = xr.DataArray([[fit.lam[o][mcm.FEATURES.index(f)] for f in sd["urban features"]]
+                            for o in sd["temperature outputs"]],
+                           {"temperature outputs": sd["temperature outputs"], "urban features": sd["urban features"]},
+                           ["temperature outputs", "urban features"])
+        r = m.run(params={"CL Lambda UF": lam})
+    t_idx = (YEARS - 2009) * 12  # model time in months from 2009
+    cal = [list(YEARS).index(y) for y in (2019, 2030, 2040, 2050)]
+    uf = mcm._feature_path(data, 1.0)  # [class, feature, year], PALM-4U pathway
+    du = np.average(uf - uf[:, :, :1], axis=0, weights=data.area)
+    cols = {_norm(c): c for c in r.columns}
+    rows = []
+    for f, feat in enumerate(mcm.FEATURES):
+        lv = np.array([r.loc[t_idx, cols[_norm(f"LU UrbanFeature[{feat},{cl}]")]].to_numpy() for cl in data.classes])
+        rel = np.abs(lv - uf[:, f]) / np.maximum(np.abs(uf[:, f]), 1e-12)
+        rows.append(dict(variable=f"urban feature: {feat}", unit="relative", max_diff_calibration_years=rel[:, cal].max(),
+                         max_diff_all_years=rel.max(), python_2050=np.nan, vensim_2050=np.nan))
+        for o in mcm.OUTPUTS:
+            v = r.loc[t_idx, f"CL TempChangeContribution[{o},{feat}]"].to_numpy()
+            v = v - v[0]
+            p = du[f] * fit.lam[o][f]
+            rows.append(dict(variable=f"{o} contribution: {feat}", unit="K", max_diff_calibration_years=np.abs(v - p)[cal].max(),
+                             max_diff_all_years=np.abs(v - p).max(), python_2050=p[-1], vensim_2050=v[-1]))
+    return pd.DataFrame(rows)
+
+
+# --- energy supply ----------------------------------------------------------------------------------------------
+ES_PAIRS = {"pv_capacity_mwp": "ES InstalledCapacity PV", "heat_biomass_chp": "ES HeatSupply biomass",
+            "heat_waste_chp": "ES HeatSupply waste", "heat_gas": "ES HeatSupply gas", "heat_oil": "ES HeatSupply oil",
+            "heat_pump": "ES HeatSupply heatpump", "heat_electric_boiler": "ES HeatSupply electric",
+            "power_pv": "ES PowerProduction PV", "power_fossil": "ES PowerProduction fossile",
+            "power_total": "ES PowerProduction total", "dh_electricity_demand": "ED DHElectricityDemand",
+            "total_electricity_demand": "ED TotalElectricityDemand", "net_imported_electricity": "ES NetImportedElectricity"}
+
+
+def energy_supply_comparison() -> pd.DataFrame:
+    import city_config as cc
+    from energy_supply import run_energy_supply
+
+    v = pysd_run("Submodel_EnergySupply_v4.mdl")
+    es = copy.copy(cc.TALLINN.energy_supply)
+    default = cc.EnergySupplyConfig()
+    for name in ("policy_supply", "dh_boiler_efficiency", "waste_fossil_ef_t_per_gwh"):
+        setattr(es, name, getattr(default, name))
+    ed = {"years": YEARS, "pi": 1.0, "ED_CoreElectricityDemand": v.loc[YEARS, "ED CoreElectricityDemand"].to_numpy(),
+          "ED_CoreHeatDemand": v.loc[YEARS, "ED CoreHeatDemand"].to_numpy()}
+    p = run_energy_supply(dataclasses.replace(cc.TALLINN, energy_supply=es), ed)
+    rows = []
+    for a, b in ES_PAIRS.items():
+        x, y = np.asarray(p[a], float), v.loc[YEARS, b].to_numpy()
+        d = np.abs(x - y)
+        rows.append(dict(python=a, vensim=b, max_abs_diff=d.max(), max_rel_diff=d.max() / max(np.abs(y).max(), 1e-12),
+                         python_2050=x[-1], vensim_2050=y[-1]))
+    return pd.DataFrame(rows)
+
+
+# --- published data sets ----------------------------------------------------------------------------------------
+def _vdfx_values(path: Path) -> np.ndarray:
+    b = path.read_bytes()
+    with np.errstate(invalid="ignore", over="ignore"):
+        parts = [np.frombuffer(b[k:k + (len(b) - k) // 8 * 8], "<f8") for k in range(8)]
+        parts += [np.frombuffer(b[k:k + (len(b) - k) // 4 * 4], "<f4").astype(float) for k in range(4)]
+        a = np.concatenate(parts)
+    return np.sort(a[np.isfinite(a)])
+
+
+def _found(a: np.ndarray, x: float, rel: float = 2e-7) -> bool:
+    i = np.searchsorted(a, x)
+    return any(abs(a[j] - x) <= rel * max(abs(x), 1e-12) + 1e-12 for j in (i - 1, i) if 0 <= j < len(a))
+
+
+def zenodo_check(zdir: Path) -> pd.DataFrame:
+    """Share of the numbers of each rebuilt data file found in the published .vdfx data set."""
+    pairs = [("Submodel_EnergySupply_v4.mdl", "ES_inputs.vdfx"), ("Submodel_MicroClimate_v4.mdl", "mc_cal.vdfx"),
+             ("Submodel_Mobility_v10.mdl", "mob_inp.vdfx")]
+    rows = []
+    with tempfile.TemporaryDirectory() as t:
+        for model, vdfx in pairs:
+            a = _vdfx_values(zdir / ZENODO[model] / vdfx)
+            with open(DATA[model](Path(t))) as fh:
+                nums = [float(x) for r in list(csv.reader(fh))[1:] for x in r[1:] if x != ""]
+            mdl_same = _text(zdir / ZENODO[model] / model) == _text(ROOT / model)
+            rows.append(dict(model=model, record=f"10.5281/zenodo.{ZENODO[model]}", data_set=vdfx,
+                             numbers=len(nums), found=sum(_found(a, x) for x in nums), mdl_identical=mdl_same))
+    return pd.DataFrame(rows)
+
+
+ED_RECORD = "18421579"  # energy demand sub-model, EN_MEADCityInput.xlsx
+
+
+def cets_check(zdir: Path) -> pd.DataFrame:
+    """Rows of the CETS sheet of EN_MEADCityInput.xlsx that differ from the published energy demand record."""
+    def rows(path):
+        df = pd.read_excel(path, sheet_name="CETS", header=0, index_col=0)
+        df = df.loc[df.index.notna(), [c for c in df.columns if isinstance(c, int)]].apply(pd.to_numeric, errors="coerce")
+        return df.dropna(how="all")
+
+    repo, pub = rows(ROOT / "EN_MEADCityInput.xlsx"), rows(zdir / ED_RECORD / "EN_MEADCityInput.xlsx")
+    out = []
+    for name in pub.index.intersection(repo.index):
+        d = (repo.loc[name] - pub.loc[name]).abs().max()
+        if d > 1e-9:
+            out.append(dict(row=name, repository_2019=repo.loc[name, 2019], published_2019=pub.loc[name, 2019],
+                            repository_2050=repo.loc[name, 2050], published_2050=pub.loc[name, 2050]))
+    out.append(dict(row=f"rows compared: {len(pub.index.intersection(repo.index))}, differing: {len(out)}"))
+    return pd.DataFrame(out)
+
+
+# --- report -----------------------------------------------------------------------------------------------------
+def _md(df: pd.DataFrame) -> str:
+    out = ["| " + " | ".join(df.columns) + " |", "|" + "|".join("---" for _ in df.columns) + "|"]
+    for r in df.to_dict("records"):
+        out.append("| " + " | ".join(f"{v:.3g}" if isinstance(v, float) else str(v) for v in r.values()) + " |")
+    return "\n".join(out)
+
+
+def replace_block(text: str, name: str, body: str) -> str:
+    start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+    a, rest = text.split(start, 1)
+    _, b = rest.split(end, 1)
+    return a + start + "\n" + body + end + b
+
+
+def main(argv: list[str] | None = None) -> int:
+    import pysd
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--zenodo", type=Path)
+    a = ap.parse_args(argv)
+    status = pd.DataFrame([{**check(m), "pysd_copy": "no"} for m in MODELS] +
+                          [{**check(m, True), "pysd_copy": "yes"} for m in MODELS])
+    blocks = {"pysd-status": f"PySD {pysd.__version__}.\n\n" + _md(status[["model", "pysd_copy", "failed_at", "error"]]),
+              "microclimate": _md(microclimate_comparison()), "energy-supply": _md(energy_supply_comparison())}
+    if a.zenodo:
+        blocks["zenodo"] = _md(zenodo_check(a.zenodo))
+        blocks["energy-demand-input"] = _md(cets_check(a.zenodo).fillna(""))
     s = DOC.read_text(encoding="utf-8")
-    a, rest = s.split(START, 1)
-    _, b = rest.split(END, 1)
-    DOC.write_text(a + START + "\n" + text + END + b, encoding="utf-8")
+    for name, body in blocks.items():
+        s = replace_block(s, name, body + "\n")
+        print(body, "\n")
+    DOC.write_text(s, encoding="utf-8")
     return 0
 
 
