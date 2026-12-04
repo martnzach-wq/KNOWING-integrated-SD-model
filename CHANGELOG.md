@@ -4,6 +4,25 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ## Unreleased
 
+## 0.9.0 - 2026-12-04
+
+State after the publication preparation (tasks 1-9 of the handover of 4 December 2026). Not tagged; the release
+follows once the paper's numbers are final. Model code as at `dedef08`.
+
+### Added
+
+- `scripts/run_model.py` (one CSV per sub-model for any demonstrator and PI) and the regression baseline
+  `tests/golden/` with `tests/test_regression.py`; `run_tallinn_integrated.py` is a thin wrapper.
+- `requirements-dev.txt`, `pyproject.toml`, GitHub Actions workflow (Python 3.11 and 3.13).
+- `LICENSE` (Apache-2.0) and `NOTICE` (data under CC BY 4.0).
+- Rewritten README with a generated results table (`scripts/make_results_table.py`).
+- `docs/data_provenance.csv` (`scripts/make_data_provenance.py`).
+- `tests/test_calibration_targets.py` and `docs/calibration.md` (`scripts/calibration_targets.py`,
+  `scripts/make_calibration_report.py`).
+- `tests/test_levers.py` and `docs/levers.md` (`scripts/lever_effects.py`).
+- `tests/test_port_verification.py` and `docs/port_verification.md` (`scripts/port_verification.py`).
+- `docs/development.md` (replaces `CONTEXT_HANDOFF.md`), `CITATION.cff`, `.zenodo.json`, this changelog.
+
 ### Changed
 
 - Regression baseline, results table and paper scripts use the pkm method `centroid` (the default of

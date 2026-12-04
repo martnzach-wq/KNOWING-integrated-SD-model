@@ -1,0 +1,31 @@
+{
+  "title": "KNOWING integrated SD model",
+  "upload_type": "software",
+  "description": "Integrated System Dynamics model of urban and regional climate-mitigation pathways (microclimate, mobility, energy demand, energy supply; 2019-2050), developed in the Horizon Europe project KNOWING (Grant Agreement No. 101056841). One code base runs the demonstrators Tallinn, Naples and South Westphalia and the transfer case Granollers; the sub-models are cross-calibrated against the domain models ABM light, MAED-City, IESopt and PALM-4U.",
+  "creators": [
+    {
+      "name": "Zach, Martin",
+      "affiliation": "AIT Austrian Institute of Technology GmbH",
+      "orcid": "0000-0002-6487-1468"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": [
+    "system dynamics",
+    "integrated assessment",
+    "urban climate mitigation",
+    "transport mode choice",
+    "energy demand",
+    "energy supply",
+    "urban microclimate",
+    "cross-calibration",
+    "model transfer",
+    "KNOWING",
+    "Horizon Europe"
+  ],
+  "grants": [
+    {"id": "10.13039/501100000780::101056841"}
+  ],
+  "version": "0.9.0"
+}
