@@ -106,15 +106,14 @@ GitHub issues of martnzach-wq/KNOWING-integrated-SD-model (#1 is the earlier reg
 | #2, #3 | Python ports of Naples flooding and South Westphalia land use |
 | #4 | Heat-health calibration (candidate Naples) |
 | #5 | Mobility port verification: `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration |
-| #6 | Energy demand inputs: negative Tallinn freight "other" row, published table differs, industry carriers below total |
-| #7 | Provenance TODOs (18 sources) and the decision log D32-D60 |
+| #6 | Energy demand inputs: negative Tallinn freight "other" row, industry carriers below total (published table: resolved) |
+| #7 | Provenance TODOs (16 sources) and the decision log D32-D60 |
 | #8 | Lever factors on the fit bounds |
 | #9 | Parameters without effect under the logit mode choice |
 | #10 | Review record of the AI-assisted work |
 | #11 | Consortium Agreement and Data Management Plan check |
 | #12 | Release v1.0.0 and Zenodo archive |
-
-Fig. 8b (recalibrated variant): see section 8.
+| #13 | Fig. 8b: whether to show a recalibrated Granollers variant (decision open, section 8) |
 
 ## 8. Fig. 8b: recalibrated variant (decision open)
 

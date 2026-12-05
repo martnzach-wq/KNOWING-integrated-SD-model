@@ -143,6 +143,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Tallinn", "calibration_csv"): ("domain-model output", "PALM-4U land-cover class table (mc4_cal_tallinn.csv), D3.3 / D2.4", ""),
     ("Tallinn", "city_area_km2"): ("observed", "TODO", ""),
     ("Tallinn", "coupling"): ("assumed", "D2.4 Table 14 (pathway coupling of greening with traffic calming, D60)", "model option"),
+    ("Tallinn", "xlsx_path:supply"): ("domain-model output", "Supply_Data_Tallinn.xlsx from the IESopt results Tallinn of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699)", "all 47 supply values found"),
     ("Tallinn", "output_scale"): ("calibrated", "PALM-4U scenario rasters (Zenodo 10.5281/zenodo.18256265), domain means 2030/2040/2050", "least squares over the three years"),
     ("Tallinn", "development_in_reference"): ("assumed", "city_config.py [A]", "new buildings of the PALM-4U scenarios belong to BAU"),
     # ---------------- Granollers ----------------
@@ -342,7 +343,7 @@ SHARED = [
 
 FILES = [
     ("Tallinn", "energy demand", "EN_MEADCityInput.xlsx", "domain-model output", "MAED-City CETS export (D3.3)", "sheet CETS, keyframes 2019-2050"),
-    ("Tallinn", "energy supply", "Supply_Data_Tallinn.xlsx", "domain-model output", "IESopt capacities and supply 2019 / 2050 (D3.3; table TODO)", ""),
+    ("Tallinn", "energy supply", "Supply_Data_Tallinn.xlsx", "domain-model output", "IESopt results Tallinn of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699): capacities and supply 2019 / 2050", ""),
     ("Tallinn", "microclimate", "mc4_cal_tallinn.csv", "domain-model output", "PALM-4U land-cover class table (D3.3)", ""),
     ("Tallinn", "mobility", "abm_base_year/tallinn.json", "domain-model output", "ABM light base-year export (abm_base_year.py from ABM_base_year_Tallinn.xlsx)", ""),
     ("Tallinn", "mobility", "abm_base_year/abm_light_tallinn.csv", "domain-model output", "ABM light scenario export (reference, all measures, single measures; 2030/2040/2050)", "calibration targets"),
