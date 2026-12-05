@@ -10,7 +10,7 @@ is taken from a generated file (`README.md` results table, `docs/calibration.md`
 - Model code (`city_config.py`, `mobility.py`, `energy_demand.py`, `energy_supply.py`, `microclimate.py`,
   `heat_health.py`) is identical to `dedef08`, the state checked by the handover. Not tagged; `v1.0.0` follows
   once the paper's numbers are final.
-- Tests: 222 passed, 16 strict `xfail` (superseded targets, Granollers v8 trajectories), with PySD installed
+- Tests: 223 passed, 16 strict `xfail` (superseded targets, Granollers v8 trajectories), with PySD installed
   (`requirements-dev.txt`; without it the 15 port-verification tests are skipped).
 
 ## 2. Licence
@@ -28,7 +28,7 @@ the car-driver pkm share by each single measure in 2040.
 
 | City | Sub-models | Calibration targets | Fit | Sources |
 |---|---|---|---|---|
-| Tallinn | microclimate, mobility, energy demand, energy supply | ABM light base year, pathway shares, 9 single measures; MAED-City direct CO2 2019; district heat fossil-free by 2040; BAU stability 2019-2023; PALM-4U hot-day temperatures; D3.3 CDD reductions | base year exact; pathway RMSE 1.20 pp, MAPE 3.97 %, max 2.14 pp; effects RMSE 1.07 pp, max 3.88 pp; direct CO2 901.1 kt (target 901); BAU drift 0.34 pp; PALM-4U max error 0.049 K; CDD reductions 0.34 / 0.87 / 1.39 % against 0.8 / 1.0 / 1.2 % (2030 / 2040 / 2050) | D3.3, D2.4, D1.3, PALM-4U (Zenodo 18256266) |
+| Tallinn | microclimate, mobility, energy demand, energy supply | ABM light base year, pathway shares, 9 single measures; MAED-City direct CO2 2019; district heat fossil-free by 2040; BAU stability 2019-2023; PALM-4U hot-day temperatures; D3.3 CDD reductions | base year exact; pathway RMSE 1.20 pp, MAPE 3.97 %, max 2.14 pp; effects RMSE 1.07 pp, max 3.88 pp; direct CO2 901.1 kt (target 901); BAU drift 0.34 pp; PALM-4U max error 0.049 K; CDD reductions 0.34 / 0.87 / 1.39 % against 0.8 / 1.0 / 1.2 % (2030 / 2040 / 2050) | D3.3, D2.4, D1.3, PALM-4U (Zenodo 10.5281/zenodo.18256265) |
 | Naples | mobility, energy demand, energy supply | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 1.54 pp, MAPE 4.29 %, max 2.81 pp; effects RMSE 0.54 pp, max 0.88 pp | D3.4a, D1.3 |
 | South Westphalia | mobility, energy demand, energy supply | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 2.59 pp, MAPE 7.87 %, max 4.77 pp; effects RMSE 1.77 pp, max 3.35 pp (road pricing: model 0.00 pp against -3.16 pp) | D3.5, D1.3 |
 | Granollers (transfer) | mobility, energy demand, energy supply | v8 checkpoints (`granollers_integrated_model.py`); mode choice transferred from Tallinn (0.71) and Naples (0.29), D56 | 2019 within 3 % (car fossil +2.5 %, PT +2.9 %, active +0.5 %, electricity emissions +0.3 %); after 2019 outside the 9 % tolerance: 2030 car fossil +26.0 %, PT +95.0 %, active -21.1 %; 2050 car fossil +569 %, PT +26.8 %, active -45.9 %, electricity emissions -54.0 % | D3.4b, D1.3, HEATCO |
@@ -55,7 +55,7 @@ Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scr
   (yield of 2019 against the yield of each year); fossil power 0 against 1.15 GWh (phase-out after 10 years
   against a decaying stock).
 - Mobility: not compared; needs `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration (issue #5).
-- The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421579) differs from the repository
+- The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421578) differs from the repository
   in 4 of 21 rows: freight electricity / other split (2050: 43.4 / 8.7 GWh here, 73.5 / -21.4 GWh published, same
   sum) and two refurbishment rows (issue #6).
 

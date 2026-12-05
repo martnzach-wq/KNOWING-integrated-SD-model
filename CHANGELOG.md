@@ -11,6 +11,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   Zenodo Vensim models run with PySD against the port; `pysd` added to `requirements-dev.txt`.
 - `scripts/fit_granollers.py` and `paper/granollers_recalibration.csv`: fits of the Granollers logit to the v8
   checkpoints (not used in any configuration).
+- `behaviour_responses.csv`, decoded from `Responses.vdfx` of the Behaviour sub-model by
+  `scripts/decode_responses_vdfx.py`, with `tests/test_behaviour_responses.py`.
+
+### Changed
+
+- Zenodo citations use concept DOIs (all versions); `docs/port_verification.md` states the version compared (1.0).
 
 No change of model behaviour or golden files.
 

@@ -55,7 +55,9 @@ EXPECTED = {
     "Submodel_MicroClimate_v4.mdl": ("initialisation", "-"),
 }
 ZENODO = {"Submodel_Mobility_v10.mdl": "18420490", "Submodel_EnergySupply_v4.mdl": "18421634",
-          "Submodel_MicroClimate_v4.mdl": "18420255"}
+          "Submodel_MicroClimate_v4.mdl": "18420255"}  # records of version 1.0 (the files compared)
+CONCEPT = {"Submodel_Mobility_v10.mdl": "18420489", "Submodel_EnergySupply_v4.mdl": "18421633",
+           "Submodel_MicroClimate_v4.mdl": "18420254"}  # concept DOIs (all versions)
 
 
 # --- data files -----------------------------------------------------------------------------------------------
@@ -353,12 +355,12 @@ def zenodo_check(zdir: Path) -> pd.DataFrame:
             with open(DATA[model](Path(t))) as fh:
                 nums = [float(x) for r in list(csv.reader(fh))[1:] for x in r[1:] if x != ""]
             mdl_same = _text(zdir / ZENODO[model] / model) == _text(ROOT / model)
-            rows.append(dict(model=model, record=f"10.5281/zenodo.{ZENODO[model]}", data_set=vdfx,
+            rows.append(dict(model=model, concept_doi=f"10.5281/zenodo.{CONCEPT[model]}", version="1.0", data_set=vdfx,
                              numbers=len(nums), found=sum(_found(a, x) for x in nums), mdl_identical=mdl_same))
     return pd.DataFrame(rows)
 
 
-ED_RECORD = "18421579"  # energy demand sub-model, EN_MEADCityInput.xlsx
+ED_RECORD = "18421579"  # energy demand sub-model version 1.0 (concept DOI 10.5281/zenodo.18421578), EN_MEADCityInput.xlsx
 
 
 def cets_check(zdir: Path) -> pd.DataFrame:

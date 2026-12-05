@@ -15,7 +15,7 @@ Transport (Tallinn, Naples, South Westphalia): ABM light scenario exports (abm_b
                      year; model: PI = 1 with only the corresponding lever active (lever_pi) against PI = 1
                      with all levers off
 Tallinn, other sub-models: MAED-City direct CO2 2019 (D3.3), district heat (D3.3 Table 6), PALM-4U scenario
-    temperatures (Zenodo 18256266), CDD reductions of the PALM-4U measures (D3.3 section 5.5.7.6).
+    temperatures (Zenodo 10.5281/zenodo.18256265), CDD reductions of the PALM-4U measures (D3.3 section 5.5.7.6).
 Granollers: checkpoints of the standalone v8 model (granollers_integrated_model.py: REF_MOB, V4_EM).
 Superseded targets (kept visible): Tallinn car share 20 % in 2050 (Vensim run, D2.4); Naples car distance
     share 35 % in 2050 (calibrate_naples.py).
