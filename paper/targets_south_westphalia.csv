@@ -1,0 +1,22 @@
+year,scenario,group,target_pct,model_pct,error_pp
+2019,base year,car (driver + passenger),79.5048,79.5048,1.11022e-14
+2019,base year,public transport,15.2354,15.2354,5.55112e-15
+2019,base year,active (bicycle + walk),5.25976,5.25976,2.08167e-15
+2030,all_measures,car (driver + passenger),71.457,76.1127,4.65567
+2030,all_measures,public transport,22.7269,18.2195,-4.5074
+2030,all_measures,active (bicycle + walk),5.81612,5.66784,-0.148274
+2030,reference,car (driver + passenger),78.6516,79.5073,0.85563
+2030,reference,public transport,16.0656,15.234,-0.831661
+2030,reference,active (bicycle + walk),5.28276,5.25879,-0.0239689
+2040,all_measures,car (driver + passenger),65.6897,70.4616,4.77187
+2040,all_measures,public transport,27.5539,23.6849,-3.86904
+2040,all_measures,active (bicycle + walk),6.75634,5.85351,-0.902831
+2040,reference,car (driver + passenger),77.4169,79.5095,2.09259
+2040,reference,public transport,17.0184,15.2326,-1.78576
+2040,reference,active (bicycle + walk),5.56474,5.25791,-0.30683
+2050,all_measures,car (driver + passenger),62.4659,63.8837,1.41784
+2050,all_measures,public transport,30.8539,30.319,-0.53493
+2050,all_measures,active (bicycle + walk),6.68021,5.79729,-0.882914
+2050,reference,car (driver + passenger),75.4704,79.5117,4.04131
+2050,reference,public transport,18.5425,15.2312,-3.31122
+2050,reference,active (bicycle + walk),5.98712,5.25702,-0.730099

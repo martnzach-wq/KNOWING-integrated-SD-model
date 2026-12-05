@@ -1,0 +1,289 @@
+year,lever,series,unit,value_pi1
+2019,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),1
+2020,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.995455
+2021,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.990909
+2022,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.986364
+2023,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.981818
+2024,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.977273
+2025,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.972727
+2026,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.968182
+2027,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.963636
+2028,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.959091
+2029,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.954545
+2030,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.95
+2031,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.94
+2032,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.93
+2033,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.92
+2034,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.91
+2035,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.9
+2036,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.89
+2037,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.88
+2038,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.87
+2039,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.86
+2040,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.85
+2041,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.84
+2042,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.83
+2043,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.82
+2044,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.81
+2045,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.8
+2046,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.79
+2047,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.78
+2048,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.77
+2049,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.76
+2050,capacity,policy_capacity_adaptation,capacity factor (1 = unchanged),0.75
+2019,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1
+2020,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.00909
+2021,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.01818
+2022,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.02727
+2023,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.03636
+2024,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.04545
+2025,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.05455
+2026,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.06364
+2027,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.07273
+2028,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.08182
+2029,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.09091
+2030,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.1
+2031,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.11
+2032,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.12
+2033,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.13
+2034,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.14
+2035,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.15
+2036,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.16
+2037,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.17
+2038,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.18
+2039,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.19
+2040,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.2
+2041,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.21
+2042,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.22
+2043,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.23
+2044,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.24
+2045,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.25
+2046,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.26
+2047,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.27
+2048,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.28
+2049,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.29
+2050,parking,policy_parking_cost_adaptation,multiple of the base parking cost added,1.3
+2019,area_toll,policy_area_toll,"toll, as in city_config.py",0
+2020,area_toll,policy_area_toll,"toll, as in city_config.py",0.909091
+2021,area_toll,policy_area_toll,"toll, as in city_config.py",1.81818
+2022,area_toll,policy_area_toll,"toll, as in city_config.py",2.72727
+2023,area_toll,policy_area_toll,"toll, as in city_config.py",3.63636
+2024,area_toll,policy_area_toll,"toll, as in city_config.py",4.54545
+2025,area_toll,policy_area_toll,"toll, as in city_config.py",5.45455
+2026,area_toll,policy_area_toll,"toll, as in city_config.py",6.36364
+2027,area_toll,policy_area_toll,"toll, as in city_config.py",7.27273
+2028,area_toll,policy_area_toll,"toll, as in city_config.py",8.18182
+2029,area_toll,policy_area_toll,"toll, as in city_config.py",9.09091
+2030,area_toll,policy_area_toll,"toll, as in city_config.py",10
+2031,area_toll,policy_area_toll,"toll, as in city_config.py",10.5
+2032,area_toll,policy_area_toll,"toll, as in city_config.py",11
+2033,area_toll,policy_area_toll,"toll, as in city_config.py",11.5
+2034,area_toll,policy_area_toll,"toll, as in city_config.py",12
+2035,area_toll,policy_area_toll,"toll, as in city_config.py",12.5
+2036,area_toll,policy_area_toll,"toll, as in city_config.py",13
+2037,area_toll,policy_area_toll,"toll, as in city_config.py",13.5
+2038,area_toll,policy_area_toll,"toll, as in city_config.py",14
+2039,area_toll,policy_area_toll,"toll, as in city_config.py",14.5
+2040,area_toll,policy_area_toll,"toll, as in city_config.py",15
+2041,area_toll,policy_area_toll,"toll, as in city_config.py",15.5
+2042,area_toll,policy_area_toll,"toll, as in city_config.py",16
+2043,area_toll,policy_area_toll,"toll, as in city_config.py",16.5
+2044,area_toll,policy_area_toll,"toll, as in city_config.py",17
+2045,area_toll,policy_area_toll,"toll, as in city_config.py",17.5
+2046,area_toll,policy_area_toll,"toll, as in city_config.py",18
+2047,area_toll,policy_area_toll,"toll, as in city_config.py",18.5
+2048,area_toll,policy_area_toll,"toll, as in city_config.py",19
+2049,area_toll,policy_area_toll,"toll, as in city_config.py",19.5
+2050,area_toll,policy_area_toll,"toll, as in city_config.py",20
+2019,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0
+2020,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.00909091
+2021,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0181818
+2022,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0272727
+2023,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0363636
+2024,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0454545
+2025,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0545455
+2026,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0636364
+2027,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0727273
+2028,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0818182
+2029,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.0909091
+2030,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.1
+2031,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.12
+2032,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.14
+2033,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.16
+2034,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.18
+2035,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.2
+2036,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.22
+2037,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.24
+2038,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.26
+2039,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.28
+2040,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.3
+2041,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.32
+2042,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.34
+2043,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.36
+2044,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.38
+2045,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.4
+2046,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.42
+2047,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.44
+2048,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.46
+2049,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.48
+2050,road_pricing,policy_road_pricing,"charge per km, as in city_config.py",0.5
+2019,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0
+2020,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0136364
+2021,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0272727
+2022,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0409091
+2023,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0545455
+2024,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0681818
+2025,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0818182
+2026,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.0954545
+2027,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.109091
+2028,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.122727
+2029,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.136364
+2030,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.15
+2031,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.18
+2032,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.21
+2033,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.24
+2034,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.27
+2035,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.3
+2036,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.33
+2037,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.36
+2038,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.39
+2039,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.42
+2040,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.45
+2041,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.4625
+2042,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.475
+2043,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.4875
+2044,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.5
+2045,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.5125
+2046,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.525
+2047,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.5375
+2048,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.55
+2049,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.5625
+2050,cycling,cycling_resistance_reduction,share of perceived cycling time removed,0.575
+2019,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),1
+2020,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.995455
+2021,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.990909
+2022,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.986364
+2023,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.981818
+2024,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.977273
+2025,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.972727
+2026,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.968182
+2027,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.963636
+2028,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.959091
+2029,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.954545
+2030,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.95
+2031,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.94
+2032,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.93
+2033,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.92
+2034,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.91
+2035,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.9
+2036,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.89
+2037,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.88
+2038,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.87
+2039,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.86
+2040,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.85
+2041,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.84
+2042,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.83
+2043,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.82
+2044,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.81
+2045,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.8
+2046,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.79
+2047,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.78
+2048,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.77
+2049,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.76
+2050,pt_traveltime,policy_pt_traveltime_adaptation,PT travel-time factor (1 = unchanged),0.75
+2019,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0
+2020,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.00454545
+2021,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.00909091
+2022,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0136364
+2023,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0181818
+2024,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0227273
+2025,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0272727
+2026,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0318182
+2027,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0363636
+2028,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0409091
+2029,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.0454545
+2030,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2031,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2032,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2033,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2034,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2035,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2036,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2037,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2038,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2039,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2040,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2041,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2042,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2043,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2044,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2045,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2046,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2047,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2048,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2049,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2050,distance,policy_distance_adaptation,share of trips shortened x 10 (the model divides by 10),0.05
+2019,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0
+2020,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.0454545
+2021,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.0909091
+2022,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.136364
+2023,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.181818
+2024,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.227273
+2025,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.272727
+2026,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.318182
+2027,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.363636
+2028,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.409091
+2029,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.454545
+2030,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.5
+2031,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.6
+2032,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.7
+2033,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.8
+2034,car_passenger,policy_car_passenger_attractiveness,attractiveness added,0.9
+2035,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1
+2036,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.1
+2037,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.2
+2038,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.3
+2039,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.4
+2040,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.5
+2041,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.6
+2042,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.7
+2043,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.8
+2044,car_passenger,policy_car_passenger_attractiveness,attractiveness added,1.9
+2045,car_passenger,policy_car_passenger_attractiveness,attractiveness added,2
+2046,car_passenger,policy_car_passenger_attractiveness,attractiveness added,2.1
+2047,car_passenger,policy_car_passenger_attractiveness,attractiveness added,2.2
+2048,car_passenger,policy_car_passenger_attractiveness,attractiveness added,2.3
+2049,car_passenger,policy_car_passenger_attractiveness,attractiveness added,2.4
+2050,car_passenger,policy_car_passenger_attractiveness,attractiveness added,2.5
+2019,ev,ev_share_pct (model output),% of car fleet,0.03
+2020,ev,ev_share_pct (model output),% of car fleet,0.0866667
+2021,ev,ev_share_pct (model output),% of car fleet,0.143333
+2022,ev,ev_share_pct (model output),% of car fleet,0.2
+2023,ev,ev_share_pct (model output),% of car fleet,0.6
+2024,ev,ev_share_pct (model output),% of car fleet,1
+2025,ev,ev_share_pct (model output),% of car fleet,3.83333
+2026,ev,ev_share_pct (model output),% of car fleet,6.66667
+2027,ev,ev_share_pct (model output),% of car fleet,9.5
+2028,ev,ev_share_pct (model output),% of car fleet,12.3333
+2029,ev,ev_share_pct (model output),% of car fleet,15.1667
+2030,ev,ev_share_pct (model output),% of car fleet,18
+2031,ev,ev_share_pct (model output),% of car fleet,20.7
+2032,ev,ev_share_pct (model output),% of car fleet,23.4
+2033,ev,ev_share_pct (model output),% of car fleet,26.1
+2034,ev,ev_share_pct (model output),% of car fleet,28.8
+2035,ev,ev_share_pct (model output),% of car fleet,31.5
+2036,ev,ev_share_pct (model output),% of car fleet,34.2
+2037,ev,ev_share_pct (model output),% of car fleet,36.9
+2038,ev,ev_share_pct (model output),% of car fleet,39.6
+2039,ev,ev_share_pct (model output),% of car fleet,42.3
+2040,ev,ev_share_pct (model output),% of car fleet,45
+2041,ev,ev_share_pct (model output),% of car fleet,48.5
+2042,ev,ev_share_pct (model output),% of car fleet,52
+2043,ev,ev_share_pct (model output),% of car fleet,55.5
+2044,ev,ev_share_pct (model output),% of car fleet,59
+2045,ev,ev_share_pct (model output),% of car fleet,62.5
+2046,ev,ev_share_pct (model output),% of car fleet,66
+2047,ev,ev_share_pct (model output),% of car fleet,69.5
+2048,ev,ev_share_pct (model output),% of car fleet,73
+2049,ev,ev_share_pct (model output),% of car fleet,76.5
+2050,ev,ev_share_pct (model output),% of car fleet,80

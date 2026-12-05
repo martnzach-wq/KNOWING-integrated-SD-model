@@ -1,0 +1,1409 @@
+year,scenario,sector,carrier,GWh
+2019,BAU,freight,electric,0.790703
+2019,BAU,freight,fossil,182.961
+2019,BAU,freight,other,-38.9152
+2019,BAU,households,biomass,756.013
+2019,BAU,households,dh,1179
+2019,BAU,households,electric,636.249
+2019,BAU,households,fossil,322.001
+2019,BAU,households,solar,0
+2019,BAU,industry,biofuel,0
+2019,BAU,industry,dh,0
+2019,BAU,industry,electric,876.735
+2019,BAU,industry,fossil,477.426
+2019,BAU,industry,h2,0
+2019,BAU,industry,not specified,197.546
+2019,BAU,passenger transport,biofuel,0
+2019,BAU,passenger transport,electric,65.8468
+2019,BAU,passenger transport,fossil,1210.95
+2019,BAU,services,biofuel,0
+2019,BAU,services,dh,479.008
+2019,BAU,services,electric,1055
+2019,BAU,services,fossil,467.494
+2019,BAU,services,solar,0
+2020,BAU,freight,electric,0.786884
+2020,BAU,freight,fossil,182.077
+2020,BAU,freight,other,-38.7272
+2020,BAU,households,biomass,757.253
+2020,BAU,households,dh,1180.94
+2020,BAU,households,electric,637.293
+2020,BAU,households,fossil,322.529
+2020,BAU,households,solar,0
+2020,BAU,industry,biofuel,0
+2020,BAU,industry,dh,0
+2020,BAU,industry,electric,888.72
+2020,BAU,industry,fossil,483.953
+2020,BAU,industry,h2,0
+2020,BAU,industry,not specified,200.246
+2020,BAU,passenger transport,biofuel,0
+2020,BAU,passenger transport,electric,65.8875
+2020,BAU,passenger transport,fossil,1210.54
+2020,BAU,services,biofuel,0
+2020,BAU,services,dh,483.583
+2020,BAU,services,electric,1065.08
+2020,BAU,services,fossil,471.958
+2020,BAU,services,solar,0
+2021,BAU,freight,electric,0.783083
+2021,BAU,freight,fossil,181.198
+2021,BAU,freight,other,-38.5402
+2021,BAU,households,biomass,758.495
+2021,BAU,households,dh,1182.87
+2021,BAU,households,electric,638.338
+2021,BAU,households,fossil,323.058
+2021,BAU,households,solar,0
+2021,BAU,industry,biofuel,0
+2021,BAU,industry,dh,0
+2021,BAU,industry,electric,900.869
+2021,BAU,industry,fossil,490.569
+2021,BAU,industry,h2,0
+2021,BAU,industry,not specified,202.983
+2021,BAU,passenger transport,biofuel,0
+2021,BAU,passenger transport,electric,66.057
+2021,BAU,passenger transport,fossil,1208.51
+2021,BAU,services,biofuel,0
+2021,BAU,services,dh,488.201
+2021,BAU,services,electric,1075.25
+2021,BAU,services,fossil,476.465
+2021,BAU,services,solar,0
+2022,BAU,freight,electric,0.779301
+2022,BAU,freight,fossil,180.322
+2022,BAU,freight,other,-38.354
+2022,BAU,households,biomass,759.739
+2022,BAU,households,dh,1184.81
+2022,BAU,households,electric,639.385
+2022,BAU,households,fossil,323.587
+2022,BAU,households,solar,0
+2022,BAU,industry,biofuel,0
+2022,BAU,industry,dh,0
+2022,BAU,industry,electric,913.184
+2022,BAU,industry,fossil,497.275
+2022,BAU,industry,h2,0
+2022,BAU,industry,not specified,205.758
+2022,BAU,passenger transport,biofuel,0
+2022,BAU,passenger transport,electric,66.2653
+2022,BAU,passenger transport,fossil,1205.98
+2022,BAU,services,biofuel,0
+2022,BAU,services,dh,492.863
+2022,BAU,services,electric,1085.52
+2022,BAU,services,fossil,481.016
+2022,BAU,services,solar,0
+2023,BAU,freight,electric,0.775537
+2023,BAU,freight,fossil,179.451
+2023,BAU,freight,other,-38.1688
+2023,BAU,households,biomass,760.985
+2023,BAU,households,dh,1186.76
+2023,BAU,households,electric,640.433
+2023,BAU,households,fossil,324.118
+2023,BAU,households,solar,0
+2023,BAU,industry,biofuel,0
+2023,BAU,industry,dh,0
+2023,BAU,industry,electric,925.667
+2023,BAU,industry,fossil,504.072
+2023,BAU,industry,h2,0
+2023,BAU,industry,not specified,208.571
+2023,BAU,passenger transport,biofuel,0
+2023,BAU,passenger transport,electric,66.4851
+2023,BAU,passenger transport,fossil,1203.31
+2023,BAU,services,biofuel,0
+2023,BAU,services,dh,497.57
+2023,BAU,services,electric,1095.89
+2023,BAU,services,fossil,485.609
+2023,BAU,services,solar,0
+2024,BAU,freight,electric,0.771791
+2024,BAU,freight,fossil,178.585
+2024,BAU,freight,other,-37.9844
+2024,BAU,households,biomass,762.233
+2024,BAU,households,dh,1188.7
+2024,BAU,households,electric,641.484
+2024,BAU,households,fossil,324.65
+2024,BAU,households,solar,0
+2024,BAU,industry,biofuel,0
+2024,BAU,industry,dh,0
+2024,BAU,industry,electric,938.321
+2024,BAU,industry,fossil,510.963
+2024,BAU,industry,h2,0
+2024,BAU,industry,not specified,211.422
+2024,BAU,passenger transport,biofuel,0
+2024,BAU,passenger transport,electric,66.7084
+2024,BAU,passenger transport,fossil,1200.6
+2024,BAU,services,biofuel,0
+2024,BAU,services,dh,502.322
+2024,BAU,services,electric,1106.35
+2024,BAU,services,fossil,490.247
+2024,BAU,services,solar,0
+2025,BAU,freight,electric,0.768063
+2025,BAU,freight,fossil,177.722
+2025,BAU,freight,other,-37.801
+2025,BAU,households,biomass,763.483
+2025,BAU,households,dh,1190.65
+2025,BAU,households,electric,642.536
+2025,BAU,households,fossil,325.182
+2025,BAU,households,solar,0
+2025,BAU,industry,biofuel,0
+2025,BAU,industry,dh,0
+2025,BAU,industry,electric,951.148
+2025,BAU,industry,fossil,517.948
+2025,BAU,industry,h2,0
+2025,BAU,industry,not specified,214.312
+2025,BAU,passenger transport,biofuel,0
+2025,BAU,passenger transport,electric,66.9325
+2025,BAU,passenger transport,fossil,1197.87
+2025,BAU,services,biofuel,0
+2025,BAU,services,dh,507.119
+2025,BAU,services,electric,1116.92
+2025,BAU,services,fossil,494.929
+2025,BAU,services,solar,0
+2026,BAU,freight,electric,0.764354
+2026,BAU,freight,fossil,176.864
+2026,BAU,freight,other,-37.6184
+2026,BAU,households,biomass,764.735
+2026,BAU,households,dh,1192.6
+2026,BAU,households,electric,643.59
+2026,BAU,households,fossil,325.715
+2026,BAU,households,solar,0
+2026,BAU,industry,biofuel,0
+2026,BAU,industry,dh,0
+2026,BAU,industry,electric,964.15
+2026,BAU,industry,fossil,525.028
+2026,BAU,industry,h2,0
+2026,BAU,industry,not specified,217.242
+2026,BAU,passenger transport,biofuel,0
+2026,BAU,passenger transport,electric,67.2378
+2026,BAU,passenger transport,fossil,1196.52
+2026,BAU,services,biofuel,0
+2026,BAU,services,dh,511.962
+2026,BAU,services,electric,1127.59
+2026,BAU,services,fossil,499.655
+2026,BAU,services,solar,0
+2027,BAU,freight,electric,0.760662
+2027,BAU,freight,fossil,176.009
+2027,BAU,freight,other,-37.4367
+2027,BAU,households,biomass,765.989
+2027,BAU,households,dh,1194.56
+2027,BAU,households,electric,644.645
+2027,BAU,households,fossil,326.25
+2027,BAU,households,solar,0
+2027,BAU,industry,biofuel,0
+2027,BAU,industry,dh,0
+2027,BAU,industry,electric,977.33
+2027,BAU,industry,fossil,532.205
+2027,BAU,industry,h2,0
+2027,BAU,industry,not specified,220.212
+2027,BAU,passenger transport,biofuel,0
+2027,BAU,passenger transport,electric,67.5427
+2027,BAU,passenger transport,fossil,1195.15
+2027,BAU,services,biofuel,0
+2027,BAU,services,dh,516.851
+2027,BAU,services,electric,1138.35
+2027,BAU,services,fossil,504.427
+2027,BAU,services,solar,0
+2028,BAU,freight,electric,0.756988
+2028,BAU,freight,fossil,175.159
+2028,BAU,freight,other,-37.2559
+2028,BAU,households,biomass,767.245
+2028,BAU,households,dh,1196.52
+2028,BAU,households,electric,645.702
+2028,BAU,households,fossil,326.785
+2028,BAU,households,solar,0
+2028,BAU,industry,biofuel,0
+2028,BAU,industry,dh,0
+2028,BAU,industry,electric,990.69
+2028,BAU,industry,fossil,539.481
+2028,BAU,industry,h2,0
+2028,BAU,industry,not specified,223.222
+2028,BAU,passenger transport,biofuel,0
+2028,BAU,passenger transport,electric,67.7124
+2028,BAU,passenger transport,fossil,1191.51
+2028,BAU,services,biofuel,0
+2028,BAU,services,dh,521.787
+2028,BAU,services,electric,1149.22
+2028,BAU,services,fossil,509.244
+2028,BAU,services,solar,0
+2029,BAU,freight,electric,0.753331
+2029,BAU,freight,fossil,174.313
+2029,BAU,freight,other,-37.0759
+2029,BAU,households,biomass,768.504
+2029,BAU,households,dh,1198.48
+2029,BAU,households,electric,646.761
+2029,BAU,households,fossil,327.321
+2029,BAU,households,solar,0
+2029,BAU,industry,biofuel,0
+2029,BAU,industry,dh,0
+2029,BAU,industry,electric,1004.23
+2029,BAU,industry,fossil,546.855
+2029,BAU,industry,h2,0
+2029,BAU,industry,not specified,226.273
+2029,BAU,passenger transport,biofuel,0
+2029,BAU,passenger transport,electric,67.882
+2029,BAU,passenger transport,fossil,1187.88
+2029,BAU,services,biofuel,0
+2029,BAU,services,dh,526.77
+2029,BAU,services,electric,1160.2
+2029,BAU,services,fossil,514.108
+2029,BAU,services,solar,0
+2030,BAU,freight,electric,0.749693
+2030,BAU,freight,fossil,173.471
+2030,BAU,freight,other,-36.8969
+2030,BAU,households,biomass,769.764
+2030,BAU,households,dh,1200.45
+2030,BAU,households,electric,647.822
+2030,BAU,households,fossil,327.857
+2030,BAU,households,solar,0
+2030,BAU,industry,biofuel,0
+2030,BAU,industry,dh,0
+2030,BAU,industry,electric,1017.96
+2030,BAU,industry,fossil,554.331
+2030,BAU,industry,h2,0
+2030,BAU,industry,not specified,229.366
+2030,BAU,passenger transport,biofuel,0
+2030,BAU,passenger transport,electric,67.9434
+2030,BAU,passenger transport,fossil,1182.46
+2030,BAU,services,biofuel,0
+2030,BAU,services,dh,531.801
+2030,BAU,services,electric,1171.28
+2030,BAU,services,fossil,519.017
+2030,BAU,services,solar,0
+2031,BAU,freight,electric,0.746072
+2031,BAU,freight,fossil,172.634
+2031,BAU,freight,other,-36.7186
+2031,BAU,households,biomass,771.026
+2031,BAU,households,dh,1202.42
+2031,BAU,households,electric,648.884
+2031,BAU,households,fossil,328.395
+2031,BAU,households,solar,0
+2031,BAU,industry,biofuel,0
+2031,BAU,industry,dh,0
+2031,BAU,industry,electric,1031.88
+2031,BAU,industry,fossil,561.909
+2031,BAU,industry,h2,0
+2031,BAU,industry,not specified,232.502
+2031,BAU,passenger transport,biofuel,0
+2031,BAU,passenger transport,electric,68.1672
+2031,BAU,passenger transport,fossil,1179.77
+2031,BAU,services,biofuel,0
+2031,BAU,services,dh,536.88
+2031,BAU,services,electric,1182.47
+2031,BAU,services,fossil,523.974
+2031,BAU,services,solar,0
+2032,BAU,freight,electric,0.742468
+2032,BAU,freight,fossil,171.8
+2032,BAU,freight,other,-36.5413
+2032,BAU,households,biomass,772.291
+2032,BAU,households,dh,1204.39
+2032,BAU,households,electric,649.949
+2032,BAU,households,fossil,328.934
+2032,BAU,households,solar,0
+2032,BAU,industry,biofuel,0
+2032,BAU,industry,dh,0
+2032,BAU,industry,electric,1045.98
+2032,BAU,industry,fossil,569.59
+2032,BAU,industry,h2,0
+2032,BAU,industry,not specified,235.68
+2032,BAU,passenger transport,biofuel,0
+2032,BAU,passenger transport,electric,68.3568
+2032,BAU,passenger transport,fossil,1177.51
+2032,BAU,services,biofuel,0
+2032,BAU,services,dh,542.007
+2032,BAU,services,electric,1193.76
+2032,BAU,services,fossil,528.978
+2032,BAU,services,solar,0
+2033,BAU,freight,electric,0.738882
+2033,BAU,freight,fossil,170.97
+2033,BAU,freight,other,-36.3648
+2033,BAU,households,biomass,773.557
+2033,BAU,households,dh,1206.36
+2033,BAU,households,electric,651.015
+2033,BAU,households,fossil,329.473
+2033,BAU,households,solar,0
+2033,BAU,industry,biofuel,0
+2033,BAU,industry,dh,0
+2033,BAU,industry,electric,1060.28
+2033,BAU,industry,fossil,577.376
+2033,BAU,industry,h2,0
+2033,BAU,industry,not specified,238.902
+2033,BAU,passenger transport,biofuel,0
+2033,BAU,passenger transport,electric,68.536
+2033,BAU,passenger transport,fossil,1175.38
+2033,BAU,services,biofuel,0
+2033,BAU,services,dh,547.183
+2033,BAU,services,electric,1205.16
+2033,BAU,services,fossil,534.03
+2033,BAU,services,solar,0
+2034,BAU,freight,electric,0.735313
+2034,BAU,freight,fossil,170.144
+2034,BAU,freight,other,-36.1892
+2034,BAU,households,biomass,774.826
+2034,BAU,households,dh,1208.34
+2034,BAU,households,electric,652.082
+2034,BAU,households,fossil,330.013
+2034,BAU,households,solar,0
+2034,BAU,industry,biofuel,0
+2034,BAU,industry,dh,0
+2034,BAU,industry,electric,1074.77
+2034,BAU,industry,fossil,585.269
+2034,BAU,industry,h2,0
+2034,BAU,industry,not specified,242.168
+2034,BAU,passenger transport,biofuel,0
+2034,BAU,passenger transport,electric,68.7119
+2034,BAU,passenger transport,fossil,1173.29
+2034,BAU,services,biofuel,0
+2034,BAU,services,dh,552.408
+2034,BAU,services,electric,1216.67
+2034,BAU,services,fossil,539.13
+2034,BAU,services,solar,0
+2035,BAU,freight,electric,0.731762
+2035,BAU,freight,fossil,169.322
+2035,BAU,freight,other,-36.0144
+2035,BAU,households,biomass,776.097
+2035,BAU,households,dh,1210.32
+2035,BAU,households,electric,653.152
+2035,BAU,households,fossil,330.555
+2035,BAU,households,solar,0
+2035,BAU,industry,biofuel,0
+2035,BAU,industry,dh,0
+2035,BAU,industry,electric,1089.47
+2035,BAU,industry,fossil,593.269
+2035,BAU,industry,h2,0
+2035,BAU,industry,not specified,245.478
+2035,BAU,passenger transport,biofuel,0
+2035,BAU,passenger transport,electric,68.8866
+2035,BAU,passenger transport,fossil,1171.22
+2035,BAU,services,biofuel,0
+2035,BAU,services,dh,557.684
+2035,BAU,services,electric,1228.29
+2035,BAU,services,fossil,544.278
+2035,BAU,services,solar,0
+2036,BAU,freight,electric,0.728227
+2036,BAU,freight,fossil,168.505
+2036,BAU,freight,other,-35.8404
+2036,BAU,households,biomass,777.369
+2036,BAU,households,dh,1212.31
+2036,BAU,households,electric,654.223
+2036,BAU,households,fossil,331.097
+2036,BAU,households,solar,0
+2036,BAU,industry,biofuel,0
+2036,BAU,industry,dh,0
+2036,BAU,industry,electric,1104.36
+2036,BAU,industry,fossil,601.379
+2036,BAU,industry,h2,0
+2036,BAU,industry,not specified,248.834
+2036,BAU,passenger transport,biofuel,0
+2036,BAU,passenger transport,electric,69.061
+2036,BAU,passenger transport,fossil,1169.15
+2036,BAU,services,biofuel,0
+2036,BAU,services,dh,563.01
+2036,BAU,services,electric,1240.02
+2036,BAU,services,fossil,549.476
+2036,BAU,services,solar,0
+2037,BAU,freight,electric,0.72471
+2037,BAU,freight,fossil,167.691
+2037,BAU,freight,other,-35.6673
+2037,BAU,households,biomass,778.644
+2037,BAU,households,dh,1214.3
+2037,BAU,households,electric,655.296
+2037,BAU,households,fossil,331.64
+2037,BAU,households,solar,0
+2037,BAU,industry,biofuel,0
+2037,BAU,industry,dh,0
+2037,BAU,industry,electric,1119.46
+2037,BAU,industry,fossil,609.6
+2037,BAU,industry,h2,0
+2037,BAU,industry,not specified,252.235
+2037,BAU,passenger transport,biofuel,0
+2037,BAU,passenger transport,electric,69.235
+2037,BAU,passenger transport,fossil,1167.08
+2037,BAU,services,biofuel,0
+2037,BAU,services,dh,568.387
+2037,BAU,services,electric,1251.86
+2037,BAU,services,fossil,554.724
+2037,BAU,services,solar,0
+2038,BAU,freight,electric,0.72121
+2038,BAU,freight,fossil,166.881
+2038,BAU,freight,other,-35.495
+2038,BAU,households,biomass,779.921
+2038,BAU,households,dh,1216.29
+2038,BAU,households,electric,656.371
+2038,BAU,households,fossil,332.184
+2038,BAU,households,solar,0
+2038,BAU,industry,biofuel,0
+2038,BAU,industry,dh,0
+2038,BAU,industry,electric,1134.76
+2038,BAU,industry,fossil,617.934
+2038,BAU,industry,h2,0
+2038,BAU,industry,not specified,255.683
+2038,BAU,passenger transport,biofuel,0
+2038,BAU,passenger transport,electric,69.4089
+2038,BAU,passenger transport,fossil,1165.02
+2038,BAU,services,biofuel,0
+2038,BAU,services,dh,573.815
+2038,BAU,services,electric,1263.81
+2038,BAU,services,fossil,560.021
+2038,BAU,services,solar,0
+2039,BAU,freight,electric,0.717726
+2039,BAU,freight,fossil,166.075
+2039,BAU,freight,other,-35.3236
+2039,BAU,households,biomass,781.2
+2039,BAU,households,dh,1218.28
+2039,BAU,households,electric,657.447
+2039,BAU,households,fossil,332.728
+2039,BAU,households,solar,0
+2039,BAU,industry,biofuel,0
+2039,BAU,industry,dh,0
+2039,BAU,industry,electric,1150.27
+2039,BAU,industry,fossil,626.381
+2039,BAU,industry,h2,0
+2039,BAU,industry,not specified,259.179
+2039,BAU,passenger transport,biofuel,0
+2039,BAU,passenger transport,electric,69.5826
+2039,BAU,passenger transport,fossil,1162.96
+2039,BAU,services,biofuel,0
+2039,BAU,services,dh,579.295
+2039,BAU,services,electric,1275.88
+2039,BAU,services,fossil,565.369
+2039,BAU,services,solar,0
+2040,BAU,freight,electric,0.71426
+2040,BAU,freight,fossil,165.273
+2040,BAU,freight,other,-35.153
+2040,BAU,households,biomass,782.482
+2040,BAU,households,dh,1220.28
+2040,BAU,households,electric,658.526
+2040,BAU,households,fossil,333.274
+2040,BAU,households,solar,0
+2040,BAU,industry,biofuel,0
+2040,BAU,industry,dh,0
+2040,BAU,industry,electric,1166
+2040,BAU,industry,fossil,634.943
+2040,BAU,industry,h2,0
+2040,BAU,industry,not specified,262.722
+2040,BAU,passenger transport,biofuel,0
+2040,BAU,passenger transport,electric,69.7279
+2040,BAU,passenger transport,fossil,1160.45
+2040,BAU,services,biofuel,0
+2040,BAU,services,dh,584.827
+2040,BAU,services,electric,1288.07
+2040,BAU,services,fossil,570.769
+2040,BAU,services,solar,0
+2041,BAU,freight,electric,0.71081
+2041,BAU,freight,fossil,164.474
+2041,BAU,freight,other,-34.9832
+2041,BAU,households,biomass,783.765
+2041,BAU,households,dh,1222.28
+2041,BAU,households,electric,659.606
+2041,BAU,households,fossil,333.821
+2041,BAU,households,solar,0
+2041,BAU,industry,biofuel,0
+2041,BAU,industry,dh,0
+2041,BAU,industry,electric,1181.93
+2041,BAU,industry,fossil,643.623
+2041,BAU,industry,h2,0
+2041,BAU,industry,not specified,266.313
+2041,BAU,passenger transport,biofuel,0
+2041,BAU,passenger transport,electric,69.9008
+2041,BAU,passenger transport,fossil,1158.39
+2041,BAU,services,biofuel,0
+2041,BAU,services,dh,590.412
+2041,BAU,services,electric,1300.37
+2041,BAU,services,fossil,576.22
+2041,BAU,services,solar,0
+2042,BAU,freight,electric,0.707377
+2042,BAU,freight,fossil,163.68
+2042,BAU,freight,other,-34.8142
+2042,BAU,households,biomass,785.05
+2042,BAU,households,dh,1224.29
+2042,BAU,households,electric,660.688
+2042,BAU,households,fossil,334.368
+2042,BAU,households,solar,0
+2042,BAU,industry,biofuel,0
+2042,BAU,industry,dh,0
+2042,BAU,industry,electric,1198.09
+2042,BAU,industry,fossil,652.421
+2042,BAU,industry,h2,0
+2042,BAU,industry,not specified,269.954
+2042,BAU,passenger transport,biofuel,0
+2042,BAU,passenger transport,electric,70.0268
+2042,BAU,passenger transport,fossil,1156.93
+2042,BAU,services,biofuel,0
+2042,BAU,services,dh,596.05
+2042,BAU,services,electric,1312.79
+2042,BAU,services,fossil,581.722
+2042,BAU,services,solar,0
+2043,BAU,freight,electric,0.70396
+2043,BAU,freight,fossil,162.889
+2043,BAU,freight,other,-34.6461
+2043,BAU,households,biomass,786.338
+2043,BAU,households,dh,1226.29
+2043,BAU,households,electric,661.771
+2043,BAU,households,fossil,334.916
+2043,BAU,households,solar,0
+2043,BAU,industry,biofuel,0
+2043,BAU,industry,dh,0
+2043,BAU,industry,electric,1214.47
+2043,BAU,industry,fossil,661.34
+2043,BAU,industry,h2,0
+2043,BAU,industry,not specified,273.644
+2043,BAU,passenger transport,biofuel,0
+2043,BAU,passenger transport,electric,70.1384
+2043,BAU,passenger transport,fossil,1155.64
+2043,BAU,services,biofuel,0
+2043,BAU,services,dh,601.743
+2043,BAU,services,electric,1325.33
+2043,BAU,services,fossil,587.278
+2043,BAU,services,solar,0
+2044,BAU,freight,electric,0.70056
+2044,BAU,freight,fossil,162.103
+2044,BAU,freight,other,-34.4787
+2044,BAU,households,biomass,787.627
+2044,BAU,households,dh,1228.31
+2044,BAU,households,electric,662.857
+2044,BAU,households,fossil,335.466
+2044,BAU,households,solar,0
+2044,BAU,industry,biofuel,0
+2044,BAU,industry,dh,0
+2044,BAU,industry,electric,1231.07
+2044,BAU,industry,fossil,670.38
+2044,BAU,industry,h2,0
+2044,BAU,industry,not specified,277.385
+2044,BAU,passenger transport,biofuel,0
+2044,BAU,passenger transport,electric,70.2457
+2044,BAU,passenger transport,fossil,1154.42
+2044,BAU,services,biofuel,0
+2044,BAU,services,dh,607.489
+2044,BAU,services,electric,1337.98
+2044,BAU,services,fossil,592.886
+2044,BAU,services,solar,0
+2045,BAU,freight,electric,0.697176
+2045,BAU,freight,fossil,161.32
+2045,BAU,freight,other,-34.3122
+2045,BAU,households,biomass,788.919
+2045,BAU,households,dh,1230.32
+2045,BAU,households,electric,663.944
+2045,BAU,households,fossil,336.016
+2045,BAU,households,solar,0
+2045,BAU,industry,biofuel,0
+2045,BAU,industry,dh,0
+2045,BAU,industry,electric,1247.9
+2045,BAU,industry,fossil,679.545
+2045,BAU,industry,h2,0
+2045,BAU,industry,not specified,281.176
+2045,BAU,passenger transport,biofuel,0
+2045,BAU,passenger transport,electric,70.3516
+2045,BAU,passenger transport,fossil,1153.21
+2045,BAU,services,biofuel,0
+2045,BAU,services,dh,613.291
+2045,BAU,services,electric,1350.76
+2045,BAU,services,fossil,598.549
+2045,BAU,services,solar,0
+2046,BAU,freight,electric,0.693809
+2046,BAU,freight,fossil,160.54
+2046,BAU,freight,other,-34.1465
+2046,BAU,households,biomass,790.213
+2046,BAU,households,dh,1232.34
+2046,BAU,households,electric,665.033
+2046,BAU,households,fossil,336.567
+2046,BAU,households,solar,0
+2046,BAU,industry,biofuel,0
+2046,BAU,industry,dh,0
+2046,BAU,industry,electric,1264.96
+2046,BAU,industry,fossil,688.834
+2046,BAU,industry,h2,0
+2046,BAU,industry,not specified,285.02
+2046,BAU,passenger transport,biofuel,0
+2046,BAU,passenger transport,electric,70.457
+2046,BAU,passenger transport,fossil,1152.01
+2046,BAU,services,biofuel,0
+2046,BAU,services,dh,619.148
+2046,BAU,services,electric,1363.66
+2046,BAU,services,fossil,604.265
+2046,BAU,services,solar,0
+2047,BAU,freight,electric,0.690458
+2047,BAU,freight,fossil,159.765
+2047,BAU,freight,other,-33.9815
+2047,BAU,households,biomass,791.509
+2047,BAU,households,dh,1234.36
+2047,BAU,households,electric,666.124
+2047,BAU,households,fossil,337.119
+2047,BAU,households,solar,0
+2047,BAU,industry,biofuel,0
+2047,BAU,industry,dh,0
+2047,BAU,industry,electric,1282.25
+2047,BAU,industry,fossil,698.25
+2047,BAU,industry,h2,0
+2047,BAU,industry,not specified,288.916
+2047,BAU,passenger transport,biofuel,0
+2047,BAU,passenger transport,electric,70.5621
+2047,BAU,passenger transport,fossil,1150.81
+2047,BAU,services,biofuel,0
+2047,BAU,services,dh,625.061
+2047,BAU,services,electric,1376.68
+2047,BAU,services,fossil,610.035
+2047,BAU,services,solar,0
+2048,BAU,freight,electric,0.687123
+2048,BAU,freight,fossil,158.993
+2048,BAU,freight,other,-33.8174
+2048,BAU,households,biomass,792.807
+2048,BAU,households,dh,1236.38
+2048,BAU,households,electric,667.216
+2048,BAU,households,fossil,337.672
+2048,BAU,households,solar,0
+2048,BAU,industry,biofuel,0
+2048,BAU,industry,dh,0
+2048,BAU,industry,electric,1299.78
+2048,BAU,industry,fossil,707.795
+2048,BAU,industry,h2,0
+2048,BAU,industry,not specified,292.866
+2048,BAU,passenger transport,biofuel,0
+2048,BAU,passenger transport,electric,70.6672
+2048,BAU,passenger transport,fossil,1149.61
+2048,BAU,services,biofuel,0
+2048,BAU,services,dh,631.03
+2048,BAU,services,electric,1389.83
+2048,BAU,services,fossil,615.861
+2048,BAU,services,solar,0
+2049,BAU,freight,electric,0.683804
+2049,BAU,freight,fossil,158.225
+2049,BAU,freight,other,-33.6541
+2049,BAU,households,biomass,794.107
+2049,BAU,households,dh,1238.41
+2049,BAU,households,electric,668.311
+2049,BAU,households,fossil,338.226
+2049,BAU,households,solar,0
+2049,BAU,industry,biofuel,0
+2049,BAU,industry,dh,0
+2049,BAU,industry,electric,1317.55
+2049,BAU,industry,fossil,717.471
+2049,BAU,industry,h2,0
+2049,BAU,industry,not specified,296.869
+2049,BAU,passenger transport,biofuel,0
+2049,BAU,passenger transport,electric,70.7721
+2049,BAU,passenger transport,fossil,1148.42
+2049,BAU,services,biofuel,0
+2049,BAU,services,dh,637.056
+2049,BAU,services,electric,1403.1
+2049,BAU,services,fossil,621.743
+2049,BAU,services,solar,0
+2050,BAU,freight,electric,0.680501
+2050,BAU,freight,fossil,157.461
+2050,BAU,freight,other,-33.4915
+2050,BAU,households,biomass,795.409
+2050,BAU,households,dh,1240.44
+2050,BAU,households,electric,669.407
+2050,BAU,households,fossil,338.78
+2050,BAU,households,solar,0
+2050,BAU,industry,biofuel,0
+2050,BAU,industry,dh,0
+2050,BAU,industry,electric,1335.56
+2050,BAU,industry,fossil,727.279
+2050,BAU,industry,h2,0
+2050,BAU,industry,not specified,300.927
+2050,BAU,passenger transport,biofuel,0
+2050,BAU,passenger transport,electric,70.8769
+2050,BAU,passenger transport,fossil,1147.23
+2050,BAU,services,biofuel,0
+2050,BAU,services,dh,643.14
+2050,BAU,services,electric,1416.5
+2050,BAU,services,fossil,627.68
+2050,BAU,services,solar,0
+2019,PI = 1,freight,electric,0.790703
+2019,PI = 1,freight,fossil,182.961
+2019,PI = 1,freight,other,-38.9152
+2019,PI = 1,households,biomass,756.013
+2019,PI = 1,households,dh,1179
+2019,PI = 1,households,electric,636.249
+2019,PI = 1,households,fossil,322.001
+2019,PI = 1,households,solar,0
+2019,PI = 1,industry,biofuel,0
+2019,PI = 1,industry,dh,0
+2019,PI = 1,industry,electric,876.735
+2019,PI = 1,industry,fossil,477.426
+2019,PI = 1,industry,h2,0
+2019,PI = 1,industry,not specified,197.546
+2019,PI = 1,passenger transport,biofuel,0
+2019,PI = 1,passenger transport,electric,65.8468
+2019,PI = 1,passenger transport,fossil,1210.95
+2019,PI = 1,services,biofuel,0
+2019,PI = 1,services,dh,479.008
+2019,PI = 1,services,electric,1055
+2019,PI = 1,services,fossil,467.494
+2019,PI = 1,services,solar,0
+2020,PI = 1,freight,electric,1.30584
+2020,PI = 1,freight,fossil,178.831
+2020,PI = 1,freight,other,-36.9153
+2020,PI = 1,households,biomass,749.495
+2020,PI = 1,households,dh,1171.73
+2020,PI = 1,households,electric,642.086
+2020,PI = 1,households,fossil,313.369
+2020,PI = 1,households,solar,0
+2020,PI = 1,industry,biofuel,0
+2020,PI = 1,industry,dh,0
+2020,PI = 1,industry,electric,883.4
+2020,PI = 1,industry,fossil,465.701
+2020,PI = 1,industry,h2,0
+2020,PI = 1,industry,not specified,199.909
+2020,PI = 1,passenger transport,biofuel,0
+2020,PI = 1,passenger transport,electric,66.0315
+2020,PI = 1,passenger transport,fossil,1209.14
+2020,PI = 1,services,biofuel,0
+2020,PI = 1,services,dh,479.295
+2020,PI = 1,services,electric,1061.58
+2020,PI = 1,services,fossil,451.928
+2020,PI = 1,services,solar,0
+2021,PI = 1,freight,electric,1.82097
+2021,PI = 1,freight,fossil,174.701
+2021,PI = 1,freight,other,-34.9154
+2021,PI = 1,households,biomass,742.976
+2021,PI = 1,households,dh,1164.47
+2021,PI = 1,households,electric,647.922
+2021,PI = 1,households,fossil,304.737
+2021,PI = 1,households,solar,0
+2021,PI = 1,industry,biofuel,0
+2021,PI = 1,industry,dh,0
+2021,PI = 1,industry,electric,890.064
+2021,PI = 1,industry,fossil,453.975
+2021,PI = 1,industry,h2,0
+2021,PI = 1,industry,not specified,202.273
+2021,PI = 1,passenger transport,biofuel,0
+2021,PI = 1,passenger transport,electric,67.3852
+2021,PI = 1,passenger transport,fossil,1190.8
+2021,PI = 1,services,biofuel,0
+2021,PI = 1,services,dh,479.582
+2021,PI = 1,services,electric,1068.16
+2021,PI = 1,services,fossil,436.363
+2021,PI = 1,services,solar,0
+2022,PI = 1,freight,electric,2.33611
+2022,PI = 1,freight,fossil,170.571
+2022,PI = 1,freight,other,-32.9154
+2022,PI = 1,households,biomass,736.457
+2022,PI = 1,households,dh,1157.2
+2022,PI = 1,households,electric,653.759
+2022,PI = 1,households,fossil,296.105
+2022,PI = 1,households,solar,0
+2022,PI = 1,industry,biofuel,0
+2022,PI = 1,industry,dh,0
+2022,PI = 1,industry,electric,896.729
+2022,PI = 1,industry,fossil,442.25
+2022,PI = 1,industry,h2,0
+2022,PI = 1,industry,not specified,204.636
+2022,PI = 1,passenger transport,biofuel,0
+2022,PI = 1,passenger transport,electric,69.083
+2022,PI = 1,passenger transport,fossil,1167.29
+2022,PI = 1,services,biofuel,0
+2022,PI = 1,services,dh,479.869
+2022,PI = 1,services,electric,1074.74
+2022,PI = 1,services,fossil,420.797
+2022,PI = 1,services,solar,0
+2023,PI = 1,freight,electric,2.85125
+2023,PI = 1,freight,fossil,166.441
+2023,PI = 1,freight,other,-30.9155
+2023,PI = 1,households,biomass,729.939
+2023,PI = 1,households,dh,1149.93
+2023,PI = 1,households,electric,659.596
+2023,PI = 1,households,fossil,287.473
+2023,PI = 1,households,solar,0
+2023,PI = 1,industry,biofuel,0
+2023,PI = 1,industry,dh,0
+2023,PI = 1,industry,electric,903.393
+2023,PI = 1,industry,fossil,430.524
+2023,PI = 1,industry,h2,0
+2023,PI = 1,industry,not specified,207
+2023,PI = 1,passenger transport,biofuel,0
+2023,PI = 1,passenger transport,electric,71.9849
+2023,PI = 1,passenger transport,fossil,1138.33
+2023,PI = 1,services,biofuel,0
+2023,PI = 1,services,dh,480.157
+2023,PI = 1,services,electric,1081.32
+2023,PI = 1,services,fossil,405.232
+2023,PI = 1,services,solar,0
+2024,PI = 1,freight,electric,3.36638
+2024,PI = 1,freight,fossil,162.311
+2024,PI = 1,freight,other,-28.9156
+2024,PI = 1,households,biomass,723.42
+2024,PI = 1,households,dh,1142.66
+2024,PI = 1,households,electric,665.432
+2024,PI = 1,households,fossil,278.842
+2024,PI = 1,households,solar,0
+2024,PI = 1,industry,biofuel,0
+2024,PI = 1,industry,dh,0
+2024,PI = 1,industry,electric,910.057
+2024,PI = 1,industry,fossil,418.799
+2024,PI = 1,industry,h2,0
+2024,PI = 1,industry,not specified,209.364
+2024,PI = 1,passenger transport,biofuel,0
+2024,PI = 1,passenger transport,electric,74.8535
+2024,PI = 1,passenger transport,fossil,1108.89
+2024,PI = 1,services,biofuel,0
+2024,PI = 1,services,dh,480.444
+2024,PI = 1,services,electric,1087.9
+2024,PI = 1,services,fossil,389.667
+2024,PI = 1,services,solar,0
+2025,PI = 1,freight,electric,3.88152
+2025,PI = 1,freight,fossil,158.181
+2025,PI = 1,freight,other,-26.9157
+2025,PI = 1,households,biomass,716.902
+2025,PI = 1,households,dh,1135.4
+2025,PI = 1,households,electric,671.269
+2025,PI = 1,households,fossil,270.21
+2025,PI = 1,households,solar,0
+2025,PI = 1,industry,biofuel,0
+2025,PI = 1,industry,dh,0
+2025,PI = 1,industry,electric,916.722
+2025,PI = 1,industry,fossil,407.073
+2025,PI = 1,industry,h2,0
+2025,PI = 1,industry,not specified,211.727
+2025,PI = 1,passenger transport,biofuel,0
+2025,PI = 1,passenger transport,electric,85.1813
+2025,PI = 1,passenger transport,fossil,1054
+2025,PI = 1,services,biofuel,0
+2025,PI = 1,services,dh,480.731
+2025,PI = 1,services,electric,1094.48
+2025,PI = 1,services,fossil,374.101
+2025,PI = 1,services,solar,0
+2026,PI = 1,freight,electric,4.58469
+2026,PI = 1,freight,fossil,157.51
+2026,PI = 1,freight,other,-24.6328
+2026,PI = 1,households,biomass,710.51
+2026,PI = 1,households,dh,1130.01
+2026,PI = 1,households,electric,677.438
+2026,PI = 1,households,fossil,259.205
+2026,PI = 1,households,solar,0
+2026,PI = 1,industry,biofuel,0
+2026,PI = 1,industry,dh,0
+2026,PI = 1,industry,electric,952.241
+2026,PI = 1,industry,fossil,406.339
+2026,PI = 1,industry,h2,0
+2026,PI = 1,industry,not specified,221.188
+2026,PI = 1,passenger transport,biofuel,0
+2026,PI = 1,passenger transport,electric,95.1808
+2026,PI = 1,passenger transport,fossil,1001.74
+2026,PI = 1,services,biofuel,0
+2026,PI = 1,services,dh,483.401
+2026,PI = 1,services,electric,1130
+2026,PI = 1,services,fossil,358.392
+2026,PI = 1,services,solar,0
+2027,PI = 1,freight,electric,5.28786
+2027,PI = 1,freight,fossil,156.839
+2027,PI = 1,freight,other,-22.3499
+2027,PI = 1,households,biomass,704.119
+2027,PI = 1,households,dh,1124.62
+2027,PI = 1,households,electric,683.608
+2027,PI = 1,households,fossil,248.2
+2027,PI = 1,households,solar,0
+2027,PI = 1,industry,biofuel,0
+2027,PI = 1,industry,dh,0
+2027,PI = 1,industry,electric,987.76
+2027,PI = 1,industry,fossil,405.605
+2027,PI = 1,industry,h2,0
+2027,PI = 1,industry,not specified,230.649
+2027,PI = 1,passenger transport,biofuel,0
+2027,PI = 1,passenger transport,electric,104.744
+2027,PI = 1,passenger transport,fossil,951.057
+2027,PI = 1,services,biofuel,0
+2027,PI = 1,services,dh,486.07
+2027,PI = 1,services,electric,1165.53
+2027,PI = 1,services,fossil,342.683
+2027,PI = 1,services,solar,0
+2028,PI = 1,freight,electric,6.12032
+2028,PI = 1,freight,fossil,155.281
+2028,PI = 1,freight,other,-19.9752
+2028,PI = 1,households,biomass,697.566
+2028,PI = 1,households,dh,1118.75
+2028,PI = 1,households,electric,689.782
+2028,PI = 1,households,fossil,237.21
+2028,PI = 1,households,solar,0
+2028,PI = 1,industry,biofuel,0
+2028,PI = 1,industry,dh,0
+2028,PI = 1,industry,electric,1014.88
+2028,PI = 1,industry,fossil,399.338
+2028,PI = 1,industry,h2,0
+2028,PI = 1,industry,not specified,238.031
+2028,PI = 1,passenger transport,biofuel,0
+2028,PI = 1,passenger transport,electric,113.648
+2028,PI = 1,passenger transport,fossil,900.27
+2028,PI = 1,services,biofuel,0
+2028,PI = 1,services,dh,488.019
+2028,PI = 1,services,electric,1193
+2028,PI = 1,services,fossil,326.405
+2028,PI = 1,services,solar,0
+2029,PI = 1,freight,electric,6.95278
+2029,PI = 1,freight,fossil,153.724
+2029,PI = 1,freight,other,-17.6006
+2029,PI = 1,households,biomass,691.013
+2029,PI = 1,households,dh,1112.88
+2029,PI = 1,households,electric,695.957
+2029,PI = 1,households,fossil,226.221
+2029,PI = 1,households,solar,0
+2029,PI = 1,industry,biofuel,0
+2029,PI = 1,industry,dh,0
+2029,PI = 1,industry,electric,1041.99
+2029,PI = 1,industry,fossil,393.071
+2029,PI = 1,industry,h2,0
+2029,PI = 1,industry,not specified,245.414
+2029,PI = 1,passenger transport,biofuel,0
+2029,PI = 1,passenger transport,electric,122.093
+2029,PI = 1,passenger transport,fossil,851.359
+2029,PI = 1,services,biofuel,0
+2029,PI = 1,services,dh,489.968
+2029,PI = 1,services,electric,1220.47
+2029,PI = 1,services,fossil,310.127
+2029,PI = 1,services,solar,0
+2030,PI = 1,freight,electric,7.78523
+2030,PI = 1,freight,fossil,152.166
+2030,PI = 1,freight,other,-15.2259
+2030,PI = 1,households,biomass,684.46
+2030,PI = 1,households,dh,1107.01
+2030,PI = 1,households,electric,702.131
+2030,PI = 1,households,fossil,215.232
+2030,PI = 1,households,solar,0
+2030,PI = 1,industry,biofuel,0
+2030,PI = 1,industry,dh,0
+2030,PI = 1,industry,electric,1069.11
+2030,PI = 1,industry,fossil,386.804
+2030,PI = 1,industry,h2,0
+2030,PI = 1,industry,not specified,252.796
+2030,PI = 1,passenger transport,biofuel,0
+2030,PI = 1,passenger transport,electric,129.887
+2030,PI = 1,passenger transport,fossil,803.093
+2030,PI = 1,services,biofuel,0
+2030,PI = 1,services,dh,491.917
+2030,PI = 1,services,electric,1247.95
+2030,PI = 1,services,fossil,293.849
+2030,PI = 1,services,solar,0
+2031,PI = 1,freight,electric,9.0962
+2031,PI = 1,freight,fossil,147.877
+2031,PI = 1,freight,other,-13.8907
+2031,PI = 1,households,biomass,678.499
+2031,PI = 1,households,dh,1101.74
+2031,PI = 1,households,electric,709.269
+2031,PI = 1,households,fossil,204.498
+2031,PI = 1,households,solar,0
+2031,PI = 1,industry,biofuel,0
+2031,PI = 1,industry,dh,0
+2031,PI = 1,industry,electric,1090.59
+2031,PI = 1,industry,fossil,374.929
+2031,PI = 1,industry,h2,0
+2031,PI = 1,industry,not specified,259.763
+2031,PI = 1,passenger transport,biofuel,0
+2031,PI = 1,passenger transport,electric,137.219
+2031,PI = 1,passenger transport,fossil,759.949
+2031,PI = 1,services,biofuel,0
+2031,PI = 1,services,dh,493.529
+2031,PI = 1,services,electric,1270.49
+2031,PI = 1,services,fossil,277.986
+2031,PI = 1,services,solar,0
+2032,PI = 1,freight,electric,10.4072
+2032,PI = 1,freight,fossil,143.587
+2032,PI = 1,freight,other,-12.5554
+2032,PI = 1,households,biomass,672.537
+2032,PI = 1,households,dh,1096.48
+2032,PI = 1,households,electric,716.406
+2032,PI = 1,households,fossil,193.765
+2032,PI = 1,households,solar,0
+2032,PI = 1,industry,biofuel,0
+2032,PI = 1,industry,dh,0
+2032,PI = 1,industry,electric,1112.07
+2032,PI = 1,industry,fossil,363.055
+2032,PI = 1,industry,h2,0
+2032,PI = 1,industry,not specified,266.729
+2032,PI = 1,passenger transport,biofuel,0
+2032,PI = 1,passenger transport,electric,144.127
+2032,PI = 1,passenger transport,fossil,719.168
+2032,PI = 1,services,biofuel,0
+2032,PI = 1,services,dh,495.141
+2032,PI = 1,services,electric,1293.04
+2032,PI = 1,services,fossil,262.123
+2032,PI = 1,services,solar,0
+2033,PI = 1,freight,electric,11.7181
+2033,PI = 1,freight,fossil,139.298
+2033,PI = 1,freight,other,-11.2202
+2033,PI = 1,households,biomass,666.575
+2033,PI = 1,households,dh,1091.22
+2033,PI = 1,households,electric,723.544
+2033,PI = 1,households,fossil,183.031
+2033,PI = 1,households,solar,0
+2033,PI = 1,industry,biofuel,0
+2033,PI = 1,industry,dh,0
+2033,PI = 1,industry,electric,1133.55
+2033,PI = 1,industry,fossil,351.181
+2033,PI = 1,industry,h2,0
+2033,PI = 1,industry,not specified,273.695
+2033,PI = 1,passenger transport,biofuel,0
+2033,PI = 1,passenger transport,electric,150.659
+2033,PI = 1,passenger transport,fossil,679.949
+2033,PI = 1,services,biofuel,0
+2033,PI = 1,services,dh,496.752
+2033,PI = 1,services,electric,1315.59
+2033,PI = 1,services,fossil,246.259
+2033,PI = 1,services,solar,0
+2034,PI = 1,freight,electric,13.0291
+2034,PI = 1,freight,fossil,135.009
+2034,PI = 1,freight,other,-9.88494
+2034,PI = 1,households,biomass,660.613
+2034,PI = 1,households,dh,1085.95
+2034,PI = 1,households,electric,730.681
+2034,PI = 1,households,fossil,172.298
+2034,PI = 1,households,solar,0
+2034,PI = 1,industry,biofuel,0
+2034,PI = 1,industry,dh,0
+2034,PI = 1,industry,electric,1155.03
+2034,PI = 1,industry,fossil,339.307
+2034,PI = 1,industry,h2,0
+2034,PI = 1,industry,not specified,280.662
+2034,PI = 1,passenger transport,biofuel,0
+2034,PI = 1,passenger transport,electric,156.823
+2034,PI = 1,passenger transport,fossil,642.029
+2034,PI = 1,services,biofuel,0
+2034,PI = 1,services,dh,498.364
+2034,PI = 1,services,electric,1338.13
+2034,PI = 1,services,fossil,230.396
+2034,PI = 1,services,solar,0
+2035,PI = 1,freight,electric,14.3401
+2035,PI = 1,freight,fossil,130.72
+2035,PI = 1,freight,other,-8.54969
+2035,PI = 1,households,biomass,654.651
+2035,PI = 1,households,dh,1080.69
+2035,PI = 1,households,electric,737.819
+2035,PI = 1,households,fossil,161.565
+2035,PI = 1,households,solar,0
+2035,PI = 1,industry,biofuel,0
+2035,PI = 1,industry,dh,0
+2035,PI = 1,industry,electric,1176.51
+2035,PI = 1,industry,fossil,327.432
+2035,PI = 1,industry,h2,0
+2035,PI = 1,industry,not specified,287.628
+2035,PI = 1,passenger transport,biofuel,0
+2035,PI = 1,passenger transport,electric,162.615
+2035,PI = 1,passenger transport,fossil,605.303
+2035,PI = 1,services,biofuel,0
+2035,PI = 1,services,dh,499.976
+2035,PI = 1,services,electric,1360.68
+2035,PI = 1,services,fossil,214.532
+2035,PI = 1,services,solar,0
+2036,PI = 1,freight,electric,15.9
+2036,PI = 1,freight,fossil,124.484
+2036,PI = 1,freight,other,-7.13816
+2036,PI = 1,households,biomass,648.249
+2036,PI = 1,households,dh,1074.26
+2036,PI = 1,households,electric,745.01
+2036,PI = 1,households,fossil,150.779
+2036,PI = 1,households,solar,0
+2036,PI = 1,industry,biofuel,0
+2036,PI = 1,industry,dh,0
+2036,PI = 1,industry,electric,1196.93
+2036,PI = 1,industry,fossil,312.35
+2036,PI = 1,industry,h2,0
+2036,PI = 1,industry,not specified,294.349
+2036,PI = 1,passenger transport,biofuel,0
+2036,PI = 1,passenger transport,electric,168.026
+2036,PI = 1,passenger transport,fossil,569.612
+2036,PI = 1,services,biofuel,0
+2036,PI = 1,services,dh,499.919
+2036,PI = 1,services,electric,1382.67
+2036,PI = 1,services,fossil,199.327
+2036,PI = 1,services,solar,0
+2037,PI = 1,freight,electric,17.46
+2037,PI = 1,freight,fossil,118.248
+2037,PI = 1,freight,other,-5.72663
+2037,PI = 1,households,biomass,641.846
+2037,PI = 1,households,dh,1067.83
+2037,PI = 1,households,electric,752.201
+2037,PI = 1,households,fossil,139.993
+2037,PI = 1,households,solar,0
+2037,PI = 1,industry,biofuel,0
+2037,PI = 1,industry,dh,0
+2037,PI = 1,industry,electric,1217.35
+2037,PI = 1,industry,fossil,297.267
+2037,PI = 1,industry,h2,0
+2037,PI = 1,industry,not specified,301.07
+2037,PI = 1,passenger transport,biofuel,0
+2037,PI = 1,passenger transport,electric,173.044
+2037,PI = 1,passenger transport,fossil,535.018
+2037,PI = 1,services,biofuel,0
+2037,PI = 1,services,dh,499.863
+2037,PI = 1,services,electric,1404.66
+2037,PI = 1,services,fossil,184.122
+2037,PI = 1,services,solar,0
+2038,PI = 1,freight,electric,19.02
+2038,PI = 1,freight,fossil,112.011
+2038,PI = 1,freight,other,-4.31509
+2038,PI = 1,households,biomass,635.443
+2038,PI = 1,households,dh,1061.4
+2038,PI = 1,households,electric,759.393
+2038,PI = 1,households,fossil,129.208
+2038,PI = 1,households,solar,0
+2038,PI = 1,industry,biofuel,0
+2038,PI = 1,industry,dh,0
+2038,PI = 1,industry,electric,1237.78
+2038,PI = 1,industry,fossil,282.185
+2038,PI = 1,industry,h2,0
+2038,PI = 1,industry,not specified,307.792
+2038,PI = 1,passenger transport,biofuel,0
+2038,PI = 1,passenger transport,electric,177.655
+2038,PI = 1,passenger transport,fossil,501.488
+2038,PI = 1,services,biofuel,0
+2038,PI = 1,services,dh,499.807
+2038,PI = 1,services,electric,1426.64
+2038,PI = 1,services,fossil,168.917
+2038,PI = 1,services,solar,0
+2039,PI = 1,freight,electric,20.5799
+2039,PI = 1,freight,fossil,105.775
+2039,PI = 1,freight,other,-2.90356
+2039,PI = 1,households,biomass,629.04
+2039,PI = 1,households,dh,1054.97
+2039,PI = 1,households,electric,766.584
+2039,PI = 1,households,fossil,118.422
+2039,PI = 1,households,solar,0
+2039,PI = 1,industry,biofuel,0
+2039,PI = 1,industry,dh,0
+2039,PI = 1,industry,electric,1258.2
+2039,PI = 1,industry,fossil,267.102
+2039,PI = 1,industry,h2,0
+2039,PI = 1,industry,not specified,314.513
+2039,PI = 1,passenger transport,biofuel,0
+2039,PI = 1,passenger transport,electric,181.845
+2039,PI = 1,passenger transport,fossil,468.997
+2039,PI = 1,services,biofuel,0
+2039,PI = 1,services,dh,499.75
+2039,PI = 1,services,electric,1448.63
+2039,PI = 1,services,fossil,153.712
+2039,PI = 1,services,solar,0
+2040,PI = 1,freight,electric,22.1399
+2040,PI = 1,freight,fossil,99.539
+2040,PI = 1,freight,other,-1.49203
+2040,PI = 1,households,biomass,622.637
+2040,PI = 1,households,dh,1048.54
+2040,PI = 1,households,electric,773.775
+2040,PI = 1,households,fossil,107.636
+2040,PI = 1,households,solar,0
+2040,PI = 1,industry,biofuel,0
+2040,PI = 1,industry,dh,0
+2040,PI = 1,industry,electric,1278.62
+2040,PI = 1,industry,fossil,252.019
+2040,PI = 1,industry,h2,0
+2040,PI = 1,industry,not specified,321.234
+2040,PI = 1,passenger transport,biofuel,0
+2040,PI = 1,passenger transport,electric,185.524
+2040,PI = 1,passenger transport,fossil,437.366
+2040,PI = 1,services,biofuel,0
+2040,PI = 1,services,dh,499.694
+2040,PI = 1,services,electric,1470.62
+2040,PI = 1,services,fossil,138.506
+2040,PI = 1,services,solar,0
+2041,PI = 1,freight,electric,24.1386
+2041,PI = 1,freight,fossil,93.5767
+2041,PI = 1,freight,other,-0.406112
+2041,PI = 1,households,biomass,616.031
+2041,PI = 1,households,dh,1041.3
+2041,PI = 1,households,electric,781.341
+2041,PI = 1,households,fossil,96.8726
+2041,PI = 1,households,solar,0
+2041,PI = 1,industry,biofuel,0
+2041,PI = 1,industry,dh,0
+2041,PI = 1,industry,electric,1298.25
+2041,PI = 1,industry,fossil,233.752
+2041,PI = 1,industry,h2,0
+2041,PI = 1,industry,not specified,328.019
+2041,PI = 1,passenger transport,biofuel,0
+2041,PI = 1,passenger transport,electric,190.514
+2041,PI = 1,passenger transport,fossil,401.066
+2041,PI = 1,services,biofuel,0
+2041,PI = 1,services,dh,498.327
+2041,PI = 1,services,electric,1492.51
+2041,PI = 1,services,fossil,124.197
+2041,PI = 1,services,solar,0
+2042,PI = 1,freight,electric,26.1374
+2042,PI = 1,freight,fossil,87.6144
+2042,PI = 1,freight,other,0.679802
+2042,PI = 1,households,biomass,609.424
+2042,PI = 1,households,dh,1034.06
+2042,PI = 1,households,electric,788.906
+2042,PI = 1,households,fossil,86.1088
+2042,PI = 1,households,solar,0
+2042,PI = 1,industry,biofuel,0
+2042,PI = 1,industry,dh,0
+2042,PI = 1,industry,electric,1317.88
+2042,PI = 1,industry,fossil,215.485
+2042,PI = 1,industry,h2,0
+2042,PI = 1,industry,not specified,334.804
+2042,PI = 1,passenger transport,biofuel,0
+2042,PI = 1,passenger transport,electric,195.663
+2042,PI = 1,passenger transport,fossil,367.22
+2042,PI = 1,services,biofuel,0
+2042,PI = 1,services,dh,496.96
+2042,PI = 1,services,electric,1514.41
+2042,PI = 1,services,fossil,109.887
+2042,PI = 1,services,solar,0
+2043,PI = 1,freight,electric,28.1362
+2043,PI = 1,freight,fossil,81.6522
+2043,PI = 1,freight,other,1.76572
+2043,PI = 1,households,biomass,602.818
+2043,PI = 1,households,dh,1026.82
+2043,PI = 1,households,electric,796.472
+2043,PI = 1,households,fossil,75.3451
+2043,PI = 1,households,solar,0
+2043,PI = 1,industry,biofuel,0
+2043,PI = 1,industry,dh,0
+2043,PI = 1,industry,electric,1337.51
+2043,PI = 1,industry,fossil,197.219
+2043,PI = 1,industry,h2,0
+2043,PI = 1,industry,not specified,341.589
+2043,PI = 1,passenger transport,biofuel,0
+2043,PI = 1,passenger transport,electric,200.648
+2043,PI = 1,passenger transport,fossil,334.932
+2043,PI = 1,services,biofuel,0
+2043,PI = 1,services,dh,495.593
+2043,PI = 1,services,electric,1536.3
+2043,PI = 1,services,fossil,95.5776
+2043,PI = 1,services,solar,0
+2044,PI = 1,freight,electric,30.135
+2044,PI = 1,freight,fossil,75.6899
+2044,PI = 1,freight,other,2.85163
+2044,PI = 1,households,biomass,596.211
+2044,PI = 1,households,dh,1019.58
+2044,PI = 1,households,electric,804.038
+2044,PI = 1,households,fossil,64.5813
+2044,PI = 1,households,solar,0
+2044,PI = 1,industry,biofuel,0
+2044,PI = 1,industry,dh,0
+2044,PI = 1,industry,electric,1357.14
+2044,PI = 1,industry,fossil,178.952
+2044,PI = 1,industry,h2,0
+2044,PI = 1,industry,not specified,348.373
+2044,PI = 1,passenger transport,biofuel,0
+2044,PI = 1,passenger transport,electric,205.397
+2044,PI = 1,passenger transport,fossil,303.953
+2044,PI = 1,services,biofuel,0
+2044,PI = 1,services,dh,494.226
+2044,PI = 1,services,electric,1558.19
+2044,PI = 1,services,fossil,81.268
+2044,PI = 1,services,solar,0
+2045,PI = 1,freight,electric,32.1337
+2045,PI = 1,freight,fossil,69.7276
+2045,PI = 1,freight,other,3.93754
+2045,PI = 1,households,biomass,589.605
+2045,PI = 1,households,dh,1012.34
+2045,PI = 1,households,electric,811.603
+2045,PI = 1,households,fossil,53.8175
+2045,PI = 1,households,solar,0
+2045,PI = 1,industry,biofuel,0
+2045,PI = 1,industry,dh,0
+2045,PI = 1,industry,electric,1376.77
+2045,PI = 1,industry,fossil,160.685
+2045,PI = 1,industry,h2,0
+2045,PI = 1,industry,not specified,355.158
+2045,PI = 1,passenger transport,biofuel,0
+2045,PI = 1,passenger transport,electric,210.407
+2045,PI = 1,passenger transport,fossil,274.683
+2045,PI = 1,services,biofuel,0
+2045,PI = 1,services,dh,492.859
+2045,PI = 1,services,electric,1580.08
+2045,PI = 1,services,fossil,66.9584
+2045,PI = 1,services,solar,0
+2046,PI = 1,freight,electric,34.3793
+2046,PI = 1,freight,fossil,61.6423
+2046,PI = 1,freight,other,4.89929
+2046,PI = 1,households,biomass,582.539
+2046,PI = 1,households,dh,1003.81
+2046,PI = 1,households,electric,819.252
+2046,PI = 1,households,fossil,43.0657
+2046,PI = 1,households,solar,0
+2046,PI = 1,industry,biofuel,0
+2046,PI = 1,industry,dh,0
+2046,PI = 1,industry,electric,1393.89
+2046,PI = 1,industry,fossil,139.624
+2046,PI = 1,industry,h2,0
+2046,PI = 1,industry,not specified,361.254
+2046,PI = 1,passenger transport,biofuel,0
+2046,PI = 1,passenger transport,electric,215.351
+2046,PI = 1,passenger transport,fossil,246.513
+2046,PI = 1,services,biofuel,0
+2046,PI = 1,services,dh,489.555
+2046,PI = 1,services,electric,1599.95
+2046,PI = 1,services,fossil,53.5668
+2046,PI = 1,services,solar,0
+2047,PI = 1,freight,electric,36.6249
+2047,PI = 1,freight,fossil,53.557
+2047,PI = 1,freight,other,5.86104
+2047,PI = 1,households,biomass,575.472
+2047,PI = 1,households,dh,995.289
+2047,PI = 1,households,electric,826.902
+2047,PI = 1,households,fossil,32.3139
+2047,PI = 1,households,solar,0
+2047,PI = 1,industry,biofuel,0
+2047,PI = 1,industry,dh,0
+2047,PI = 1,industry,electric,1411
+2047,PI = 1,industry,fossil,118.564
+2047,PI = 1,industry,h2,0
+2047,PI = 1,industry,not specified,367.35
+2047,PI = 1,passenger transport,biofuel,0
+2047,PI = 1,passenger transport,electric,220.132
+2047,PI = 1,passenger transport,fossil,219.337
+2047,PI = 1,services,biofuel,0
+2047,PI = 1,services,dh,486.251
+2047,PI = 1,services,electric,1619.82
+2047,PI = 1,services,fossil,40.1751
+2047,PI = 1,services,solar,0
+2048,PI = 1,freight,electric,38.8704
+2048,PI = 1,freight,fossil,45.4716
+2048,PI = 1,freight,other,6.82279
+2048,PI = 1,households,biomass,568.406
+2048,PI = 1,households,dh,986.765
+2048,PI = 1,households,electric,834.551
+2048,PI = 1,households,fossil,21.5621
+2048,PI = 1,households,solar,0
+2048,PI = 1,industry,biofuel,0
+2048,PI = 1,industry,dh,0
+2048,PI = 1,industry,electric,1428.12
+2048,PI = 1,industry,fossil,97.5032
+2048,PI = 1,industry,h2,0
+2048,PI = 1,industry,not specified,373.445
+2048,PI = 1,passenger transport,biofuel,0
+2048,PI = 1,passenger transport,electric,224.728
+2048,PI = 1,passenger transport,fossil,193.083
+2048,PI = 1,services,biofuel,0
+2048,PI = 1,services,dh,482.947
+2048,PI = 1,services,electric,1639.69
+2048,PI = 1,services,fossil,26.7834
+2048,PI = 1,services,solar,0
+2049,PI = 1,freight,electric,41.116
+2049,PI = 1,freight,fossil,37.3863
+2049,PI = 1,freight,other,7.78453
+2049,PI = 1,households,biomass,561.34
+2049,PI = 1,households,dh,978.24
+2049,PI = 1,households,electric,842.2
+2049,PI = 1,households,fossil,10.8103
+2049,PI = 1,households,solar,0
+2049,PI = 1,industry,biofuel,0
+2049,PI = 1,industry,dh,0
+2049,PI = 1,industry,electric,1445.24
+2049,PI = 1,industry,fossil,76.4427
+2049,PI = 1,industry,h2,0
+2049,PI = 1,industry,not specified,379.541
+2049,PI = 1,passenger transport,biofuel,0
+2049,PI = 1,passenger transport,electric,229.136
+2049,PI = 1,passenger transport,fossil,167.708
+2049,PI = 1,services,biofuel,0
+2049,PI = 1,services,dh,479.643
+2049,PI = 1,services,electric,1659.56
+2049,PI = 1,services,fossil,13.3917
+2049,PI = 1,services,solar,0
+2050,PI = 1,freight,electric,43.3615
+2050,PI = 1,freight,fossil,29.301
+2050,PI = 1,freight,other,8.74628
+2050,PI = 1,households,biomass,554.274
+2050,PI = 1,households,dh,969.716
+2050,PI = 1,households,electric,849.849
+2050,PI = 1,households,fossil,0.0585086
+2050,PI = 1,households,solar,0
+2050,PI = 1,industry,biofuel,0
+2050,PI = 1,industry,dh,0
+2050,PI = 1,industry,electric,1462.35
+2050,PI = 1,industry,fossil,55.3822
+2050,PI = 1,industry,h2,0
+2050,PI = 1,industry,not specified,385.637
+2050,PI = 1,passenger transport,biofuel,0
+2050,PI = 1,passenger transport,electric,233.361
+2050,PI = 1,passenger transport,fossil,143.177
+2050,PI = 1,services,biofuel,0
+2050,PI = 1,services,dh,476.339
+2050,PI = 1,services,electric,1679.43
+2050,PI = 1,services,fossil,0
+2050,PI = 1,services,solar,0

@@ -1,0 +1,136 @@
+# Facts for the paper session
+
+State after the publication preparation of 4 December 2026, branch `claude/kind-cerf-g4pz6m`. Every number below
+is taken from a generated file (`README.md` results table, `docs/calibration.md`, `docs/levers.md`,
+`docs/port_verification.md`, `paper/`), each produced by a script in `scripts/`.
+
+## 1. Commit
+
+- Described state: `4e96b80` (paper results regenerated). The commits after it change documentation only.
+- Model code (`city_config.py`, `mobility.py`, `energy_demand.py`, `energy_supply.py`, `microclimate.py`,
+  `heat_health.py`) is identical to `dedef08`, the state checked by the handover. Not tagged; `v1.0.0` follows
+  once the paper's numbers are final.
+- Tests: 223 passed, 16 strict `xfail` (superseded targets, Granollers v8 trajectories), with PySD installed
+  (`requirements-dev.txt`; without it the 15 port-verification tests are skipped).
+
+## 2. Licence
+
+Code and Vensim models under Apache-2.0, data files under CC BY 4.0; copyright AIT Austrian Institute of
+Technology GmbH. Apache-2.0 meets the EMS requirement of freely available software, allows partners and cities to
+reuse the model in their own (also closed) tools and adds a patent grant; CC BY 4.0 is the licence the Horizon
+Europe Model Grant Agreement names for open data. Reasons in full: `docs/development.md`.
+
+## 3. Cities
+
+Fit metrics from `docs/calibration.md` (pkm method `centroid`). Pathway: passenger-km shares per mode group
+(car, PT, active) of the ABM light reference and all-measures scenarios in 2030, 2040, 2050; effects: change of
+the car-driver pkm share by each single measure in 2040.
+
+| City | Sub-models | Calibration targets | Fit | Sources |
+|---|---|---|---|---|
+| Tallinn | microclimate, mobility, energy demand, energy supply | ABM light base year, pathway shares, 9 single measures; MAED-City direct CO2 2019; district heat fossil-free by 2040; BAU stability 2019-2023; PALM-4U hot-day temperatures; D3.3 CDD reductions | base year exact; pathway RMSE 1.20 pp, MAPE 3.97 %, max 2.14 pp; effects RMSE 1.07 pp, max 3.88 pp; direct CO2 901.1 kt (target 901); BAU drift 0.34 pp; PALM-4U max error 0.049 K; CDD reductions 0.34 / 0.87 / 1.39 % against 0.8 / 1.0 / 1.2 % (2030 / 2040 / 2050) | D3.3, D2.4, D1.3, PALM-4U (Zenodo 10.5281/zenodo.18256265) |
+| Naples | mobility, energy demand, energy supply | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 1.54 pp, MAPE 4.29 %, max 2.81 pp; effects RMSE 0.54 pp, max 0.88 pp | D3.4a, D1.3 |
+| South Westphalia | mobility, energy demand, energy supply | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 2.59 pp, MAPE 7.87 %, max 4.77 pp; effects RMSE 1.77 pp, max 3.35 pp (road pricing: model 0.00 pp against -3.16 pp) | D3.5, D1.3 |
+| Granollers (transfer) | mobility, energy demand, energy supply | v8 checkpoints (`granollers_integrated_model.py`); mode choice transferred from Tallinn (0.71) and Naples (0.29), D56 | 2019 within 3 % (car fossil +2.5 %, PT +2.9 %, active +0.5 %, electricity emissions +0.3 %); after 2019 outside the 9 % tolerance: 2030 car fossil +26.0 %, PT +95.0 %, active -21.1 %; 2050 car fossil +569 %, PT +26.8 %, active -45.9 %, electricity emissions -54.0 % | D3.4b, D1.3, HEATCO |
+
+Superseded targets, kept as strict `xfail`: Tallinn car share 20 % in 2050 (model 27.9 %, ABM light all measures
+29.87 %), Naples 35 % (model 38.9 %, ABM light 38.10 %).
+
+## 4. Port verification
+
+Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scripts/port_verification.py`):
+
+- The repository `.mdl` files are identical to the published ones; every number of the data files rebuilt from the
+  repository inputs is in the published `.vdfx` data sets (104/104 energy supply, 608/608 microclimate, 86/86
+  mobility).
+- PySD 3.15.0 runs none of the published models: mobility fails at translation (`TR ShorterTrips`), energy supply
+  and microclimate at initialisation (Vensim data sets). PySD-compatible copies (data from CSV, `GET DATA AT TIME`
+  replaced by its value, `TR ShorterTrips` split in two) run for energy supply and microclimate.
+- Microclimate (Python lambda in both): sealed area identical; building volume identical in the PALM-4U years,
+  between them at most 6.2 % in the feature and 0.0004 K; trees differ by design (Vensim keeps the 2019 stock, the
+  port follows PALM-4U, D60: 0.004 to 0.010 K in 2050).
+- Energy supply (Tallinn): installed PV and heat from biomass, waste, gas, oil and heat pumps identical (relative
+  difference below 1e-9); electric boilers 38.6 GWh (port) against 76.8 GWh (Vensim) in 2050, because Vensim adds
+  the scheduled output to a gap computed without it (fixed in `556e322`); PV generation 110.3 against 97.5 GWh
+  (yield of 2019 against the yield of each year); fossil power 0 against 1.15 GWh (phase-out after 10 years
+  against a decaying stock).
+- Mobility: not compared; needs `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration (issue #5).
+- The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421578) differs from the repository
+  in 4 of 21 rows: freight electricity / other split (2050: 43.4 / 8.7 GWh here, 73.5 / -21.4 GWh published, same
+  sum) and two refurbishment rows. The repository table is the correct one (Martin Zach, 5 December 2026); version 1.1
+  of the Zenodo record (10.5281/zenodo.24859756) publishes it. The negative "other" row stays open (issue #6).
+
+## 5. Levers
+
+`tests/test_levers.py`, `docs/levers.md`: 10 mobility, 5 energy-demand and 6 supply levers in 4 cities.
+
+- At PI = 0 removing any lever changes no output (84 cases).
+- At PI = 1 removing a lever moves its indicator in the expected direction in every city where the lever is
+  active (car-driver pkm share up for the mobility levers, final energy up for distance, emissions up for EV,
+  demand and supply groups, emissions down for electrolysis; the supply group `other`, which mixes fossil and
+  renewable plants, has no fixed direction outside Granollers); 21 city-lever pairs are inactive, each with its
+  reason (for instance no area toll in Granollers and South Westphalia, street greening only in Granollers and
+  there with factor 0).
+- Granollers: BAU 47.0 kt and PI = 1 33.0 kt in 2050 (14.0 kt; 47.0 and 32.9 kt with `mode_specific`). BAU and
+  pathway share the EV curve (80 % in 2050) and, without `bau_growth`, the CETS building and industry pathway
+  (building and industry fuels identical). The gap is local gas CHP power (-11.7 kt; the supply group `other`) and
+  mode shift (transport -1.8 kt, car-driver share 59.1 % to 50.1 %), plus -0.49 kt grid import. In Tallinn the
+  EV lever alone adds 100 kt in 2050 when removed.
+
+## 6. Results table and golden files
+
+Results (`README.md`, `scripts/make_results_table.py`, pkm method `centroid`):
+
+| City | Scenario | Emissions 2019 (kt CO2) | 2030 | 2050 | Change 2019-2050 | Cumulative 2019-2050 (Mt CO2) | Final energy 2050 (GWh) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Tallinn | BAU (PI = 0) | 2607.9 | 1415.9 | 1017.6 | -61 % | 47.82 | 9,438 |
+| Tallinn | PI = 1 | 2607.9 | 1165.2 | 144.1 | -94 % | 34.88 | 6,891 |
+| Granollers | BAU (PI = 0) | 311.9 | 197.9 | 47.0 | -85 % | 5.52 | 1,362 |
+| Granollers | PI = 1 | 311.9 | 189.9 | 33.0 | -89 % | 5.21 | 1,349 |
+| Naples | BAU (PI = 0) | 2432.5 | 2483.2 | 2349.9 | -3 % | 78.08 | 8,783 |
+| Naples | PI = 1 | 2432.5 | 1830.0 | 198.1 | -92 % | 46.02 | 5,970 |
+| South Westphalia | BAU (PI = 0) | 10528.6 | 9600.4 | 8498.8 | -19 % | 303.82 | 49,876 |
+| South Westphalia | PI = 1 | 10528.6 | 6223.2 | 211.4 | -98 % | 152.95 | 30,354 |
+
+Golden-file change (`CHANGELOG.md`): one, the switch of the baseline from `mode_specific` to `centroid` (decision
+of Martin Zach), which changes `energy_demand.csv` and `energy_supply.csv` of all cities; mobility and
+microclimate unchanged; the model code is unchanged. The handover's numbers (`mode_specific`) are reproduced
+exactly by `scripts/run_model.py --pkm-method mode_specific`.
+
+## 7. Open items and TODOs for Martin
+
+GitHub issues of martnzach-wq/KNOWING-integrated-SD-model (#1 is the earlier regsim review):
+
+| Issue | Item |
+|---|---|
+| #2, #3 | Python ports of Naples flooding and South Westphalia land use |
+| #4 | Heat-health calibration (candidate Naples) |
+| #5 | Mobility port verification: `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration |
+| #6 | Energy demand inputs: negative Tallinn freight "other" row, industry carriers below total (published table: resolved) |
+| #7 | Provenance TODOs (16 sources) and the decision log D32-D60 |
+| #8 | Lever factors on the fit bounds |
+| #9 | Parameters without effect under the logit mode choice |
+| #10 | Review record of the AI-assisted work |
+| #11 | Consortium Agreement and Data Management Plan check |
+| #12 | Release v1.0.0 and Zenodo archive |
+| #13 | Fig. 8b: whether to show a recalibrated Granollers variant (decision open, section 8) |
+
+## 8. Fig. 8b: recalibrated variant (decision open)
+
+`scripts/fit_granollers.py` fitted the Granollers logit scale, adjustment and lever factors to the v8 mobility
+checkpoints (`paper/granollers_recalibration.csv`, `docs/calibration.md`):
+
+- `free` (lever factors 0.01 to 100): sum of squared log errors 1.05 (transfer 5.94). Off by up to +89 %
+  (active modes 2050), +49 % (car fossil 2040) and +39 % (PT 2025). The fit sets car passenger 39.7, cycling 17.7
+  and capacity 7.7, and puts parking, PT travel time and street greening on the lower bound. At PI = 1 it turns
+  car drivers into car passengers: car-driver pkm share 20.9 % in 2030 and 0.3 % in 2050 (driver + passenger
+  72.8 % and 12.5 %).
+- `band` (0.27 to 3.5 times the transferred factors, D56): sum 2.09. Car fossil +4.7 % in 2030 and +5.0 % in 2040, but
+  +65 % in 2050, PT +80 % in 2030 and active modes +102 % in 2040. Car-driver share at PI = 1: 48.1 % in 2030 and
+  13.9 % in 2050.
+- Transfer (`GRANOLLERS`, Fig. 8b now): car-driver share at PI = 1 50.1 % in 2050
+  (`paper/fig8b_granollers_car_share.csv`).
+
+Neither fit reproduces the v8 trajectories. The v8 pathway (car fossil -97 %, PT -42 % by 2030 and back above
+2019 by 2050, active modes +113 %, 2019-2050) comes from the pairwise-flow model of `granollers_integrated_model.py`
+and is not within reach of the logit mode choice. Neither fit is in a configuration or in Fig. 8b.

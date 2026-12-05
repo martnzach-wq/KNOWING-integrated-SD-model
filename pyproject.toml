@@ -1,0 +1,16 @@
+# Project metadata and tool settings. The model is run from the repository root (flat module layout); it is not
+# packaged for installation.
+[project]
+name = "knowing-integrated-sd-model"
+version = "0.9.0"
+license = "Apache-2.0"
+description = "Integrated System Dynamics model (mobility, energy demand, energy supply, microclimate) of the KNOWING demonstrators"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "openpyxl>=3.1", "matplotlib>=3.7"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,10 @@
+KNOWING integrated SD model
+Copyright 2026 AIT Austrian Institute of Technology GmbH (author: Martin Zach)
+
+This product was developed in the KNOWING project, funded by the European Union's Horizon Europe research
+and innovation programme under Grant Agreement No. 101056841.
+
+The source code, including the Vensim models (*.mdl), is licensed under the Apache License, Version 2.0
+(see LICENSE). The data files (*.xlsx, *.csv and the contents of abm_base_year/) are licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/); their sources are listed in docs/data_provenance.csv.
