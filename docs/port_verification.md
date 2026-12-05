@@ -42,7 +42,9 @@ input table `EN_MEADCityInput.xlsx` differs from the one here in these rows (GWh
 
 The freight rows differ in the split, not in the sum: electricity plus "other" is the same in both files, and the
 "other" row is negative in both. The Python model reads the freight rows as they are (so the split matters for the
-electricity and fossil accounting of freight) and does not read the refurbishment rows.
+electricity and fossil accounting of freight) and does not read the refurbishment rows. The repository table is the
+correct one (decision of Martin Zach, 5 December 2026); a new version of the energy demand record with this table
+is prepared on Zenodo. The published Vensim energy demand model runs in PySD with it unchanged (same cell layout).
 
 ## PySD-compatible copies
 

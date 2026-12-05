@@ -57,7 +57,8 @@ Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scr
 - Mobility: not compared; needs `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration (issue #5).
 - The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421578) differs from the repository
   in 4 of 21 rows: freight electricity / other split (2050: 43.4 / 8.7 GWh here, 73.5 / -21.4 GWh published, same
-  sum) and two refurbishment rows (issue #6).
+  sum) and two refurbishment rows. The repository table is the correct one (Martin Zach, 5 December 2026); a new
+  version of the Zenodo record with it is prepared. The negative "other" row stays open (issue #6).
 
 ## 5. Levers
 
