@@ -13,6 +13,8 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   Figure 7); population 2024-2050 and death rates of the five districts (IT.NRW Kommunalprofile, NRW rates 2025);
   one land-cover class without microclimate; climate driver from the ISIMIP3b point series (`--isimip-raw`);
   `climate_shift_k` (offset between the regional DLNM temperature and the grid cell) set explicitly to 0.
+  `data/heat_health_swf/climate_driver.csv` built from the ISIMIP3b point series at 51.1 N, 8.0 E (five GCMs, three
+  SSPs, 2024-2050).
 - `scripts/make_paper_results.py`: data behind the paper figures (`paper/*.csv`) and quick-look plots.
 - `scripts/port_verification.py`, `tests/test_port_verification.py`, `docs/port_verification.md`: the published
   Zenodo Vensim models run with PySD against the port; `pysd` added to `requirements-dev.txt`.

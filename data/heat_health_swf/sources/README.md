@@ -6,3 +6,11 @@
 | `swf_district_profiles.csv` | population 2018–2024 and by age band 31.12.2024, deaths 2018–2024, projection (base variant) 2024/2035/2050 of the five districts | IT.NRW Kommunalprofile (statistik.nrw, Landesdatenbank NRW, as of 15.01.2026) |
 | `nrw_death_rates_2025.csv` | deaths per 1,000 residents by age and sex, NRW 2025 | statistik.nrw, Sterblichkeit nach Altersgruppen und Geschlecht |
 | `nrw_population_age.csv` | NRW population 65–75 and 75+ on 31.12.2024; projection 65–80 and 80+ | statistik.nrw, Bevölkerung nach ausgewählten Altersgruppen; Bevölkerungsvorausberechnung |
+
+## Climate driver
+
+`../climate_driver.csv`: ISIMIP3b bias-adjusted climate input data (W5E5 v2.0), daily tas, tasmax and tasmin of the
+grid cell at 51.1° N, 8.0° E, GCMs GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI-ESM2-0 and UKESM1-0-LL, SSP1-2.6,
+SSP3-7.0 and SSP5-8.5; 21-year window means. Lange, S. and Büchner, M. (2021), ISIMIP Repository,
+<https://doi.org/10.48364/ISIMIP.842396.1>, CC BY 4.0. Point series fetched with `python -m knowing_dash.climate fetch`
+(knowing-city-dashboards) and not committed.

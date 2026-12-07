@@ -159,7 +159,9 @@ deviations fixed while porting in [`docs/development.md`](docs/development.md).
 - Naples flooding exists as a Vensim model only; a Python port is planned. South Westphalia land use is ported from
   its CLUMondo results (`landuse.py`); the stock-flow part of the Vensim model is not ported (issue #3).
 - Heat-health sub-model: no microclimate data for Naples; South Westphalia uses the regional DLNM of Winklmayr et al.
-  (2022), digitised from the published figure (no coefficient draws).
+  (2022), digitised from the published figure (no coefficient draws), on the weekly temperature of one Sauerland
+  grid cell (`climate_shift_k` = 0): about 28 heat deaths per year around 2024 (MPI-ESM1-2-HR, SSP3-7.0) and 115-225
+  in the hottest single simulated years.
 - Granollers: after 2019 the transferred mode choice misses the v8 checkpoints (car fossil and public transport
   above, active modes below; `docs/calibration.md`); recalibration is open.
 
