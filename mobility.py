@@ -486,6 +486,12 @@ class MobilityModel:
                          + self.car_costs_ev[0] * ev_share[0] / 100)
             gc_base = self._generalised_cost(0, car_cost0, trips[0])
             share_base = trips[0] / np.maximum(trips[0].sum(axis=0, keepdims=True), 1e-12)
+            ref_trend = None
+            if getattr(self.m, "reference_utility_trend", None):
+                ref_trend = np.zeros((N_MODE, n))
+                for mode, pts in self.m.reference_utility_trend.items():
+                    p = sorted(pts.items())
+                    ref_trend[MODE_IDX[mode]] = np.interp(self.years, [y for y, _ in p], [v for _, v in p])
             heat_beta = np.array([self.m.heat_active_per_cdd if mo in ACTIVE_MODES
                                   else self.m.heat_pt_per_cdd if mo == "public transport" else 0.0
                                   for mo in MODES])
@@ -541,6 +547,8 @@ class MobilityModel:
                 heat = (1 - heat_beta * self.cdd[t]) / (1 - heat_beta * self.cdd[0])
                 utility = np.log(np.maximum(share_base, 1e-300)) - self.m.logit_scale * (gc - gc_base)
                 utility += np.log(heat)[:, None, None, None]
+                if ref_trend is not None:  # trend of the reference (mode-specific utility shift against car)
+                    utility += ref_trend[:, t][:, None, None, None]
                 utility -= utility.max(axis=0, keepdims=True)
                 target = np.exp(utility) * (share_base > 0)
                 target /= np.maximum(target.sum(axis=0, keepdims=True), 1e-300)

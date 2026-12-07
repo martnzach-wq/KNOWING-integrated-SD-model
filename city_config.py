@@ -124,6 +124,9 @@ class MobilityConfig:
     ev_pi_trajectory: Optional[dict] = None
     # reference (BAU) EV fleet share in percent, {year: value}; replaces the damped BAU curve (D59)
     ev_bau_trajectory: Optional[dict] = None
+    # logit mode choice: trend of the reference as a utility shift of a mode against the car ({mode: {year:
+    # value}}, interpolated), fitted to the ABM light reference where it drifts without measures; empty: none
+    reference_utility_trend: dict = field(default_factory=dict)
 
     # If set, BAU follows a damped version of the PI=1 EV curve from this
     # pivot year onward (see mobility.py run() docstring). None = same EV
