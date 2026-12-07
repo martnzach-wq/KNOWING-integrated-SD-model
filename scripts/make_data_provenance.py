@@ -288,6 +288,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("South Westphalia", "area_toll_applicable"): ("domain-model output", "D3.5 Table 23 (no area toll)", ""),
     ("South Westphalia", "ev_pi_trajectory"): ("domain-model output", "D3.5 Table 11 (2019: 0.2 %), Table 23 (19/64/91 %)", ""),
     ("South Westphalia", "ev_bau_trajectory"): ("domain-model output", "MAED-City BAU, D3.5 Table 11 (D59)", ""),
+    ("South Westphalia", "reference_utility_trend"): ("calibrated", "fit to the ABM light reference pkm shares 2030/2040/2050 at PI = 0 (abm_base_year/abm_light_swf.csv)", "RMS 0.3 pp"),
     ("South Westphalia", "ev_bau_damping_pivot_year"): ("assumed", "as Tallinn", "superseded by ev_bau_trajectory"),
     ("South Westphalia", "initial_split_by_coping_type"): ("assumed", "D45", "model option"),
     ("South Westphalia", "push_levers_by_compliance"): ("assumed", "D48", "model option"),

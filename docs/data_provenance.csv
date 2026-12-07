@@ -181,7 +181,7 @@ Naples,energy demand (transport),load_factor,1.11,persons/vehicle,domain-model o
 Naples,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-activity method,
 Naples,energy demand (transport),non_fossil_fuel_share,2019: 0.031; 2030: 0.057; 2040: 0.15; 2045: 0.22; 2050: 0.32,share,domain-model output,"D3.4a Table A-13 (2019), Fig. A-60 (2030-2050)",
 South Westphalia,mobility,population_internal,1381751,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),"base year (D52); D3.5 Table 11: 1,381,751"
-South Westphalia,mobility,population_od,1315593,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),base year (D52)
+South Westphalia,mobility,population_od,1694616,persons,observed,ABM light demand input (abm_base_year/abm_light_population.csv),base year (D52)
 South Westphalia,mobility,initial_trip_length_internal,"(0.98099, 4.19046, 22.8464)",km,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),class centroids
 South Westphalia,mobility,initial_trip_length_od,"(0.98099, 8.12625, 90.2678)",km,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),class centroids
 South Westphalia,mobility,initial_trip_rate,table [zone x length class x mode],trips/person/day,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),
@@ -197,15 +197,16 @@ South Westphalia,mobility,policy_pt_traveltime_adaptation,2019: 1; 2030: 0.95; 2
 South Westphalia,mobility,policy_distance_adaptation,2019: 0; 2030: 0.05; 2040: 0.05; 2050: 0.05,share/yr x 10,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
 South Westphalia,mobility,policy_car_passenger_attractiveness,2019: 0; 2030: 0.5; 2040: 1.5; 2050: 2.5,utility units,domain-model output,D3.5 Table 23 (ABM light optimised scenario),measure intensity of the domain-model scenario
 South Westphalia,mobility,pop_net_increase_internal,2019: -4601.09; 2029: -4601.09; 2030: -4459.49; 2039: -4459.49; 2040: -2172.29; 2049: -2172.29; 2050: -2172.29,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
-South Westphalia,mobility,pop_net_increase_od,2019: -382.142; 2029: -382.142; 2030: -382.142; 2039: -382.142; 2040: -382.142; 2049: -382.142; 2050: -382.142,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
+South Westphalia,mobility,pop_net_increase_od,2019: -492.237; 2029: -492.237; 2030: -492.237; 2039: -492.237; 2040: -492.237; 2049: -492.237; 2050: -492.237,persons/yr,domain-model output,ABM light population scenarios (abm_light_population.csv),
 South Westphalia,mobility,area_toll_applicable,False,,domain-model output,D3.5 Table 23 (no area toll),
 South Westphalia,mobility,ev_pi_trajectory,2019: 0.2; 2030: 19; 2040: 64; 2050: 91,% of fleet,domain-model output,"D3.5 Table 11 (2019: 0.2 %), Table 23 (19/64/91 %)",
 South Westphalia,mobility,ev_bau_trajectory,2019: 0.2; 2050: 0.2,% of fleet,domain-model output,"MAED-City BAU, D3.5 Table 11 (D59)",
+South Westphalia,mobility,reference_utility_trend,public transport: [2019: 0; 2050: 0.2246]; car passenger: [2019: 0; 2050: -0.2234]; bicycle: [2019: 0; 2050: 0.1784]; walk: [2019: 0; 2050: 0.1784],,calibrated,fit to the ABM light reference pkm shares 2030/2040/2050 at PI = 0 (abm_base_year/abm_light_swf.csv),RMS 0.3 pp
 South Westphalia,mobility,ev_bau_damping_pivot_year,2026,year,assumed,as Tallinn,superseded by ev_bau_trajectory
 South Westphalia,mobility,trip_length_by_mode,table [zone x length class x mode],km,domain-model output,ABM light base-year export (abm_base_year/swf.json; D52),
 South Westphalia,mobility,push_levers_by_compliance,True,,assumed,D48,model option
 South Westphalia,mobility,mode_choice,logit,,assumed,"D51, D52",model option: pivot-point logit
-South Westphalia,mobility,logit_scale,0.0089,1/EUR,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) on the ABM light export (D52)",close to its lower bound
+South Westphalia,mobility,logit_scale,0.0072,1/EUR,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) on the ABM light export (D52)",close to its lower bound
 South Westphalia,mobility,logit_adjustment,1,share/yr,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)",at its upper bound 1
 South Westphalia,mobility,road_pricing_od_km,8.4,km,domain-model output,ABM light (D52),in-city part of OD car trips
 South Westphalia,mobility,road_pricing_km_scale,1.0644,factor,domain-model output,"ABM light in-area car vkm per trip (abm_light_pricing_proxies.csv, D53)",8.909 / 8.37
@@ -223,13 +224,14 @@ South Westphalia,mobility,mode_change_damping,0.2682,factor,calibrated,"class-R 
 South Westphalia,mobility,mode_change_destination_weighting,True,,assumed,D43,"model option; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
 South Westphalia,mobility,initial_split_by_coping_type,True,,assumed,D45,model option
 South Westphalia,mobility,attr_offset,"{'car passenger': 0.405, 'public transport': 0.069, 'bicycle': -6.544, 'walk': -15.0}",EUR,calibrated,"class-R fit of the pairwise-flow mode change (regsim sd_knowing.recalibrate_class_r / recalibrate_joint, D32-D38)","earlier calibration stage; no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
-South Westphalia,mobility,lever_calibration,"{'capacity': 0.7, 'parking': 100.0, 'road_pricing': 0.01, 'cycling': 0.01, 'pt_traveltime': 7.088, 'distance': 0.811, 'car_passenger': 0.01}",factor,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)","parking, road pricing, cycling and car passenger at their bounds"
+South Westphalia,mobility,lever_calibration,"{'capacity': 0.253, 'parking': 100.0, 'road_pricing': 0.01, 'cycling': 0.01, 'pt_traveltime': 6.464, 'distance': 1.048, 'car_passenger': 0.01}",factor,calibrated,"joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38) (D52)","parking, road pricing, cycling and car passenger at their bounds"
 South Westphalia,mobility,cycling_resistance_reduction,2019: 0; 2030: 0.15; 2040: 0.45; 2050: 0.575,share,domain-model output,"D3.5 Table 23 (network -25/-75/-90 %, local -5/-15/-25 %, mean; D41)",
 South Westphalia,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075]; bicycle: [2019: 0; 2030: 0.0125; 2040: 0.025; 2050: 0.0375],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
 South Westphalia,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1; 2050: 0.15]; bicycle: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
 South Westphalia,energy demand,xlsx_path,EN_MEADCityInput_SouthWestphalia.xlsx,,domain-model output,"MAED-City results of D3.5 (Tables 9, 11, 12, 13, 16-18, Fig. 22), reconstructed by build_southwestphalia_xlsx.py",reconstruction; to be replaced by the MAED-City CETS export
 South Westphalia,energy demand,bau_growth,"{'households': -0.00347, 'services': -0.00347, 'industry': 0.00709, 'freight': -0.00151, 'transport_other': -0.00151}",1/yr,domain-model output,"MAED-City BAU results, D3.5 section 5.3.3.2 (D58)",
 South Westphalia,energy supply,xlsx_path,Supply_Data_SouthWestphalia.xlsx,,domain-model output,"IESopt, D3.5 Tables 15-22 (Supply_Data_SouthWestphalia.xlsx, sheet provenance)",
+South Westphalia,energy supply,electrolysis_follows_h2_demand,True,,assumed,TODO,
 South Westphalia,energy supply,grid_emission_factor,2019: 0.4; 2030: 0.15; 2050: 0.01,kg CO2/kWh,assumed,"2019: UBA (observed); 2030, 2050 assumed (80 % RE by 2030, climate neutrality 2045)",not from D3.5
 South Westphalia,energy supply,plater_pv_target_2050,7003,MWp,domain-model output,"IESopt, D3.5",not read by the model; PV capacity comes from the supply table
 South Westphalia,energy supply,fuel_ef_transport_t_per_gwh,256,t CO2/GWh,observed,IPCC 2006 defaults weighted with the fuels of D3.5 Table 9,
@@ -239,6 +241,8 @@ South Westphalia,energy demand (transport),car_electric_kwh_per_vkm,0.19,kWh/vkm
 South Westphalia,energy demand (transport),load_factor,1.13,persons/vehicle,domain-model output,D3.5 Table 11,
 South Westphalia,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-activity method,
 South Westphalia,energy demand (transport),non_fossil_fuel_share,2019: 0.042; 2030: 0.05; 2040: 0.1; 2045: 0.26; 2050: 0.3,share,domain-model output,"D3.5 Table 9 (2019), Fig. 22 and Table 18 (2030-2050)",
+South Westphalia,energy demand (transport),vkm_from_driver_km,True,,assumed,TODO,
+South Westphalia,energy demand (transport),car_fossil_efficiency_index,2019: 1; 2050: 0.854,,assumed,TODO,
 all,mobility,parking_compliance_by_type,"(0.1445, 0.2743, 0.3246, 0.3093, 0.4783, 0.4774)",share,observed,"D3.3 Table 30 (compliance with parking removal per coping type, D1.3 behaviour model)",
 all,mobility,ev_ban_compliance_by_type,"(0.1155, 0.296, 0.4465, 0.3854, 0.6111, 0.7005)",share,observed,D3.3 Table 30 (compliance with a ban on combustion-car sales per coping type),
 all,mobility,coping_car_odds_ratio_type_a,1.93,ratio,observed,D1.3 (car use of type A 62 % against 45.7 % mean of six countries),used with initial_split_by_coping_type
