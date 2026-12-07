@@ -5,19 +5,22 @@ Runs the published Vensim models with PySD (optional dependency: pip install pys
 Python port. Used by docs/port_verification.md and tests/test_port_verification.py.
 
 PySD-compatible copies. The models are copied to a temporary directory (PySD writes its translated files next to
-the model) and changed in three ways that keep their equations:
+the model) and changed in four ways that keep their equations:
 - data files: the Vensim data sets (.vdfx) are rebuilt as CSV from the files they were imported from, which are in
   this repository (Supply_Data_Tallinn.xlsx, mc4_cal_tallinn.csv, mob_inp10.xlsx);
 - GET DATA AT TIME(var, t), which PySD 3.15 does not implement, is replaced by the constant it evaluates to
   (a constant array where var carries a whole subscript range);
 - TR ShorterTrips[mode,medium,short,...] and [mode,long,medium,...] use two positions of the dimension
-  trip length; they are renamed to TR ShorterTrips MediumToShort and TR ShorterTrips LongToMedium.
+  trip length; they are renamed to TR ShorterTrips MediumToShort and TR ShorterTrips LongToMedium;
+- whitespace inside a quoted Excel cell reference (land use) is removed.
 
 Comparisons (identical inputs and parameters on both sides):
 - Microclimate: urban features per land-cover class and their contribution to the city-average hot-day
   temperature, with the lambda of the Python fit set in the Vensim model.
 - Energy supply: supply, imports and heat by source, Python fed with the core demand of the Vensim data set and
   the Vensim supply configuration (full supply lever, no district-heat fuel accounting).
+- Land use (South Westphalia): the carbon sink per measure, all measures on, gradual afforestation, Python fed with
+  the Vensim turbine count; the avoided grid emissions in the CLUMondo wind series are set apart.
 
 Usage: python scripts/port_verification.py [--zenodo DIR]
     --zenodo DIR  directory with the Zenodo records of the Vensim models (one subdirectory per record id);
@@ -45,7 +48,9 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-MODELS = ["Submodel_Mobility_v10.mdl", "Submodel_EnergySupply_v4.mdl", "Submodel_MicroClimate_v4.mdl"]
+MODELS = ["Submodel_Mobility_v10.mdl", "Submodel_EnergySupply_v4.mdl", "Submodel_MicroClimate_v4.mdl",
+          "LULC_Submodel_012026.mdl"]
+LU_MODEL, LU_XLSX = "LULC_Submodel_012026.mdl", "allScenarios_Cchange_SD_Input.xlsx"  # = LULC_SWF_CLUMondo.xlsx
 DOC = ROOT / "docs" / "port_verification.md"
 YEARS = np.arange(2019, 2051)
 # stage at which PySD fails (checked by tests/test_port_verification.py): models as published / PySD copies
@@ -53,11 +58,12 @@ EXPECTED = {
     "Submodel_Mobility_v10.mdl": ("translation", "data files"),
     "Submodel_EnergySupply_v4.mdl": ("initialisation", "-"),
     "Submodel_MicroClimate_v4.mdl": ("initialisation", "-"),
+    "LULC_Submodel_012026.mdl": ("initialisation", "-"),
 }
 ZENODO = {"Submodel_Mobility_v10.mdl": "18420490", "Submodel_EnergySupply_v4.mdl": "18421634",
-          "Submodel_MicroClimate_v4.mdl": "18420255"}  # records of version 1.0 (the files compared)
+          "Submodel_MicroClimate_v4.mdl": "18420255", "LULC_Submodel_012026.mdl": "18412629"}  # records of version 1.0 (the files compared)
 CONCEPT = {"Submodel_Mobility_v10.mdl": "18420489", "Submodel_EnergySupply_v4.mdl": "18421633",
-           "Submodel_MicroClimate_v4.mdl": "18420254"}  # concept DOIs (all versions)
+           "Submodel_MicroClimate_v4.mdl": "18420254", "LULC_Submodel_012026.mdl": "18412628"}  # concept DOIs (all versions)
 
 
 # --- data files -----------------------------------------------------------------------------------------------
@@ -198,9 +204,22 @@ def split_shorter_trips(text: str) -> str:
                 .replace("TR ShorterTrips[mode,long,medium,", "TR ShorterTrips LongToMedium[mode,"))
 
 
+def strip_cell_whitespace(text: str) -> str:
+    """'E3<line break><tab>' -> 'E3': whitespace inside a quoted Excel cell reference (one in the land use model)."""
+    return re.sub(r"'([A-Z]+[0-9]+)\s+'", r"'\1'", text)
+
+
 def prepare(model: str, tmp: Path, pysd_copy: bool) -> tuple[Path, list[str]]:
     """Copy of the model in ``tmp`` (as published, or the PySD-compatible copy) and its data files."""
     src = ROOT / model
+    if model == LU_MODEL:
+        shutil.copy(ROOT / "LULC_SWF_CLUMondo.xlsx", tmp / LU_XLSX)  # GET XLS LOOKUPS, read by PySD directly
+        if not pysd_copy:
+            shutil.copy(src, tmp / model)
+            return tmp / model, []
+        path = tmp / f"pysd_{model}"
+        path.write_text(strip_cell_whitespace(src.read_text(encoding="latin-1")), encoding="latin-1")
+        return path, []
     if model.startswith("Submodel_Mobility"):
         shutil.copy(ROOT / "mob_inputs.csv", tmp / "mob_inputs.csv")  # GET DIRECT CONSTANTS
     if not pysd_copy:
@@ -329,6 +348,76 @@ def energy_supply_comparison() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+# --- land use ---------------------------------------------------------------------------------------------------
+LU_YEARS = list(range(2024, 2051))
+LU_COLS = ["Carbon Sequestration SWF CLUMondo", "LU Carbon sequestration of Interventions",
+           "Emission Savings of all Wind Power Stations", "MI Wind Power Stations"]
+
+
+@cache
+def landuse_vensim() -> pd.DataFrame:
+    """Vensim sink components (kt CO2 per year, positive = removal), gradual afforestation, all measures on: each
+    measure as the difference of two runs that switch it off one after the other; the CLUMondo wind series split
+    into the avoided grid emissions (Emission Savings of all Wind Power Stations) and the land part."""
+    import pysd
+
+    with tempfile.TemporaryDirectory() as t, warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        path, _ = prepare(LU_MODEL, Path(t), True)
+        m = pysd.read_vensim(str(path))
+        off = {}
+        runs = []
+        for switch in ({}, {"lu_c_sequestration_wind_power_stations_lup": 0}, {"activatebacklanes": 0},
+                       {"lu_c_sequestration_mixed_forest_lup": 0}):
+            off |= switch
+            runs.append(m.run(params={"activatebacklanes": 1, "fast_vs_grad_aff": 0, **off}, return_columns=LU_COLS))
+    full, nowind, nobl, nomix = runs
+    i, c = "LU Carbon sequestration of Interventions", C_KT
+    out = pd.DataFrame({"baseline": (full["Carbon Sequestration SWF CLUMondo"] - full[i]) * c,
+                        "afforestation": nomix[i] * c, "backlanes": (nowind[i] - nobl[i]) * c,
+                        "mixed_forest": (nobl[i] - nomix[i]) * c, "wind_clumondo": (full[i] - nowind[i]) * c,
+                        "wind_avoided": full["Emission Savings of all Wind Power Stations"] * c,
+                        "turbines": full["MI Wind Power Stations"]})
+    out["wind_land"] = out.wind_clumondo - out.wind_avoided
+    out.index = out.index.astype(int)
+    return out.loc[LU_YEARS]
+
+
+C_KT = 44 / 12 * 1000  # MtC -> kt CO2
+
+
+def landuse_python(profile: str) -> pd.DataFrame:
+    """Python sink components with the same measures and the Vensim turbine count (as wind generation)."""
+    import city_config as cc
+    import landuse
+
+    v = landuse_vensim()
+    lu = dataclasses.replace(cc.SOUTH_WESTPHALIA.land_use, afforestation="gradual", policy_afforestation={},
+                             policy_backlanes={}, policy_mixed_forest={}, wind_loss_profile=profile)
+    turbines = np.array([v.turbines.get(y, 0.0) for y in landuse.YEARS])
+    r = landuse.run_landuse(dataclasses.replace(cc.SOUTH_WESTPHALIA, land_use=lu), 1.0,
+                            supply_results={"power_wind": turbines * landuse.MWH_PER_TURBINE / 1000})
+    out = pd.DataFrame({k: np.asarray(r[f"sink_{k}"], float)
+                        for k in ("baseline", "afforestation", "backlanes", "mixed_forest", "wind_land")},
+                       index=landuse.YEARS)
+    return out.loc[LU_YEARS]
+
+
+def landuse_comparison() -> pd.DataFrame:
+    """Per sink component: difference in 2024, largest difference 2025-2050, sums 2025-2050 and the 2030 values."""
+    v = landuse_vensim()
+    py = {p: landuse_python(p) for p in ("one_off", "direct_and_edge")}
+    rows = []
+    for k in ("baseline", "afforestation", "backlanes", "mixed_forest", "wind_land"):
+        for p in (("one_off", "direct_and_edge") if k == "wind_land" else ("one_off",)):
+            x, y = py[p][k], v[k]
+            rows.append(dict(component=k, python_profile=p if k == "wind_land" else "-", diff_2024=x[2024] - y[2024],
+                             max_abs_diff_from_2025=(x - y).abs().loc[2025:].max(), python_sum_from_2025=x.loc[2025:].sum(),
+                             vensim_sum_from_2025=y.loc[2025:].sum(), python_2030=x[2030], vensim_2030=y[2030]))
+    rows.append(dict(component="wind_avoided (Vensim only)", python_profile="-",
+                     vensim_sum_from_2025=v.wind_avoided.loc[2025:].sum(), vensim_2030=v.loc[2030, "wind_avoided"]))
+    return pd.DataFrame(rows)
+
 # --- published data sets ----------------------------------------------------------------------------------------
 def _vdfx_values(path: Path) -> np.ndarray:
     b = path.read_bytes()
@@ -405,7 +494,9 @@ def main(argv: list[str] | None = None) -> int:
     status = pd.DataFrame([{**check(m), "pysd_copy": "no"} for m in MODELS] +
                           [{**check(m, True), "pysd_copy": "yes"} for m in MODELS])
     blocks = {"pysd-status": f"PySD {pysd.__version__}.\n\n" + _md(status[["model", "pysd_copy", "failed_at", "error"]]),
-              "microclimate": _md(microclimate_comparison()), "energy-supply": _md(energy_supply_comparison())}
+              "microclimate": _md(microclimate_comparison()), "energy-supply": _md(energy_supply_comparison()),
+              "land-use": _md(landuse_comparison().apply(lambda c: c.map(lambda v: f"{v:,.1f}" if isinstance(v, float) else v))
+                              .replace("nan", ""))}
     if a.zenodo:
         blocks["zenodo"] = _md(zenodo_check(a.zenodo))
         blocks["energy-demand-input"] = _md(cets_check(a.zenodo).fillna(""))
