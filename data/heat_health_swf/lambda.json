@@ -1,0 +1,14 @@
+{
+ "posterior_mean": {
+  "tmax": {
+   "sealed": 0.0,
+   "height": 0.0,
+   "canopy": 0.0
+  },
+  "tmin": {
+   "sealed": 0.0,
+   "height": 0.0,
+   "canopy": 0.0
+  }
+ }
+}

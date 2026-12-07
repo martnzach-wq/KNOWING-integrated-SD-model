@@ -142,3 +142,21 @@ def test_cold_deaths_optional_and_falling_with_warming(tmp_path):
     r = H.run_heat_health(_City("x", hc))
     assert r.loc[2025, "cold_deaths"] > 0 and r.loc[2035, "cold_deaths"] < r.loc[2025, "cold_deaths"]
     assert np.allclose(r.heat_deaths, H.run_heat_health(_City("x", hh)).heat_deaths)
+
+
+def test_south_westphalia_heat_health_inputs():
+    """Optional SWF configuration: off by default; DLNM zero up to the Winklmayr threshold and rising above it;
+    rates reproduce the observed deaths of 2024 of the five districts."""
+    assert cc.SOUTH_WESTPHALIA.heat_health is None
+    hh = cc.SOUTH_WESTPHALIA_HEAT_HEALTH
+    rr = pd.read_csv(hh.rr_csv)
+    for lab, thr in (("w0", 21.3), ("w6574", 20.5), ("w75", 20.2)):
+        c = rr[rr.age == lab]
+        assert (c.loc[c["T"] <= thr, "logRR"] == 0).all()
+        assert np.all(np.diff(c.logRR.to_numpy()) >= 0) and c.logRR.iloc[-1] > 0.15
+    pop = pd.read_csv(hh.population_csv, index_col=0)
+    rates = pd.read_csv(hh.rates_csv, index_col=0).rate_per_person
+    prof = pd.read_csv(Path(hh.rr_csv).parent / "sources" / "swf_district_profiles.csv")
+    deaths = prof[(prof["item"] == "deaths") & (prof.year == 2024)].value.sum()
+    assert abs(sum(pop.loc[2024, g] * rates[g] for g in rates.index) - deaths) < 1.0
+    assert Path(hh.climate_file).exists() or np.isnan(hh.hd_ref)

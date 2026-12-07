@@ -6,6 +6,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Optional heat-health configuration for South Westphalia, `SOUTH_WESTPHALIA_HEAT_HEALTH` (off:
+  `SOUTH_WESTPHALIA.heat_health` stays `None`, no result changes). `scripts/build_swf_heat_health.py` builds
+  `data/heat_health_swf/`: log-RR by weekly mean temperature for 0-64, 65-74 and 75+ from the region-Central curves
+  of Winklmayr et al. (2022) (lags 0 and 1, heat side above the thresholds of their Table 2, digitised from eSupplement
+  Figure 7); population 2024-2050 and death rates of the five districts (IT.NRW Kommunalprofile, NRW rates 2025);
+  one land-cover class without microclimate; climate driver from the ISIMIP3b point series (`--isimip-raw`).
 - `scripts/make_paper_results.py`: data behind the paper figures (`paper/*.csv`) and quick-look plots.
 - `scripts/port_verification.py`, `tests/test_port_verification.py`, `docs/port_verification.md`: the published
   Zenodo Vensim models run with PySD against the port; `pysd` added to `requirements-dev.txt`.

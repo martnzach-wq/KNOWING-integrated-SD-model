@@ -31,9 +31,12 @@ Annual time step, 2019 to 2050, explicit (Euler) integration. Coupling order:
    heat from the IESopt capacities (`Supply_Data_*.xlsx`), net grid import, and CO2 emissions in five parts
    (transport fuels, building and industry fuels, local fossil power, grid import, fossil district heat).
 
-Optional and not calibrated for any demonstrator: **heat-health** (`heat_health.py`, heat-attributable deaths from
-a climate driver, canopy microclimate and age-specific exposure-response curves). No demonstrator configuration
-sets it, so it does not affect the results below.
+Optional: **heat-health** (`heat_health.py`, heat-attributable deaths from a climate driver, canopy microclimate
+and age-specific exposure-response curves). No demonstrator configuration sets it, so it does not affect the
+results below. South Westphalia has a ready configuration, `SOUTH_WESTPHALIA_HEAT_HEALTH` (switch on with
+`dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH)`): exposure-response of region
+Central (NRW) from Winklmayr et al. (2022), population and deaths of the five districts (IT.NRW), no microclimate,
+ISIMIP3b climate driver (`scripts/build_swf_heat_health.py`, sources in `data/heat_health_swf/sources/`).
 
 The scenario is set by the policy intensity PI (0 = business as usual, BAU; 1 = full KNOWING pathway). Every
 lever follows its own policy series (keyframes 2019, 2030, 2040, 2050 in `city_config.py`) scaled by PI.
@@ -155,7 +158,8 @@ deviations fixed while porting in [`docs/development.md`](docs/development.md).
 
 - Naples flooding exists as a Vensim model only; a Python port is planned. South Westphalia land use is ported from
   its CLUMondo results (`landuse.py`); the stock-flow part of the Vensim model is not ported (issue #3).
-- Heat-health sub-model: not calibrated (candidate: Naples).
+- Heat-health sub-model: no microclimate data for Naples; South Westphalia uses the regional DLNM of Winklmayr et al.
+  (2022), digitised from the published figure (no coefficient draws).
 - Granollers: after 2019 the transferred mode choice misses the v8 checkpoints (car fossil and public transport
   above, active modes below; `docs/calibration.md`); recalibration is open.
 

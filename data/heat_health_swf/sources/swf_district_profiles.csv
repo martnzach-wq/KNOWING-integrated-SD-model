@@ -1,0 +1,146 @@
+ags,district,item,year,value
+05958,Hochsauerlandkreis,population_total,2018,260475
+05958,Hochsauerlandkreis,deaths,2018,3296
+05958,Hochsauerlandkreis,population_total,2019,259777
+05958,Hochsauerlandkreis,deaths,2019,3200
+05958,Hochsauerlandkreis,population_total,2020,259030
+05958,Hochsauerlandkreis,deaths,2020,3143
+05958,Hochsauerlandkreis,population_total,2021,258615
+05958,Hochsauerlandkreis,deaths,2021,3363
+05958,Hochsauerlandkreis,population_total,2022,261006
+05958,Hochsauerlandkreis,deaths,2022,3529
+05958,Hochsauerlandkreis,population_total,2023,261193
+05958,Hochsauerlandkreis,deaths,2023,3429
+05958,Hochsauerlandkreis,population_total,2024,260843
+05958,Hochsauerlandkreis,deaths,2024,3322
+05958,Hochsauerlandkreis,pop_0_6,2024,13728
+05958,Hochsauerlandkreis,pop_6_18,2024,28804
+05958,Hochsauerlandkreis,pop_18_25,2024,17860
+05958,Hochsauerlandkreis,pop_25_30,2024,14161
+05958,Hochsauerlandkreis,pop_30_40,2024,31745
+05958,Hochsauerlandkreis,pop_40_50,2024,29985
+05958,Hochsauerlandkreis,pop_50_60,2024,39973
+05958,Hochsauerlandkreis,pop_60_65,2024,22277
+05958,Hochsauerlandkreis,pop_65p,2024,62310
+05958,Hochsauerlandkreis,proj_population_total,2024,260688
+05958,Hochsauerlandkreis,proj_population_total,2035,253461
+05958,Hochsauerlandkreis,proj_population_total,2050,236005
+05958,Hochsauerlandkreis,proj_pop_65p,2024,62227
+05958,Hochsauerlandkreis,proj_pop_65p,2035,75033
+05958,Hochsauerlandkreis,proj_pop_65p,2050,69230
+05962,Märkischer Kreis,population_total,2018,412120
+05962,Märkischer Kreis,deaths,2018,5313
+05962,Märkischer Kreis,population_total,2019,410222
+05962,Märkischer Kreis,deaths,2019,5300
+05962,Märkischer Kreis,population_total,2020,408662
+05962,Märkischer Kreis,deaths,2020,5331
+05962,Märkischer Kreis,population_total,2021,406793
+05962,Märkischer Kreis,deaths,2021,5629
+05962,Märkischer Kreis,population_total,2022,410629
+05962,Märkischer Kreis,deaths,2022,6092
+05962,Märkischer Kreis,population_total,2023,408899
+05962,Märkischer Kreis,deaths,2023,5587
+05962,Märkischer Kreis,population_total,2024,408046
+05962,Märkischer Kreis,deaths,2024,5434
+05962,Märkischer Kreis,pop_0_6,2024,22007
+05962,Märkischer Kreis,pop_6_18,2024,46920
+05962,Märkischer Kreis,pop_18_25,2024,27615
+05962,Märkischer Kreis,pop_25_30,2024,21441
+05962,Märkischer Kreis,pop_30_40,2024,50195
+05962,Märkischer Kreis,pop_40_50,2024,48091
+05962,Märkischer Kreis,pop_50_60,2024,61672
+05962,Märkischer Kreis,pop_60_65,2024,34639
+05962,Märkischer Kreis,pop_65p,2024,95466
+05962,Märkischer Kreis,proj_population_total,2024,407318
+05962,Märkischer Kreis,proj_population_total,2035,388447
+05962,Märkischer Kreis,proj_population_total,2050,357808
+05962,Märkischer Kreis,proj_pop_65p,2024,95254
+05962,Märkischer Kreis,proj_pop_65p,2035,110681
+05962,Märkischer Kreis,proj_pop_65p,2050,98620
+05966,Kreis Olpe,population_total,2018,134775
+05966,Kreis Olpe,deaths,2018,1553
+05966,Kreis Olpe,population_total,2019,133955
+05966,Kreis Olpe,deaths,2019,1483
+05966,Kreis Olpe,population_total,2020,133362
+05966,Kreis Olpe,deaths,2020,1608
+05966,Kreis Olpe,population_total,2021,133120
+05966,Kreis Olpe,deaths,2021,1615
+05966,Kreis Olpe,population_total,2022,132519
+05966,Kreis Olpe,deaths,2022,1747
+05966,Kreis Olpe,population_total,2023,132426
+05966,Kreis Olpe,deaths,2023,1715
+05966,Kreis Olpe,population_total,2024,132346
+05966,Kreis Olpe,deaths,2024,1581
+05966,Kreis Olpe,pop_0_6,2024,7295
+05966,Kreis Olpe,pop_6_18,2024,15342
+05966,Kreis Olpe,pop_18_25,2024,9152
+05966,Kreis Olpe,pop_25_30,2024,7157
+05966,Kreis Olpe,pop_30_40,2024,16709
+05966,Kreis Olpe,pop_40_50,2024,16040
+05966,Kreis Olpe,pop_50_60,2024,20516
+05966,Kreis Olpe,pop_60_65,2024,11096
+05966,Kreis Olpe,pop_65p,2024,29039
+05966,Kreis Olpe,proj_population_total,2024,132022
+05966,Kreis Olpe,proj_population_total,2035,126959
+05966,Kreis Olpe,proj_population_total,2050,116096
+05966,Kreis Olpe,proj_pop_65p,2024,28961
+05966,Kreis Olpe,proj_pop_65p,2035,36288
+05966,Kreis Olpe,proj_pop_65p,2050,33669
+05970,Kreis Siegen-Wittgenstein,population_total,2018,278210
+05970,Kreis Siegen-Wittgenstein,deaths,2018,3231
+05970,Kreis Siegen-Wittgenstein,population_total,2019,276944
+05970,Kreis Siegen-Wittgenstein,deaths,2019,3262
+05970,Kreis Siegen-Wittgenstein,population_total,2020,275491
+05970,Kreis Siegen-Wittgenstein,deaths,2020,3535
+05970,Kreis Siegen-Wittgenstein,population_total,2021,274342
+05970,Kreis Siegen-Wittgenstein,deaths,2021,3534
+05970,Kreis Siegen-Wittgenstein,population_total,2022,274634
+05970,Kreis Siegen-Wittgenstein,deaths,2022,3690
+05970,Kreis Siegen-Wittgenstein,population_total,2023,274379
+05970,Kreis Siegen-Wittgenstein,deaths,2023,3529
+05970,Kreis Siegen-Wittgenstein,population_total,2024,274074
+05970,Kreis Siegen-Wittgenstein,deaths,2024,3488
+05970,Kreis Siegen-Wittgenstein,pop_0_6,2024,15210
+05970,Kreis Siegen-Wittgenstein,pop_6_18,2024,31392
+05970,Kreis Siegen-Wittgenstein,pop_18_25,2024,19833
+05970,Kreis Siegen-Wittgenstein,pop_25_30,2024,16930
+05970,Kreis Siegen-Wittgenstein,pop_30_40,2024,35426
+05970,Kreis Siegen-Wittgenstein,pop_40_50,2024,32653
+05970,Kreis Siegen-Wittgenstein,pop_50_60,2024,38472
+05970,Kreis Siegen-Wittgenstein,pop_60_65,2024,21717
+05970,Kreis Siegen-Wittgenstein,pop_65p,2024,62441
+05970,Kreis Siegen-Wittgenstein,proj_population_total,2024,274082
+05970,Kreis Siegen-Wittgenstein,proj_population_total,2035,267072
+05970,Kreis Siegen-Wittgenstein,proj_population_total,2050,250521
+05970,Kreis Siegen-Wittgenstein,proj_pop_65p,2024,62570
+05970,Kreis Siegen-Wittgenstein,proj_pop_65p,2035,71553
+05970,Kreis Siegen-Wittgenstein,proj_pop_65p,2050,65216
+05974,Kreis Soest,population_total,2018,301902
+05974,Kreis Soest,deaths,2018,3634
+05974,Kreis Soest,population_total,2019,301785
+05974,Kreis Soest,deaths,2019,3437
+05974,Kreis Soest,population_total,2020,301016
+05974,Kreis Soest,deaths,2020,3600
+05974,Kreis Soest,population_total,2021,302298
+05974,Kreis Soest,deaths,2021,3807
+05974,Kreis Soest,population_total,2022,299749
+05974,Kreis Soest,deaths,2022,4112
+05974,Kreis Soest,population_total,2023,300347
+05974,Kreis Soest,deaths,2023,3907
+05974,Kreis Soest,population_total,2024,300297
+05974,Kreis Soest,deaths,2024,3855
+05974,Kreis Soest,pop_0_6,2024,16049
+05974,Kreis Soest,pop_6_18,2024,34483
+05974,Kreis Soest,pop_18_25,2024,20474
+05974,Kreis Soest,pop_25_30,2024,15994
+05974,Kreis Soest,pop_30_40,2024,37130
+05974,Kreis Soest,pop_40_50,2024,36309
+05974,Kreis Soest,pop_50_60,2024,45402
+05974,Kreis Soest,pop_60_65,2024,24987
+05974,Kreis Soest,pop_65p,2024,69469
+05974,Kreis Soest,proj_population_total,2024,300445
+05974,Kreis Soest,proj_population_total,2035,299399
+05974,Kreis Soest,proj_population_total,2050,286648
+05974,Kreis Soest,proj_pop_65p,2024,69689
+05974,Kreis Soest,proj_pop_65p,2035,86237
+05974,Kreis Soest,proj_pop_65p,2050,82747

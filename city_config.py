@@ -1376,6 +1376,45 @@ SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF
 # 2050, D3.5); with every energy lever at its multiple 1 the path is the IESopt path
 SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True
 
+# optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with
+# dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH). Inputs from
+# scripts/build_swf_heat_health.py: DLNM of region Central (NRW), Winklmayr et al. 2022 [L]; population, deaths and
+# projection of the five districts (IT.NRW) [D]; one land-cover class without microclimate (rural region) [A]; AC share
+# 4.8 % (2019) -> 9.4 % (2050) of D3.5 Table 13 [L] as logistic diffusion (K = 0.6) [A]; climate driver ISIMIP3b at
+# 51.1 N, 8.0 E, central member MPI-ESM1-2-HR / SSP3-7.0 [A]. No household cooling row (ac_kwh_per_household = 0):
+# the MAED tables of SWF keep their cooling demand.
+_SWF_HH = _THIS_DIR / "data" / "heat_health_swf"
+
+
+def _driver_value(path: Path, gcm: str, ssp: str, year: int, column: str) -> float:
+    """One value of a climate driver csv; NaN while the driver is not built."""
+    import csv
+
+    if not path.exists():
+        return float("nan")
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["gcm"] == gcm and row["ssp"] == ssp and int(row["year"]) == year:
+                return float(row[column])
+    return float("nan")
+
+
+SWF_HEAT_DAYS_2024 = _driver_value(_SWF_HH / "climate_driver.csv", "mpi-esm1-2-hr", "ssp370", 2024, "heat_days")
+SOUTH_WESTPHALIA_HEAT_HEALTH = HeatHealthConfig(
+    rr_csv=str(_SWF_HH / "rr.csv"), week_profile_csv=str(_SWF_HH / "week_profile.csv"),
+    rates_csv=str(_SWF_HH / "rates.csv"), population_csv=str(_SWF_HH / "population.csv"),
+    climate_file=str(_SWF_HH / "climate_driver.csv"), class_state_csv=str(_SWF_HH / "class_state.csv"),
+    lambda_json=str(_SWF_HH / "lambda.json"),
+    ac0=0.0554,  # 2024 on the line 4.8 % (2019) -> 9.4 % (2050), D3.5 Table 13 [L]
+    ac_r0=0.0245,  # logistic rate through 4.8 % and 9.4 % with K = 0.6 [A]
+    hd_ref=SWF_HEAT_DAYS_2024,
+    crown_m2={"young": 0.0, "mature": 0.0}, crown_growth=(0.0, 0.0, 0.0),
+    climate_gcm="mpi-esm1-2-hr", climate_ssp="ssp370", base_year=2024, end_year=2050,
+    age_curves={"0-64": ("w0", "sh0"), "65-74": ("w6574", "sh6574"), "75+": ("w75", "sh75")},
+    class_population={"0-64": ("pop_all",), "65-74": ("pop_all",), "75+": ("pop_all",)},
+    warm_weeks=(15, 40),  # summer half-year of the DLNM [L]
+    street_exposure_share=0.0, population_from_city=False)
+
 
 # external city configurations: KNOWING_CITY_CONFIGS lists Python files (separated by os.pathsep) that build
 # CityConfig objects from the classes above; their upper-case CityConfig names are added to this module, so that
