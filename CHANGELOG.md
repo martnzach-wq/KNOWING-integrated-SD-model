@@ -13,12 +13,23 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   checkpoints (not used in any configuration).
 - `behaviour_responses.csv`, decoded from `Responses.vdfx` of the Behaviour sub-model by
   `scripts/decode_responses_vdfx.py`, with `tests/test_behaviour_responses.py`.
+- Land use sub-model for South Westphalia (`landuse.py`, `LandUseConfig`, issue #3): the carbon sink of the
+  CLUMondo results of the published Vensim model (`LULC_SWF_CLUMondo.xlsx` = `allScenarios_Cchange_SD_Input.xlsx`,
+  Zenodo 10.5281/zenodo.18412629, CC BY 4.0), in kt CO2 per year and reported separately from the energy emissions
+  (as LULUCF): baseline sequestration and the measures of D3.5 Table 31 (afforestation, backlanes, climate-adapted
+  mixed forest) x PI x lever share, and the land carbon lost on the land of new wind turbines (one-off 3,543 tC per
+  turbine, fitted to the CLUMondo run; the turbines from the wind generation of the energy supply, so the avoided
+  grid emissions are not counted twice). `tests/test_landuse.py`.
+- `energy_supply.run_energy_supply` returns `power_wind` (wind generation, GWh).
+
+### Golden files
+
+- `energy_supply.csv` of every city: new column `power_wind`; all other columns unchanged.
+- `south_westphalia/pi0|pi1/land_use.csv`: new. `tests/test_regression.py` compares every golden file of a case.
 
 ### Changed
 
 - Zenodo citations use concept DOIs (all versions); `docs/port_verification.md` states the version compared (1.0).
-
-No change of model behaviour or golden files.
 
 ## 0.9.0 - 2026-12-04
 

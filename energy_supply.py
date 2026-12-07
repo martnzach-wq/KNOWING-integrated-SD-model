@@ -331,6 +331,7 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
     return {
         "years": years,
         "power_pv": power_pv,
+        "power_wind": elec_supply.get("Wind", np.zeros(n)),
         "power_biomass_chp_el": power_biomass_chp_el,
         "power_waste_chp_el": power_waste_chp_el,
         "power_fossil": power_fossil,

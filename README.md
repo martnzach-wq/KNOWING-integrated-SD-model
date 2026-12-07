@@ -153,7 +153,8 @@ deviations fixed while porting in [`docs/development.md`](docs/development.md).
 
 ## Open items
 
-- Naples flooding and South Westphalia land use exist as Vensim models only; a Python port is planned.
+- Naples flooding exists as a Vensim model only; a Python port is planned. South Westphalia land use is ported from
+  its CLUMondo results (`landuse.py`); the stock-flow part of the Vensim model is not ported (issue #3).
 - Heat-health sub-model: not calibrated (candidate: Naples).
 - Granollers: after 2019 the transferred mode choice misses the v8 checkpoints (car fossil and public transport
   above, active modes below; `docs/calibration.md`); recalibration is open.

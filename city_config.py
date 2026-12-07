@@ -505,6 +505,21 @@ class HeatHealthConfig:
 
 
 @dataclass
+class LandUseConfig:
+    """Land use sub-model (landuse.py): CLUMondo carbon sink and land-based measures (South Westphalia)."""
+
+    xlsx_path: str
+    afforestation: str = "gradual"  # CLUMondo afforestation run: "gradual" (to 2050) or "fast" (by 2030)
+    # share of each measure of the pathway by year ({year: share}, interpolated); empty: the full measure
+    policy_afforestation: dict = field(default_factory=dict)
+    policy_backlanes: dict = field(default_factory=dict)
+    policy_mixed_forest: dict = field(default_factory=dict)
+    # one-off land carbon loss per new wind turbine (tC); fitted to the CLUMondo run (landuse.fit_wind_loss); D3.5
+    # Table 6 states 684 tC
+    wind_loss_tc_per_turbine: float = 3543.0
+
+
+@dataclass
 class CityConfig:
     name: str
     country: str
@@ -514,6 +529,7 @@ class CityConfig:
     transport_energy: Optional[TransportEnergyConfig] = None  # None: Tallinn factors per pkm (legacy)
     microclimate: Optional[MicroclimateConfig] = None
     heat_health: Optional[HeatHealthConfig] = None
+    land_use: Optional[LandUseConfig] = None  # land use sub-model (carbon sink), where a city has one
 
 
 # ---------------------------------------------------------------------------
@@ -1307,6 +1323,10 @@ SOUTH_WESTPHALIA.energy_demand.bau_growth = {"households": -0.00347, "services":
 TALLINN.mobility.ev_bau_trajectory = {2019: 0.03, 2050: 0.4}
 NAPLES.mobility.ev_bau_trajectory = {2019: 0.3, 2050: 1.0}
 SOUTH_WESTPHALIA.mobility.ev_bau_trajectory = {2019: 0.2, 2050: 0.2}
+# land use (D3.5 5.2, Table 31): CLUMondo sink and the land-based measures of the integrated pathway (afforestation
+# +15 % of the forest area into cropland and pasture, reforested backlanes, calamity areas to climate-adapted mixed
+# forest); the gradual afforestation run, as D3.5 Table 31 names no speed [A]; wind turbines from the supply [T]
+SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF_CLUMondo.xlsx"))
 
 
 # external city configurations: KNOWING_CITY_CONFIGS lists Python files (separated by os.pathsep) that build

@@ -9,6 +9,7 @@ Writes one CSV per sub-model (rows = years, columns = variables) to the output d
     mobility.csv       EV fleet share, distances per resident and modal split (both pkm methods)
     energy_demand.csv  final energy per sector and carrier (GWh)
     energy_supply.csv  supply, imports and emissions (GWh, kt CO2)
+    land_use.csv       carbon sink of land use (kt CO2 per year, positive = removal), where a city has it
 
 Usage:
     python scripts/run_model.py --city tallinn --pi 1 --out outputs/tallinn_pi1
@@ -31,6 +32,7 @@ if str(ROOT) not in sys.path:
 import city_config  # noqa: E402
 from energy_demand import run_energy_demand  # noqa: E402
 from energy_supply import run_energy_supply  # noqa: E402
+from landuse import run_landuse  # noqa: E402
 from mobility import run_mobility  # noqa: E402
 
 CITIES = {
@@ -94,12 +96,16 @@ def run(city: str | city_config.CityConfig, pi: float, pkm_method: str = "centro
     mob = run_mobility(cfg, pi_scenario=pi)
     ed = run_energy_demand(cfg, mob, pkm_method=pkm_method)
     es = run_energy_supply(cfg, ed)
-    return {
+    frames = {
         "microclimate": _microclimate_frame(mob["microclimate"]),
         "mobility": _mobility_frame(mob),
         "energy_demand": _frame(ed["years"], ed),
         "energy_supply": _frame(es["years"], es),
     }
+    if getattr(cfg, "land_use", None) is not None:
+        lu = run_landuse(cfg, pi, es)
+        frames["land_use"] = _frame(lu["years"], lu)
+    return frames
 
 
 def write(frames: dict[str, pd.DataFrame], out: str | Path) -> list[Path]:
@@ -107,7 +113,7 @@ def write(frames: dict[str, pd.DataFrame], out: str | Path) -> list[Path]:
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     paths = []
-    for name in SUBMODELS:
+    for name in frames:
         path = out / f"{name}.csv"
         frames[name].to_csv(path, float_format="%.17g")
         paths.append(path)
