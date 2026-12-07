@@ -81,3 +81,19 @@ def test_landuse_deviations(land):
     assert one.max_abs_diff_from_2025 < 50
     assert abs(one.python_sum_from_2025 / one.vensim_sum_from_2025 - 1) < 0.01
     assert de.python_sum_from_2025 > one.python_sum_from_2025  # less loss before 2050
+
+
+@pytest.fixture(scope="module")
+def demand():
+    return pv.energy_demand_comparison().set_index(["city", "python"])
+
+
+def test_energy_demand_reproduced(demand):
+    d = demand.drop(index="total_services", level="python")
+    assert d.max_abs_diff.max() < 1e-9
+
+
+def test_energy_demand_services(demand):
+    """Documented: Vensim reads the services total, the port sums the carrier rows (Tallinn: below the total)."""
+    assert demand.loc[("tallinn", "total_services"), "max_abs_diff"] == pytest.approx(26.2, abs=0.1)
+    assert demand.loc[("south_westphalia", "total_services"), "max_abs_diff"] < 0.01

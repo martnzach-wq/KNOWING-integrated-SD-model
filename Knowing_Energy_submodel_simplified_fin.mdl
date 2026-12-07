@@ -1,0 +1,725 @@
+{UTF-8}
+EN finEN hh space heating DH=
+	EN finEN hh space heating DH lup(Time)*(1+EN annual refurbishment rate changes)
+	~	
+	~		|
+
+EN finEN total ALL=
+	EN finEN total biomass+EN finEN total DH+EN finEN total electr+EN finEN total fossil fuel\
+		+EN finEN total Industry+EN finEN total other+EN finEN total Service
+	~	
+	~		|
+
+EN finEN hh space heating electr=
+	EN finEN hh space heating electr lup(Time)*(1+EN annual refurbishment rate changes)
+	~	
+	~		|
+
+EN annual refurbishment rate changes=
+	IF THEN ELSE(EN annual refurbishment rate=1, EN annual refurbishment rate 1pc lup(Time\
+		) , IF THEN ELSE(EN annual refurbishment rate=2, EN annual refurbishment rate 1p3pc lup\
+		(Time) , 0) )
+	~	
+	~		|
+
+EN annual refurbishment rate=
+	3
+	~	 [1,3,1]
+	~	1....1% refurbishmen Rate
+		2....1.3% refurbisment Rate
+		3....1.91% refurbishment Rate = CETS
+	|
+
+EN annual refurbishment rate 1p3pc lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B26')
+	~	
+	~		|
+
+EN annual refurbishment rate 1pc lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B25')
+	~	
+	~		|
+
+EN finEN hh space heating Solar=
+	EN finEN hh space heating Solar lup(Time)*(1+EN annual refurbishment rate changes)
+	~	
+	~		|
+
+EN finEN hh space heating Biomass=
+	EN finEN hh space heating Biomass lup(Time)*(1+EN annual refurbishment rate changes)
+	~	
+	~		|
+
+EN finEN hh space heating fossil fuel=
+	EN finEN hh space heating fossil fuel lup(Time)*(1+EN annual refurbishment rate changes\
+		)
+	~	
+	~		|
+
+EN finEN HH=
+	EN finEN hh cooling air condition electr+EN finEN hh space heating Biomass+EN finEN hh space heating DH\
+		+EN finEN hh space heating electr
+	+EN finEN hh space heating fossil fuel+EN finEN hh space heating Solar+EN finEN hh other Biomass\
+		+EN finEN hh other DH+EN finEN hh other electr+EN finEN hh other fuel+EN finEN hh other Solar
+	~	
+	~		|
+
+EN finEN total DH=
+	EN finEN hh space heating DH+EN finEN hh other DH
+	~	
+	~		|
+
+EN finEN total electr=
+	EN finEN hh cooling air condition electr+EN finEN hh space heating electr+EN finEN TR electr\
+		+EN finEN hh other electr
+	~	
+	~		|
+
+EN finEN hh other Biomass=
+	EN finEN hh other Biomass lup(Time)
+	~	
+	~		|
+
+EN finEN hh other Biomass lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B13')
+	~	
+	~		|
+
+EN finEN hh other DH=
+	EN finEN hh other DH lup(Time)
+	~	
+	~		|
+
+EN finEN hh other DH lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B15')
+	~	
+	~		|
+
+EN finEN hh other electr=
+	EN finEN hh other electr lup(Time)
+	~	
+	~		|
+
+EN finEN total biomass=
+	EN finEN hh space heating Biomass+EN finEN hh other Biomass+EN finEN hh other Solar+\
+		EN finEN hh space heating Solar
+	~	
+	~		|
+
+EN finEN hh other electr lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B16')
+	~	
+	~		|
+
+EN finEN hh other fossil fuel lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B17')
+	~	
+	~		|
+
+EN finEN total fossil fuel=
+	EN finEN freight Tr fuels+EN finEN hh space heating fossil fuel+EN finEN TR fuels+EN finEN hh other fuel
+	~	
+	~		|
+
+EN finEN hh other Solar lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B14')
+	~	
+	~		|
+
+EN finEN hh other fuel=
+	EN finEN hh other fossil fuel lup(Time)
+	~	
+	~		|
+
+EN finEN hh other Solar=
+	EN finEN hh other Solar lup(Time)
+	~	
+	~		|
+
+Agriculture=
+	EN finEN Agriculture lup(Time)
+	~	
+	~		|
+
+Construction=
+	EN finEN Construction lup(Time)
+	~	
+	~		|
+
+EN finEN Service lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B23')
+	~	
+	~		|
+
+Manufacturing=
+	EN finEN Manufacturing lup(Time)
+	~	
+	~		|
+
+EN finEN total Service=
+	Service Sector
+	~	
+	~		|
+
+EN finEN Agriculture lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B20')
+	~	
+	~		|
+
+EN finEN total Industry=
+	Agriculture+Construction+Manufacturing
+	~	
+	~		|
+
+Service Sector=
+	EN finEN Service lup(Time)
+	~	
+	~		|
+
+EN finEN Construction lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B21')
+	~	
+	~		|
+
+EN finEN Manufacturing lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B19')
+	~	
+	~		|
+
+Cooling degree days=
+	Cooling degree days lup(Time)
+	~	Days °C
+	~		|
+
+Cooling degree days lup(
+	[(0,0)-(10,10)],(2019,8.6),(2050,14.8))
+	~	
+	~		|
+
+EN Efficiencies for space heating=
+	1
+	~	
+	~		|
+
+EN finE conv cars electr=
+	0.064104
+	~	
+	~		|
+
+EN finE conv cars fuels=
+	0.246245
+	~	
+	~		|
+
+EN finE conv others=
+	0.277409
+	~	
+	~		|
+
+EN finE conv PubTr electr=
+	0.006974
+	~	
+	~		|
+
+EN finEN freight Tr electr=
+	EN finEN freight Tr electr lup(Time)
+	~	GWh/yr
+	~		|
+
+EN finEN freight Tr electr lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B3')
+	~	GWh/yr
+	~		|
+
+EN finEN freight Tr fuels=
+	EN finEN freight Tr fuels lup(Time)
+	~	GWh/yr
+	~		|
+
+EN finEN freight Tr fuels lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B2')
+	~	GWh/yr
+	~		|
+
+EN finEN freight Tr other=
+	EN finEN freight Tr other lup(Time)
+	~	GWh/yr
+	~		|
+
+EN finEN freight Tr other lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B4')
+	~	GWh/yr
+	~		|
+
+EN finEN hh cooling air condition electr=
+	EN finEN hh cooling air condition electr lup(Time)
+	~	
+	~		|
+
+EN finEN hh cooling air condition electr lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B11')
+	~	
+	~		|
+
+EN finEN hh space heating Biomass lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B6')
+	~	
+	~		|
+
+EN finEN hh space heating DH lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B8')
+	~	
+	~		|
+
+EN finEN hh space heating electr lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B9')
+	~	
+	~		|
+
+EN finEN hh space heating fossil fuel lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B10')
+	~	
+	~		|
+
+EN finEN hh space heating Solar lup=
+	GET XLS LOOKUPS('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B7')
+	~	
+	~		|
+
+EN finEN total other=
+	EN finEN freight Tr other+EN finEN TR other
+	~	
+	~		|
+
+EN finEN TR electr=
+	TR dist cars electr*EN finE conv cars electr+TR dist publ Tr electr*EN finE conv PubTr electr
+	~	GWh/yr
+	~		|
+
+EN finEN TR fuels=
+	TR dist cars fuels*EN finE conv cars fuels
+	~	GWh/yr
+	~		|
+
+EN finEN TR other=
+	TR dist other Tr*EN finE conv others
+	~	
+	~		|
+
+TR distance car fuel=
+	116
+	~	
+	~		|
+
+TR dist cars electr=
+	35.34
+	~	
+	~		|
+
+TR dist cars fuels=
+	4965.43
+	~	
+	~		|
+
+GDP=
+	GDP lup(Time)
+	~	Euro
+	~		|
+
+GDP lup(
+	[(0,0)-(10,10)],(2019,1.54839e+10),(2025,1.9e+10),(2030,2.27e+10),(2040,2.91e+10),(2050\
+		,3.73e+10))
+	~	
+	~	Aktuelles GDP (2023): ca. 19 Mrd. €
+		Durchschnittliche jährliche Wachstumsrate: 2,5 % (konservativ, basierend auf den \
+		letzten Jahren und Prognosen für Estland)
+		Keine dramatischen wirtschaftlichen Schocks oder außergewöhnlichen \
+		Boomphasen
+	|
+
+Population= INTEG (
+	pop net Inflow,
+		450000)
+	~	
+	~		|
+
+pop net Inflow=
+	Population*popNetGrowRate
+	~	
+	~		|
+
+popNetGrowRate=
+	0.035
+	~	
+	~		|
+
+Heating degree days=
+	Heating degree days lup(Time)
+	~	Days °C
+	~		|
+
+Heating degree days lup(
+	[(0,0)-(10,10)],(2019,3800),(2050,3358))
+	~	
+	~		|
+
+TR dist publ Tr electr=
+	5282.95
+	~	
+	~		|
+
+TR dist other Tr=
+	204.12
+	~	
+	~		|
+
+GDP per Capita=
+	GDP/Population
+	~	
+	~		|
+
+Population growth rate lookup(
+	[(0,0)-(2045.57,33205.7)],(2025,10000),(2030,15000),(2032.14,15174.9),(2038.8,12770.8\
+		),(2050,5000))
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 2050
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 2019
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*ENERGY System
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,68,0
+12,1,0,2491,450,866,405,3,7,0,13,5,0,0,0,255-128-128,128-128-192,|18||0-0-0,0,0,0,0,0,0
+Final Energy
+12,2,0,3084,382,261,77,3,7,0,13,3,0,0,0,255-128-128,223-238-223,|18||0-0-0,0,0,0,0,0,0
+Service
+12,3,0,3088,663,260,172,3,7,0,13,3,0,0,0,255-128-128,223-238-223,|18||0-0-0,0,0,0,0,0,0
+Industry
+10,4,Service Sector,2909,363,68,40,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+10,5,Manufacturing,2951,622,97,29,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+10,6,Agriculture,2953,548,97,29,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+10,7,Construction,2953,739,97,29,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+10,8,EN finEN TR fuels,1769,422,97,30,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+10,9,EN finEN TR other,1766,634,97,30,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+10,10,Heating degree days,3473,-122,131,33,8,3,0,12,-1,0,0,0,0-0-0,255-128-255,|18||0-0-0,0,0,0,0,0,0
+12,11,0,207,-533,152,46,8,7,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+FROM SM: MEAD CITY
+12,12,0,207,-424,152,46,8,7,0,12,-1,0,0,0,0-0-0,255-255-128,|18||0-0-0,0,0,0,0,0,0
+FROM SM: CLUMondo
+12,13,0,207,-314,152,46,8,7,0,12,-1,0,0,0,0-0-0,128-255-128,|18||0-0-0,0,0,0,0,0,0
+FROM SM: Coping behavior model
+12,14,0,207,-204,152,46,8,7,0,12,-1,0,0,0,0-0-0,255-128-255,|18||0-0-0,0,0,0,0,0,0
+FROM Climate Model
+12,15,0,207,-94,152,46,8,7,0,12,-1,0,0,0,0-0-0,128-128-192,|18||0-0-0,0,0,0,0,0,0
+FROM PTVISUM Transport model|<<NnN>>|
+10,16,Population,1376,-483,123,37,3,3,0,8,-1,0,0,0,0-0-0,0-0-0,|18||0-0-0,0,0,0,0,0,0
+10,17,Cooling degree days,3468,-231,131,33,8,3,0,12,-1,0,0,0,0-0-0,255-128-255,|18||0-0-0,0,0,0,0,0,0
+10,18,EN finEN freight Tr fuels,1763,105,106,30,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,19,GDP,2226,-471,93,33,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,20,GDP per Capita,1587,-372,75,26,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|18||0-0-0,0,0,0,0,0,0
+1,21,19,20,1,0,0,0,0,192,0,-1--1--1,,1|(1888,-458)|
+1,22,16,20,1,0,0,0,0,192,0,-1--1--1,,1|(1485,-418)|
+12,23,48,890,-483,10,8,0,3,0,8,-1,0,0,0,0-0-0,0-0-0,|18||0-0-0,0,0,0,0,0,0
+1,24,26,23,100,0,0,22,0,192,0,-1--1--1,,1|(987,-483)|
+1,25,26,16,4,0,0,22,0,192,0,-1--1--1,,1|(1169,-483)|
+11,26,0,1080,-483,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,27,pop net Inflow,1080,-453,47,22,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|18||0-0-0,0,0,0,0,0,0
+12,28,0,517,-536,144,45,3,7,0,13,-1,0,0,0,255-128-0,255-128-0,|18||0-0-0,0,0,0,0,0,0
+Interventions by: MEAD City
+10,29,EN Efficiencies for space heating,3614,118,182,56,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|18||0-0-0,0,0,0,0,0,0
+12,30,0,209,18,152,46,8,7,0,12,-1,0,0,0,0-0-0,0-255-255,|18||0-0-0,0,0,0,0,0,0
+FROM SM: IESopt
+10,31,EN finEN total fossil fuel,1742,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,32,TR dist cars fuels,791,244,112,50,8,3,0,12,-1,0,0,0,0-0-0,128-128-192,|20||0-0-0,0,0,0,0,0,0
+10,33,TR dist cars electr,796,445,117,48,8,3,0,12,-1,0,0,0,0-0-0,128-128-192,|20||0-0-0,0,0,0,0,0,0
+10,34,TR dist publ Tr electr,797,609,118,47,8,3,0,12,-1,0,0,0,0-0-0,128-128-192,|20||0-0-0,0,0,0,0,0,0
+10,35,TR dist other Tr,798,884,119,45,8,3,0,12,-1,0,0,0,0-0-0,128-128-192,|20||0-0-0,0,0,0,0,0,0
+10,36,EN finE conv cars fuels,1078,192,101,41,8,3,0,13,-1,0,0,0,255-128-128,255-128-128,|20||0-0-0,0,0,0,0,0,0
+10,37,EN finE conv cars electr,1078,378,101,41,8,3,0,13,-1,0,0,0,255-128-128,255-128-128,|20||0-0-0,0,0,0,0,0,0
+10,38,EN finE conv PubTr electr,1077,668,100,41,8,3,0,13,-1,0,0,0,255-128-128,255-128-128,|20||0-0-0,0,0,0,0,0,0
+10,39,EN finE conv others,1077,899,100,41,8,3,0,13,-1,0,0,0,255-128-128,255-128-128,|20||0-0-0,0,0,0,0,0,0
+10,40,EN finEN TR electr,1771,528,98,30,3,3,0,9,-1,0,0,0,255-128-128,0-0-0,|18||0-0-0,2,0,0,0,0,0
+1,41,32,8,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,42,36,8,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,43,33,40,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,44,38,40,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,45,34,40,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,46,37,40,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,47,35,9,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,48,39,9,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,49,EN finEN freight Tr electr,1761,210,106,30,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,50,EN finEN freight Tr other,1767,316,106,30,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,51,EN finEN hh space heating Biomass,2091,119,113,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,52,EN finEN hh space heating Solar,2093,216,115,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,53,EN finEN hh space heating DH,2091,313,113,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,54,EN finEN hh space heating electr,2092,411,114,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,55,EN finEN hh space heating fossil fuel,2085,530,111,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,56,EN finEN hh cooling air condition electr,2090,634,115,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,57,EN finEN freight Tr fuels lup,1397,-34,106,39,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,58,EN finEN freight Tr electr lup,1397,56,106,39,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,59,EN finEN freight Tr other lup,1397,146,106,39,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,60,57,18,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,61,58,49,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,62,59,50,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,63,Time,1674,161,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,64,63,18,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,65,Time,1696,265,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,66,65,49,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,67,Time,1811,378,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,68,67,50,1,0,0,0,0,64,0,-1--1--1,,1|(1800,370)|
+10,69,EN finEN hh space heating Biomass lup,2016,-229,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,70,EN finEN hh space heating Solar lup,1762,-229,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,71,EN finEN hh space heating DH lup,2270,-229,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,72,EN finEN hh space heating electr lup,1760,-119,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,73,EN finEN hh space heating fossil fuel lup,2018,-119,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,74,EN finEN hh cooling air condition electr lup,2274,-119,117,46,8,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,75,69,51,1,0,0,0,0,192,0,-1--1--1,,1|(2108,-50)|
+1,76,70,52,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,77,71,53,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,78,72,54,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,79,73,55,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,80,74,56,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,81,Time,1909,239,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,82,81,52,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,83,Time,1920,322,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,84,83,53,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,85,Time,1922,522,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,86,85,55,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,87,Time,1961,663,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,88,87,56,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,89,16,27,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,90,popNetGrowRate,1025,-548,58,22,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,91,90,27,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,92,GDP lup,2554,-537,97,31,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|18||0-0-0,0,0,0,0,0,0
+1,93,92,19,1,0,0,0,0,192,0,-1--1--1,,1|(2401,-528)|
+10,94,Time,2135,-379,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,95,94,19,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,96,Heating degree days lup,3790,-127,106,35,8,3,0,13,-1,0,0,0,255-128-255,255-128-255,|18||0-0-0,0,0,0,0,0,0
+10,97,Cooling degree days lup,3786,-225,100,33,8,3,0,13,-1,0,0,0,255-128-255,255-128-255,|18||0-0-0,0,0,0,0,0,0
+1,98,97,17,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,99,96,10,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,100,Time,3262,-196,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,101,100,17,1,0,0,0,0,64,0,-1--1--1,,1|(3315,-212)|
+10,102,Time,3438,-36,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,103,102,10,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,104,EN finEN total electr,1993,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,105,EN finEN total biomass,2245,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,106,18,31,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,107,55,31,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,108,8,31,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,109,40,104,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,110,54,104,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,111,56,104,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,112,51,105,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,113,EN finEN total other,2748,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,114,50,113,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,115,9,113,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,116,EN finEN total DH,2497,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,117,53,116,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+12,118,0,1966,1972,1211,704,8,15,0,8,1,0,0,0,0-0-0,0-0-0,|48||0-0-0,0,0,0,0,0,0
+EN_finEn_ALL
+10,119,EN finEN Manufacturing lup,3208,687,114,30,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,120,EN finEN Agriculture lup,3203,599,114,30,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,121,EN finEN Construction lup,3220,775,114,30,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,122,120,6,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,123,119,5,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,124,121,7,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,125,Time,3117,528,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,126,125,6,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,127,Time,2941,687,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,128,127,5,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,129,Time,2897,799,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,130,129,7,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,131,EN finEN total Service,3252,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,132,EN finEN total Industry,3000,951,109,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,133,6,132,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,134,5,132,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,135,7,132,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,136,EN finEN Service lup,3134,344,93,27,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,137,136,4,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,138,Time,2909,421,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,139,138,4,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,140,4,131,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,141,EN finEN HH,3162,113,93,48,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,142,51,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,143,52,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,144,53,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,145,54,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,146,55,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,147,56,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,148,Time,2091,177,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,149,148,51,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,150,Time,1913,434,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,151,150,54,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,152,EN finEN hh other Biomass lup,2794,-230,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,153,EN finEN hh other Solar lup,2540,-230,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,154,EN finEN hh other DH lup,3048,-230,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,155,EN finEN hh other electr lup,2538,-120,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,156,EN finEN hh other fossil fuel lup,2796,-120,117,46,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,157,EN finEN hh other Biomass,2529,141,113,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,158,EN finEN hh other Solar,2531,238,115,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,159,EN finEN hh other DH,2529,335,113,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,160,EN finEN hh other electr,2530,433,114,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+10,161,EN finEN hh other fuel,2523,552,111,40,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,162,152,157,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,163,Time,2734,109,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,164,163,157,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,165,153,158,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,166,155,160,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,167,156,161,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,168,154,159,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,169,Time,2730,255,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,170,169,158,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,171,Time,2725,335,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,172,171,159,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,173,Time,2725,428,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,174,173,160,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,175,Time,2713,551,29,10,3,2,0,3,-1,0,0,0,255-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,176,175,161,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,177,157,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,178,158,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,179,159,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,180,160,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,181,161,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,182,161,31,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,183,160,104,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,184,159,116,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,185,158,105,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,186,157,105,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,187,52,105,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,188,EN annual refurbishment rate changes,3869,290,182,56,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|18||0-0-0,0,0,0,0,0,0
+10,189,EN annual refurbishment rate,4369,501,220,31,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|18||0-0-0,0,0,0,0,0,0
+1,190,188,51,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,191,188,52,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,192,188,53,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,193,188,54,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,194,188,55,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,195,EN annual refurbishment rate 1pc lup,4194,657,224,30,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|18||0-0-0,0,0,0,0,0,0
+1,196,195,188,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,197,189,188,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,198,EN annual refurbishment rate 1p3pc lup,3737,530,224,30,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|18||0-0-0,0,0,0,0,0,0
+1,199,198,188,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,200,Time,3877,428,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,201,200,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,202,EN finEN total ALL,2509,1143,116,64,3,3,0,13,-1,0,0,0,255-128-128,255-128-128,|18||0-0-0,0,0,0,0,0,0
+1,203,31,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,204,104,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,205,105,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,206,116,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,207,113,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,208,132,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,209,131,202,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+12,210,0,4406,1681,1202,392,8,15,0,8,1,0,0,0,0-0-0,0-0-0,|60||0-0-0,0,0,0,0,0,0
+Final_Energy_Demand
+///---\\\
+:GRAPH EN_finEn_ALL
+:TITLE Final energ demand per year
+:STACK-FILL 0
+:FONT Vensim Sans|20||0-0-0
+:SCALE
+:VAR EN finEN total biomass
+:DATASET 
+:LINE-WIDTH 8
+:VAR EN finEN total DH
+:DATASET 
+:LINE-WIDTH 8
+:VAR EN finEN total electr
+:DATASET 
+:LINE-WIDTH 8
+:VAR EN finEN total fossil fuel
+:DATASET 
+:LINE-WIDTH 8
+:VAR EN finEN total other
+:DATASET 
+:LINE-WIDTH 8
+:VAR EN finEN total Service
+:DATASET 
+:LINE-WIDTH 8
+:VAR EN finEN total Industry
+:DATASET 
+:LINE-WIDTH 8
+
+:TABLE Final_Energy_Demand
+:TITLE Final_Energy_Demand
+:PRINT-EVERY 5
+:X-MIN 2019
+:X-MAX 2050
+:SPECIAL-TIME 5
+:FIRST-CELLWIDTH 100
+:CELLWIDTH 50
+:FONT Vensim Sans|18||0-0-0
+:VAR EN finEN total biomass
+:DATASET 
+:VAR EN finEN total DH
+:DATASET 
+:VAR EN finEN total fossil fuel
+:DATASET 
+:VAR EN finEN total electr
+:DATASET 
+:VAR EN finEN total Industry
+:DATASET 
+:VAR EN finEN total other
+:DATASET 
+:VAR EN finEN total Service
+:DATASET 
+:VAR EN finEN total ALL
+:DATASET 
+:L<%^E!@
+1:current_CETS.vdfx
+4:Time
+5:EN finE conv others
+9:current_CETS
+19:68,0
+24:2019
+25:2050
+26:2050
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

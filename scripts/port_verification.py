@@ -49,7 +49,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 MODELS = ["Submodel_Mobility_v10.mdl", "Submodel_EnergySupply_v4.mdl", "Submodel_MicroClimate_v4.mdl",
-          "LULC_Submodel_012026.mdl"]
+          "LULC_Submodel_012026.mdl", "Knowing_Energy_submodel_simplified_fin.mdl"]
+ED_MODEL = "Knowing_Energy_submodel_simplified_fin.mdl"
 LU_MODEL, LU_XLSX = "LULC_Submodel_012026.mdl", "allScenarios_Cchange_SD_Input.xlsx"  # = LULC_SWF_CLUMondo.xlsx
 DOC = ROOT / "docs" / "port_verification.md"
 YEARS = np.arange(2019, 2051)
@@ -59,11 +60,14 @@ EXPECTED = {
     "Submodel_EnergySupply_v4.mdl": ("initialisation", "-"),
     "Submodel_MicroClimate_v4.mdl": ("initialisation", "-"),
     "LULC_Submodel_012026.mdl": ("initialisation", "-"),
+    "Knowing_Energy_submodel_simplified_fin.mdl": ("-", "-"),
 }
 ZENODO = {"Submodel_Mobility_v10.mdl": "18420490", "Submodel_EnergySupply_v4.mdl": "18421634",
-          "Submodel_MicroClimate_v4.mdl": "18420255", "LULC_Submodel_012026.mdl": "18412629"}  # records of version 1.0 (the files compared)
+          "Submodel_MicroClimate_v4.mdl": "18420255", "LULC_Submodel_012026.mdl": "18412629",
+          "Knowing_Energy_submodel_simplified_fin.mdl": "18421579"}  # records of version 1.0 (the files compared)
 CONCEPT = {"Submodel_Mobility_v10.mdl": "18420489", "Submodel_EnergySupply_v4.mdl": "18421633",
-           "Submodel_MicroClimate_v4.mdl": "18420254", "LULC_Submodel_012026.mdl": "18412628"}  # concept DOIs (all versions)
+           "Submodel_MicroClimate_v4.mdl": "18420254", "LULC_Submodel_012026.mdl": "18412628",
+           "Knowing_Energy_submodel_simplified_fin.mdl": "18421578"}  # concept DOIs (all versions)
 
 
 # --- data files -----------------------------------------------------------------------------------------------
@@ -212,6 +216,10 @@ def strip_cell_whitespace(text: str) -> str:
 def prepare(model: str, tmp: Path, pysd_copy: bool) -> tuple[Path, list[str]]:
     """Copy of the model in ``tmp`` (as published, or the PySD-compatible copy) and its data files."""
     src = ROOT / model
+    if model == ED_MODEL:  # the published model with the repository table (Tallinn); no change needed
+        shutil.copy(ROOT / "EN_MEADCityInput.xlsx", tmp / "EN_MEADCityInput.xlsx")
+        shutil.copy(src, tmp / model)
+        return tmp / model, []
     if model == LU_MODEL:
         shutil.copy(ROOT / "LULC_SWF_CLUMondo.xlsx", tmp / LU_XLSX)  # GET XLS LOOKUPS, read by PySD directly
         if not pysd_copy:
@@ -345,6 +353,64 @@ def energy_supply_comparison() -> pd.DataFrame:
         d = np.abs(x - y)
         rows.append(dict(python=a, vensim=b, max_abs_diff=d.max(), max_rel_diff=d.max() / max(np.abs(y).max(), 1e-12),
                          python_2050=x[-1], vensim_2050=y[-1]))
+    return pd.DataFrame(rows)
+
+
+# --- energy demand ----------------------------------------------------------------------------------------------
+ED_TABLES = {"tallinn": "EN_MEADCityInput.xlsx", "south_westphalia": "EN_MEADCityInput_SouthWestphalia.xlsx"}
+ED_PAIRS = {"EN finEN hh space heating Biomass": "hh_heating_biomass", "EN finEN hh space heating Solar": "hh_heating_solar",
+            "EN finEN hh space heating DH": "hh_heating_dh", "EN finEN hh space heating electr": "hh_heating_electric",
+            "EN finEN hh space heating fossil fuel": "hh_heating_fossil",
+            "EN finEN hh cooling air condition electr": "hh_cooling_electric",
+            "EN finEN hh other Biomass": "hh_other_biomass", "EN finEN hh other Solar": "hh_other_solar",
+            "EN finEN hh other DH": "hh_other_dh", "EN finEN hh other electr": "hh_other_electric",
+            "EN finEN hh other fuel": "hh_other_fossil", "Manufacturing": "manufacturing", "Agriculture": "agriculture",
+            "Construction": "construction", "Service Sector": "total_services",
+            "EN finEN freight Tr fuels": "freight_fossil", "EN finEN freight Tr electr": "freight_electric",
+            "EN finEN freight Tr other": "freight_other"}
+
+
+def cets_layout(src: Path, out: Path) -> Path:
+    """The CETS sheet of ``src`` with every row the Vensim model reads (GET XLS LOOKUPS, fixed cells) moved to the
+    cell of the published table, matched by row label; a row the city table lacks is zero (the refurbishment rows,
+    unused at the model's refurbishment option 3)."""
+    import openpyxl
+
+    cells = {int(r) for r in re.findall(r"GET XLS LOOKUPS\('EN_MEADCityInput.xlsx' , 'CETS' ,'1', 'B(\d+)'\)",
+                                        (ROOT / ED_MODEL).read_text(encoding="latin-1"))}
+    ref = openpyxl.load_workbook(ROOT / "EN_MEADCityInput.xlsx", data_only=True)["CETS"]
+    ws = openpyxl.load_workbook(src, data_only=True)["CETS"]
+    rows = {ws.cell(r, 1).value: [ws.cell(r, c).value for c in range(1, ws.max_column + 1)]
+            for r in range(1, ws.max_row + 1)}
+    wb = openpyxl.Workbook()
+    o = wb.active
+    o.title = "CETS"
+    for r in [1, *sorted(cells)]:
+        label = ref.cell(r, 1).value
+        for c, v in enumerate(rows.get(label, [label] + [0] * (len(rows["Time"]) - 1)), 1):
+            o.cell(r, c, v)
+    wb.save(out)
+    return out
+
+
+def energy_demand_comparison() -> pd.DataFrame:
+    """Each city table run in the published Vensim model against energy_demand.py, PI = 1 (the table pathway)."""
+    import pysd
+    from run_model import get_city, run
+
+    rows = []
+    for city, table in ED_TABLES.items():
+        with tempfile.TemporaryDirectory() as t, warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            shutil.copy(ROOT / ED_MODEL, Path(t) / ED_MODEL)
+            cets_layout(ROOT / table, Path(t) / "EN_MEADCityInput.xlsx")
+            v = pysd.read_vensim(str(Path(t) / ED_MODEL)).run(return_columns=list(ED_PAIRS))
+        v.index = v.index.astype(int)
+        p = run(get_city(city), 1.0)["energy_demand"]
+        for a, b in ED_PAIRS.items():
+            x, y = p.loc[YEARS, b].to_numpy(float), v.loc[YEARS, a].to_numpy(float)
+            rows.append(dict(city=city, vensim=a, python=b, max_abs_diff=np.abs(x - y).max(), python_2050=x[-1],
+                             vensim_2050=y[-1]))
     return pd.DataFrame(rows)
 
 
@@ -495,6 +561,7 @@ def main(argv: list[str] | None = None) -> int:
                           [{**check(m, True), "pysd_copy": "yes"} for m in MODELS])
     blocks = {"pysd-status": f"PySD {pysd.__version__}.\n\n" + _md(status[["model", "pysd_copy", "failed_at", "error"]]),
               "microclimate": _md(microclimate_comparison()), "energy-supply": _md(energy_supply_comparison()),
+              "energy-demand": _md(energy_demand_comparison()),
               "land-use": _md(landuse_comparison().apply(lambda c: c.map(lambda v: f"{v:,.1f}" if isinstance(v, float) else v))
                               .replace("nan", ""))}
     if a.zenodo:
