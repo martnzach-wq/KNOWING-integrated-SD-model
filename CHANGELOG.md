@@ -21,11 +21,24 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   turbine, fitted to the CLUMondo run; the turbines from the wind generation of the energy supply, so the avoided
   grid emissions are not counted twice). `tests/test_landuse.py`.
 - `energy_supply.run_energy_supply` returns `power_wind` (wind generation, GWh).
+- `EnergySupplyConfig.electrolysis_follows_h2_demand` (off by default): the electrolyser electricity follows the
+  hydrogen demand of the energy demand run (IESopt path x run / CETS hydrogen demand) instead of the electrolysis
+  lever; `energy_demand` returns `ED_CoreH2Demand` and `ED_CoreH2Demand_cets` (industry hydrogen). On for South
+  Westphalia; with every energy lever at its multiple 1 the path equals the IESopt path.
+- `_apply_abm(..., od_population_scale=)`: scale of the surrounding-zone population and its annual change.
+- Land-use measures in `scripts/lever_effects.py`, `tests/test_levers.py` and `docs/levers.md` (indicator: land sink
+  2050).
 - `MobilityConfig.reference_utility_trend`: optional trend of the reference in the logit mode choice (utility shift
   of a mode against the car, linear between the given years); empty by default.
 
 ### Recalibrated
 
+- South Westphalia surrounding-zone population: 1.316 million (ABM light demand inputs) x 1.217 = 1.601 million,
+  calibrated to the passenger transport final energy of MAED-City in 2019 (D3.5: 14,661 GWh; before 13,008 GWh).
+  Direct CO2 2019 9,231 kt (D3.5: 9,340 kt; before 8,832 kt), final energy 2019 49.3 TWh (D3.5: 49.3 TWh). The
+  mobility fit was repeated with it: reference trend RMS 0.3 pp, squared error pathways 0.0139, effects 0.0016.
+  The BAU passenger energy stays almost flat to 2050 (14.2 TWh against 12.6 TWh in D3.5), as the model keeps
+  vehicle efficiency and the car load factor constant.
 - South Westphalia mobility: reference trend fitted to the ABM light reference shares 2030/2040/2050 at PI = 0
   (public transport +0.239, car passenger -0.206, bicycle and walk +0.222 by 2050; RMS 0.2 pp, before: the
   reference stayed at the 2019 split, car share 67.8 % against 66.1 % in 2050), then the joint fit of logit scale
@@ -37,8 +50,11 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 - `energy_supply.csv` of every city: new column `power_wind`; all other columns unchanged.
 - `south_westphalia/pi0|pi1/land_use.csv`: new. `tests/test_regression.py` compares every golden file of a case.
-- `south_westphalia/pi0|pi1/mobility.csv`, `energy_demand.csv`, `energy_supply.csv`: SWF recalibration. Total
-  emissions 2030 / 2050: PI = 0 9600.4 / 8498.8 -> 9566.0 / 8422.3 kt; PI = 1 6223.2 / 211.4 -> 6208.2 / 208.8 kt.
+- `south_westphalia/pi0|pi1/mobility.csv`, `energy_demand.csv`, `energy_supply.csv`: SWF recalibration (reference
+  trend and surrounding-zone population). Total emissions 2019 / 2030 / 2050: PI = 0 10528.6 / 9600.4 / 8498.8 ->
+  10937.5 / 9962.6 / 8707.7 kt; PI = 1 10528.6 / 6223.2 / 211.4 -> 10937.5 / 6515.6 / 229.3 kt.
+- `energy_demand.csv` of every city: new columns `ED_CoreH2Demand`, `ED_CoreH2Demand_cets`; all other columns
+  unchanged.
 
 ### Changed
 

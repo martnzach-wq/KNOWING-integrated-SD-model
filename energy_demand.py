@@ -245,6 +245,11 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
     out["service_solar"] = series("service_solar")
     out["industry_biofuel"] = series("industry_biofuel")
     out["industry_h2"] = series("industry_h2")
+    # hydrogen demand of the run and of the full CETS pathway (the energy supply couples electrolysis to their ratio)
+    out["ED_CoreH2Demand"] = out["industry_h2"]
+    out["ED_CoreH2Demand_cets"] = (
+        _interp_to_annual(raw[CETS_ROWS["industry_h2"]]) if CETS_ROWS["industry_h2"] in raw else np.zeros(len(YEARS))
+    )
     out["population"] = series("population")
 
     # --- Freight: read as-is (no mobility-submodel coupling for freight) ---

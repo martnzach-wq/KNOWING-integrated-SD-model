@@ -189,7 +189,15 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
     )
 
     # electrolysers for the hydrogen demand (IESopt; zero where a city table has no such row)
-    el_demand_electrolyser = interp_lever(*raw.get("ES ElDemand Electrolyser", {}).get("_scalar", (0, 0)), "electrolysis")
+    el_electrolyser_2019_2050 = raw.get("ES ElDemand Electrolyser", {}).get("_scalar", (0, 0))
+    if getattr(esc, "electrolysis_follows_h2_demand", False) and "ED_CoreH2Demand" in energy_demand_results:
+        # electrolysis follows the hydrogen demand of the run: the IESopt path of the full pathway x the ratio of
+        # the run's hydrogen demand to that of the CETS rows (the electrolysis lever has no effect then)
+        h2, h2_full = energy_demand_results["ED_CoreH2Demand"], energy_demand_results["ED_CoreH2Demand_cets"]
+        ratio = np.divide(h2, h2_full, out=np.zeros(n), where=np.asarray(h2_full) > 0)
+        el_demand_electrolyser = np.interp(years, [2019, 2050], el_electrolyser_2019_2050) * ratio
+    else:
+        el_demand_electrolyser = interp_lever(*el_electrolyser_2019_2050, "electrolysis")
     total_elec_demand = ed_core_elec + dh_elec_demand + el_demand_electrolyser
 
     # --- Electricity production ---

@@ -327,6 +327,9 @@ class EnergySupplyConfig:
     # and supplies move from their 2019 value towards the IESopt 2050 value by PI x policy_supply[group](t);
     # groups: pv, wind, hydro, district_heating, electrolysis, other. Empty: every group at full intensity.
     policy_supply: dict = field(default_factory=dict)
+    # True: the electricity of the electrolysers follows the hydrogen demand of the energy demand run (the IESopt
+    # path x the run's hydrogen demand / that of the CETS rows) instead of the electrolysis lever
+    electrolysis_follows_h2_demand: bool = False
     # Grid emission factor trajectory, kg CO2/kWh, {year: value}
     grid_emission_factor: dict = field(default_factory=dict)
     # PLATER-style planning-grounded PV target by 2050 (MWp), None = not applicable
@@ -1128,7 +1131,7 @@ SOUTH_WESTPHALIA = CityConfig(
     country="Germany (North Rhine-Westphalia)",
     mobility=MobilityConfig(
         population_internal=1_381_751,
-        population_od=551_000,  # derived: car energy 2019 = MAED-City under the 50 % OD rule, OD trips longer (D34, D36)
+        population_od=551_000,  # replaced by the ABM light value x od_population_scale (_apply_abm below)
         # class centroids from ABM light mean trip lengths (estimate_trip_classes.py)
         initial_trip_length_internal=(1.07, 8.05, 29.98),
         initial_trip_length_od=(1.21, 8.29, 60.2),  # OD trips longer by the Tallinn ratio per mode
@@ -1233,7 +1236,10 @@ def _abm_population_increase(region: str) -> tuple[dict, dict, dict]:
     return {"internal": pop[("base", "core")], "od": pop[("base", "surrounding")]}, inc["core"], inc["surrounding"]
 
 
-def _apply_abm(city: "CityConfig", data_file: str, region: str, **options) -> None:
+def _apply_abm(city: "CityConfig", data_file: str, region: str, od_population_scale: float = 1.0, **options) -> None:
+    """ABM light base year and populations of a city; ``od_population_scale`` scales the population of the
+    surrounding (origin-destination) zone and its annual change, where that population is calibrated rather than
+    taken from the ABM light demand inputs."""
     data = _json.loads((Path(__file__).parent / "abm_base_year" / data_file).read_text())
     m = city.mobility
     m.initial_trip_rate = _abm_table(data, "rate")
@@ -1245,6 +1251,9 @@ def _apply_abm(city: "CityConfig", data_file: str, region: str, **options) -> No
     pops, inc_int, inc_od = _abm_population_increase(region)
     m.population_internal, m.population_od = pops["internal"], pops["od"]
     m.pop_net_increase_internal, m.pop_net_increase_od = inc_int, inc_od
+    if od_population_scale != 1.0:
+        m.population_od *= od_population_scale
+        m.pop_net_increase_od = {y: v * od_population_scale for y, v in inc_od.items()}
     for k, v in options.items():
         setattr(m, k, v)
     if options.get("mode_choice") == "logit" and "lever_calibration" not in options:
@@ -1261,19 +1270,21 @@ _ABM_LOGIT = dict(mode_choice="logit", logit_scale=0.25, logit_adjustment=0.67, 
 _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing_km_scale=6.987 / 8.26, value_of_time_base=14.0,
            **{**_ABM_LOGIT, "logit_scale": 0.0394, "logit_adjustment": 1.0000},
            lever_calibration={"capacity": 0.526, "parking": 10.793, "area_toll": 0.257, "road_pricing": 4.522, "cycling": 100.000, "pt_traveltime": 1.193, "distance": 0.319, "car_passenger": 5.158})
+# surrounding-zone population calibrated to the passenger transport final energy 2019 of MAED-City (D3.5,
+# 14,661 GWh, 50 % OD rule): 1.217 x the ABM light value of 1.316 million = 1.601 million [A]
 # joint fit on the ABM light export with the corrected base year (D52) and the reference trend below:
-# squared error pathways 0.0143, effects 0.0014; parking, road pricing, cycling and car passenger at
+# squared error pathways 0.0139, effects 0.0016; parking, road pricing, cycling and car passenger at
 # their bounds (the ABM policy run lowers car passenger, which the car-side levers cannot reproduce)
-_apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0061, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.587, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 8.445, "distance": 0.848, "car_passenger": 0.010})
+_apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2167, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
+           **{**_ABM_LOGIT, "logit_scale": 0.0069, "logit_adjustment": 1.0000},
+           lever_calibration={"capacity": 0.333, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 6.863, "distance": 0.998, "car_passenger": 0.010})
 # trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
-# shares 2030/2040/2050 at PI = 0: RMS 0.2 pp (without it the reference stays at the 2019 split)
+# shares 2030/2040/2050 at PI = 0: RMS 0.3 pp (without it the reference stays at the 2019 split)
 SOUTH_WESTPHALIA.mobility.reference_utility_trend = {
-    "public transport": {2019: 0.0, 2050: 0.2392},
-    "car passenger": {2019: 0.0, 2050: -0.2063},
-    "bicycle": {2019: 0.0, 2050: 0.2223},
-    "walk": {2019: 0.0, 2050: 0.2223},
+    "public transport": {2019: 0.0, 2050: 0.2276},
+    "car passenger": {2019: 0.0, 2050: -0.2198},
+    "bicycle": {2019: 0.0, 2050: 0.1876},
+    "walk": {2019: 0.0, 2050: 0.1876},
 }
 
 
@@ -1339,6 +1350,9 @@ SOUTH_WESTPHALIA.mobility.ev_bau_trajectory = {2019: 0.2, 2050: 0.2}
 # +15 % of the forest area into cropland and pasture, reforested backlanes, calamity areas to climate-adapted mixed
 # forest); the gradual afforestation run, as D3.5 Table 31 names no speed [A]; wind turbines from the supply [T]
 SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF_CLUMondo.xlsx"))
+# electrolysers follow the industry hydrogen demand of the run (IESopt 2,621 GWh electricity for 1,662 GWh hydrogen in
+# 2050, D3.5); with every energy lever at its multiple 1 the path is the IESopt path
+SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True
 
 
 # external city configurations: KNOWING_CITY_CONFIGS lists Python files (separated by os.pathsep) that build
