@@ -21,11 +21,24 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   turbine, fitted to the CLUMondo run; the turbines from the wind generation of the energy supply, so the avoided
   grid emissions are not counted twice). `tests/test_landuse.py`.
 - `energy_supply.run_energy_supply` returns `power_wind` (wind generation, GWh).
+- `MobilityConfig.reference_utility_trend`: optional trend of the reference in the logit mode choice (utility shift
+  of a mode against the car, linear between the given years); empty by default.
+
+### Recalibrated
+
+- South Westphalia mobility: reference trend fitted to the ABM light reference shares 2030/2040/2050 at PI = 0
+  (public transport +0.239, car passenger -0.206, bicycle and walk +0.222 by 2050; RMS 0.2 pp, before: the
+  reference stayed at the 2019 split, car share 67.8 % against 66.1 % in 2050), then the joint fit of logit scale
+  and lever factors repeated: squared error pathways 0.0197 -> 0.0143, effects 0.0011 -> 0.0014. Parking, road
+  pricing, cycling and car passenger stay at their bounds: the ABM policy run lowers the car passenger share to
+  3.4 % in 2050, which the car-side levers cannot reproduce.
 
 ### Golden files
 
 - `energy_supply.csv` of every city: new column `power_wind`; all other columns unchanged.
 - `south_westphalia/pi0|pi1/land_use.csv`: new. `tests/test_regression.py` compares every golden file of a case.
+- `south_westphalia/pi0|pi1/mobility.csv`, `energy_demand.csv`, `energy_supply.csv`: SWF recalibration. Total
+  emissions 2030 / 2050: PI = 0 9600.4 / 8498.8 -> 9566.0 / 8422.3 kt; PI = 1 6223.2 / 211.4 -> 6208.2 / 208.8 kt.
 
 ### Changed
 

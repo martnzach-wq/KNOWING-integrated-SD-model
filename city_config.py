@@ -1261,11 +1261,20 @@ _ABM_LOGIT = dict(mode_choice="logit", logit_scale=0.25, logit_adjustment=0.67, 
 _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing_km_scale=6.987 / 8.26, value_of_time_base=14.0,
            **{**_ABM_LOGIT, "logit_scale": 0.0394, "logit_adjustment": 1.0000},
            lever_calibration={"capacity": 0.526, "parking": 10.793, "area_toll": 0.257, "road_pricing": 4.522, "cycling": 100.000, "pt_traveltime": 1.193, "distance": 0.319, "car_passenger": 5.158})
-# joint fit on the ABM light export with the corrected base year (D52): squared error pathways
-# 0.0197, effects 0.0011; parking, road pricing, cycling and car passenger at their bounds
+# joint fit on the ABM light export with the corrected base year (D52) and the reference trend below:
+# squared error pathways 0.0143, effects 0.0014; parking, road pricing, cycling and car passenger at
+# their bounds (the ABM policy run lowers car passenger, which the car-side levers cannot reproduce)
 _apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0089, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.700, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 7.088, "distance": 0.811, "car_passenger": 0.010})
+           **{**_ABM_LOGIT, "logit_scale": 0.0061, "logit_adjustment": 1.0000},
+           lever_calibration={"capacity": 0.587, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 8.445, "distance": 0.848, "car_passenger": 0.010})
+# trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
+# shares 2030/2040/2050 at PI = 0: RMS 0.2 pp (without it the reference stays at the 2019 split)
+SOUTH_WESTPHALIA.mobility.reference_utility_trend = {
+    "public transport": {2019: 0.0, 2050: 0.2392},
+    "car passenger": {2019: 0.0, 2050: -0.2063},
+    "bicycle": {2019: 0.0, 2050: 0.2223},
+    "walk": {2019: 0.0, 2050: 0.2223},
+}
 
 
 def _granollers_tables(m: "MobilityConfig") -> tuple[dict, dict]:

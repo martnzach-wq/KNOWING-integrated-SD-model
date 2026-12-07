@@ -75,15 +75,15 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | naples | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +3.27 | +0.46 | emissions (kt) up |
 | naples | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | -1.57 | -0.21 | emissions (kt) down |
 | naples | energy supply | other | +0.00 | +0.00 | +0.00 | +1256.64 | +16.66 | mixed |
-| south_westphalia | mobility | capacity | +0.39 | +0.00 | +11.15 | +0.76 | +0.04 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | parking | +6.12 | +0.00 | +186.80 | +13.31 | +0.98 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | capacity | +0.23 | +0.00 | +6.32 | +0.43 | +0.03 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | parking | +4.36 | +0.00 | +131.23 | +9.31 | +0.68 | car-driver pkm share (pp) up |
 | south_westphalia | mobility | area_toll | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
-| south_westphalia | mobility | road_pricing | +0.00 | +0.00 | +0.10 | +0.01 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | cycling | +0.01 | +0.00 | +0.44 | +0.02 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | pt_traveltime | +7.51 | +0.00 | +137.52 | +12.05 | +0.64 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | distance | +0.13 | +0.00 | +362.17 | +18.44 | +1.33 | final energy (GWh) up |
-| south_westphalia | mobility | car_passenger | +0.00 | +0.00 | -0.02 | -0.00 | -0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | ev | -0.37 | -90.80 | +6317.74 | +1539.93 | +26.61 | emissions (kt) up |
+| south_westphalia | mobility | road_pricing | +0.00 | +0.00 | +0.07 | +0.01 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | cycling | +0.00 | +0.00 | +0.32 | +0.01 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | pt_traveltime | +6.45 | +0.00 | +114.65 | +10.07 | +0.53 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | distance | +0.15 | +0.00 | +375.16 | +19.09 | +1.39 | final energy (GWh) up |
+| south_westphalia | mobility | car_passenger | +0.00 | +0.00 | -0.01 | -0.00 | -0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | ev | -0.26 | -90.80 | +6239.25 | +1520.32 | +26.36 | emissions (kt) up |
 | south_westphalia | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
 | south_westphalia | energy demand | households | +0.00 | +0.00 | +4950.30 | +1654.50 | +29.97 | emissions (kt) up |
 | south_westphalia | energy demand | services | +0.00 | +0.00 | -92.66 | +601.42 | +7.92 | emissions (kt) up |
