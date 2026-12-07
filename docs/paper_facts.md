@@ -1,17 +1,19 @@
 # Facts for the paper session
 
-State after the publication preparation of 4 December 2026, branch `claude/kind-cerf-g4pz6m`. Every number below
+State after the publication preparation of 4 December 2026 and the South Westphalia recalibration and land use
+port (7 December 2026), branch `claude/kind-cerf-g4pz6m`. Every number below
 is taken from a generated file (`README.md` results table, `docs/calibration.md`, `docs/levers.md`,
 `docs/port_verification.md`, `paper/`), each produced by a script in `scripts/`.
 
 ## 1. Commit
 
-- Described state: `4e96b80` (paper results regenerated). The commits after it change documentation only.
-- Model code (`city_config.py`, `mobility.py`, `energy_demand.py`, `energy_supply.py`, `microclimate.py`,
-  `heat_health.py`) is identical to `dedef08`, the state checked by the handover. Not tagged; `v1.0.0` follows
-  once the paper's numbers are final.
-- Tests: 223 passed, 16 strict `xfail` (superseded targets, Granollers v8 trajectories), with PySD installed
-  (`requirements-dev.txt`; without it the 15 port-verification tests are skipped).
+- Described state: `fa7e239` (paper results regenerated from `071e085` after the South Westphalia recalibration, merged from
+  `claude/swf-landuse` at `d16bbdf`). The commits after it change documentation only.
+- Model code changed since the handover state `dedef08` for South Westphalia only (recalibration, land use
+  sub-model `landuse.py`, optional heat-health configuration); the other cities' results are unchanged. Not
+  tagged; `v1.0.0` follows once the paper's numbers are final.
+- Tests: 263 passed, 16 strict `xfail` (superseded targets, Granollers v8 trajectories), with PySD installed
+  (`requirements-dev.txt`; without it the 26 port-verification tests are skipped).
 
 ## 2. Licence
 
@@ -30,7 +32,7 @@ the car-driver pkm share by each single measure in 2040.
 |---|---|---|---|---|
 | Tallinn | microclimate, mobility, energy demand, energy supply | ABM light base year, pathway shares, 9 single measures; MAED-City direct CO2 2019; district heat fossil-free by 2040; BAU stability 2019-2023; PALM-4U hot-day temperatures; D3.3 CDD reductions | base year exact; pathway RMSE 1.20 pp, MAPE 3.97 %, max 2.14 pp; effects RMSE 1.07 pp, max 3.88 pp; direct CO2 901.1 kt (target 901); BAU drift 0.34 pp; PALM-4U max error 0.049 K; CDD reductions 0.34 / 0.87 / 1.39 % against 0.8 / 1.0 / 1.2 % (2030 / 2040 / 2050) | D3.3, D2.4, D1.3, PALM-4U (Zenodo 10.5281/zenodo.18256265) |
 | Naples | mobility, energy demand, energy supply | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 1.54 pp, MAPE 4.29 %, max 2.81 pp; effects RMSE 0.54 pp, max 0.88 pp | D3.4a, D1.3 |
-| South Westphalia | mobility, energy demand, energy supply | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 2.59 pp, MAPE 7.87 %, max 4.77 pp; effects RMSE 1.77 pp, max 3.35 pp (road pricing: model 0.00 pp against -3.16 pp) | D3.5, D1.3 |
+| South Westphalia | mobility, energy demand, energy supply, land use (heat-health optional) | ABM light base year, pathway and reference shares, single measures; MAED-City passenger transport energy 2019; CLUMondo carbon sink | base year within 0.10 pp; pathway RMSE 1.87 pp, MAPE 4.20 %, max 4.09 pp; effects RMSE 1.58 pp, max 3.15 pp (road pricing: model 0.00 pp against -3.16 pp) | D3.5, D1.3, Zenodo 10.5281/zenodo.18412628 |
 | Granollers (transfer) | mobility, energy demand, energy supply | v8 checkpoints (`granollers_integrated_model.py`); mode choice transferred from Tallinn (0.71) and Naples (0.29), D56 | 2019 within 3 % (car fossil +2.5 %, PT +2.9 %, active +0.5 %, electricity emissions +0.3 %); after 2019 outside the 9 % tolerance: 2030 car fossil +26.0 %, PT +95.0 %, active -21.1 %; 2050 car fossil +569 %, PT +26.8 %, active -45.9 %, electricity emissions -54.0 % | D3.4b, D1.3, HEATCO |
 
 Superseded targets, kept as strict `xfail`: Tallinn car share 20 % in 2050 (model 27.9 %, ABM light all measures
@@ -40,12 +42,15 @@ Superseded targets, kept as strict `xfail`: Tallinn car share 20 % in 2050 (mode
 
 Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scripts/port_verification.py`):
 
-- The repository `.mdl` files are identical to the published ones; every number of the data files rebuilt from the
+- The repository `.mdl` files are identical to the published ones (now also land use `LULC_Submodel_012026.mdl` and
+  energy demand `Knowing_Energy_submodel_simplified_fin.mdl`); every number of the data files rebuilt from the
   repository inputs is in the published `.vdfx` data sets (104/104 energy supply, 608/608 microclimate, 86/86
-  mobility).
+  mobility); `LULC_SWF_CLUMondo.xlsx` is byte-identical to the published land use table.
 - PySD 3.15.0 runs none of the published models: mobility fails at translation (`TR ShorterTrips`), energy supply
   and microclimate at initialisation (Vensim data sets). PySD-compatible copies (data from CSV, `GET DATA AT TIME`
-  replaced by its value, `TR ShorterTrips` split in two) run for energy supply and microclimate.
+  replaced by its value, `TR ShorterTrips` split in two) run for energy supply and microclimate. Land use fails
+  at initialisation (a line break inside a quoted cell reference) and runs once it is removed; energy demand runs as
+  published.
 - Microclimate (Python lambda in both): sealed area identical; building volume identical in the PALM-4U years,
   between them at most 6.2 % in the feature and 0.0004 K; trees differ by design (Vensim keeps the 2019 stock, the
   port follows PALM-4U, D60: 0.004 to 0.010 K in 2050).
@@ -54,6 +59,17 @@ Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scr
   the scheduled output to a gap computed without it (fixed in `556e322`); PV generation 110.3 against 97.5 GWh
   (yield of 2019 against the yield of each year); fossil power 0 against 1.15 GWh (phase-out after 10 years
   against a decaying stock).
+- Energy demand (each city's CETS table in the published model against `energy_demand.py`, PI = 1): households,
+  industry sectors and freight identical in Tallinn and South Westphalia; services differ in Tallinn by up to
+  26.2 GWh (Vensim reads the sector total, the port sums the carrier rows, which add up to less in the Tallinn
+  table), in South Westphalia by 0.001 GWh.
+- Land use (South Westphalia, all measures, gradual afforestation; kt CO2 per year): baseline, backlanes and mixed
+  forest identical; afforestation identical from 2025 (Vensim also counts the 2024 CLUMondo step, -1,135.0 kt);
+  wind land loss (CLUMondo wind series minus the avoided grid emissions) within 33.9 kt per year of the one-off
+  profile from 2025 (sum 2025-2050 -3,819.4 against -3,794.1 kt); the direct-and-edge profile of the configuration
+  gives -81.2 against -265.3 kt in 2030. Vensim counts the six turbines of 2024 (-521.3 kt), the port turbines above
+  2024.
+- Energy supply (South Westphalia): not comparable; the published model has no wind or hydro power.
 - Mobility: not compared; needs `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration (issue #5).
 - The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421578) differs from the repository
   in 4 of 21 rows: freight electricity / other split (2050: 43.4 / 8.7 GWh here, 73.5 / -21.4 GWh published, same
@@ -62,15 +78,17 @@ Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scr
 
 ## 5. Levers
 
-`tests/test_levers.py`, `docs/levers.md`: 10 mobility, 5 energy-demand and 6 supply levers in 4 cities.
+`tests/test_levers.py`, `docs/levers.md`: 10 mobility, 5 energy-demand and 6 supply levers and 3 land-use measures
+in 4 cities.
 
-- At PI = 0 removing any lever changes no output (84 cases).
+- At PI = 0 removing any lever changes no output (96 cases).
 - At PI = 1 removing a lever moves its indicator in the expected direction in every city where the lever is
   active (car-driver pkm share up for the mobility levers, final energy up for distance, emissions up for EV,
-  demand and supply groups, emissions down for electrolysis; the supply group `other`, which mixes fossil and
-  renewable plants, has no fixed direction outside Granollers); 21 city-lever pairs are inactive, each with its
+  demand and supply groups, emissions down for electrolysis, land sink down for the land-use measures; the supply group `other`, which mixes fossil and
+  renewable plants, has no fixed direction outside Granollers); 31 city-lever pairs are inactive, each with its
   reason (for instance no area toll in Granollers and South Westphalia, street greening only in Granollers and
-  there with factor 0).
+  there with factor 0, land use only in South Westphalia, electrolysis in South Westphalia following the hydrogen
+  demand).
 - Granollers: BAU 47.0 kt and PI = 1 33.0 kt in 2050 (14.0 kt; 47.0 and 32.9 kt with `mode_specific`). BAU and
   pathway share the EV curve (80 % in 2050) and, without `bau_growth`, the CETS building and industry pathway
   (building and industry fuels identical). The gap is local gas CHP power (-11.7 kt; the supply group `other`) and
@@ -89,13 +107,23 @@ Results (`README.md`, `scripts/make_results_table.py`, pkm method `centroid`):
 | Granollers | PI = 1 | 311.9 | 189.9 | 33.0 | -89 % | 5.21 | 1,349 |
 | Naples | BAU (PI = 0) | 2432.5 | 2483.2 | 2349.9 | -3 % | 78.08 | 8,783 |
 | Naples | PI = 1 | 2432.5 | 1830.0 | 198.1 | -92 % | 46.02 | 5,970 |
-| South Westphalia | BAU (PI = 0) | 10528.6 | 9600.4 | 8498.8 | -19 % | 303.82 | 49,876 |
-| South Westphalia | PI = 1 | 10528.6 | 6223.2 | 211.4 | -98 % | 152.95 | 30,354 |
+| South Westphalia | BAU (PI = 0) | 10938.8 | 9827.3 | 8422.9 | -23 % | 308.80 | 49,520 |
+| South Westphalia | PI = 1 | 10938.8 | 6408.2 | 208.5 | -98 % | 157.54 | 30,669 |
 
-Golden-file change (`CHANGELOG.md`): one, the switch of the baseline from `mode_specific` to `centroid` (decision
-of Martin Zach), which changes `energy_demand.csv` and `energy_supply.csv` of all cities; mobility and
-microclimate unchanged; the model code is unchanged. The handover's numbers (`mode_specific`) are reproduced
-exactly by `scripts/run_model.py --pkm-method mode_specific`.
+South Westphalia land sink (`tests/golden/south_westphalia/*/land_use.csv`, kt CO2 per year, positive = removal,
+reported apart from the emissions above):
+
+| Scenario | 2019 | 2030 | 2050 | of which 2050: afforestation | backlanes | mixed forest | wind land |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BAU (PI = 0) | 6209.4 | 6791.3 | 6940.5 | 0 | 0 | 0 | 0 |
+| PI = 1 | 6209.4 | 6686.8 | 7819.6 | 452.7 | 525.4 | 157.1 | -256.1 |
+
+Golden-file changes (`CHANGELOG.md`): the switch of the baseline from `mode_specific` to `centroid` (decision of
+Martin Zach), which changes `energy_demand.csv` and `energy_supply.csv` of all cities (the handover's numbers are
+reproduced by `scripts/run_model.py --pkm-method mode_specific`); the South Westphalia recalibration (branch
+`claude/swf-landuse`), which changes its mobility, energy demand and supply files (emissions 2019 / 2030 / 2050 at
+PI = 1: 10528.6 / 6223.2 / 211.4 before) and adds `land_use.csv`. Tallinn, Naples and Granollers gain columns
+(`power_wind`, `ED_CoreH2Demand`, `ED_CoreH2Demand_cets`, `car_driver_share`); their existing values are unchanged.
 
 ## 7. Open items and TODOs for Martin
 
@@ -103,11 +131,12 @@ GitHub issues of martnzach-wq/KNOWING-integrated-SD-model (#1 is the earlier reg
 
 | Issue | Item |
 |---|---|
-| #2, #3 | Python ports of Naples flooding and South Westphalia land use |
+| #2 | Python port of Naples flooding |
+| #3 | South Westphalia land use: ported from the CLUMondo results and verified against Vensim (section 4); forest calamity part not ported |
 | #4 | Heat-health calibration (candidate Naples) |
 | #5 | Mobility port verification: `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration |
 | #6 | Energy demand inputs: negative Tallinn freight "other" row, industry carriers below total (published table: resolved) |
-| #7 | Provenance TODOs (16 sources) and the decision log D32-D60 |
+| #7 | Provenance TODOs (13 sources, `docs/calibration.md`) and the decision log D32-D60 |
 | #8 | Lever factors on the fit bounds |
 | #9 | Parameters without effect under the logit mode choice |
 | #10 | Review record of the AI-assisted work |
