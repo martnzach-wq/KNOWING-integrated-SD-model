@@ -393,6 +393,12 @@ class TransportEnergyConfig:
     # share of biofuels and hydrogen in the non-electric car and other passenger transport fuels,
     # keyframes {year: share} (MAED-City); the rest is fossil
     non_fossil_fuel_share: dict = field(default_factory=dict)
+    # True: vehicle-km = car-driver km (the car occupancy follows the mode choice); False: (car + passenger km) /
+    # load_factor
+    vkm_from_driver_km: bool = False
+    # specific consumption of fossil-fuelled cars relative to car_fossil_kwh_per_vkm, keyframes {year: index};
+    # empty: constant
+    car_fossil_efficiency_index: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -523,6 +529,16 @@ class LandUseConfig:
     # one-off land carbon loss per new wind turbine (tC); fitted to the CLUMondo run (landuse.fit_wind_loss); D3.5
     # Table 6 states 684 tC
     wind_loss_tc_per_turbine: float = 3543.0
+    # time profile of the loss: "one_off" (all in the construction year, as the CLUMondo run) or "direct_and_edge"
+    # (wind_direct_tc_per_turbine in the construction year, the rest evenly over wind_edge_years, D3.5 p. 13)
+    wind_loss_profile: str = "one_off"
+    wind_direct_tc_per_turbine: float = 684.0
+    wind_edge_years: int = 25
+    # fuelwood indicator: rotation (years over which the fuel assortment of D3.5 Table 2 is harvested), energy per m3
+    # of fuelwood and the total efficiency of the biomass CHP plants [A]
+    rotation_years: float = 100.0
+    fuelwood_mwh_per_m3: float = 2.0
+    biomass_chp_efficiency: float = 0.85
 
 
 @dataclass
@@ -1271,21 +1287,26 @@ _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing
            **{**_ABM_LOGIT, "logit_scale": 0.0394, "logit_adjustment": 1.0000},
            lever_calibration={"capacity": 0.526, "parking": 10.793, "area_toll": 0.257, "road_pricing": 4.522, "cycling": 100.000, "pt_traveltime": 1.193, "distance": 0.319, "car_passenger": 5.158})
 # surrounding-zone population calibrated to the passenger transport final energy 2019 of MAED-City (D3.5,
-# 14,661 GWh, 50 % OD rule): 1.217 x the ABM light value of 1.316 million = 1.601 million [A]
+# 14,661 GWh, 50 % OD rule, vehicle-km from car-driver km): 1.288 x the ABM light value of 1.316 million = 1.695
+# million [A]
 # joint fit on the ABM light export with the corrected base year (D52) and the reference trend below:
-# squared error pathways 0.0139, effects 0.0016; parking, road pricing, cycling and car passenger at
+# squared error pathways 0.0139, effects 0.0017; parking, road pricing, cycling and car passenger at
 # their bounds (the ABM policy run lowers car passenger, which the car-side levers cannot reproduce)
-_apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2167, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0069, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.333, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 6.863, "distance": 0.998, "car_passenger": 0.010})
+_apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2881, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
+           **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 1.0000},
+           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
 # trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
 # shares 2030/2040/2050 at PI = 0: RMS 0.3 pp (without it the reference stays at the 2019 split)
 SOUTH_WESTPHALIA.mobility.reference_utility_trend = {
-    "public transport": {2019: 0.0, 2050: 0.2276},
-    "car passenger": {2019: 0.0, 2050: -0.2198},
-    "bicycle": {2019: 0.0, 2050: 0.1876},
-    "walk": {2019: 0.0, 2050: 0.1876},
+    "public transport": {2019: 0.0, 2050: 0.2246},
+    "car passenger": {2019: 0.0, 2050: -0.2234},
+    "bicycle": {2019: 0.0, 2050: 0.1784},
+    "walk": {2019: 0.0, 2050: 0.1784},
 }
+# vehicle-km from car-driver km (occupancy from the mode choice, as ABM light) and the specific consumption of
+# fossil cars fitted to the MAED-City BAU passenger transport energy 2050 (D3.5 5.3.3.2: 12.6 TWh) [A]
+SOUTH_WESTPHALIA.transport_energy.vkm_from_driver_km = True
+SOUTH_WESTPHALIA.transport_energy.car_fossil_efficiency_index = {2019: 1.0, 2050: 0.854}
 
 
 def _granollers_tables(m: "MobilityConfig") -> tuple[dict, dict]:
@@ -1349,7 +1370,8 @@ SOUTH_WESTPHALIA.mobility.ev_bau_trajectory = {2019: 0.2, 2050: 0.2}
 # land use (D3.5 5.2, Table 31): CLUMondo sink and the land-based measures of the integrated pathway (afforestation
 # +15 % of the forest area into cropland and pasture, reforested backlanes, calamity areas to climate-adapted mixed
 # forest); the gradual afforestation run, as D3.5 Table 31 names no speed [A]; wind turbines from the supply [T]
-SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF_CLUMondo.xlsx"))
+SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF_CLUMondo.xlsx"),
+                                          wind_loss_profile="direct_and_edge")
 # electrolysers follow the industry hydrogen demand of the run (IESopt 2,621 GWh electricity for 1,662 GWh hydrogen in
 # 2050, D3.5); with every energy lever at its multiple 1 the path is the IESopt path
 SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True

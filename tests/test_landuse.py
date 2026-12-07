@@ -51,3 +51,24 @@ def test_wind_loss_fit_and_other_cities():
     assert landuse.fit_wind_loss(SWF.land_use.xlsx_path) == pytest.approx(SWF.land_use.wind_loss_tc_per_turbine, abs=1)
     for name in ("TALLINN", "NAPLES", "GRANOLLERS"):
         assert getattr(cc, name).land_use is None
+
+
+def test_wind_loss_profile_keeps_the_total():
+    import copy
+    import dataclasses
+
+    _, es = _run(1.0)
+    one = copy.deepcopy(SWF.land_use)
+    one.wind_loss_profile = "one_off"
+    a = landuse.run_landuse(dataclasses.replace(SWF, land_use=one), 1.0, es)
+    b = landuse.run_landuse(SWF, 1.0, es)
+    yrs = list(a["years"])
+    k = yrs.index(2030)
+    new = np.diff(a["wind_turbines_new"], prepend=0.0)
+    # construction year: the direct loss plus the first edge year
+    edge = (SWF.land_use.wind_loss_tc_per_turbine - SWF.land_use.wind_direct_tc_per_turbine) / SWF.land_use.wind_edge_years
+    assert b["sink_wind_land"][k] < 0 and b["sink_wind_land"][k] > a["sink_wind_land"][k]
+    # over an infinite horizon the totals agree: the one-off total equals direct + all edge years
+    total_one = a["sink_wind_land"].sum()
+    tail = sum(new[i] * edge * max(0, SWF.land_use.wind_edge_years - (len(yrs) - i)) for i in range(len(yrs)))
+    assert b["sink_wind_land"].sum() - tail * 44 / 12 / 1000 == pytest.approx(total_one, rel=1e-9)

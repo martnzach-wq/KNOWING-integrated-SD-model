@@ -940,6 +940,9 @@ class MobilityModel:
                 "dist_active_km_cap_yr": dist_active_total,
                 "dist_car_od_share": np.divide(dist_cars_od, dist_cars_total, out=np.zeros(n), where=dist_cars_total > 0),
                 "dist_pt_od_share": np.divide(dist_pt_od, dist_pt_total, out=np.zeros(n), where=dist_pt_total > 0),
+                # car-driver share of the car + passenger km (1 / car occupancy of the mode choice)
+                "car_driver_share": np.divide(modal_split["car"], modal_split["car"] + modal_split["car passenger"],
+                                              out=np.zeros(n), where=(modal_split["car"] + modal_split["car passenger"]) > 0),
                 "modal_split": modal_split,
             }
         return out

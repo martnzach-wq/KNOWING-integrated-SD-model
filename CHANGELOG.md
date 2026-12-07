@@ -25,6 +25,14 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   hydrogen demand of the energy demand run (IESopt path x run / CETS hydrogen demand) instead of the electrolysis
   lever; `energy_demand` returns `ED_CoreH2Demand` and `ED_CoreH2Demand_cets` (industry hydrogen). On for South
   Westphalia; with every energy lever at its multiple 1 the path equals the IESopt path.
+- `TransportEnergyConfig.vkm_from_driver_km` (vehicle-km = car-driver km, the occupancy follows the mode choice) and
+  `car_fossil_efficiency_index` (specific consumption of fossil cars over time); off / empty by default. Mobility
+  returns `car_driver_share`.
+- Land use: `wind_loss_profile` "direct_and_edge" (D3.5 Table 6 direct loss of 684 tC in the construction year,
+  the rest of the 3,543 tC evenly over 25 years, D3.5 p. 13; total unchanged); fuelwood indicator
+  `fuelwood_potential_gwh`, `bioenergy_demand_gwh`, `fuelwood_coverage` (forest area by species of the CLUMondo
+  land-use change matrices x fuel assortment of D3.5 Table 2 / rotation 100 years x 2 MWh/m3 [A]; demand: biomass
+  and biofuel rows and the biomass CHP fuel at 85 % efficiency [A]); `run_landuse(..., demand_results)`.
 - `_apply_abm(..., od_population_scale=)`: scale of the surrounding-zone population and its annual change.
 - Land-use measures in `scripts/lever_effects.py`, `tests/test_levers.py` and `docs/levers.md` (indicator: land sink
   2050).
@@ -33,12 +41,14 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Recalibrated
 
-- South Westphalia surrounding-zone population: 1.316 million (ABM light demand inputs) x 1.217 = 1.601 million,
-  calibrated to the passenger transport final energy of MAED-City in 2019 (D3.5: 14,661 GWh; before 13,008 GWh).
-  Direct CO2 2019 9,231 kt (D3.5: 9,340 kt; before 8,832 kt), final energy 2019 49.3 TWh (D3.5: 49.3 TWh). The
-  mobility fit was repeated with it: reference trend RMS 0.3 pp, squared error pathways 0.0139, effects 0.0016.
-  The BAU passenger energy stays almost flat to 2050 (14.2 TWh against 12.6 TWh in D3.5), as the model keeps
-  vehicle efficiency and the car load factor constant.
+- South Westphalia transport energy: vehicle-km from car-driver km; surrounding-zone population 1.316 million (ABM
+  light demand inputs) x 1.288 = 1.695 million, calibrated to the passenger transport final energy of MAED-City in
+  2019 (D3.5: 14,661 GWh; before 13,008 GWh); specific consumption of fossil cars -14.6 % by 2050, fitted to the
+  MAED-City BAU passenger transport energy 2050 (12.6 TWh). Direct CO2: 2019 9,229 kt (D3.5: 9,340 kt; before
+  8,832 kt), BAU 2050 8,301 kt (D3.5: 8,347 kt), PI = 1 2050 202 kt; final energy 2019 49.3 TWh (D3.5: 49.3 TWh).
+  Mobility fit repeated: reference trend RMS 0.3 pp, squared error pathways 0.0139, effects 0.0017; the base-year
+  split deviates by up to 0.10 pp from the ABM light aggregate (tolerance for South Westphalia 0.2 pp).
+- South Westphalia land use: wind land loss with the direct-and-edge profile (2030: -99 instead of -256 kt CO2).
 - South Westphalia mobility: reference trend fitted to the ABM light reference shares 2030/2040/2050 at PI = 0
   (public transport +0.239, car passenger -0.206, bicycle and walk +0.222 by 2050; RMS 0.2 pp, before: the
   reference stayed at the 2019 split, car share 67.8 % against 66.1 % in 2050), then the joint fit of logit scale

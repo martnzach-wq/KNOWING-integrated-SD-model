@@ -277,8 +277,17 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         car_electric_km_cap = car_electric_km_cap * car_scale
         pt_km_cap = pt_km_cap * pt_scale
     if te is not None:  # city-specific: car + passenger km -> vehicle km -> energy
-        out["transport_car_fossil"] = car_fossil_km_cap * pop * te.car_fossil_kwh_per_vkm / te.load_factor / 1e6
-        out["transport_car_electric"] = car_electric_km_cap * pop * te.car_electric_kwh_per_vkm / te.load_factor / 1e6
+        if getattr(te, "vkm_from_driver_km", False):  # vehicle km = car-driver km (occupancy from the mode choice)
+            car_fossil_km_cap = car_fossil_km_cap * mob["car_driver_share"]
+            car_electric_km_cap = car_electric_km_cap * mob["car_driver_share"]
+            lf = 1.0
+        else:
+            lf = te.load_factor
+        eff = getattr(te, "car_fossil_efficiency_index", None) or {}
+        if eff:
+            car_fossil_km_cap = car_fossil_km_cap * np.interp(years, sorted(eff), [eff[y] for y in sorted(eff)])
+        out["transport_car_fossil"] = car_fossil_km_cap * pop * te.car_fossil_kwh_per_vkm / lf / 1e6
+        out["transport_car_electric"] = car_electric_km_cap * pop * te.car_electric_kwh_per_vkm / lf / 1e6
         cf = te
     else:
         out["transport_car_fossil"] = car_fossil_km_cap * pop * cf.car_fossil_kwh_per_km / 1e6  # GWh

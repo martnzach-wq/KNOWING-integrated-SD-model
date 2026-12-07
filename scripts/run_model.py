@@ -103,7 +103,7 @@ def run(city: str | city_config.CityConfig, pi: float, pkm_method: str = "centro
         "energy_supply": _frame(es["years"], es),
     }
     if getattr(cfg, "land_use", None) is not None:
-        lu = run_landuse(cfg, pi, es)
+        lu = run_landuse(cfg, pi, es, ed)
         frames["land_use"] = _frame(lu["years"], lu)
     return frames
 

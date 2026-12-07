@@ -12,8 +12,17 @@ year, positive = removal from the atmosphere:
                       fitted to the CLUMondo 300-turbine run after removing the avoided grid emissions it contains,
                       3,692 tC per turbine and year, D3.5 p. 13; D3.5 Table 6 states 684 tC), x the new turbines of
                       the energy supply (its wind generation above 2024, 17,620 MWh per turbine); the avoided grid
-                      emissions are in the energy supply already
+                      emissions are in the energy supply already. With wind_loss_profile "direct_and_edge" the
+                      direct loss of D3.5 Table 6 (684 tC) falls in the construction year and the rest (forest-edge
+                      effects) evenly over the 25-year turbine life
     sink_total        sum
+
+    fuelwood_potential_gwh  regional fuelwood that can be harvested per year: forest area by species (CLUMondo 2024 and
+                      the 2050 land-use change of each measure, linear from 2025, x PI x the lever share) x the fuel
+                      assortment per ha (D3.5 Table 2) / rotation x energy per m3 (LandUseConfig, [A])
+    bioenergy_demand_gwh    final demand for biomass and biofuels (households, services, industry) and the fuel of the
+                      biomass CHP plants, where the energy results are passed
+    fuelwood_coverage share of that demand the regional fuelwood could cover (indicator, no feedback on the sink)
 
 CLUMondo starts in 2024: the baseline holds its 2024 value for 2019-2023; the measures start in 2025 (the first
 CLUMondo step of every intervention run differs from the baseline before anything is converted). The measures
@@ -61,6 +70,37 @@ def fit_wind_loss(path) -> float:
     return float(-(land * new).sum() / (new * new).sum() * 1e6)
 
 
+# fuel assortment per ha by species (D3.5 Table 2, m3/ha); climate-adapted mixed forest as "other" [A]
+FUEL_M3_PER_HA = {"beech": 63.0, "oak": 21.0, "other": 40.0, "spruce": 45.0, "mixed": 40.0}
+LUC_SHEETS = {"afforestation": "LUC_aff_grad", "mixed_forest": "LUC_mf"}
+
+
+def forest_area_ha(path, sheet: str) -> tuple[dict, dict]:
+    """Forest area by species (ha) in 2024 and 2050 of a CLUMondo land-use change matrix (km2: rows = 2050 class,
+    row "From" = 2024 area), young and mature stands together."""
+    m = pd.read_excel(path, sheet_name=sheet).set_index("Unnamed: 0")
+
+    def species(label: str) -> str | None:
+        label = str(label).replace(" ", ".").lower()
+        if label.startswith("mixed"):
+            return "mixed"
+        for s in ("beech", "oak", "spruce", "other"):
+            if label.endswith("." + s):
+                return s
+        return None
+
+    start, end = dict.fromkeys(FUEL_M3_PER_HA, 0.0), dict.fromkeys(FUEL_M3_PER_HA, 0.0)
+    for col in m.columns:
+        s = species(col)
+        if s is not None:
+            start[s] += float(m.loc["From", col]) * 100
+    for row in m.index:
+        s = species(row)
+        if s is not None:
+            end[s] += float(m.loc[row, "To"]) * 100
+    return start, end
+
+
 def _series(points: dict | None, years=YEARS) -> np.ndarray:
     if not points:
         return np.ones(len(years))
@@ -72,7 +112,8 @@ def _on_years(s: pd.Series, before: float) -> np.ndarray:
     return np.array([float(s.loc[y]) if y in s.index else before for y in YEARS])
 
 
-def run_landuse(city, pi_scenario: float = 1.0, supply_results: dict | None = None) -> dict:
+def run_landuse(city, pi_scenario: float = 1.0, supply_results: dict | None = None,
+                demand_results: dict | None = None) -> dict:
     """Land-use sink of `city` (kt CO2 per year, positive = removal); `supply_results` (run_energy_supply) gives
     the wind generation for the turbine count."""
     lu = city.land_use
@@ -92,6 +133,36 @@ def run_landuse(city, pi_scenario: float = 1.0, supply_results: dict | None = No
         turbines = np.maximum(wind - wind[YEARS.tolist().index(2024)], 0.0) * 1000 / MWH_PER_TURBINE
     out["wind_turbines_new"] = turbines
     new = np.diff(turbines, prepend=turbines[0])
-    out["sink_wind_land"] = -new * lu.wind_loss_tc_per_turbine / 1e6 * C_TO_CO2 * 1000
+    if getattr(lu, "wind_loss_profile", "one_off") == "direct_and_edge":
+        # direct clearing (pad and access road) in the construction year, the rest (forest-edge effects) spread
+        # evenly over the turbine life (D3.5 p. 13); the total per turbine is the same
+        direct = min(lu.wind_direct_tc_per_turbine, lu.wind_loss_tc_per_turbine)
+        kernel = np.full(lu.wind_edge_years, (lu.wind_loss_tc_per_turbine - direct) / lu.wind_edge_years)
+        loss = new * direct + np.convolve(new, kernel)[: len(YEARS)]
+    else:
+        loss = new * lu.wind_loss_tc_per_turbine
+    out["sink_wind_land"] = -loss / 1e6 * C_TO_CO2 * 1000
     out["sink_total"] = sum(out[k] for k in ("sink_baseline", *measures, "sink_wind_land"))
+
+    # fuelwood indicator: baseline areas of 2024, the land-use change of each measure ramped in linearly from 2025
+    base_area, _ = forest_area_ha(lu.xlsx_path, LUC_SHEETS["afforestation"])
+    area = {s: np.full(len(YEARS), a) for s, a in base_area.items()}
+    ramp = np.clip((YEARS - 2024) / (2050 - 2024), 0.0, 1.0)
+    for key, sheet in LUC_SHEETS.items():
+        start, end = forest_area_ha(lu.xlsx_path, sheet)
+        share = pi_scenario * _series(getattr(lu, f"policy_{key}"))
+        for s in area:
+            area[s] = area[s] + (end[s] - start[s]) * ramp * share
+    m3 = sum(area[s] * FUEL_M3_PER_HA[s] for s in area) / lu.rotation_years
+    out["fuelwood_potential_gwh"] = m3 * lu.fuelwood_mwh_per_m3 / 1000
+    if demand_results is not None:
+        bio = sum(np.asarray(demand_results.get(k, 0.0), dtype=float)
+                  for k in ("hh_heating_biomass", "hh_other_biomass", "service_biofuel", "industry_biofuel"))
+        if supply_results is not None:
+            chp = np.asarray(supply_results.get("heat_biomass_chp", 0.0)) + np.asarray(
+                supply_results.get("power_biomass_chp_el", 0.0))
+            bio = bio + chp / lu.biomass_chp_efficiency
+        out["bioenergy_demand_gwh"] = bio
+        out["fuelwood_coverage"] = np.divide(out["fuelwood_potential_gwh"], bio, out=np.zeros(len(YEARS)),
+                                             where=bio > 0)
     return out
