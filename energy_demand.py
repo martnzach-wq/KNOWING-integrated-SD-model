@@ -192,6 +192,12 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
             sB = np.divide(bau, B, out=np.zeros(len(YEARS)), where=B > 0)
             sC = np.divide(cets, C, out=np.zeros(len(YEARS)), where=C > 0)
             mv, mm = float(split[group].get("volume", 1.0)), float(split[group].get("mix", 1.0))
+            tm = float(split[group].get("mix_tempo", 1.0))
+            if tm != 1.0:
+                # carrier mix of the CETS path brought forward (tempo > 1) or delayed: the shares of year
+                # 2019 + (t - 2019) x tempo, held at the last year's mix
+                yy = np.asarray(YEARS, dtype=float)
+                sC = np.interp(np.minimum(yy[-1], yy[0] + (yy - yy[0]) * tm), yy, sC)
             return bau + intensity(group) * (mv * (C - B) * sC + mm * B * (sC - sB))
         return bau + intensity(group) * (cets - bau)
 

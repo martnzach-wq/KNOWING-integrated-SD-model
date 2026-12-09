@@ -313,7 +313,9 @@ class EnergyDemandConfig:
     # electrification), each scaled by its own multiple: {group: {"volume": m, "mix": m}}. Row r of the group:
     # bau_r + I x (m_volume x (C - B) x sC_r + m_mix x B x (sC_r - sB_r)), B, C the group totals and sB, sC the
     # shares of the reference and CETS rows; with both multiples 1 this is the linear path bau_r + I x (cets_r -
-    # bau_r) exactly. Empty: no split.
+    # bau_r) exactly. An optional "mix_tempo" (default 1) brings the CETS shares sC forward in time: year t uses the
+    # shares of 2019 + (t - 2019) x tempo, held at the 2050 mix once reached, in both parts, so no row turns negative.
+    # Empty: no split.
     lever_split: dict = field(default_factory=dict)
 
 
