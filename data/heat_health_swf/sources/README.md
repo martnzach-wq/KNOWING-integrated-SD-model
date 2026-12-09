@@ -14,3 +14,8 @@ grid cell at 51.1° N, 8.0° E, GCMs GFDL-ESM4, IPSL-CM6A-LR, MPI-ESM1-2-HR, MRI
 SSP3-7.0 and SSP5-8.5; 21-year window means. Lange, S. and Büchner, M. (2021), ISIMIP Repository,
 <https://doi.org/10.48364/ISIMIP.842396.1>, CC BY 4.0. Point series fetched with `python -m knowing_dash.climate fetch`
 (knowing-city-dashboards) and not committed.
+
+`dwd_nrw_summer_tm.csv`: monthly area mean of the air temperature of North Rhine-Westphalia, June to August,
+1881 onwards. Deutscher Wetterdienst, Climate Data Center, `regional_averages_DE/monthly/air_temperature_mean`
+(<https://opendata.dwd.de/climate_environment/CDC/regional_averages_DE/>, as of 02.12.2026), CC BY 4.0. Used for
+`climate_shift_k`: NRW minus the grid cell, June-August 1991-2014, 0.79 K.
