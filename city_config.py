@@ -1414,9 +1414,9 @@ SOUTH_WESTPHALIA_HEAT_HEALTH = HeatHealthConfig(
     class_population={"0-64": ("pop_all",), "65-74": ("pop_all",), "75+": ("pop_all",)},
     warm_weeks=(15, 40),  # summer half-year of the DLNM [L]
     street_exposure_share=0.0, population_from_city=False,
-    # the DLNM refers to the weekly mean of region Central, the driver to the Sauerland grid cell; a K offset between
-    # the two goes here (with heat_days_shift for the heat days); kept at 0 [A]
-    climate_shift_k=0.0, heat_days_shift=0.0)
+    # the DLNM refers to the weekly mean of region Central, the driver to the Sauerland grid cell: DWD NRW area mean
+    # minus the cell, JJA 1991-2014 (scripts/build_swf_heat_health.py) [D]; heat days stay those of the cell, as hd_ref
+    climate_shift_k=0.8, heat_days_shift=0.0)
 
 
 # external city configurations: KNOWING_CITY_CONFIGS lists Python files (separated by os.pathsep) that build

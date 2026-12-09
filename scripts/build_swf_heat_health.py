@@ -16,6 +16,9 @@ Climate driver (--isimip-raw <dir of point series written by `python -m knowing_
 and year the mean over the 21 years around the year of heat days (tasmax >= 30), tropical nights (tasmin >= 20),
 summer (JJA) means and the histogram of ISO-week mean temperatures (weekly mean of tas, 0.5 K bins).
 
+Temperature offset (printed with --isimip-raw, set as climate_shift_k in city_config.py): DWD area mean of NRW minus
+the grid cell, June-August 1991-2014, mean over the five GCMs (historical runs, bias-adjusted to W5E5). [D]
+
 Run: python scripts/build_swf_heat_health.py [--isimip-raw <dir>]
 """
 
@@ -130,6 +133,18 @@ def climate_driver(raw: Path, half_window: int = 10) -> pd.DataFrame:
     return pd.DataFrame(rows).round(4)
 
 
+def climate_shift(raw: Path, period: tuple[int, int] = (1991, 2014)) -> float:
+    """Summer (JJA) mean of the DWD NRW area mean minus that of the grid cell, K."""
+    nrw = pd.read_csv(SRC / "dwd_nrw_summer_tm.csv").groupby("year").tm_nrw.mean().loc[period[0]:period[1]].mean()
+    cell = []
+    for gcm in GCMS:
+        d = pd.read_csv(raw / f"{gcm}_historical_tas.csv")
+        s = pd.Series(d.tas.to_numpy(float) - 273.15, index=pd.to_datetime(d.time))
+        s = s[s.index.month.isin([6, 7, 8]) & (s.index.year >= period[0]) & (s.index.year <= period[1])]
+        cell.append(s.groupby(s.index.year).mean().mean())
+    return float(nrw - np.mean(cell))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--isimip-raw", type=Path, default=None)
@@ -147,6 +162,7 @@ def main() -> None:
     (OUT / "lambda.json").write_text(json.dumps({"posterior_mean": {"tmax": zero, "tmin": zero}}, indent=1) + "\n")
     if args.isimip_raw is not None:
         climate_driver(args.isimip_raw).to_csv(OUT / "climate_driver.csv", index=False)
+        print(f"climate_shift_k: {climate_shift(args.isimip_raw):.2f} K")
     print(rate, pop.loc[[2024, 2035, 2050]], sep="\n")
 
 

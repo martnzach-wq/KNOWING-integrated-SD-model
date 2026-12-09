@@ -161,7 +161,9 @@ verification (the published models run with PySD against the port, for Tallinn a
   its CLUMondo results (`landuse.py`) and verified against the Vensim model; its forest calamity part is not ported
   (issue #3).
 - Heat-health sub-model: no microclimate data for Naples; South Westphalia uses the regional DLNM of Winklmayr et al.
-  (2022), digitised from the published figure (no coefficient draws).
+  (2022), digitised from the published figure (no coefficient draws), on the weekly temperature of one Sauerland
+  grid cell shifted by 0.8 K to the NRW area mean (`climate_shift_k`): about 49 heat deaths per year around 2024
+  (MPI-ESM1-2-HR, SSP3-7.0; 40-81 over the GCMs).
 - Granollers: after 2019 the transferred mode choice misses the v8 checkpoints (car fossil and public transport
   above, active modes below; `docs/calibration.md`); recalibration is open.
 
