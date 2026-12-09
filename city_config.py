@@ -1221,6 +1221,9 @@ SOUTH_WESTPHALIA = CityConfig(
         fossil_power_emission_factor=0.55,
         fuel_ef_transport_t_per_gwh=256.0,  # weighted over the fuels of D3.5 Table 9
         fuel_ef_other_t_per_gwh=241.0,
+        # fossil part of the waste CHP not counted (decision of Martin Zach, 9 December 2026); with the Tallinn factor
+        # (379 t/GWh) it would add about 244 kt in 2050
+        waste_fossil_ef_t_per_gwh=0.0,
     ),
     # German fleet about 7.4 l/100 km (0.69 kWh/vkm), EV 0.19 kWh/vkm (estimates); load factor 1.13 (D3.5 Table 11)
     transport_energy=TransportEnergyConfig(car_fossil_kwh_per_vkm=0.69, car_electric_kwh_per_vkm=0.19, load_factor=1.13, od_energy_share=0.5,

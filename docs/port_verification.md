@@ -50,6 +50,70 @@ electricity and fossil accounting of freight) and does not read the refurbishmen
 correct one (decision of Martin Zach, 5 December 2026); version 1.1 of the energy demand record (10.5281/zenodo.24859756, 5 December 2026)
 publishes this table. The published Vensim energy demand model runs in PySD with it unchanged (same cell layout).
 
+## IESopt supply results
+
+The supply tables (`Supply_Data_*.xlsx`) hold the annual balances of the IESopt results of 13 November 2025
+([10.5281/zenodo.17608699](https://doi.org/10.5281/zenodo.17608699), version record 17608700, sheet
+`Yearly balance`): 2019 = base year, 2050 = normal-year scenario NY 2050. Equal means within the rounding to whole
+numbers (the South Westphalia and Naples tables are rounded).
+
+<!-- iesopt:start -->
+| city | table | workbook | rows_compared | equal | not_in_workbook |
+|---|---|---|---|---|---|
+| tallinn | Supply_Data_Tallinn.xlsx | IESOPT KNOWING results Tallinn - 20251113.xlsx | 52 | 52 | 0 |
+| naples | Supply_Data_Naples.xlsx | IESOPT KNOWING results Naples - 20251113.xlsx | 29 | 27 | 0 |
+| south_westphalia | Supply_Data_SouthWestphalia.xlsx | IESOPT KNOWING results SWF - 20251113.xlsx | 60 | 59 | 0 |
+
+| city | row | table_2019 | iesopt_base_year | table_2050 | iesopt_ny_2050 |
+|---|---|---|---|---|---|
+| naples | ES ElectricityCapacity Battery | 43.0 | 0.0 | 169.0 | 168.5 |
+| naples | ES ElectrictitySupply Grid Connection | -571.0 | 0.0 | 2,442.0 | 2,442.1 |
+| south_westphalia | ED CoreElectricityDemand | 8,005.0 | 8,306.4 | 16,888.0 | 16,887.6 |
+<!-- iesopt:end -->
+
+- **South Westphalia:** the core electricity demand 2019 is 8,005 GWh in the table (D3.5 Table 16) against
+  8,306 GWh in IESopt. The model does not read this row (its demand comes from the MAED-City table).
+- **Naples:** the natural gas plant is filed as natural gas CHP (the Vensim structure has no gas power plant;
+  same numbers as the IESopt `Natural Gas PP`). The grid connection 2019 holds the net export (-571 GWh), 2050 the
+  import (2,442 GWh; export 55 GWh). The battery capacity 2019 (43 MW) is not in IESopt (0 MW).
+- Not in the tables: the heat-wave scenario HW 2050, electricity exports, storage charging, hourly and monthly
+  profiles, prices and primary energy.
+
+The heat-wave scenario HW 2050 uses another weather year than NY 2050 (Tallinn 2040 against 2029, Naples 2033
+against 2042, South Westphalia 2046 against 2032; sheet `READ`). Its difference to NY 2050 by item (GWh, from the
+monthly sheets), and the part of it that falls in June to August:
+
+<!-- iesopt-heat-wave:start -->
+| city | item | ny_2050 | hw_2050 | hw_minus_ny | of_which_jun_aug |
+|---|---|---|---|---|---|
+| tallinn | PV | 97.5 | 91.5 | -6.0 | -0.1 |
+| tallinn | imports | 4,515.6 | 4,565.8 | 50.2 | 7.2 |
+| tallinn | exports | 0.0 | 0.0 | 0.0 | 0.0 |
+| tallinn | core electricity demand | 4,388.0 | 4,387.2 | -0.8 | -0.8 |
+| tallinn | core heat demand | 1,446.1 | 1,431.2 | -14.8 | -21.3 |
+| tallinn | heat from DH heat pumps | 788.4 | 875.7 | 87.3 | 28.9 |
+| naples | PV | 860.0 | 511.5 | -348.6 | -33.3 |
+| naples | wind | 786.9 | 782.3 | -4.6 | 1.1 |
+| naples | imports | 2,442.1 | 3,271.8 | 829.7 | 83.0 |
+| naples | exports | 55.2 | 28.4 | -26.8 | -5.6 |
+| naples | core electricity demand | 3,789.0 | 4,240.1 | 451.1 | 56.0 |
+| naples | core heat demand | 383.3 | 553.9 | 170.6 | -1.2 |
+| naples | heat from DH heat pumps | 81.3 | 203.5 | 122.2 | 0.3 |
+| south_westphalia | PV | 6,719.4 | 6,496.2 | -223.2 | 26.4 |
+| south_westphalia | wind | 12,998.8 | 11,228.3 | -1,770.6 | 102.7 |
+| south_westphalia | imports | 4,202.0 | 5,398.8 | 1,196.8 | -117.0 |
+| south_westphalia | exports | 4,422.9 | 3,516.1 | -906.8 | 49.8 |
+| south_westphalia | core electricity demand | 16,887.6 | 17,004.2 | 116.6 | 3.4 |
+| south_westphalia | core heat demand | 3,353.1 | 3,522.9 | 169.8 | -1.4 |
+| south_westphalia | heat from DH heat pumps | 1,518.6 | 1,751.2 | 232.6 | 20.6 |
+<!-- iesopt-heat-wave:end -->
+
+Most of the difference falls outside June to August: in South Westphalia the HW year has less wind (-1,770.6 GWh,
+of which +102.7 GWh in summer) and more imports (+1,196.8 GWh, of which -117.0 GWh in summer); in Naples the
+core electricity demand is 451.1 GWh higher, 56.0 GWh of it in summer, and the core heat demand 170.6 GWh higher,
+-1.2 GWh of it in summer. The HW scenario is a different weather year of the 2050 system, mainly in winter and
+spring, rather than a summer heat wave.
+
 ## PySD-compatible copies
 
 PySD 3.15 does not run the models as published. The script runs temporary copies with four changes that keep the
@@ -100,11 +164,11 @@ Python `city_temperatures` and the Vensim `CL TempChangeContribution`), PI = 1.
 | variable | unit | max_diff_calibration_years | max_diff_all_years | python_2050 | vensim_2050 |
 |---|---|---|---|---|---|
 | urban feature: Sealed area percentage | relative | 0 | 1.88e-16 | nan | nan |
-| tmax contribution: Sealed area percentage | K | 9.71e-17 | 4.91e-16 | -0.0727 | -0.0727 |
+| tmax contribution: Sealed area percentage | K | 8.85e-17 | 4.86e-16 | -0.0727 | -0.0727 |
 | tmin contribution: Sealed area percentage | K | 2.64e-16 | 3.4e-16 | -0.0589 | -0.0589 |
 | urban feature: Buildings height | relative | 1.18e-16 | 0.0623 | nan | nan |
-| tmax contribution: Buildings height | K | 1.53e-16 | 0.000367 | -0.0729 | -0.0729 |
-| tmin contribution: Buildings height | K | 1.32e-16 | 0.000291 | -0.0577 | -0.0577 |
+| tmax contribution: Buildings height | K | 1.39e-16 | 0.000367 | -0.0729 | -0.0729 |
+| tmin contribution: Buildings height | K | 8.33e-17 | 0.000291 | -0.0577 | -0.0577 |
 | urban feature: Young Trees | relative | 1 | 1 | nan | nan |
 | tmax contribution: Young Trees | K | 0.00866 | 0.00866 | -0.00866 | 0 |
 | tmin contribution: Young Trees | K | 0.0104 | 0.0104 | -0.0104 | 0 |

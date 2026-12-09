@@ -70,6 +70,15 @@ Against the Vensim models published on Zenodo (`docs/port_verification.md`, `scr
   gives -81.2 against -265.3 kt in 2030. Vensim counts the six turbines of 2024 (-521.3 kt), the port turbines above
   2024.
 - Energy supply (South Westphalia): not comparable; the published model has no wind or hydro power.
+- IESopt results (Zenodo 10.5281/zenodo.17608699, 13 November 2025): the supply tables hold the yearly balances
+  (base year and NY 2050) of Tallinn 52/52, Naples 27/29, South Westphalia 59/60 values; the differences are table
+  conventions (Naples net export 2019, battery 2019) and the South Westphalia core electricity demand 2019 (D3.5
+  Table 16), which the model does not read. The heat-wave scenario HW 2050 is not used; it is another weather year
+  whose difference to NY 2050 falls mostly outside June to August (`docs/port_verification.md`).
+- South Westphalia against IESopt NY 2050 at PI = 1: core electricity demand 17,656 GWh (MAED-City) against
+  16,888 GWh, so the model imports 690 GWh net where IESopt exports 221 GWh net; hydrogen demand 1,050 against
+  1,662 GWh (only the ratio enters the electrolysis). The fossil part of the waste CHP is not counted in South
+  Westphalia (decision of Martin Zach, 9 December 2026); Tallinn counts it (379 t/GWh).
 - Mobility: not compared; needs `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration (issue #5).
 - The published energy demand table `EN_MEADCityInput.xlsx` (10.5281/zenodo.18421578) differs from the repository
   in 4 of 21 rows: freight electricity / other split (2050: 43.4 / 8.7 GWh here, 73.5 / -21.4 GWh published, same

@@ -22,6 +22,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 - Port verification of the land use (South Westphalia) and energy demand (Tallinn, South Westphalia) sub-models:
   the published `LULC_Submodel_012026.mdl` and `Knowing_Energy_submodel_simplified_fin.mdl` added unchanged; the
   land use copy for PySD removes the whitespace inside a quoted cell reference. No model change.
+- Port verification: the supply tables of Tallinn, Naples and South Westphalia against the IESopt yearly balances
+  of Zenodo 10.5281/zenodo.17608699, and the normal-year and heat-wave scenarios 2050 side by side. Provenance of
+  the Naples and South Westphalia supply tables names the Zenodo record. `SOUTH_WESTPHALIA.energy_supply`
+  sets `waste_fossil_ef_t_per_gwh = 0` explicitly (the default; no result change).
 - `scripts/fit_granollers.py` and `paper/granollers_recalibration.csv`: fits of the Granollers logit to the v8
   checkpoints (not used in any configuration).
 - `behaviour_responses.csv`, decoded from `Responses.vdfx` of the Behaviour sub-model by

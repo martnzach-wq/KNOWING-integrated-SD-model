@@ -23,8 +23,9 @@ Comparisons (identical inputs and parameters on both sides):
   the Vensim turbine count; the avoided grid emissions in the CLUMondo wind series are set apart.
 
 Usage: python scripts/port_verification.py [--zenodo DIR]
-    --zenodo DIR  directory with the Zenodo records of the Vensim models (one subdirectory per record id);
-                  checks that the repository inputs hold the numbers of the published .vdfx data sets.
+    --zenodo DIR  directory with the Zenodo records (one subdirectory per record id): checks that the repository
+                  inputs hold the numbers of the published .vdfx data sets and that the supply tables hold the
+                  IESopt yearly balances (record 17608700).
 """
 
 from __future__ import annotations
@@ -536,12 +537,158 @@ def cets_check(zdir: Path) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+# --- IESopt results -------------------------------------------------------------------------------------------
+IESOPT_RECORD = "17608700"  # IESopt KNOWING supply results, 13 November 2025 (concept DOI 10.5281/zenodo.17608699)
+IESOPT_FILES = {"tallinn": ("Supply_Data_Tallinn.xlsx", "Tallinn"), "naples": ("Supply_Data_Naples.xlsx", "Naples"),
+                "south_westphalia": ("Supply_Data_SouthWestphalia.xlsx", "SWF")}
+IESOPT_SCENARIOS = ("Base Year", "NY 2050", "HW 2050")
+# supply-table row -> (sections of the IESopt yearly balance, names there); the first candidate that holds the
+# table's values counts
+_EL = ("Electricity Supply",)
+_ELC = ("Electricity Capacity",)
+_ALIASES = {"Biomass CHP el": ["Biomass CHP"], "Waste CHP el": ["Waste CHP"], "Biomethane CHP el": ["Biomethane CHP"],
+            "Natural Gas CHP el": ["Natural Gas CHP", "Natrual Gas CHP", "Natural Gas PP"], "Peat CHP el": ["Peat CHP"],
+            "Fuel Cell el": ["Fuel Cell"], "Hydro Run-Of-River": ["Hydro RoR"], "Fuel Oil PP": ["Fuel Oil PP", "Fuel Oil CHP"],
+            "DH Fuel Oil Boiler": ["DH Fuel Oil Boiler", "Fuel Oil CHP"]}
+
+
+def iesopt_balance(path: Path) -> dict:
+    """Sheet 'Yearly balance' of an IESopt results workbook: {section: {name: (base year, NY 2050, HW 2050)}} (nan where
+    a cell is empty). The sheet holds blocks side by side, each headed by a unit cell ('[GWh]', '[MW]') followed by
+    the figure name and the three scenario columns."""
+    import openpyxl
+
+    rows = list(openpyxl.load_workbook(path, read_only=True, data_only=True)["Yearly balance"].iter_rows(values_only=True))
+    out, blocks, sec = {}, [], {}
+    for row in rows:
+        if "Base Year" in row:  # header row: unit column of each block and the positions of its scenario columns
+            units = [i for i, v in enumerate(row) if isinstance(v, str) and v.startswith("[")]
+            blocks = [(u, [row.index(c, u) for c in IESOPT_SCENARIOS]) for u in units]
+            continue
+        for u, cols in blocks:
+            label, name = row[u], row[u + 1] if u + 1 < len(row) else None
+            if isinstance(label, str):
+                sec[u] = " ".join(label.split())
+            if isinstance(name, str) and u in sec:
+                vals = tuple(float(row[c]) if isinstance(row[c], (int, float)) else np.nan for c in cols)
+                out.setdefault(sec[u], {})[name.strip()] = vals
+    return out
+
+
+def _candidates(cat: str, item: str) -> list[tuple[str, str]]:
+    names = _ALIASES.get(item, [item])
+    if cat == "ES ElectrictitySupply":
+        names = {"Grid Connection": ["Elec. Imports", "Elec. Import"], "Battery": ["Battery Discharge"]}.get(item, names)
+        return [(s, n) for s in _EL for n in names]
+    if cat == "ES ElectricityCapacity":
+        return [(s, n) for s in _ELC for n in names]
+    if cat == "ES HeatSupply":
+        return [("Heat Supply", n) for n in {"Heat Storage": ["Heat Storage Discharge"]}.get(item, names)]
+    if cat == "ES HeatCapacity":
+        return [(s, n) for s in ("Heat Capacity", "Hydrogen Capacity") for n in names]
+    return {"ED CoreElectricityDemand": [("Electricity Demand", "Core Elec. Demand")],
+            "ED CoreHeatDemand": [("Heat Demand", "Core Heat Demand")],
+            "ED CoreH2Demand": [("Hydrogen Demand", "Core H2 Demand")],
+            "ES ElDemand DH EB": [("Electricity Demand", "DH Electric Boiler")],
+            "ES ElDemand DH HP": [("Electricity Demand", "DH Heat Pump")],
+            "ES ElDemand Electrolyser": [("Electricity Demand", "Electrolyzer")]}.get(cat, [])
+
+
+def _supply_rows(xlsx: Path) -> list[tuple[str, str, float, float]]:
+    import openpyxl
+
+    rows = []
+    for r in openpyxl.load_workbook(xlsx, data_only=True)["ES_inputs"].iter_rows(values_only=True):
+        r = [c for c in r if c is not None]
+        if not r or r[0] == "Time":
+            continue
+        cat, item, vals = (r[0], r[1], r[2:4]) if isinstance(r[1], str) else (r[0], "", r[1:3])
+        rows.append((cat, item, float(vals[0]), float(vals[1])))
+    return rows
+
+
+def iesopt_check(zdir: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Supply tables of the repository against the IESopt yearly balances of the Zenodo record (2019 = base year,
+    2050 = normal year NY 2050). Equal: within the rounding to whole numbers. Returns the summary per city and the
+    rows that differ."""
+    summary, diffs = [], []
+    for city, (table, tag) in IESOPT_FILES.items():
+        bal = iesopt_balance(zdir / IESOPT_RECORD / f"IESOPT KNOWING results {tag} - 20251113.xlsx")
+        n = equal = missing = 0
+        for cat, item, v19, v50 in _supply_rows(ROOT / table):
+            found = [(s, nm, bal[s][nm]) for s, nm in _candidates(cat, item) if nm in bal.get(s, {})]
+            if not found:
+                missing += 1
+                continue
+            n += 1
+            ok = [f for f in found if abs(np.nan_to_num(f[2][0]) - v19) <= 0.5 + 1e-9 and abs(f[2][1] - v50) <= 0.5 + 1e-9]
+            if ok:
+                equal += 1
+            else:
+                s, nm, ref = found[0]
+                diffs.append(dict(city=city, row=f"{cat} {item}".strip(), table_2019=v19, iesopt_base_year=ref[0],
+                                  table_2050=v50, iesopt_ny_2050=ref[1]))
+        summary.append(dict(city=city, table=table, workbook=f"IESOPT KNOWING results {tag} - 20251113.xlsx",
+                            rows_compared=n, equal=equal, not_in_workbook=missing))
+    return pd.DataFrame(summary), pd.DataFrame(diffs)
+
+
+def iesopt_monthly(path: Path, sheet: str) -> dict[str, pd.DataFrame]:
+    """Monthly blocks ('ELECTRICITY', 'HEAT', ...) of an IESopt results sheet, MWh by month."""
+    import openpyxl
+
+    rows = list(openpyxl.load_workbook(path, read_only=True, data_only=True)[sheet].iter_rows(values_only=True))
+    out, block, hdr, data = {}, None, None, []
+    for row in rows + [()]:
+        cells = [v for v in row if v is not None]
+        if len(cells) == 1 and isinstance(cells[0], str) and cells[0].isupper():
+            block, hdr, data = cells[0], None, []
+            continue
+        if "#" in row and "Month" in row:
+            hdr, block = row, block or "ELECTRICITY"  # the first block of some sheets has no title
+            continue
+        if hdr is not None and row and isinstance(row[hdr.index("#")], int):
+            data.append(row)
+        elif hdr is not None and data:
+            cols = [(i, str(h).strip()) for i, h in enumerate(hdr) if h is not None]
+            out[block] = pd.DataFrame({n: [r[i] for r in data] for i, n in cols}).set_index("Month")
+            hdr, data = None, []
+    return out
+
+
+IESOPT_ITEMS = [("ELECTRICITY", "Solar", "PV"), ("ELECTRICITY", "Wind", "wind"),
+                ("ELECTRICITY", "Electricity Imports", "imports"), ("ELECTRICITY", "Electricity exports", "exports"),
+                ("ELECTRICITY", "Exogenous Electricity Demand", "core electricity demand"),
+                ("HEAT", "Exogenous Heat Demand", "core heat demand"), ("HEAT", "DH heat pump", "heat from DH heat pumps")]
+SUMMER = ["June", "July", "August"]
+
+
+def iesopt_scenarios(zdir: Path) -> pd.DataFrame:
+    """Normal year (NY) and heat-wave year (HW) 2050 of the IESopt results (GWh): annual totals and the share of the
+    HW - NY difference that falls in June-August."""
+    rows = []
+    for city, (_, tag) in IESOPT_FILES.items():
+        path = zdir / IESOPT_RECORD / f"IESOPT KNOWING results {tag} - 20251113.xlsx"
+        ny, hw = iesopt_monthly(path, "Monthly_NY"), iesopt_monthly(path, "Monthly_HW")
+        for block, col, name in IESOPT_ITEMS:
+            if block not in ny or col not in ny[block] or col not in hw.get(block, {}):
+                continue
+            a, b = (pd.to_numeric(x[block][col]) / 1000 for x in (ny, hw))
+            d = b - a
+            rows.append(dict(city=city, item=name, ny_2050=a.sum(), hw_2050=b.sum(), hw_minus_ny=d.sum(),
+                             of_which_jun_aug=d.loc[SUMMER].sum()))
+    return pd.DataFrame(rows)
+
 # --- report -----------------------------------------------------------------------------------------------------
 def _md(df: pd.DataFrame) -> str:
     out = ["| " + " | ".join(df.columns) + " |", "|" + "|".join("---" for _ in df.columns) + "|"]
     for r in df.to_dict("records"):
         out.append("| " + " | ".join(f"{v:.3g}" if isinstance(v, float) else str(v) for v in r.values()) + " |")
     return "\n".join(out)
+
+
+def _one_decimal(df: pd.DataFrame) -> pd.DataFrame:
+    return df.apply(lambda c: c.map(lambda v: f"{v:,.1f}" if isinstance(v, float) else v)).replace("nan", "")
 
 
 def replace_block(text: str, name: str, body: str) -> str:
@@ -562,11 +709,13 @@ def main(argv: list[str] | None = None) -> int:
     blocks = {"pysd-status": f"PySD {pysd.__version__}.\n\n" + _md(status[["model", "pysd_copy", "failed_at", "error"]]),
               "microclimate": _md(microclimate_comparison()), "energy-supply": _md(energy_supply_comparison()),
               "energy-demand": _md(energy_demand_comparison()),
-              "land-use": _md(landuse_comparison().apply(lambda c: c.map(lambda v: f"{v:,.1f}" if isinstance(v, float) else v))
-                              .replace("nan", ""))}
+              "land-use": _md(_one_decimal(landuse_comparison()))}
     if a.zenodo:
         blocks["zenodo"] = _md(zenodo_check(a.zenodo))
         blocks["energy-demand-input"] = _md(cets_check(a.zenodo).fillna(""))
+        summary, diffs = iesopt_check(a.zenodo)
+        blocks["iesopt"] = _md(summary) + "\n\n" + _md(_one_decimal(diffs))
+        blocks["iesopt-heat-wave"] = _md(_one_decimal(iesopt_scenarios(a.zenodo)))
     s = DOC.read_text(encoding="utf-8")
     for name, body in blocks.items():
         s = replace_block(s, name, body + "\n")
