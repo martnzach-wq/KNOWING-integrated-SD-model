@@ -60,3 +60,28 @@ def test_lever_split_reproduces_path_and_separates_volume():
     # volume at the reference, carrier mix of the pathway; the cooling row belongs to the group but is rescaled by
     # the cooling degree days afterwards, hence the small tolerance
     assert np.allclose(tot, ref, rtol=2e-4)
+
+
+def test_lever_split_mix_tempo_brings_the_carrier_mix_forward():
+    c = cc.SOUTH_WESTPHALIA
+    ed = c.energy_demand
+
+    def split(tempo):
+        return dataclasses.replace(c, energy_demand=dataclasses.replace(
+            ed, lever_split={g: {"mix_tempo": tempo} for g in ("households", "services", "industry")}))
+
+    full, one, fast = _ed(c), _ed(split(1.0)), _ed(split(2.0))
+    industry = ("manufacturing", "agriculture", "construction")
+    rows = [k for k in edm.CETS_ROWS if k in full and k != "hh_cooling_electric"
+            and (k.startswith(("hh_", "service", "industry")) or k in industry)]
+    for k in rows:
+        assert np.allclose(one[k], full[k], rtol=1e-12, atol=1e-9), k
+        assert fast[k].min() >= -1e-9, k  # shares of the CETS path only: no row turns negative
+    years = list(full["years"])
+    i2030, i2050 = years.index(2030), years.index(2050)
+    fossil = [k for k in rows if k.endswith("fossil")]
+    # at tempo 2 the fossil rows of 2030 are lower than on the pathway; group totals stay (up to the heating degree
+    # day scaling of the space-heating rows, which moves with the mix between heating and other uses)
+    assert sum(fast[k][i2030] for k in fossil) < sum(full[k][i2030] for k in fossil)
+    assert np.isclose(sum(fast[k][i2030] for k in rows), sum(full[k][i2030] for k in rows), rtol=1e-3)
+    assert np.isclose(sum(fast[k][i2050] for k in fossil), sum(full[k][i2050] for k in fossil), rtol=1e-9)

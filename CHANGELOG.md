@@ -6,6 +6,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `EnergyDemandConfig.lever_split[group]["mix_tempo"]` (default 1, no result change): brings the carrier mix of the
+  CETS path of a sector group forward in time (tempo > 1) or delays it; year t takes the CETS shares of
+  2019 + (t - 2019) x tempo, held at the 2050 mix once reached, so that no row turns negative (unlike a mix
+  multiple above 1). For the strategy dashboards' backcast.
 - Optional heat-health configuration for South Westphalia, `SOUTH_WESTPHALIA_HEAT_HEALTH` (off:
   `SOUTH_WESTPHALIA.heat_health` stays `None`, no result changes). `scripts/build_swf_heat_health.py` builds
   `data/heat_health_swf/`: log-RR by weekly mean temperature for 0-64, 65-74 and 75+ from the region-Central curves
