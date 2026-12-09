@@ -26,6 +26,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   of Zenodo 10.5281/zenodo.17608699, and the normal-year and heat-wave scenarios 2050 side by side. Provenance of
   the Naples and South Westphalia supply tables names the Zenodo record. `SOUTH_WESTPHALIA.energy_supply`
   sets `waste_fossil_ef_t_per_gwh = 0` explicitly (the default; no result change).
+- `scripts/export_iesopt_weather.py` and `outputs/iesopt_*.csv`: IESopt weather years, the NY / HW 2050 range of
+  the energy system and the position of the weather years in the South Westphalia climate band, for the dashboard
+  (`docs/handover_dashboard_iesopt.md`).
 - `scripts/fit_granollers.py` and `paper/granollers_recalibration.csv`: fits of the Granollers logit to the v8
   checkpoints (not used in any configuration).
 - `behaviour_responses.csv`, decoded from `Responses.vdfx` of the Behaviour sub-model by
