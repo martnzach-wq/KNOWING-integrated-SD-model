@@ -174,7 +174,8 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 ## Transport: ABM light targets
 
-Tolerances: base-year shares {ct.TOL_BASE_YEAR:g} (share); pathway shares max |error| per mode group as listed;
+Tolerances: base-year shares {ct.TOL_BASE_YEAR:g} (share; South Westphalia {ct.TOL_BASE_YEAR_CITY['south_westphalia']:g}, its
+surrounding-zone population is calibrated to the MAED-City transport energy); pathway shares max |error| per mode group as listed;
 single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to the ABM light share.
 
 {transport()}

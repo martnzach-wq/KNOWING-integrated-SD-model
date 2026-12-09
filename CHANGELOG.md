@@ -6,6 +6,16 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Optional heat-health configuration for South Westphalia, `SOUTH_WESTPHALIA_HEAT_HEALTH` (off:
+  `SOUTH_WESTPHALIA.heat_health` stays `None`, no result changes). `scripts/build_swf_heat_health.py` builds
+  `data/heat_health_swf/`: log-RR by weekly mean temperature for 0-64, 65-74 and 75+ from the region-Central curves
+  of Winklmayr et al. (2022) (lags 0 and 1, heat side above the thresholds of their Table 2, digitised from eSupplement
+  Figure 7); population 2024-2050 and death rates of the five districts (IT.NRW Kommunalprofile, NRW rates 2025);
+  one land-cover class without microclimate; climate driver from the ISIMIP3b point series (`--isimip-raw`);
+  `climate_shift_k` = 0.8 K, the offset between the regional DLNM temperature and the grid cell (DWD NRW area mean
+  minus the cell, June-August 1991-2014; `dwd_nrw_summer_tm.csv`).
+  `data/heat_health_swf/climate_driver.csv` built from the ISIMIP3b point series at 51.1 N, 8.0 E (five GCMs, three
+  SSPs, 2024-2050).
 - `scripts/make_paper_results.py`: data behind the paper figures (`paper/*.csv`) and quick-look plots.
 - `scripts/port_verification.py`, `tests/test_port_verification.py`, `docs/port_verification.md`: the published
   Zenodo Vensim models run with PySD against the port; `pysd` added to `requirements-dev.txt`.
@@ -13,12 +23,62 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   checkpoints (not used in any configuration).
 - `behaviour_responses.csv`, decoded from `Responses.vdfx` of the Behaviour sub-model by
   `scripts/decode_responses_vdfx.py`, with `tests/test_behaviour_responses.py`.
+- Land use sub-model for South Westphalia (`landuse.py`, `LandUseConfig`, issue #3): the carbon sink of the
+  CLUMondo results of the published Vensim model (`LULC_SWF_CLUMondo.xlsx` = `allScenarios_Cchange_SD_Input.xlsx`,
+  Zenodo 10.5281/zenodo.18412629, CC BY 4.0), in kt CO2 per year and reported separately from the energy emissions
+  (as LULUCF): baseline sequestration and the measures of D3.5 Table 31 (afforestation, backlanes, climate-adapted
+  mixed forest) x PI x lever share, and the land carbon lost on the land of new wind turbines (one-off 3,543 tC per
+  turbine, fitted to the CLUMondo run; the turbines from the wind generation of the energy supply, so the avoided
+  grid emissions are not counted twice). `tests/test_landuse.py`.
+- `energy_supply.run_energy_supply` returns `power_wind` (wind generation, GWh).
+- `EnergySupplyConfig.electrolysis_follows_h2_demand` (off by default): the electrolyser electricity follows the
+  hydrogen demand of the energy demand run (IESopt path x run / CETS hydrogen demand) instead of the electrolysis
+  lever; `energy_demand` returns `ED_CoreH2Demand` and `ED_CoreH2Demand_cets` (industry hydrogen). On for South
+  Westphalia; with every energy lever at its multiple 1 the path equals the IESopt path.
+- `TransportEnergyConfig.vkm_from_driver_km` (vehicle-km = car-driver km, the occupancy follows the mode choice) and
+  `car_fossil_efficiency_index` (specific consumption of fossil cars over time); off / empty by default. Mobility
+  returns `car_driver_share`.
+- Land use: `wind_loss_profile` "direct_and_edge" (D3.5 Table 6 direct loss of 684 tC in the construction year,
+  the rest of the 3,543 tC evenly over 25 years, D3.5 p. 13; total unchanged); fuelwood indicator
+  `fuelwood_potential_gwh`, `bioenergy_demand_gwh`, `fuelwood_coverage` (forest area by species of the CLUMondo
+  land-use change matrices x fuel assortment of D3.5 Table 2 / rotation 100 years x 2 MWh/m3 [A]; demand: biomass
+  and biofuel rows and the biomass CHP fuel at 85 % efficiency [A]); `run_landuse(..., demand_results)`.
+- `_apply_abm(..., od_population_scale=)`: scale of the surrounding-zone population and its annual change.
+- Land-use measures in `scripts/lever_effects.py`, `tests/test_levers.py` and `docs/levers.md` (indicator: land sink
+  2050).
+- `MobilityConfig.reference_utility_trend`: optional trend of the reference in the logit mode choice (utility shift
+  of a mode against the car, linear between the given years); empty by default.
+
+### Recalibrated
+
+- South Westphalia transport energy: vehicle-km from car-driver km; surrounding-zone population 1.316 million (ABM
+  light demand inputs) x 1.288 = 1.695 million, calibrated to the passenger transport final energy of MAED-City in
+  2019 (D3.5: 14,661 GWh; before 13,008 GWh); specific consumption of fossil cars -14.6 % by 2050, fitted to the
+  MAED-City BAU passenger transport energy 2050 (12.6 TWh). Direct CO2: 2019 9,229 kt (D3.5: 9,340 kt; before
+  8,832 kt), BAU 2050 8,301 kt (D3.5: 8,347 kt), PI = 1 2050 202 kt; final energy 2019 49.3 TWh (D3.5: 49.3 TWh).
+  Mobility fit repeated: reference trend RMS 0.3 pp, squared error pathways 0.0139, effects 0.0017; the base-year
+  split deviates by up to 0.10 pp from the ABM light aggregate (tolerance for South Westphalia 0.2 pp).
+- South Westphalia land use: wind land loss with the direct-and-edge profile (2030: -99 instead of -256 kt CO2).
+- South Westphalia mobility: reference trend fitted to the ABM light reference shares 2030/2040/2050 at PI = 0
+  (public transport +0.239, car passenger -0.206, bicycle and walk +0.222 by 2050; RMS 0.2 pp, before: the
+  reference stayed at the 2019 split, car share 67.8 % against 66.1 % in 2050), then the joint fit of logit scale
+  and lever factors repeated: squared error pathways 0.0197 -> 0.0143, effects 0.0011 -> 0.0014. Parking, road
+  pricing, cycling and car passenger stay at their bounds: the ABM policy run lowers the car passenger share to
+  3.4 % in 2050, which the car-side levers cannot reproduce.
+
+### Golden files
+
+- `energy_supply.csv` of every city: new column `power_wind`; all other columns unchanged.
+- `south_westphalia/pi0|pi1/land_use.csv`: new. `tests/test_regression.py` compares every golden file of a case.
+- `south_westphalia/pi0|pi1/mobility.csv`, `energy_demand.csv`, `energy_supply.csv`: SWF recalibration (reference
+  trend and surrounding-zone population). Total emissions 2019 / 2030 / 2050: PI = 0 10528.6 / 9600.4 / 8498.8 ->
+  10937.5 / 9962.6 / 8707.7 kt; PI = 1 10528.6 / 6223.2 / 211.4 -> 10937.5 / 6515.6 / 229.3 kt.
+- `energy_demand.csv` of every city: new columns `ED_CoreH2Demand`, `ED_CoreH2Demand_cets`; all other columns
+  unchanged.
 
 ### Changed
 
 - Zenodo citations use concept DOIs (all versions); `docs/port_verification.md` states the version compared (1.0).
-
-No change of model behaviour or golden files.
 
 ## 0.9.0 - 2026-12-04
 

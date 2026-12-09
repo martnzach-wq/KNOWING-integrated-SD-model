@@ -22,7 +22,8 @@ CASES = [(city, label) for city in CITIES for label in PIS]
 @pytest.mark.parametrize("city,label", CASES)
 def test_matches_golden(city, label):
     frames = run(city, PIS[label], PKM_METHOD)
-    for name in SUBMODELS:
+    assert sorted(frames) == sorted(p.stem for p in (GOLDEN / city / label).glob("*.csv")), f"{city} {label}"
+    for name in frames:
         golden = pd.read_csv(GOLDEN / city / label / f"{name}.csv", index_col="year")
         current = frames[name]
         assert list(current.columns) == list(golden.columns), f"{city} {label} {name}: columns differ"

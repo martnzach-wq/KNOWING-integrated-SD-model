@@ -20,7 +20,7 @@ ABM_CITIES = list(ct.ABM_FILES)
 def test_abm_base_year_split(city):
     p = ct.pathway_table(city)
     err = p.loc[p.scenario == "base year", "error_pp"].abs().max() / 100
-    assert err <= ct.TOL_BASE_YEAR
+    assert err <= ct.TOL_BASE_YEAR_CITY.get(city, ct.TOL_BASE_YEAR)
 
 
 @pytest.mark.parametrize("city", ABM_CITIES)

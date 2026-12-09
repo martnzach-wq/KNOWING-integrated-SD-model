@@ -55,6 +55,9 @@ MEASURE_LEVER = {"15min_city": "distance", "car_occupancy_bonus": "car_passenger
 
 # tolerances (stated in docs/calibration.md)
 TOL_BASE_YEAR = 1e-3  # share, base-year reproduction
+# South Westphalia: the surrounding-zone population is calibrated to the MAED-City transport energy (1.288 x the ABM
+# light population), which weights the zones differently from ABM light's own aggregate split
+TOL_BASE_YEAR_CITY = {"south_westphalia": 2e-3}
 TOL_PATHWAY_PP = {"tallinn": 3.0, "naples": 3.0, "south_westphalia": 5.0}  # max |error| per mode group, pp
 TOL_EFFECT_RMSE_PP = 2.0  # RMSE of the single-measure effects, pp of the car-driver pkm share
 TALLINN_DIRECT_CO2_2019 = 901.0  # kt, MAED-City (D3.3)

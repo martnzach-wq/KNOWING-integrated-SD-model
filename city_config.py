@@ -124,6 +124,9 @@ class MobilityConfig:
     ev_pi_trajectory: Optional[dict] = None
     # reference (BAU) EV fleet share in percent, {year: value}; replaces the damped BAU curve (D59)
     ev_bau_trajectory: Optional[dict] = None
+    # logit mode choice: trend of the reference as a utility shift of a mode against the car ({mode: {year:
+    # value}}, interpolated), fitted to the ABM light reference where it drifts without measures; empty: none
+    reference_utility_trend: dict = field(default_factory=dict)
 
     # If set, BAU follows a damped version of the PI=1 EV curve from this
     # pivot year onward (see mobility.py run() docstring). None = same EV
@@ -324,6 +327,9 @@ class EnergySupplyConfig:
     # and supplies move from their 2019 value towards the IESopt 2050 value by PI x policy_supply[group](t);
     # groups: pv, wind, hydro, district_heating, electrolysis, other. Empty: every group at full intensity.
     policy_supply: dict = field(default_factory=dict)
+    # True: the electricity of the electrolysers follows the hydrogen demand of the energy demand run (the IESopt
+    # path x the run's hydrogen demand / that of the CETS rows) instead of the electrolysis lever
+    electrolysis_follows_h2_demand: bool = False
     # Grid emission factor trajectory, kg CO2/kWh, {year: value}
     grid_emission_factor: dict = field(default_factory=dict)
     # PLATER-style planning-grounded PV target by 2050 (MWp), None = not applicable
@@ -387,6 +393,12 @@ class TransportEnergyConfig:
     # share of biofuels and hydrogen in the non-electric car and other passenger transport fuels,
     # keyframes {year: share} (MAED-City); the rest is fossil
     non_fossil_fuel_share: dict = field(default_factory=dict)
+    # True: vehicle-km = car-driver km (the car occupancy follows the mode choice); False: (car + passenger km) /
+    # load_factor
+    vkm_from_driver_km: bool = False
+    # specific consumption of fossil-fuelled cars relative to car_fossil_kwh_per_vkm, keyframes {year: index};
+    # empty: constant
+    car_fossil_efficiency_index: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -505,6 +517,31 @@ class HeatHealthConfig:
 
 
 @dataclass
+class LandUseConfig:
+    """Land use sub-model (landuse.py): CLUMondo carbon sink and land-based measures (South Westphalia)."""
+
+    xlsx_path: str
+    afforestation: str = "gradual"  # CLUMondo afforestation run: "gradual" (to 2050) or "fast" (by 2030)
+    # share of each measure of the pathway by year ({year: share}, interpolated); empty: the full measure
+    policy_afforestation: dict = field(default_factory=dict)
+    policy_backlanes: dict = field(default_factory=dict)
+    policy_mixed_forest: dict = field(default_factory=dict)
+    # one-off land carbon loss per new wind turbine (tC); fitted to the CLUMondo run (landuse.fit_wind_loss); D3.5
+    # Table 6 states 684 tC
+    wind_loss_tc_per_turbine: float = 3543.0
+    # time profile of the loss: "one_off" (all in the construction year, as the CLUMondo run) or "direct_and_edge"
+    # (wind_direct_tc_per_turbine in the construction year, the rest evenly over wind_edge_years, D3.5 p. 13)
+    wind_loss_profile: str = "one_off"
+    wind_direct_tc_per_turbine: float = 684.0
+    wind_edge_years: int = 25
+    # fuelwood indicator: rotation (years over which the fuel assortment of D3.5 Table 2 is harvested), energy per m3
+    # of fuelwood and the total efficiency of the biomass CHP plants [A]
+    rotation_years: float = 100.0
+    fuelwood_mwh_per_m3: float = 2.0
+    biomass_chp_efficiency: float = 0.85
+
+
+@dataclass
 class CityConfig:
     name: str
     country: str
@@ -514,6 +551,7 @@ class CityConfig:
     transport_energy: Optional[TransportEnergyConfig] = None  # None: Tallinn factors per pkm (legacy)
     microclimate: Optional[MicroclimateConfig] = None
     heat_health: Optional[HeatHealthConfig] = None
+    land_use: Optional[LandUseConfig] = None  # land use sub-model (carbon sink), where a city has one
 
 
 # ---------------------------------------------------------------------------
@@ -1109,7 +1147,7 @@ SOUTH_WESTPHALIA = CityConfig(
     country="Germany (North Rhine-Westphalia)",
     mobility=MobilityConfig(
         population_internal=1_381_751,
-        population_od=551_000,  # derived: car energy 2019 = MAED-City under the 50 % OD rule, OD trips longer (D34, D36)
+        population_od=551_000,  # replaced by the ABM light value x od_population_scale (_apply_abm below)
         # class centroids from ABM light mean trip lengths (estimate_trip_classes.py)
         initial_trip_length_internal=(1.07, 8.05, 29.98),
         initial_trip_length_od=(1.21, 8.29, 60.2),  # OD trips longer by the Tallinn ratio per mode
@@ -1214,7 +1252,10 @@ def _abm_population_increase(region: str) -> tuple[dict, dict, dict]:
     return {"internal": pop[("base", "core")], "od": pop[("base", "surrounding")]}, inc["core"], inc["surrounding"]
 
 
-def _apply_abm(city: "CityConfig", data_file: str, region: str, **options) -> None:
+def _apply_abm(city: "CityConfig", data_file: str, region: str, od_population_scale: float = 1.0, **options) -> None:
+    """ABM light base year and populations of a city; ``od_population_scale`` scales the population of the
+    surrounding (origin-destination) zone and its annual change, where that population is calibrated rather than
+    taken from the ABM light demand inputs."""
     data = _json.loads((Path(__file__).parent / "abm_base_year" / data_file).read_text())
     m = city.mobility
     m.initial_trip_rate = _abm_table(data, "rate")
@@ -1226,6 +1267,9 @@ def _apply_abm(city: "CityConfig", data_file: str, region: str, **options) -> No
     pops, inc_int, inc_od = _abm_population_increase(region)
     m.population_internal, m.population_od = pops["internal"], pops["od"]
     m.pop_net_increase_internal, m.pop_net_increase_od = inc_int, inc_od
+    if od_population_scale != 1.0:
+        m.population_od *= od_population_scale
+        m.pop_net_increase_od = {y: v * od_population_scale for y, v in inc_od.items()}
     for k, v in options.items():
         setattr(m, k, v)
     if options.get("mode_choice") == "logit" and "lever_calibration" not in options:
@@ -1242,11 +1286,27 @@ _ABM_LOGIT = dict(mode_choice="logit", logit_scale=0.25, logit_adjustment=0.67, 
 _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing_km_scale=6.987 / 8.26, value_of_time_base=14.0,
            **{**_ABM_LOGIT, "logit_scale": 0.0394, "logit_adjustment": 1.0000},
            lever_calibration={"capacity": 0.526, "parking": 10.793, "area_toll": 0.257, "road_pricing": 4.522, "cycling": 100.000, "pt_traveltime": 1.193, "distance": 0.319, "car_passenger": 5.158})
-# joint fit on the ABM light export with the corrected base year (D52): squared error pathways
-# 0.0197, effects 0.0011; parking, road pricing, cycling and car passenger at their bounds
-_apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0089, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.700, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 7.088, "distance": 0.811, "car_passenger": 0.010})
+# surrounding-zone population calibrated to the passenger transport final energy 2019 of MAED-City (D3.5,
+# 14,661 GWh, 50 % OD rule, vehicle-km from car-driver km): 1.288 x the ABM light value of 1.316 million = 1.695
+# million [A]
+# joint fit on the ABM light export with the corrected base year (D52) and the reference trend below:
+# squared error pathways 0.0139, effects 0.0017; parking, road pricing, cycling and car passenger at
+# their bounds (the ABM policy run lowers car passenger, which the car-side levers cannot reproduce)
+_apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2881, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
+           **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 1.0000},
+           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
+# trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
+# shares 2030/2040/2050 at PI = 0: RMS 0.3 pp (without it the reference stays at the 2019 split)
+SOUTH_WESTPHALIA.mobility.reference_utility_trend = {
+    "public transport": {2019: 0.0, 2050: 0.2246},
+    "car passenger": {2019: 0.0, 2050: -0.2234},
+    "bicycle": {2019: 0.0, 2050: 0.1784},
+    "walk": {2019: 0.0, 2050: 0.1784},
+}
+# vehicle-km from car-driver km (occupancy from the mode choice, as ABM light) and the specific consumption of
+# fossil cars fitted to the MAED-City BAU passenger transport energy 2050 (D3.5 5.3.3.2: 12.6 TWh) [A]
+SOUTH_WESTPHALIA.transport_energy.vkm_from_driver_km = True
+SOUTH_WESTPHALIA.transport_energy.car_fossil_efficiency_index = {2019: 1.0, 2050: 0.854}
 
 
 def _granollers_tables(m: "MobilityConfig") -> tuple[dict, dict]:
@@ -1307,6 +1367,56 @@ SOUTH_WESTPHALIA.energy_demand.bau_growth = {"households": -0.00347, "services":
 TALLINN.mobility.ev_bau_trajectory = {2019: 0.03, 2050: 0.4}
 NAPLES.mobility.ev_bau_trajectory = {2019: 0.3, 2050: 1.0}
 SOUTH_WESTPHALIA.mobility.ev_bau_trajectory = {2019: 0.2, 2050: 0.2}
+# land use (D3.5 5.2, Table 31): CLUMondo sink and the land-based measures of the integrated pathway (afforestation
+# +15 % of the forest area into cropland and pasture, reforested backlanes, calamity areas to climate-adapted mixed
+# forest); the gradual afforestation run, as D3.5 Table 31 names no speed [A]; wind turbines from the supply [T]
+SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF_CLUMondo.xlsx"),
+                                          wind_loss_profile="direct_and_edge")
+# electrolysers follow the industry hydrogen demand of the run (IESopt 2,621 GWh electricity for 1,662 GWh hydrogen in
+# 2050, D3.5); with every energy lever at its multiple 1 the path is the IESopt path
+SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True
+
+# optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with
+# dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH). Inputs from
+# scripts/build_swf_heat_health.py: DLNM of region Central (NRW), Winklmayr et al. 2022 [L]; population, deaths and
+# projection of the five districts (IT.NRW) [D]; one land-cover class without microclimate (rural region) [A]; AC share
+# 4.8 % (2019) -> 9.4 % (2050) of D3.5 Table 13 [L] as logistic diffusion (K = 0.6) [A]; climate driver ISIMIP3b at
+# 51.1 N, 8.0 E, central member MPI-ESM1-2-HR / SSP3-7.0 [A]. No household cooling row (ac_kwh_per_household = 0):
+# the MAED tables of SWF keep their cooling demand.
+_SWF_HH = _THIS_DIR / "data" / "heat_health_swf"
+
+
+def _driver_value(path: Path, gcm: str, ssp: str, year: int, column: str) -> float:
+    """One value of a climate driver csv; NaN while the driver is not built."""
+    import csv
+
+    if not path.exists():
+        return float("nan")
+    with open(path, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            if row["gcm"] == gcm and row["ssp"] == ssp and int(row["year"]) == year:
+                return float(row[column])
+    return float("nan")
+
+
+SWF_HEAT_DAYS_2024 = _driver_value(_SWF_HH / "climate_driver.csv", "mpi-esm1-2-hr", "ssp370", 2024, "heat_days")
+SOUTH_WESTPHALIA_HEAT_HEALTH = HeatHealthConfig(
+    rr_csv=str(_SWF_HH / "rr.csv"), week_profile_csv=str(_SWF_HH / "week_profile.csv"),
+    rates_csv=str(_SWF_HH / "rates.csv"), population_csv=str(_SWF_HH / "population.csv"),
+    climate_file=str(_SWF_HH / "climate_driver.csv"), class_state_csv=str(_SWF_HH / "class_state.csv"),
+    lambda_json=str(_SWF_HH / "lambda.json"),
+    ac0=0.0554,  # 2024 on the line 4.8 % (2019) -> 9.4 % (2050), D3.5 Table 13 [L]
+    ac_r0=0.0245,  # logistic rate through 4.8 % and 9.4 % with K = 0.6 [A]
+    hd_ref=SWF_HEAT_DAYS_2024,
+    crown_m2={"young": 0.0, "mature": 0.0}, crown_growth=(0.0, 0.0, 0.0),
+    climate_gcm="mpi-esm1-2-hr", climate_ssp="ssp370", base_year=2024, end_year=2050,
+    age_curves={"0-64": ("w0", "sh0"), "65-74": ("w6574", "sh6574"), "75+": ("w75", "sh75")},
+    class_population={"0-64": ("pop_all",), "65-74": ("pop_all",), "75+": ("pop_all",)},
+    warm_weeks=(15, 40),  # summer half-year of the DLNM [L]
+    street_exposure_share=0.0, population_from_city=False,
+    # the DLNM refers to the weekly mean of region Central, the driver to the Sauerland grid cell: DWD NRW area mean
+    # minus the cell, JJA 1991-2014 (scripts/build_swf_heat_health.py) [D]; heat days stay those of the cell, as hd_ref
+    climate_shift_k=0.8, heat_days_shift=0.0)
 
 
 # external city configurations: KNOWING_CITY_CONFIGS lists Python files (separated by os.pathsep) that build
