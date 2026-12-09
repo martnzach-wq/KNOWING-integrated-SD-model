@@ -1,0 +1,24 @@
+city,item,unit,ny_2050,hw_2050,hw_minus_ny,of_which_jun_aug
+tallinn,PV,GWh,97.4615,91.4613,-6.00018,-0.133416
+tallinn,imports,GWh,4515.56,4565.76,50.1979,7.22737
+tallinn,exports,GWh,0,0,0,0
+tallinn,core electricity demand,GWh,4387.98,4387.19,-0.795933,-0.798197
+tallinn,core heat demand,GWh,1446.05,1431.24,-14.8173,-21.3182
+tallinn,heat from DH heat pumps,GWh,788.361,875.679,87.318,28.8952
+naples,PV,GWh,860.019,511.468,-348.551,-33.3259
+naples,wind,GWh,786.862,782.263,-4.599,1.06344
+naples,imports,GWh,2442.1,3271.78,829.675,82.9699
+naples,exports,GWh,55.2103,28.4128,-26.7975,-5.60172
+naples,core electricity demand,GWh,3789.01,4240.1,451.093,55.9899
+naples,core heat demand,GWh,383.31,553.94,170.63,-1.23042
+naples,heat from DH heat pumps,GWh,81.3004,203.535,122.235,0.275314
+south_westphalia,PV,GWh,6719.38,6496.19,-223.185,26.3849
+south_westphalia,wind,GWh,12998.8,11228.3,-1770.59,102.72
+south_westphalia,imports,GWh,4202,5398.76,1196.75,-117.036
+south_westphalia,exports,GWh,4422.91,3516.14,-906.771,49.8475
+south_westphalia,core electricity demand,GWh,16887.6,17004.2,116.572,3.36722
+south_westphalia,core heat demand,GWh,3353.11,3522.9,169.795,-1.41676
+south_westphalia,heat from DH heat pumps,GWh,1518.61,1751.22,232.605,20.5864
+tallinn,net import,GWh,4515.56,4565.76,50.1979,7.22737
+naples,net import,GWh,2386.89,3243.36,856.472,88.5716
+south_westphalia,net import,GWh,-220.906,1882.62,2103.53,-166.883

@@ -1,0 +1,790 @@
+{UTF-8}
+LU CO2 outflow from Atmosphere=
+	LU C Sequestration Baseline lup(Time)+LU C sequestration from LU average
+	~	
+	~		|
+
+LU Production from PASTURE=
+	LU Pasture*LU Pasture Production perHa
+	~	
+	~	D3.5 4-9 t dry matter (DM) per ha per year (Reinermann et al., 2024)
+	|
+
+Carbon Sequestration SWF CLUMondo=
+	LU C Sequestration Baseline lup(Time)+LU C Sequestration RefBacklane CStock lup(Time\
+		)*activateBacklanes+LU C Sequestration Wind power stations lup
+	(Time)+LU C Sequestration mixed forest lup(Time)+IF THEN ELSE(fast vs grad Aff=1, LU C Sequestration Aff CStock lup fast
+	(Time),LU C Sequestration Aff CStock lup grad(Time))
+	~	
+	~		|
+
+LU Pasture Production perHa=
+	6
+	~	
+	~	D3.5 4-9 t dry matter (DM) per ha per year (Reinermann et al., 2024)
+	|
+
+ATMOSPHERE= INTEG (
+	LU CO2 inflow to Atmosphere-LU CO2 outflow from Atmosphere,
+		0)
+	~	
+	~		|
+
+LU Carbon sequestration of Interventions=
+	Carbon Sequestration SWF CLUMondo-LU C Sequestration Baseline lup(Time)
+	~	
+	~		|
+
+LU CO2 inflow to Atmosphere=
+	LU Cropland from Pasture*0.123+LU Settlement area from Cropland*0.123+LU Settlement Area from Pasture\
+		*0.123
+	~	
+	~		|
+
+Emission Savings of all Wind Power Stations=
+	3692*MI Wind Power Stations/1e+06
+	~	MtC/Year
+	~	Emission savings 2895 tC / yr (will decrease as energy mix greens)
+		
+		
+		Application of the above formula with these assumptions and conditions \
+		gives wind power generated per turbine = 17620 MWh / yr. Conver-sion of \
+		power generated into emission savings was achieved by proportionally \
+		multiplying equivalent power emissions per fuel type using the German \
+		energy composition (https://www.iea.org/countries/ger-many/electricity). \
+		Final emission savings per turbine were calculated at 3692 tC / yr. The
+	|
+
+Carbon Mitigation from Energy production by Wind power=
+	MI Wind Power Stations*MI Wind power installations*Power generated per Wind power plant\
+		*C02 emission factor lup(Time)*1000/1e+06*0.2727/1e+06
+	~	
+	~	*1000/1000000 because EMf is in g CO2 per kWh/yr ; *0.2727 is for calculating Carbon \
+		from CO2
+		/1000000 is to Calculate MtC/Yea
+		This Carbon mitigation is not achieved due to LUC; it is based on the \
+		related Carbon "sequestration" due to renewable energy production in \
+		comparison to non-renewable production. Thus, if the Energy production is \
+		carbon neutral (e.g. from 2040 onwards), no further Carbon "sequestration" \
+		can be achieved.
+	|
+
+MI Wind power installations=
+	1
+	~	
+	~		|
+
+LU Changed Climate adapted Forest from Crop and Pasture= INTEG (
+	LU Climate adapted Forest from Pasture+LU Climate adapted Forest Land from Cropland,
+		0)
+	~	
+	~		|
+
+LU C sequestration from LU average=
+	((LU Changed Climate adapted Forest from Crop and Pasture*3.75+LU Changed Climate adapted Forest from endangerd Forest
+	*0.935)/1e+06+Carbon Mitigation from Energy production by Wind power)*3.67
+	~	MtC/Year
+	~	*3.67 is to convert C to CO2
+		
+		This sequestration contains all additional CO2 sequestration because of \
+		the interventions. LUC as well as Wind power installations.
+	|
+
+LU C Sequestration Aff CStock lup grad(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'sequestration_diffBaseline','A'\
+		,'D2'))
+	~	
+	~		|
+
+LU C Sequestration Baseline lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'sequestration','A','B2'))
+	~	
+	~		|
+
+LU woodProduction climateEndageredForest perHa 0[ForestProd]=
+	150,8,100,42
+	~	
+	~	 m3/ha	sawlog	veneer	pulp	fuel
+		other	121	16	65	40
+		spruce	272	0	136	45
+		
+		From D3.5
+	|
+
+fast vs grad Aff=
+	1
+	~	 [0,1,1]
+	~	Fast .......1
+		Gradual.....0
+	|
+
+ForestProd:
+	sawlog,veneer,pulp,fuel
+	~	
+	~		|
+
+LU C Sequestration Aff CStock lup fast(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'sequestration_diffBaseline','A'\
+		,'E2'))
+	~	
+	~		|
+
+outflow Population=
+	Population*0.012
+	~	
+	~		|
+
+LU woodProduction[ForestProd]=
+	LU Climate adapted Forest Land*LU woodProduction climateForest perHa[ForestProd]+LU Climate endangered Forest Land\
+		*LU woodProduction climateEndageredForest perHa 0[ForestProd]
+	~	
+	~		|
+
+LU UrbanLandUse perCapita=
+	LU Urban area/Population
+	~	
+	~		|
+
+LU cropProduction perHa=
+	7.64
+	~	
+	~	D3.5 "Agricultural yields: Agricultural yield are varied depending on the \
+		crop type. The key crop types in the region by area are: cereals (77574 \
+		ha), wheat (36935 ha), barley (22515 ha), rapeseed (9657 ha). With an \
+		average of 7.94, 8.24, 7.34, 3.63 t yield per ha."
+	|
+
+LU woodProduction climateForest perHa[ForestProd]=
+	95,20,50,40
+	~	
+	~	 m3/ha	sawlog	veneer	pulp	fuel
+		beech	84	0	63	63
+		oak	105	42	42	21
+		
+		From D3.5
+	|
+
+LU Production from CROPLAND=
+	LU Cropland*LU cropProduction perHa
+	~	
+	~		|
+
+LU C Sequestration mixed forest lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'MixedForestArea','A','C2'))
+	~	
+	~		|
+
+activateBacklanes=
+	0
+	~	 [0,1,1]
+	~		|
+
+activateCalamity=
+	0
+	~	 [0,1,1]
+	~		|
+
+MI LU Reforestation lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'BacklanesRef','A','D3'))
+	~	
+	~		|
+
+MI Wind Power Station lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'WindTurbines','A','B2'))
+	~	
+	~	D3.5 "carbon loss is estimated at 684 tC by 2050 per turbine"
+	|
+
+Carbon losses from Wind Turbines=
+	MI Wind Power Stations*Carbon loss per Wind Turbine
+	~	
+	~		|
+
+C02 Emission factor Elektricity Produktion=
+	0.363/1000
+	~	t CO2/kWh
+	~	Pro Kilowattstunde des in Deutschland verbrauchten Stroms wurden im Jahr \
+		2024 bei der Erzeugung durchschnittlich 363 Gramm CO2 ausgestoßen. 2023 \
+		lag dieser Wert bei 386 und 2022 bei 433 Gramm pro Kilowattstunde. Vor \
+		2021 wirkte sich der verstärkte Einsatz erneuerbarer Energien positiv auf \
+		die Emissionsentwicklung der Stromerzeugung aus und trug wesentlich zur \
+		Senkung der spezifischen Emissionsfaktoren im Strommix bei. Die \
+		wirtschaftliche Erholung nach dem Pandemiejahr 2020 und die \
+		witterungsbedingte geringere Windenergieerzeugung führten zu einer \
+		vermehrten Nutzung emissionsintensiver Kohle zur Verstromung, wodurch sich \
+		die spezifischen Emissionsfaktoren im Jahr 2021 erhöhten. Dieser Effekt \
+		beschleunigte sich noch einmal im Jahr 2022 durch den verminderten Einsatz \
+		emissionsärmerer Brennstoffe für die Stromproduktion und den dadurch \
+		bedingten höheren Anteil von Kohle. \
+		https://www.umweltbundesamt.de/themen/co2-emissionen-pro-kilowattstunde-str\
+		om-2024
+	|
+
+C02 emission factor lup(
+	[(0,0)-(10,10)],(2024,298),(2035,200),(2040,0),(2050,0))
+	~	gCO2/kWh
+	~	https://www.eea.europa.eu/en/analysis/indicators/greenhouse-gas-emission-in\
+		tensity-of-1
+	|
+
+LU Calamity Conversion to adapted Forest lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'MixedForestArea','A','E3
+	'))
+	~	ha
+	~		|
+
+Carbon loss per Wind Turbine=
+	684
+	~	tC
+	~		|
+
+Specific Carbon Sequestration Baseline=
+	LU C Sequestration Baseline lup(Time)/Initial Forest Area SWF*1e+06
+	~	tC
+	~		|
+
+Initial Forest Area SWF=
+	272200
+	~	ha
+	~		|
+
+Power generated per Wind power plant=
+	17620
+	~	
+	~	D3.5 "Application of the above formula with these assumptions and \
+		conditions gives wind power generated per turbine = 17620 MWh / yr. \
+		Conversion of power generated into emission savings was achieved by \
+		proportionally multiplying equivalent power emissions per fuel type using \
+		the German energy composition \
+		(https://www.iea.org/countries/germany/electricity). Final emission \
+		savings per turbine were calculat-ed at 3692 tC / yr."
+	|
+
+LU Conversion from Climate endangered to Climate adapted Forest Land=
+	MI LU Reforestation lup(Time)*activateBacklanes+LU Calamity Conversion to adapted Forest lup\
+		(Time)*activateCalamity
+	~	
+	~		|
+
+MI Wind Power Stations=
+	MI Wind Power Station lup(Time)
+	~	
+	~		|
+
+LU C Sequestration RefBacklane CStock lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'sequestration_diffBaseline','A'\
+		,'C2'))
+	~	
+	~		|
+
+LU Changed Climate adapted Forest from endangerd Forest= INTEG (
+	LU Conversion from Climate endangered to Climate adapted Forest Land,
+		0)
+	~	
+	~		|
+
+LU Climate adapted Forest from Pasture=
+	43187/26*MI Afforestation from Pasture
+	~	
+	~		|
+
+LU Climate adapted Forest Land= INTEG (
+	LU Climate adapted Forest from Pasture+LU Climate adapted Forest Land from Cropland+\
+		LU Conversion from Climate endangered to Climate adapted Forest Land+Converted other Forest Land to Climate adapted Forest\
+		,
+		104905)
+	~	ha
+	~		|
+
+LU Climate adapted Forest Land from Cropland=
+	20398/26*MI Afforestation from Cropland
+	~	
+	~		|
+
+LU Climate endangered Forest Land= INTEG (
+	-LU Conversion from Climate endangered to Climate adapted Forest Land,
+		169983
+		)
+	~	ha
+	~		|
+
+Conversion from Other Forest Land to Urban Area=
+	0
+	~	
+	~		|
+
+Converted other Forest Land to Climate adapted Forest=
+	292/26
+	~	
+	~		|
+
+LU Cropland= INTEG (
+	LU Cropland from Pasture-LU Climate adapted Forest Land from Cropland-LU Pasture from Cropland\
+		-LU Settlement area from Cropland,
+		106776)
+	~	ha
+	~		|
+
+LU Settlement Area from Pasture=
+	0
+	~	
+	~		|
+
+LU Pasture= INTEG (
+	LU Pasture from Cropland-LU Cropland from Pasture-LU Climate adapted Forest from Pasture\
+		-LU Settlement Area from Pasture,
+		134961)
+	~	ha
+	~		|
+
+LU Pasture from Cropland=
+	LU Cropland*LU Pasture from Cropland ConversionRate
+	~	
+	~		|
+
+MI Afforestation from Cropland=
+	1
+	~	
+	~		|
+
+MI Afforestation from Pasture=
+	1
+	~	
+	~		|
+
+LU C Sequestration Wind power stations lup(
+	GET XLS LOOKUPS('allScenarios_Cchange_SD_Input.xlsx', 'sequestration_diffBaseline','A'\
+		,'H2'))
+	~	
+	~		|
+
+LU Other Forest Land= INTEG (
+	-Converted other Forest Land to Climate adapted Forest-Conversion from Other Forest Land to Urban Area\
+		,
+		34725)
+	~	ha
+	~		|
+
+LU Settlement area from Other Land Use=
+	0
+	~	
+	~		|
+
+LU Urban area= INTEG (
+	Conversion from Other Forest Land to Urban Area+LU Settlement area from Cropland+LU Settlement area from Other Land Use\
+		+LU Settlement Area from Pasture-LU Other Land Use from Settlement Area+Conversion from Other Forest Land to Urban Area\
+		,
+		63783)
+	~	ha
+	~		|
+
+LU Settlement area from Cropland=
+	0
+	~	
+	~		|
+
+Population growth rate lookup(
+	[(0,0)-(2045.57,33205.7)],(2025,10000),(2030,15000),(2032.14,15174.9),(2038.8,12770.8\
+		),(2050,5000))
+	~	
+	~		|
+
+inflow Population=
+	Population growth rate lookup(Time)
+	~	
+	~		|
+
+LU Pasture from Cropland ConversionRate=
+	0
+	~	percent
+	~		|
+
+LU Other Land Use= INTEG (
+	LU Other Land Use from Settlement Area-LU Settlement area from Other Land Use,
+		3262)
+	~	ha
+	~		|
+
+LU Other Land Use from Settlement Area=
+	0
+	~	
+	~		|
+
+Population Change=
+	inflow Population-outflow Population
+	~	
+	~		|
+
+LU Cropland from Pasture=
+	LU Pasture*LU Cropland from Pasture ConversionRate
+	~	
+	~		|
+
+Population= INTEG (
+	inflow Population-outflow Population,
+		1.382e+06)
+	~	
+	~		|
+
+LU Cropland from Pasture ConversionRate=
+	0
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 2050
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 2024
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*LULC
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,28,0
+10,1,LU Urban area,5160,622,460,168,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+10,2,LU Cropland,4571,2262,171,94,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+10,3,LU Pasture,4546,1707,187,98,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+10,4,LU Climate endangered Forest Land,4120,1334,245,109,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+10,5,LU Other Land Use,6149,1277,270,109,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+12,6,48,2230,341,10,8,0,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,7,8,6,100,0,0,22,0,192,0,-1--1--1,,1|(2335,341)|
+11,8,0,2437,341,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,9,inflow Population,2437,432,155,83,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,10,Population growth rate lookup,1793,616,307,84,8,3,0,12,-1,0,0,0,0-0-0,0-128-255,|30||0-0-0,0,0,0,0,0,0
+1,11,10,9,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,12,Time,2505,569,96,26,8,2,0,11,-1,0,0,0,128-128-128,0-0-0,|30||128-128-128,0,0,0,0,0,0
+1,13,12,9,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,14,LU Cropland from Pasture ConversionRate,3617,1990,300,70,8,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+10,15,MI LU Reforestation lup,2200,1475,272,52,8,3,0,12,-1,0,0,0,0-0-0,255-128-0,|30||0-0-0,0,0,0,0,0,0
+10,16,LU Pasture from Cropland ConversionRate,5697,2036,280,61,8,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+12,17,0,5583,-42,294,98,8,7,1,12,-1,0,0,0,0-0-0,233-219-192,|30||0-0-0,0,0,0,0,0,0
+HOW is densification for already densified areas modelled?
+12,18,0,5584,211,301,84,8,7,1,12,-1,0,0,0,-1--1--1,233-219-192,|30||0-0-0,0,0,0,0,0,0
+Are there different settlement densitiy classes used?
+12,19,0,963,625,266,63,8,7,0,12,-1,0,0,0,0-0-0,0-128-255,|30||0-0-0,0,0,0,0,0,0
+FROM DM: MEAD CITY  model
+12,20,0,383,448,266,63,8,7,0,12,-1,0,0,0,0-0-0,128-128-192,|30||0-0-0,0,0,0,0,0,0
+FROM DM: Matsim Transport model|<<NnN>>|
+12,21,0,378,260,266,63,8,7,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+FROM DM: CLUMondo
+12,22,0,971,443,266,63,8,7,0,12,-1,0,0,0,0-0-0,128-255-128,|30||0-0-0,0,0,0,0,0,0
+FROM DM: Coping behavior model
+12,23,0,385,636,266,63,8,7,0,12,-1,0,0,0,0-0-0,255-128-255,|30||0-0-0,0,0,0,0,0,0
+FROM DM: Climate Model
+1,24,26,3,100,0,0,22,0,192,0,-1--1--1,,1|(4851,1735)|
+1,25,26,1,4,0,0,22,0,192,0,-1--1--1,,3|(4975,1305)|(4975,1305)|(4975,1047)|
+11,26,0,4975,1735,6,8,37,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,27,LU Settlement Area from Pasture,4975,1784,176,41,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,28,30,5,100,0,0,22,0,192,0,-1--1--1,,1|(5754,1300)|
+1,29,30,1,4,0,0,22,0,192,0,-1--1--1,,3|(5466,1300)|(5466,1300)|(5466,1045)|
+11,30,0,5623,1300,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,31,LU Settlement area from Other Land Use,5623,1382,194,74,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,32,34,3,100,0,0,22,0,192,0,-1--1--1,,3|(4223,1959)|(4521,1959)|(4521,1882)|
+1,33,34,2,4,0,0,22,0,192,0,-1--1--1,,4|(4223,2134)|(4223,2134)|(4223,2203)|(4311,2203)|
+11,34,0,4223,2071,6,8,33,3,0,0,2,0,0,0,0,0,0,0,0,0
+10,35,LU Cropland from Pasture,4106,2071,111,26,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,256,0,0,0
+10,36,Population Change,3424,684,218,75,3,3,0,12,-1,0,0,0,0-0-0,0-128-255,|30||0-0-0,0,0,0,0,0,0
+1,37,9,36,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,38,14,35,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,39,41,1,100,0,0,22,0,192,0,-1--1--1,,1|(5836,565)|
+1,40,41,5,4,0,0,22,0,192,0,-1--1--1,,3|(6058,836)|(6059,836)|(6059,1002)|
+11,41,0,6058,565,6,8,37,3,0,0,4,0,0,0,0,0,0,0,0,0
+10,42,LU Other Land Use from Settlement Area,6334,565,270,70,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,43,45,2,100,0,0,22,0,192,0,-1--1--1,,1|(4894,2229)|
+1,44,45,1,4,0,0,22,0,192,0,-1--1--1,,3|(5200,2229)|(5200,2226)|(5200,1508)|
+11,45,0,5053,2229,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,46,LU Settlement area from Cropland,5053,2296,199,59,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,47,3,35,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,48,Population,3094,342,273,160,3,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+12,49,48,4056,309,10,8,0,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,50,51,49,4,0,0,22,0,192,0,-1--1--1,,3|(3873,309)|(3873,309)|(3959,309)|
+11,51,0,3653,309,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,52,outflow Population,3653,380,179,63,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,53,52,36,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,54,ATMOSPHERE,3572,3115,899,114,3,3,0,12,-1,0,0,0,0-0-0,185-214-249,|30||0-0-0,0,0,0,0,0,0
+12,55,0,5495,2814,360,99,8,7,1,12,-1,0,0,0,0-0-0,233-219-192,|30||0-0-0,0,0,0,0,0,0
+Do wee need a land category for Eneergy production (from Wind and PV)?
+12,56,0,2197,3440,360,104,8,7,1,12,-1,0,0,0,0-0-0,233-219-192,|30||0-0-0,0,0,0,0,0,0
+What is the unit for this Measure? Ha?
+1,57,9,48,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+12,58,0,972,261,266,63,8,7,0,12,-1,0,0,0,0-0-0,255-128-0,|30||0-0-0,0,0,0,0,0,0
+INTERVENTIONS in CLUMondo
+10,59,MI Afforestation from Pasture,2202,1880,264,65,8,3,0,14,-1,0,0,0,0-0-0,255-128-0,|30||0-0-0,0,0,0,0,0,0
+1,60,8,8,4,0,0,22,0,192,0,-1--1--1,,1|(2437,341)|
+1,61,8,48,4,0,0,22,0,192,0,-1--1--1,,1|(2632,341)|
+1,62,51,48,36,0,0,22,0,192,0,-1--1--1,,1|(3507,309)|
+12,63,0,1782,836,296,69,3,7,1,13,-1,0,0,0,233-219-192,233-219-192,|30||0-0-0,0,0,0,0,0,0
+What defines the Energ production from Wind turbines (ISOPT?)
+10,64,LU Climate adapted Forest Land,2821,1270,212,102,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+1,65,67,3,100,0,0,22,0,192,0,-1--1--1,,1|(3923,1706)|
+1,66,67,64,4,0,0,22,0,192,0,-1--1--1,,3|(2835,1706)|(2835,1707)|(2835,1539)|
+11,67,0,3482,1706,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,68,LU Climate adapted Forest from Pasture,3482,1773,181,59,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,69,71,2,100,0,0,22,0,192,0,-1--1--1,,1|(4637,2095)|
+1,70,71,3,4,0,0,22,0,192,0,-1--1--1,,1|(4637,1907)|
+11,71,0,4637,2016,8,6,33,3,0,0,4,0,0,0,0,0,0,0,0,0
+10,72,LU Pasture from Cropland,4796,2016,151,41,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,73,74,4,100,0,0,22,0,192,0,-1--1--1,,1|(3693,1291)|
+11,74,0,3505,1291,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,75,LU Conversion from Climate endangered to Climate adapted Forest Land,3505,1386,327,87,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,76,LU Other Forest Land,3585,911,201,86,3,3,0,12,-1,0,0,0,0-0-0,255-255-128,|30||0-0-0,0,0,0,0,0,0
+1,77,78,76,100,0,0,22,0,192,0,-1--1--1,,1|(4004,913)|
+11,78,0,4229,913,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,79,Conversion from Other Forest Land to Urban Area,4229,1008,239,87,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,80,MI Afforestation from Cropland,2215,2056,266,63,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|30||0-0-0,0,0,0,0,0,0
+1,81,83,2,100,0,0,22,0,192,0,-1--1--1,,1|(3957,2254)|
+1,82,83,64,4,0,0,22,0,192,0,-1--1--1,,3|(2709,2254)|(2709,2256)|(2709,1814)|
+11,83,0,3508,2254,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,84,LU Climate adapted Forest Land from Cropland,3508,2319,261,57,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,85,MI Wind Power Stations,806,1085,282,80,3,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,86,16,72,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,87,2,72,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,88,74,64,4,0,0,22,0,192,0,-1--1--1,,1|(3266,1291)|
+1,89,91,76,100,0,0,22,0,192,0,-1--1--1,,1|(3254,911)|
+1,90,91,64,4,0,0,22,0,192,0,-1--1--1,,3|(2842,911)|(2842,909)|(2842,1038)|
+11,91,0,3118,911,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,92,Converted other Forest Land to Climate adapted Forest,3118,971,242,52,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,93,80,84,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,94,59,68,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,95,LU C Sequestration Wind power stations lup,1825,3081,269,62,3,3,0,13,-1,0,0,0,255-128-0,255-202-149,|30||0-0-0,0,0,0,0,0,0
+10,96,LU Changed Climate adapted Forest from endangerd Forest,4105,1588,252,69,8,3,0,12,-1,0,0,0,0-0-0,255-196-196,|30||0-0-0,3,0,0,0,0,0
+1,97,75,96,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,98,15,75,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,99,Time,3557,1564,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,100,99,75,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,101,LU C Sequestration RefBacklane CStock lup,1827,3245,271,74,3,3,0,13,-1,0,0,0,255-202-149,255-202-149,|30||0-0-0,0,0,0,0,0,0
+1,102,78,1,4,0,0,22,0,192,0,-1--1--1,,1|(4229,622)|
+10,103,LU C Sequestration Baseline lup,1820,3422,268,67,3,3,0,13,-1,0,0,0,255-202-149,255-202-149,|30||0-0-0,0,0,0,0,0,0
+10,104,Time,2489,2526,29,10,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,105,MI Wind Power Station lup,347,1414,201,58,8,3,0,13,-1,0,0,0,255-202-149,0-255-255,|30||0-0-0,0,0,0,0,0,0
+10,106,Time,329,1234,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,107,106,85,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,108,105,85,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,109,Initial Forest Area SWF,419,3476,195,58,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,110,Specific Carbon Sequestration Baseline,584,3233,217,68,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,111,109,110,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,112,103,110,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,113,Time,880,3502,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,114,113,110,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,115,Carbon loss per Wind Turbine,793,2143,271,81,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,116,Carbon losses from Wind Turbines,863,1905,202,85,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,117,85,116,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,118,115,116,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,119,Power generated per Wind power plant,1406,1419,277,61,3,3,0,13,-1,0,0,0,128-255-255,128-255-255,|30||0-0-0,0,0,0,0,0,0
+10,120,C02 Emission factor Elektricity Produktion,1156,2625,208,84,8,3,1,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,121,Carbon Mitigation from Energy production by Wind power,1386,1969,304,96,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,122,85,121,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,123,119,121,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,124,LU Production from PASTURE,5575,1663,207,94,3,3,0,13,-1,0,0,0,192-192-192,192-192-192,|30||0-0-0,0,0,0,0,0,0
+1,125,3,124,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,126,LU Production from CROPLAND,5680,2509,207,94,3,3,0,13,-1,0,0,0,192-192-192,192-192-192,|30||0-0-0,0,0,0,0,0,0
+1,127,2,126,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,128,C02 emission factor lup,1214,2352,266,47,8,3,0,13,-1,0,0,0,255-202-149,0-255-255,|30||0-0-0,0,0,0,0,0,0
+1,129,128,121,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,130,Time,1499,2195,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,131,130,121,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,132,LU Calamity Conversion to adapted Forest lup,2194,1682,262,82,3,3,0,13,-1,0,0,0,255-202-149,255-202-149,|30||0-0-0,0,0,0,0,0,0
+10,133,activateBacklanes,3039,2048,171,50,3,3,0,13,-1,0,0,0,255-128-192,192-192-192,|30||0-0-0,0,0,0,0,0,0
+1,134,133,75,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,135,activateCalamity,3111,1591,174,48,3,3,0,13,-1,0,0,0,255-128-192,192-192-192,|30||0-0-0,0,0,0,0,0,0
+1,136,135,75,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,137,132,75,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+12,138,0,3450,4335,1050,762,8,15,0,0,1,0,0,0,0,0,0,0,0,0
+Land_USE
+12,139,0,1239,4343,1108,767,8,15,0,0,1,0,0,0,0,0,0,0,0,0
+Carbon_Sequestration
+10,140,LU C Sequestration mixed forest lup,1828,2930,269,62,3,3,0,13,-1,0,0,0,255-128-0,255-202-149,|30||0-0-0,0,0,0,0,0,0
+10,141,LU Carbon sequestration of Interventions,428,2548,235,59,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|30||0-0-0,0,0,0,0,0,0
+10,142,LU woodProduction,2066,934,207,94,3,3,0,13,-1,0,0,0,192-192-192,192-192-192,|30||0-0-0,0,0,0,0,0,0
+1,143,64,142,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,144,4,142,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,145,LU cropProduction perHa,6335,2272,314,72,3,3,0,13,-1,0,0,0,255-255-128,255-255-128,|30||0-0-0,0,0,0,0,0,0
+10,146,LU woodProduction climateForest perHa,1496,1099,212,61,3,3,0,13,-1,0,0,0,255-255-128,255-255-128,|30||0-0-0,0,0,0,0,0,0
+1,147,145,126,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,148,146,142,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,149,LU UrbanLandUse perCapita,4168,486,214,84,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,150,1,149,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,151,48,149,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,152,LU woodProduction climateEndageredForest perHa 0,2107,1212,212,61,3,3,0,13,-1,0,0,0,255-255-128,255-255-128,|30||0-0-0,0,0,0,0,0,0
+1,153,152,142,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,154,LU C Sequestration Aff CStock lup fast,1831,2779,276,66,3,3,0,13,-1,0,0,0,255-202-149,255-202-149,|30||0-0-0,0,0,0,0,0,0
+10,155,fast vs grad Aff,913,2542,132,39,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,156,LU C Sequestration Aff CStock lup grad,1829,2610,276,76,3,3,0,13,-1,0,0,0,255-202-149,255-202-149,|30||0-0-0,0,0,0,0,0,0
+1,157,48,52,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,158,LU C sequestration from LU average,2692,2481,382,83,3,3,0,13,-1,0,0,0,64-0-64,192-192-192,|30||0-0-0,0,0,0,0,0,0
+10,159,LU Changed Climate adapted Forest from Crop and Pasture,3716,2514,252,69,8,3,0,12,-1,0,0,0,0-0-0,255-196-196,|30||0-0-0,0,0,0,0,0,0
+1,160,84,159,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,161,68,159,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,162,96,158,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,163,159,158,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,164,121,158,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+12,165,0,5768,4332,1105,756,8,15,0,0,1,0,0,0,0,0,0,0,0,0
+Comparison
+1,166,103,141,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,167,Time,245,2713,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,168,167,141,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+12,169,0,956,807,266,63,8,7,0,12,-1,0,0,0,0-0-0,128-255-255,|30||0-0-0,0,0,0,0,0,0
+FROM DM: IS-Opt model
+10,170,MI Wind power installations,1835,2296,266,63,3,3,0,13,-1,0,0,0,255-128-0,255-128-0,|30||0-0-0,0,0,0,0,0,0
+1,171,170,121,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+12,172,48,3846,2628,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,173,175,172,100,0,0,22,0,192,0,-1--1--1,,1|(3846,2729)|
+1,174,175,54,4,0,0,22,0,192,0,-1--1--1,,1|(3846,2917)|
+11,175,0,3846,2828,8,6,33,3,0,0,4,0,0,0,0,0,0,0,0,0
+10,176,LU CO2 inflow to Atmosphere,4039,2828,185,36,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,177,35,176,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,178,46,176,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,179,27,176,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+12,180,48,3184,2637,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,181,183,54,100,0,0,22,0,192,0,-1--1--1,,1|(3184,2910)|
+1,182,183,180,4,0,0,22,0,192,0,-1--1--1,,1|(3184,2726)|
+11,183,0,3184,2814,8,6,33,3,0,0,2,0,0,0,0,0,0,0,0,0
+10,184,LU CO2 outflow from Atmosphere,3005,2814,171,52,40,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+10,185,Time,3113,2958,29,10,8,2,1,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+10,186,Emission Savings of all Wind Power Stations,379,1910,198,59,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,187,85,186,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,188,Carbon Sequestration SWF CLUMondo,505,2898,263,97,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|30||0-0-0,0,0,0,0,0,0
+1,189,133,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,190,155,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,191,154,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,192,156,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,193,103,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,194,140,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,195,101,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,196,95,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,197,Time,294,3104,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,198,197,188,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,199,158,184,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,200,188,141,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+1,201,103,184,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,202,Time,3020,2930,29,10,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,203,202,184,0,0,0,0,0,64,0,-1--1--1,,1|(0,0)|
+10,204,LU Pasture Production perHa,6287,1815,258,80,3,3,0,13,-1,0,0,0,255-255-128,255-255-128,|30||0-0-0,0,0,0,0,0,0
+1,205,204,124,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+///---\\\
+:GRAPH Land_USE
+:TITLE Land Use Changes
+:STACK-FILL 0
+:FONT Vensim Sans|24||0-0-0
+:SCALE
+:VAR LU_Urban area
+:DATASET 
+:LINE-COLOR 255-0-0
+:LINE-WIDTH 10
+:VAR LU Pasture
+:DATASET 
+:LINE-COLOR 128-255-128
+:LINE-WIDTH 10
+:VAR LU Climate adapted Forest Land
+:DATASET 
+:LINE-COLOR 0-128-64
+:LINE-WIDTH 10
+:VAR LU Climate endangered Forest Land
+:DATASET 
+:LINE-COLOR 64-128-128
+:LINE-WIDTH 10
+:VAR LU Cropland
+:DATASET 
+:LINE-COLOR 255-128-64
+:LINE-WIDTH 10
+:VAR LU Other Land Use
+:DATASET 
+:LINE-WIDTH 10
+:VAR LU Other Forest Land
+:DATASET 
+:LINE-WIDTH 10
+
+:GRAPH Carbon_Sequestration
+:TITLE Carbon Sequestration (MtC/yr)
+:STACK-FILL 0
+:FONT Vensim Sans|24||0-0-0
+:SCALE
+:VAR LU C Sequestration Baseline lup
+:DATASET 
+:LINE-COLOR 192-192-192
+:LINE-WIDTH 10
+:VAR LU C Sequestration RefBacklane CStock lup
+:DATASET 
+:LINE-COLOR 132-193-163
+:LINE-WIDTH 10
+:VAR LU C Sequestration Wind power stations lup
+:DATASET 
+:LINE-COLOR 197-187-244
+:LINE-WIDTH 10
+:VAR LU C Sequestration mixed forest lup
+:DATASET 
+:LINE-COLOR 0-176-176
+:LINE-WIDTH 10
+:VAR LU C Sequestration Aff CStock lup fast
+:DATASET 
+:LINE-COLOR 0-202-101
+:LINE-WIDTH 10
+
+:GRAPH Comparison
+:TITLE Comparison
+:FONT Vensim Sans|28||0-0-0
+:SCALE
+:VAR LU C sequestration from LU average
+:DATASET 
+:LINE-WIDTH 10
+:VAR LU Carbon sequestration of Interventions
+:DATASET 
+:LINE-WIDTH 10
+:L<%^E!@
+1:LUC.vdfx
+4:Time
+5:LU Production from PASTURE
+6:fuel
+6:pulp
+6:sawlog
+6:veneer
+9:LUC
+19:28,0
+24:2024
+25:2050
+26:2050
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Courier|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1

@@ -19,6 +19,16 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 - `scripts/make_paper_results.py`: data behind the paper figures (`paper/*.csv`) and quick-look plots.
 - `scripts/port_verification.py`, `tests/test_port_verification.py`, `docs/port_verification.md`: the published
   Zenodo Vensim models run with PySD against the port; `pysd` added to `requirements-dev.txt`.
+- Port verification of the land use (South Westphalia) and energy demand (Tallinn, South Westphalia) sub-models:
+  the published `LULC_Submodel_012026.mdl` and `Knowing_Energy_submodel_simplified_fin.mdl` added unchanged; the
+  land use copy for PySD removes the whitespace inside a quoted cell reference. No model change.
+- Port verification: the supply tables of Tallinn, Naples and South Westphalia against the IESopt yearly balances
+  of Zenodo 10.5281/zenodo.17608699, and the normal-year and heat-wave scenarios 2050 side by side. Provenance of
+  the Naples and South Westphalia supply tables names the Zenodo record. `SOUTH_WESTPHALIA.energy_supply`
+  sets `waste_fossil_ef_t_per_gwh = 0` explicitly (the default; no result change).
+- `scripts/export_iesopt_weather.py` and `outputs/iesopt_*.csv`: IESopt weather years, the NY / HW 2050 range of
+  the energy system and the position of the weather years in the South Westphalia climate band, for the dashboard
+  (`docs/handover_dashboard_iesopt.md`).
 - `scripts/fit_granollers.py` and `paper/granollers_recalibration.csv`: fits of the Granollers logit to the v8
   checkpoints (not used in any configuration).
 - `behaviour_responses.csv`, decoded from `Responses.vdfx` of the Behaviour sub-model by
@@ -60,7 +70,8 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   split deviates by up to 0.10 pp from the ABM light aggregate (tolerance for South Westphalia 0.2 pp).
 - South Westphalia land use: wind land loss with the direct-and-edge profile (2030: -99 instead of -256 kt CO2).
 - South Westphalia mobility: reference trend fitted to the ABM light reference shares 2030/2040/2050 at PI = 0
-  (public transport +0.239, car passenger -0.206, bicycle and walk +0.222 by 2050; RMS 0.2 pp, before: the
+  (first fit: public transport +0.239, car passenger -0.206, bicycle and walk +0.222 by 2050, RMS 0.2 pp; refitted
+  with the transport energy calibration above to +0.2246, -0.2234 and +0.1784, RMS 0.3 pp; before: the
   reference stayed at the 2019 split, car share 67.8 % against 66.1 % in 2050), then the joint fit of logit scale
   and lever factors repeated: squared error pathways 0.0197 -> 0.0143, effects 0.0011 -> 0.0014. Parking, road
   pricing, cycling and car passenger stay at their bounds: the ABM policy run lowers the car passenger share to
@@ -71,8 +82,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 - `energy_supply.csv` of every city: new column `power_wind`; all other columns unchanged.
 - `south_westphalia/pi0|pi1/land_use.csv`: new. `tests/test_regression.py` compares every golden file of a case.
 - `south_westphalia/pi0|pi1/mobility.csv`, `energy_demand.csv`, `energy_supply.csv`: SWF recalibration (reference
-  trend and surrounding-zone population). Total emissions 2019 / 2030 / 2050: PI = 0 10528.6 / 9600.4 / 8498.8 ->
-  10937.5 / 9962.6 / 8707.7 kt; PI = 1 10528.6 / 6223.2 / 211.4 -> 10937.5 / 6515.6 / 229.3 kt.
+  trend, surrounding-zone population, vehicle-km from car-driver km, fossil car efficiency path). Total emissions
+  2019 / 2030 / 2050 (`docs/results_table.md`): PI = 0 10528.6 / 9600.4 / 8498.8 -> 10938.8 / 9827.3 / 8422.9 kt;
+  PI = 1 10528.6 / 6223.2 / 211.4 -> 10938.8 / 6408.2 / 208.5 kt.
 - `energy_demand.csv` of every city: new columns `ED_CoreH2Demand`, `ED_CoreH2Demand_cets`; all other columns
   unchanged.
 

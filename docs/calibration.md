@@ -13,7 +13,7 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 | Tallinn | 6 | 34 | 8 | 23 | 3 |
 | Granollers | 8 | 2 | 5 | 37 | 0 |
 | Naples | 7 | 33 | 5 | 25 | 3 |
-| South Westphalia | 5 | 35 | 5 | 22 | 8 |
+| South Westphalia | 5 | 35 | 6 | 21 | 7 |
 | all | 4 | 1 | 0 | 3 | 0 |
 
 ## Method

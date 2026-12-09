@@ -60,3 +60,40 @@ def test_energy_supply_deviations(supply):
     assert eb.vensim_2050 > eb.python_2050
     assert supply.loc["power_pv", "max_rel_diff"] > 1e-3
     assert supply.loc["power_fossil", "python_2050"] == 0
+
+
+@pytest.fixture(scope="module")
+def land():
+    return pv.landuse_comparison().set_index(["component", "python_profile"])
+
+
+@pytest.mark.parametrize("comp", ["baseline", "afforestation", "backlanes", "mixed_forest"])
+def test_landuse_reproduced(land, comp):
+    assert land.loc[(comp, "-"), "max_abs_diff_from_2025"] < 1e-9
+
+
+def test_landuse_deviations(land):
+    """Documented: measures start in 2025 (Vensim counts the 2024 CLUMondo step); wind turbines above 2024; the
+    one-off wind loss reproduces the CLUMondo land part, direct-and-edge spreads it over the turbine life."""
+    assert land.loc[("afforestation", "-"), "diff_2024"] == pytest.approx(1135.0, abs=1)
+    one, de = land.loc[("wind_land", "one_off")], land.loc[("wind_land", "direct_and_edge")]
+    assert one.diff_2024 == pytest.approx(521.3, abs=1)
+    assert one.max_abs_diff_from_2025 < 50
+    assert abs(one.python_sum_from_2025 / one.vensim_sum_from_2025 - 1) < 0.01
+    assert de.python_sum_from_2025 > one.python_sum_from_2025  # less loss before 2050
+
+
+@pytest.fixture(scope="module")
+def demand():
+    return pv.energy_demand_comparison().set_index(["city", "python"])
+
+
+def test_energy_demand_reproduced(demand):
+    d = demand.drop(index="total_services", level="python")
+    assert d.max_abs_diff.max() < 1e-9
+
+
+def test_energy_demand_services(demand):
+    """Documented: Vensim reads the services total, the port sums the carrier rows (Tallinn: below the total)."""
+    assert demand.loc[("tallinn", "total_services"), "max_abs_diff"] == pytest.approx(26.2, abs=0.1)
+    assert demand.loc[("south_westphalia", "total_services"), "max_abs_diff"] < 0.01
