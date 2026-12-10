@@ -7,6 +7,8 @@
 | KNOWING SD Modelling Framework: Flooding sub-model v1.0, Zenodo 10.5281/zenodo.18419877 (CC BY 4.0) | Simile 7.2 model (`Flood sub-model v.1.sml`), example event (`water inputs - example data.csv`) |
 | KNOWING SFINCS Modelling Results Naples, Zenodo 10.5281/zenodo.17689560 (CC BY 4.0) | 18 maximum-depth rasters (30 m) of the Gulf of Naples: baseline, SSP2-4.5 and SSP5-8.5 for 2050 and 2100 (SSP5-8.5 2100 also with high-end sea-level rise), each without measures, with the SECAP infiltration areas and as sponge city |
 | GISCO LAU 2021, IT_063049 | municipal boundary of Naples (118.4 km²) |
+| KNOWING D2.4, section 4.2.8 (Tables 8-12) | structure and the two calibrations of the flooding sub-model (pluvial, sea flood) |
+| KNOWING D3.4, sections 4.3 and 5.2, Table A-9 | SFINCS forcing and scenario events for Naples; SD flooding runs on WRF events |
 
 ## Simile model
 
@@ -30,6 +32,21 @@ Settings of the published file that switch parts of the model off:
 
 The calibration table (`water inputs - Calibration scenarios - (sfincs data).csv`) is not published; the model file
 keeps its sea-level column (219 values: three scenarios of 73 hours, maxima 1.71 / 2.22 / 2.42 m).
+
+D2.4 calibrates the model twice (Tables 10 and 12): against the spatial mean of the SFINCS depth (dry cells
+included) of the city for three synthetic rain events and two adaptation scenarios (pluvial), and against a coastal
+sub-area for sea floods. Drainage maintenance is zero in both, since SFINCS has no sewer network.
+
+| Parameter | Sea-flood calibration | Pluvial calibration | Published file |
+|---|---|---|---|
+| Simulation area | 73,312 m² | 119,888,166 m² | 73,312 m² |
+| Permeable / grey / buildings | 0.195 / 0.56 / 0.255 | 0.45 / 0.33 / 0.22 | 0.45 / 0.33 / 0.22 |
+| Slope; f; a | 0.02; 1.35; 0.22 | 0.15; 1.4; 0.01 | 0.15; 1.4; 0.01 |
+| Coastline | 912 m | inactive | 0 m |
+
+The published file combines the area of the sea-flood calibration with the pluvial parameters. The model is not
+invariant to the area (runoff and ponding are not scaled with it): the example event peaks at 11.0 mm on 73,312 m²
+and at 2.75 mm on the city area. The coupling uses the pluvial calibration on the city area.
 
 ## Port
 
@@ -57,14 +74,47 @@ depth of at least 0.05 m).
 | SSP5-8.5 2100 | 11.59 | 11.49 (-0.9 %) | 10.32 (-10.9 %) |
 | SSP5-8.5 2100, high-end sea-level rise | 12.54 | 12.44 (-0.8 %) | 11.34 (-9.6 %) |
 
-SSP2-4.5 floods less than the baseline (2050: -9.9 %); the baseline combines the peak rain and peak surge of
-1980-2015, and the design events of the scenarios are described in D3.4 only.
+The spatial mean depth (volume over the municipal area) is 49 mm in the baseline, 72 mm for SSP5-8.5 2050 and 91 mm
+with high-end sea-level rise.
+
+D3.4 forces SFINCS with WRF precipitation (5 km) and GTSM tide and surge plus wave set-up. Each scenario uses one peak
+rain event selected over 2015-2100, so 2050 and 2100 share the rain and differ only in sea-level rise (SSP2-4.5 0.20 /
+0.51 m, SSP5-8.5 0.22 / 0.71 m, high-end 2.11 m). The SSP2-4.5 event rains less over Naples and more over Campania,
+so SSP2-4.5 floods less than the baseline (2050: -9.9 %). The scenario contrast is thus one event per SSP, not a trend.
+Table A-9 of D3.4 gives areas about 3 % larger (8.24 km² baseline) on its own boundary.
+
+The SD flooding runs of D3.4 (section 5.2) use 59 WRF events above 50 mm/day (24 hindcast, 35 SSP5-8.5 after 2040):
+peak depths stay below 3 cm and the sponge city has no significant effect. In the port on the city area, depaving all
+grey surface lowers the peak by 7 %, against -18 % volume of the sponge city in SFINCS.
 
 ## Coupling to the integrated model
 
 Each year one design event: the reference event scaled by the climate driver (`rain_scale`, the change of the
-annual maximum 3-day precipitation of a climate member against 2019) and lifted by `sea_level_rise_m`; the land
-cover follows the levers (`depaving`, `permeable_grey`, `tank_m3_per_ha`, `roof_mm`, `drainage_maintenance`). City
-indicators scale the SFINCS areas of the reference state with the ratio of the peak depths:
-area(y) = area_ref × (peak(y) / peak_ref) ^ elasticity (`run_flooding`). The sub-model is off unless a city sets
-`CityConfig.flooding`.
+annual maximum 3-day precipitation of a climate member against 2019); the land cover follows the event levers
+(`depaving`, `permeable_grey`, `tank_m3_per_ha`, `roof_mm`, `drainage_maintenance`). Two modes give the city
+indicators (`run_flooding`):
+
+- elasticity (default): area(y) = area_ref × (peak(y) / peak_ref) ^ elasticity;
+- volume curve (`volume_ref_million_m3` set): V(y) = V_ref × peak(y) / peak_ref - Σ uptake × storage; the flooded
+  areas follow the SFINCS volume-area curve through the origin; sea-level rise adds area per metre.
+
+The scenario events of SFINCS are not used as a climate trend; the trend comes from the climate driver, and SFINCS
+gives the city scale and the effect of its measures. The sub-model is off unless a city sets `CityConfig.flooding`.
+
+### Naples (`NAPLES_FLOODING`)
+
+| Item | Value | Basis |
+|---|---|---|
+| Event model | pluvial calibration on 119,888,166 m², drainage and sea inflow off | D2.4 Tables 10, 12 [T] |
+| Design event | example event of the Zenodo file, 88.1 mm in 72 h | [T] |
+| Reference volume | 5.796 million m³ (baseline, no measures) | SFINCS [D] |
+| Volume-area curve | runs without measures, except high-end sea level (5 points, through the origin) | SFINCS [D] |
+| Sponge city storage | 0.950 million m³ (mean of six scenarios, 0.89-1.04) | SFINCS [D] |
+| SECAP infiltration storage | 0.073 million m³ (0.066-0.079) | SFINCS [D] |
+| Area per metre of sea-level rise | 0.334 km² (≥ 0.05 m), 0.378 km² (≥ 0.3 m), 2050/2100 pairs | SFINCS [D] |
+| Sea-level rise | 0.2 m by 2050 | D3.4, SSP2-4.5 [L] |
+
+Check against SFINCS: full sponge-city uptake gives 6.58 km² in the baseline (SFINCS 6.52 km²); rain × 1.2 raises
+the event peak by 14.6 % and the area to 9.13 km². Damages (Table A-9 of D3.4) are not converted; the indicators
+are flooded area, area deeper than 0.3 m and volume. Switch on with
+`dataclasses.replace(NAPLES, flooding=NAPLES_FLOODING)`.

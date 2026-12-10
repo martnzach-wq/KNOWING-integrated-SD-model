@@ -563,6 +563,16 @@ class FloodingConfig:
     tank_m3_per_ha: dict = field(default_factory=dict)  # building rainwater tanks
     roof_mm: dict = field(default_factory=dict)  # roof retention (green roofs)
     drainage_maintenance: dict = field(default_factory=dict)  # 0-1
+    # volume-curve mode (off with volume_ref_million_m3 None): SFINCS flood volume of the reference state, volume-area
+    # curves {million m3: km2}, storage volume of SFINCS measures {name: million m3} and their uptake {name: {year:
+    # share}}, flooded area added per metre of sea-level rise
+    volume_ref_million_m3: Optional[float] = None
+    area_curve: dict = field(default_factory=dict)
+    area_30cm_curve: dict = field(default_factory=dict)
+    measure_storage_million_m3: dict = field(default_factory=dict)
+    measure_uptake: dict = field(default_factory=dict)
+    sea_area_km2_per_m: float = 0.0
+    sea_area_30cm_km2_per_m: float = 0.0
 
 
 @dataclass
@@ -1256,6 +1266,36 @@ SOUTH_WESTPHALIA = CityConfig(
         # (fossil motor fuels 29/14/7/3 % of final energy) and T18 (H2 mobility 217 GWh in 2050)
         non_fossil_fuel_share={2019: 0.042, 2030: 0.05, 2040: 0.10, 2045: 0.26, 2050: 0.30}),  # 2050: H2 mobility shared with freight
 )
+
+
+# optional flooding submodel (off: NAPLES.flooding stays None); switch on with
+# dataclasses.replace(NAPLES, flooding=NAPLES_FLOODING). Event model: pluvial calibration of D2.4 Table 12 on the
+# city area of 119,888,166 m2, drainage off as in the calibration, no sea inflow [T]; design event of the Zenodo file
+# (88 mm in 72 h) [T]. City scale (volume-curve mode): SFINCS runs of D3.4 on the municipal boundary (GISCO LAU
+# IT_063049, depth >= 0.05 m; scripts/build_naples_flooding.py) [D]; volume-area curve from the runs without measures
+# except the high-end sea level; storage of the measures as the mean volume difference over the six scenarios [D];
+# area per metre of sea-level rise from the 2050/2100 pairs of SSP2-4.5 and SSP5-8.5 [D]; sea-level rise 0.2 m by 2050
+# (SSP2-4.5, D3.4) [L].
+_NAP_FL = _THIS_DIR / "data" / "flooding_naples"
+
+
+def _naples_flooding() -> "FloodingConfig":
+    from flooding import EventParameters
+
+    return FloodingConfig(
+        event_csv=str(_NAP_FL / "design_event.csv"),
+        area_ref_km2=8.0037, area_30cm_ref_km2=4.1994,
+        event=EventParameters(area_m2=119_888_166.0),
+        volume_ref_million_m3=5.7963,
+        area_curve={5.3088: 7.2108, 5.5343: 7.3224, 5.7963: 8.0037, 8.5357: 11.4363, 8.9094: 11.5875},
+        area_30cm_curve={5.3088: 3.5559, 5.5343: 3.6756, 5.7963: 4.1994, 8.5357: 6.4620, 8.9094: 6.6429},
+        measure_storage_million_m3={"sponge_city": 0.950, "secap_infiltration": 0.073},
+        sea_area_km2_per_m=0.334, sea_area_30cm_km2_per_m=0.378,
+        sea_level_rise_m={2019: 0.0, 2050: 0.2},
+    )
+
+
+NAPLES_FLOODING = _naples_flooding()
 
 
 # ---------------------------------------------------------------------------

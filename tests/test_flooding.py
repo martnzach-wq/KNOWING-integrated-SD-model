@@ -63,3 +63,20 @@ def test_annual_run_reproduces_the_reference_area_without_change():
 
 def test_flooding_is_off_by_default():
     assert all(getattr(c, "flooding", None) is None for c in (cc.TALLINN, cc.NAPLES, cc.SOUTH_WESTPHALIA))
+
+
+def test_naples_volume_curve_reproduces_sfincs():
+    """Volume-curve mode of Naples: the reference state gives the SFINCS baseline; full sponge-city uptake comes within
+    3 % of the SFINCS sponge-city area; sea-level rise adds area; more rain raises the volume."""
+    f = cc.NAPLES_FLOODING
+    city = dataclasses.replace(cc.NAPLES, flooding=dataclasses.replace(f, sea_level_rise_m={}))
+    r = fl.run_flooding(city, years=[2019])
+    assert abs(r.flood_volume_million_m3.iloc[0] - 5.7963) < 1e-9 and abs(r.flood_area_km2.iloc[0] - 8.0037) < 1e-9
+    sponge = dataclasses.replace(city.flooding, measure_uptake={"sponge_city": {2019: 1.0}})
+    a = fl.run_flooding(dataclasses.replace(city, flooding=sponge), years=[2019]).flood_area_km2.iloc[0]
+    assert abs(a / 6.5241 - 1) < 0.03
+    slr = fl.run_flooding(dataclasses.replace(cc.NAPLES, flooding=f), years=[2050]).flood_area_km2.iloc[0]
+    assert abs(slr - 8.0037 - 0.2 * 0.334) < 1e-9
+    wet = dataclasses.replace(city.flooding, rain_scale={2019: 1.2})
+    assert fl.run_flooding(dataclasses.replace(city, flooding=wet), years=[2019]).flood_volume_million_m3.iloc[0] > 6.5
+    assert fl._curve({1.0: 2.0, 2.0: 3.0}, 3.0) == 4.0 and fl._curve({1.0: 2.0}, 0.5) == 1.0

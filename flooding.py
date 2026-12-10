@@ -11,8 +11,12 @@ Event model (one design event per year, hourly input, Euler with step dt as the 
 Annual coupling: the design event of each year is the reference event scaled by the climate driver (rain_scale,
 e.g. the change of the annual maximum 3-day precipitation of a climate member) and lifted by sea_level_rise; the land
 cover follows the levers (depaving, permeable grey areas, building tanks, roof retention, drainage maintenance).
-City indicators scale the SFINCS flooded areas of the reference state with the ratio of the event peak depths:
-area(y) = area_ref * (peak(y) / peak_ref) ** elasticity.
+City indicators, two modes:
+  - elasticity (default): the SFINCS flooded areas of the reference state scaled with the ratio of the event peak
+    depths, area(y) = area_ref * (peak(y) / peak_ref) ** elasticity;
+  - volume curve (volume_ref_million_m3 set): the peak ratio scales the SFINCS flood volume of the reference state,
+    measures with a SFINCS storage volume lower it by uptake * storage, and the flooded areas follow the SFINCS
+    volume-area curve; sea-level rise adds area per metre (the event itself stays pluvial).
 """
 
 from __future__ import annotations
@@ -167,8 +171,27 @@ def run_flooding(city, years=range(2019, 2051)) -> pd.DataFrame:
         scale = series_value(fl.rain_scale, y, 1.0)
         lift = series_value(fl.sea_level_rise_m, y, 0.0)
         pk = peak_depth(rain * scale, None if sea is None else sea + lift, p, fl.dt)
-        ratio = (pk / ref) ** fl.elasticity if ref > 0 else 1.0
-        rows.append({"year": y, "flood_event_rain_mm": float(rain.sum() * scale), "flood_peak_depth_mm": pk * 1000,
-                     "flood_area_km2": fl.area_ref_km2 * ratio, "flood_area_30cm_km2": fl.area_30cm_ref_km2 * ratio,
-                     "flood_depaving": p.depaving})
+        row = {"year": y, "flood_event_rain_mm": float(rain.sum() * scale), "flood_peak_depth_mm": pk * 1000}
+        if fl.volume_ref_million_m3 is None:
+            ratio = (pk / ref) ** fl.elasticity if ref > 0 else 1.0
+            row |= {"flood_area_km2": fl.area_ref_km2 * ratio, "flood_area_30cm_km2": fl.area_30cm_ref_km2 * ratio}
+        else:
+            vol = fl.volume_ref_million_m3 * (pk / ref if ref > 0 else 1.0)
+            for name, storage in fl.measure_storage_million_m3.items():
+                vol -= series_value(fl.measure_uptake.get(name, {}), y, 0.0) * storage
+            vol = max(vol, 0.0)
+            row |= {"flood_volume_million_m3": vol,
+                    "flood_area_km2": _curve(fl.area_curve, vol) + fl.sea_area_km2_per_m * lift,
+                    "flood_area_30cm_km2": _curve(fl.area_30cm_curve, vol) + fl.sea_area_30cm_km2_per_m * lift}
+        row["flood_depaving"] = p.depaving
+        rows.append(row)
     return pd.DataFrame(rows).set_index("year")
+
+
+def _curve(points: dict, x: float) -> float:
+    """Piecewise-linear curve through (0, 0) and the given points; linear extrapolation beyond the last point."""
+    xs = np.array([0.0] + sorted(float(k) for k in points))
+    ys = np.array([0.0] + [float(points[k]) for k in sorted(points, key=float)])
+    if x <= xs[-1]:
+        return float(np.interp(x, xs, ys))
+    return float(ys[-1] + (ys[-1] - ys[-2]) / (xs[-1] - xs[-2]) * (x - xs[-1]))
