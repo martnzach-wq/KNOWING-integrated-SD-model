@@ -561,9 +561,9 @@ class FloodingConfig:
     per year, scaled to the SFINCS flooded areas of the city. Lever series are {year: value}, interpolated; empty:
     the value of the event parameters."""
 
-    event_csv: str  # design event: index; Scenario; time (h); rain (mm/h); average sea level (m)
-    area_ref_km2: float  # flooded area of the city in the reference state (SFINCS, depth >= 0.05 m)
-    area_30cm_ref_km2: float  # flooded area deeper than 0.3 m in the reference state
+    event_csv: str = ""  # design event: index; Scenario; time (h); rain (mm/h); average sea level (m)
+    area_ref_km2: float = 0.0  # flooded area of the city in the reference state (SFINCS, depth >= 0.05 m)
+    area_30cm_ref_km2: float = 0.0  # flooded area deeper than 0.3 m in the reference state
     elasticity: float = 1.0  # flooded area ~ peak depth ** elasticity
     event: Optional[object] = None  # flooding.EventParameters; None: the values of the published Simile file
     dt: float = 0.1  # Euler step (h), as the Simile run settings
@@ -584,6 +584,19 @@ class FloodingConfig:
     measure_uptake: dict = field(default_factory=dict)
     sea_area_km2_per_m: float = 0.0
     sea_area_30cm_km2_per_m: float = 0.0
+    # risk-table mode (off with risk_table_csv None; replaces the event model): damage, flooded area and flood volume
+    # of a domain model per climate, configuration and return period (columns climate, configuration, return_period,
+    # damage_eur, area_km2, volume_million_m3). The climate moves from risk_climate_ref to risk_climate_future with
+    # risk_climate_weight {year: 0-1}; each measure {name: configuration} of risk_measures moves the state from
+    # risk_configuration_ref towards its configuration by its uptake (measure_uptake x PI). Output: expected annual
+    # damage over the return periods, and damage, area and volume of risk_report_return_period
+    risk_table_csv: Optional[str] = None
+    risk_climate_ref: str = ""
+    risk_climate_future: str = ""
+    risk_climate_weight: dict = field(default_factory=dict)
+    risk_configuration_ref: str = ""
+    risk_measures: dict = field(default_factory=dict)
+    risk_report_return_period: int = 100
 
 
 @dataclass
@@ -1509,6 +1522,23 @@ GRANOLLERS_MICROCLIMATE = MicroclimateConfig(
     beta=0.335,
     policy_unseal={2019: 1.268, 2050: 1.268},  # 2.688 ha / 2.12 ha of the PALM run
     cdd_includes_pathway=False,
+)
+
+# optional flooding submodel in risk-table mode (off: GRANOLLERS.flooding stays None); switch on with
+# dataclasses.replace(GRANOLLERS, flooding=GRANOLLERS_FLOODING). InfoWorks ICM runs of the Congost basin of D3.4b
+# (section 4.3.1, Zenodo 10.5281/zenodo.18232841 damage per parcel, 10.5281/zenodo.18233312 hazard mesh;
+# scripts/build_granollers_flood_risk.py) [D]: climate r = reanalysis 2000-2020, a = SSP5-8.5 2080s, b = SSP1-2.6
+# 2080s; configuration 1 = current land use, 2 = Conecta Congost Natura 2025 (6.688 ha re-naturalised). Climate
+# weight linear between the period centres 2010 and 2085 [A]; damages at 2026 prices without exposure growth [A].
+# Pathway (PI = 1): Conecta Congost Natura complete by 2025 (Next Generation EU project) [L].
+GRANOLLERS_FLOODING = FloodingConfig(
+    risk_table_csv=_resolve_data_path("flood_risk_granollers/risk_table.csv"),
+    risk_climate_ref="r",
+    risk_climate_future="a",
+    risk_climate_weight={2010: 0.0, 2085: 1.0},
+    risk_configuration_ref="1",
+    risk_measures={"conecta_congost": "2"},
+    measure_uptake={"conecta_congost": {2019: 0.0, 2025: 1.0}},
 )
 
 # optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with

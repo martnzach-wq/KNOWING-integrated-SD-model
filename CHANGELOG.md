@@ -6,6 +6,16 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Risk-table mode of the flooding sub-model (`FloodingConfig.risk_table_csv`, default `None`, no result change):
+  damage, flooded area and volume of a domain model per climate, configuration and return period, interpolated
+  between the reference and a future climate (`risk_climate_weight`) and between the configuration without and with
+  each measure (`risk_measures`, uptake x PI); output expected annual damage over the return periods and the
+  indicators of `risk_report_return_period`. `GRANOLLERS_FLOODING` (off: `GRANOLLERS.flooding` stays `None`) uses
+  the Congost InfoWorks ICM runs of D3.4b (Zenodo 10.5281/zenodo.18232841, 10.5281/zenodo.18233312;
+  `scripts/build_granollers_flood_risk.py`): reanalysis to SSP5-8.5 2080s, Conecta Congost Natura 2025 complete by
+  2025. Expected annual damage 2050 4.90 million EUR without, 4.53 with the measure. `event_csv`, `area_ref_km2` and
+  `area_30cm_ref_km2` now have defaults so that a risk-table configuration needs no event.
+
 - Optional microclimate of Granollers, `GRANOLLERS_MICROCLIMATE` (off: `GRANOLLERS.microclimate` stays `None`, no
   result changes). `scripts/build_granollers_microclimate.py` builds `mc4_cal_granollers.csv` from the PALM-4U runs
   of D3.4 (Zenodo 10.5281/zenodo.18328226): Connecta Natura B2-B4, 2.12 ha of paving turned into vegetation; tmin

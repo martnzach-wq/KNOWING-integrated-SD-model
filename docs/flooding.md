@@ -119,3 +119,61 @@ Check against SFINCS: full sponge-city uptake gives 6.58 km² in the baseline (S
 the event peak by 14.6 % and the area to 9.13 km². Damages (Table A-9 of D3.4) are not converted; the indicators
 are flooded area, area deeper than 0.3 m and volume. Switch on with
 `dataclasses.replace(NAPLES, flooding=NAPLES_FLOODING)`.
+
+## Risk-table mode
+
+With `risk_table_csv` set, the event model is not run. The table holds damage, flooded area and flood volume of a
+domain model per climate, configuration and return period. Each year the state is the reference climate and
+configuration, moved by the climate weight w(y) towards the future climate and by the uptake u_i(y) = PI × path of
+each measure towards its configuration (the measure effect taken at the same w):
+
+X(y) = (1 - w) X(c0, k0) + w X(c1, k0) + Σ_i u_i [(1 - w) ΔX_i(c0) + w ΔX_i(c1)],  ΔX_i(c) = X(c, k_i) - X(c, k0).
+
+The expected annual damage integrates the damages over the exceedance probability 1/T: trapezoids between the
+modelled return periods, and the damage of the rarest event for all rarer events. Events more frequent than the
+shortest return period add nothing. Output columns: `flood_ead_million_eur`, and damage, flooded area and volume of
+`risk_report_return_period` (`flood_damage_million_eur`, `flood_area_km2`, `flood_volume_million_m3`).
+
+### Granollers (`GRANOLLERS_FLOODING`)
+
+InfoWorks ICM 1D-2D runs of the Congost basin (D3.4b section 4.3.1), 10-hour design storms, return periods 10, 100
+and 500 years. `scripts/build_granollers_flood_risk.py` builds `data/flood_risk_granollers/risk_table.csv`:
+
+- damage is the sum of the direct damage per cadastral parcel (`E_<code>`, Zenodo 10.5281/zenodo.18232841);
+- flooded area is the mesh area with a maximum depth of at least 0.10 m, and volume is the sum of depth × element
+  area (Zenodo 10.5281/zenodo.18233312);
+- the model domain covers 2.09 km² around the Congost (municipality 14.95 km²).
+
+| Item | Value | Basis |
+|---|---|---|
+| Climates | r = reanalysis 2000-2020, b = SSP1-2.6 2080s, a = SSP5-8.5 2080s | D3.4b Table 1 [D] |
+| Configurations | 1 = current land use and drainage, 2 = Conecta Congost Natura 2025 | D3.4b Table 1 [D] |
+| Future climate | a (SSP5-8.5) | [A] |
+| Climate weight | linear between the period centres 2010 (0) and 2085 (1); 2019 0.12, 2050 0.53 | [A] |
+| Measure uptake (PI = 1) | Conecta Congost Natura (6.688 ha re-naturalised) complete by 2025 | D3.4b section 2 [L] |
+| Damage prices | 2026, no exposure growth | [A] |
+
+Configuration 3 of the Zenodo files is not described in D3.4b and is not used.
+
+Expected annual damage per state (million EUR per year):
+
+| Climate | Configuration 1 | Configuration 2 | Change |
+|---|---|---|---|
+| r (2000-2020) | 1.89 | 1.45 | -23 % |
+| b (SSP1-2.6, 2080s) | 1.18 | 0.95 | -19 % |
+| a (SSP5-8.5, 2080s) | 7.53 | 7.23 | -4 % |
+
+Damage, area and volume of the 100-year event (configuration 1 / 2):
+
+| Climate | Damage (million EUR) | Area ≥ 0.10 m (km²) | Volume (million m³) |
+|---|---|---|---|
+| r | 25.9 / 17.5 | 0.530 / 0.497 | 0.298 / 0.254 |
+| b | 15.7 / 12.3 | 0.440 / 0.419 | 0.224 / 0.203 |
+| a | 110.5 / 106.0 | 0.869 / 0.860 | 0.655 / 0.634 |
+
+In the 10-year event, configuration 2 has slightly more damage and area than configuration 1 under r and b. The
+SSP1-2.6 storms give less damage than the reanalysis storms, because D3.4b derives each climate's design storm from
+its own IDF curve and hyetograph.
+
+Annual path, expected annual damage in million EUR per year (PI 0 / PI 1): 2019 2.56 / 2.56, 2030 3.39 / 2.99,
+2050 4.90 / 4.53. Switch on with `dataclasses.replace(GRANOLLERS, flooding=GRANOLLERS_FLOODING)`.
