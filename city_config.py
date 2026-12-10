@@ -545,6 +545,27 @@ class LandUseConfig:
 
 
 @dataclass
+class FloodingConfig:
+    """Flooding sub-model (flooding.py): the Simile event model of the KNOWING flooding sub-model on a design event
+    per year, scaled to the SFINCS flooded areas of the city. Lever series are {year: value}, interpolated; empty:
+    the value of the event parameters."""
+
+    event_csv: str  # design event: index; Scenario; time (h); rain (mm/h); average sea level (m)
+    area_ref_km2: float  # flooded area of the city in the reference state (SFINCS, depth >= 0.05 m)
+    area_30cm_ref_km2: float  # flooded area deeper than 0.3 m in the reference state
+    elasticity: float = 1.0  # flooded area ~ peak depth ** elasticity
+    event: Optional[object] = None  # flooding.EventParameters; None: the values of the published Simile file
+    dt: float = 0.1  # Euler step (h), as the Simile run settings
+    rain_scale: dict = field(default_factory=dict)  # design rain factor by year (climate driver)
+    sea_level_rise_m: dict = field(default_factory=dict)
+    depaving: dict = field(default_factory=dict)  # share of the area moved from grey to permeable
+    permeable_grey: dict = field(default_factory=dict)  # share of grey areas made permeable
+    tank_m3_per_ha: dict = field(default_factory=dict)  # building rainwater tanks
+    roof_mm: dict = field(default_factory=dict)  # roof retention (green roofs)
+    drainage_maintenance: dict = field(default_factory=dict)  # 0-1
+
+
+@dataclass
 class CityConfig:
     name: str
     country: str
@@ -555,6 +576,7 @@ class CityConfig:
     microclimate: Optional[MicroclimateConfig] = None
     heat_health: Optional[HeatHealthConfig] = None
     land_use: Optional[LandUseConfig] = None  # land use sub-model (carbon sink), where a city has one
+    flooding: Optional[FloodingConfig] = None  # flooding sub-model, off unless a city switches it on
 
 
 # ---------------------------------------------------------------------------

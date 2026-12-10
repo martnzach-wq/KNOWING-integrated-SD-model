@@ -32,6 +32,7 @@ if str(ROOT) not in sys.path:
 import city_config  # noqa: E402
 from energy_demand import run_energy_demand  # noqa: E402
 from energy_supply import run_energy_supply  # noqa: E402
+from flooding import run_flooding  # noqa: E402
 from landuse import run_landuse  # noqa: E402
 from mobility import run_mobility  # noqa: E402
 
@@ -105,6 +106,8 @@ def run(city: str | city_config.CityConfig, pi: float, pkm_method: str = "centro
     if getattr(cfg, "land_use", None) is not None:
         lu = run_landuse(cfg, pi, es, ed)
         frames["land_use"] = _frame(lu["years"], lu)
+    if getattr(cfg, "flooding", None) is not None:
+        frames["flooding"] = run_flooding(cfg, years=ed["years"])
     return frames
 
 
