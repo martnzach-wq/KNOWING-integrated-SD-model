@@ -752,11 +752,11 @@ TALLINN = CityConfig(
     # demonstrator runs keep the pathway-design coupling of D2.4 Table 14 (D60)
     microclimate=MicroclimateConfig(
         calibration_csv=_resolve_data_path("mc4_cal_tallinn.csv"), city_area_km2=159.2, coupling="traffic_calming",
-        # feature effects fitted to the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.18256265, domain means 2030/2040/2050 against
-        # the reference, same forcing): Tmax -0.07/-0.07/-0.07 K, Tmin -0.09/-0.11/-0.15 K; least squares over the
-        # three years, residual up to 0.05 K (PALM's daytime cooling is complete by 2030, the class-table fit grows
+        # feature effects fitted to the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130 with the corrected Tmax 2040, domain means 2030/2040/2050 against
+        # the reference, same forcing): Tmax -0.07/-0.04/-0.07 K, Tmin -0.09/-0.11/-0.15 K; least squares over the
+        # three years, residual up to 0.06 K (PALM's daytime cooling is complete by 2030, the class-table fit grows
         # with the trees); CDD unchanged (beta cross-calibrated after the scaling) [T]
-        output_scale={"tmax": 0.543, "tmin": 1.203},
+        output_scale={"tmax": 0.481, "tmin": 1.203},
         # the new buildings of the PALM-4U scenarios happen in BAU as well (urban development, not a measure) [A]
         development_in_reference=True,
     ),

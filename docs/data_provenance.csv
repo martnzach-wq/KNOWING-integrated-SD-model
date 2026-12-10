@@ -48,6 +48,7 @@ Tallinn,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025; 2040: 0
 Tallinn,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1; 2050: 0.15]; bicycle: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
 Tallinn,energy demand,xlsx_path,EN_MEADCityInput.xlsx,,domain-model output,"MAED-City CETS table (Tallinn), D3.3",
 Tallinn,energy demand,bau_growth,"{'households': 0.00164, 'services': 0.00955, 'industry': 0.01367, 'freight': -0.00483, 'transport_other': -0.00483}",1/yr,domain-model output,"MAED-City BAU results, D3.3 section 5.3.3.2 (D58)",annual growth per sector group
+Tallinn,energy demand,bau_row_ratio,hh_cooling_electric: [2050: 1.26718],,assumed,TODO,
 Tallinn,energy supply,xlsx_path,Supply_Data_Tallinn.xlsx,,domain-model output,"Supply_Data_Tallinn.xlsx from the IESopt results Tallinn of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699)",all 52 values equal (docs/port_verification.md)
 Tallinn,energy supply,policy_supply,district_heating: [series 2019-2050: 2019: 1.476; 2035: 1.476; 2050: 1],share of the 2019-2050 change,assumed,"IESopt district-heat state reached by 2040, implied by the CO2 KPIs of D3.3 Table 6",[A]
 Tallinn,energy supply,grid_emission_factor,2019: 0.78; 2024: 0.42; 2030: 0.2; 2050: 0.02,kg CO2/kWh,assumed,"2019: Elering / Competition Authority; 2024: Ember, Nowtricity; 2030, 2050: Estonia NECP 2025 (desk research)",replaces the .mdl assumption 0.4 -> 0; official projection to be confirmed
@@ -62,7 +63,7 @@ Tallinn,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-
 Tallinn,microclimate,calibration_csv,mc4_cal_tallinn.csv,,domain-model output,"PALM-4U land-cover class table (mc4_cal_tallinn.csv), D3.3 / D2.4",
 Tallinn,microclimate,city_area_km2,159.2,km2,observed,TODO,
 Tallinn,microclimate,coupling,traffic_calming,,assumed,"D2.4 Table 14 (pathway coupling of greening with traffic calming, D60)",model option
-Tallinn,microclimate,output_scale,"{'tmax': 0.543, 'tmin': 1.203}",factor,calibrated,"PALM-4U scenario rasters (Zenodo 10.5281/zenodo.18256265), domain means 2030/2040/2050",least squares over the three years
+Tallinn,microclimate,output_scale,"{'tmax': 0.481, 'tmin': 1.203}",factor,calibrated,"PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), domain means 2030/2040/2050",least squares over the three years
 Tallinn,microclimate,development_in_reference,True,,assumed,city_config.py [A],new buildings of the PALM-4U scenarios belong to BAU
 Granollers,mobility,population_internal,60108,persons,observed,EN_MEADCityInput_0527_v6.xlsx row 35 (ICAEN/Ajuntament 2019),
 Granollers,mobility,population_od,45000,persons,assumed,granollers_integrated_model.py (standalone v8),hard-coded in the v8 script
@@ -167,7 +168,9 @@ Naples,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1;
 Naples,energy demand,xlsx_path,EN_MEADCityInput_Naples_D34a.xlsx,,domain-model output,"MAED-City results of D3.4a (Tables A-13, A-15, A-16, A-20 to A-22, Fig. A-62), reconstructed by build_naples_d34a_xlsx.py",reconstruction; a draft MAED-City CETS export was used only as a check
 Naples,energy demand,detailed_heating_breakdown,False,,assumed,build_naples_d34a_xlsx.py,not read by the model
 Naples,energy demand,bau_growth,"{'households': -0.01, 'services': 0.008, 'industry': 0.009, 'freight': -0.004, 'transport_other': -0.004}",1/yr,domain-model output,"MAED-City BAU results, D3.4a (D58)",
+Naples,energy demand,bau_row_ratio,hh_cooling_electric: [2050: 1.55611],,assumed,TODO,
 Naples,energy supply,xlsx_path,Supply_Data_Naples.xlsx,,domain-model output,"IESopt results Naples of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699), via D3.4a Tables A-19, A-24, A-25, A-26",27 of 29 values equal (docs/port_verification.md)
+Naples,energy supply,electrolysis_follows_h2_demand,True,,assumed,TODO,
 Naples,energy supply,grid_emission_factor,2019: 0.362; 2030: 0.15; 2050: 0.01,kg CO2/kWh,assumed,2019: Terna / Nowtricity (observed); 2030: PNIEC 2023; 2050: full decarbonisation,
 Naples,energy supply,plater_pv_target_2050,899,MWp,domain-model output,D3.4a Table A-24,not read by the model; PV capacity comes from the supply table
 Naples,energy supply,fossil_power_dispatch_mode,fixed_schedule,,assumed,as Granollers,
@@ -230,6 +233,7 @@ South Westphalia,mobility,traffic_calming_time_bonus,walk: [2019: 0; 2030: 0.025
 South Westphalia,mobility,fifteen_minute_time_bonus,walk: [2019: 0; 2030: 0.05; 2040: 0.1; 2050: 0.15]; bicycle: [2019: 0; 2030: 0.025; 2040: 0.05; 2050: 0.075],share,domain-model output,ABM light measure tables (D41); deliverable table TODO,perceived-time bonus
 South Westphalia,energy demand,xlsx_path,EN_MEADCityInput_SouthWestphalia.xlsx,,domain-model output,"MAED-City results of D3.5 (Tables 9, 11, 12, 13, 16-18, Fig. 22), reconstructed by build_southwestphalia_xlsx.py",reconstruction; to be replaced by the MAED-City CETS export
 South Westphalia,energy demand,bau_growth,"{'households': -0.00347, 'services': -0.00347, 'industry': 0.00709, 'freight': -0.00151, 'transport_other': -0.00151}",1/yr,domain-model output,"MAED-City BAU results, D3.5 section 5.3.3.2 (D58)",
+South Westphalia,energy demand,bau_row_ratio,hh_cooling_electric: [2050: 0.999936],,assumed,TODO,
 South Westphalia,energy supply,xlsx_path,Supply_Data_SouthWestphalia.xlsx,,domain-model output,"Supply_Data_SouthWestphalia.xlsx from the IESopt results SWF of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699), as D3.5 Tables 15-22",59 of 60 values equal (docs/port_verification.md)
 South Westphalia,energy supply,electrolysis_follows_h2_demand,True,,assumed,TODO,
 South Westphalia,energy supply,grid_emission_factor,2019: 0.4; 2030: 0.15; 2050: 0.01,kg CO2/kWh,assumed,"2019: UBA (observed); 2030, 2050 assumed (80 % RE by 2030, climate neutrality 2045)",not from D3.5

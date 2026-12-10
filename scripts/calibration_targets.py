@@ -15,7 +15,7 @@ Transport (Tallinn, Naples, South Westphalia): ABM light scenario exports (abm_b
                      year; model: PI = 1 with only the corresponding lever active (lever_pi) against PI = 1
                      with all levers off
 Tallinn, other sub-models: MAED-City direct CO2 2019 (D3.3), district heat (D3.3 Table 6), PALM-4U scenario
-    temperatures (Zenodo 10.5281/zenodo.18256265), CDD reductions of the PALM-4U measures (D3.3 section 5.5.7.6).
+    temperatures (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), CDD reductions of the PALM-4U measures (D3.3 section 5.5.7.6).
 Granollers: checkpoints of the standalone v8 model (granollers_integrated_model.py: REF_MOB, V4_EM).
 Superseded targets (kept visible): Tallinn car share 20 % in 2050 (Vensim run, D2.4); Naples car distance
     share 35 % in 2050 (calibrate_naples.py).
@@ -63,8 +63,8 @@ TOL_EFFECT_RMSE_PP = 2.0  # RMSE of the single-measure effects, pp of the car-dr
 TALLINN_DIRECT_CO2_2019 = 901.0  # kt, MAED-City (D3.3)
 TOL_DIRECT_CO2 = 0.01  # relative
 TOL_BAU_DRIFT_PP = 0.5  # Tallinn BAU 2019-2023, car (driver + passenger) pkm share
-PALM_DT = {"tmax": {2030: -0.07, 2040: -0.07, 2050: -0.07}, "tmin": {2030: -0.09, 2040: -0.11, 2050: -0.15}}  # K
-TOL_PALM_K = 0.05
+PALM_DT = {"tmax": {2030: -0.07, 2040: -0.04, 2050: -0.07}, "tmin": {2030: -0.09, 2040: -0.11, 2050: -0.15}}  # K
+TOL_PALM_K = 0.06
 TOL_CDD_PP = 0.5  # pp of the CDD reduction
 GRANOLLERS_YEARS = [2019, 2025, 2030, 2040, 2050]
 GRANOLLERS_REF_MOB = {"car fossil": [4112, 3350, 2587, 773, 111], "public transport": [1330, 855, 766, 1083, 1419],

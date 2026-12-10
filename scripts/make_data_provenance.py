@@ -144,7 +144,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Tallinn", "city_area_km2"): ("observed", "TODO", ""),
     ("Tallinn", "coupling"): ("assumed", "D2.4 Table 14 (pathway coupling of greening with traffic calming, D60)", "model option"),
     ("Tallinn", "xlsx_path:supply"): ("domain-model output", "Supply_Data_Tallinn.xlsx from the IESopt results Tallinn of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699)", "all 52 values equal (docs/port_verification.md)"),
-    ("Tallinn", "output_scale"): ("calibrated", "PALM-4U scenario rasters (Zenodo 10.5281/zenodo.18256265), domain means 2030/2040/2050", "least squares over the three years"),
+    ("Tallinn", "output_scale"): ("calibrated", "PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), domain means 2030/2040/2050", "least squares over the three years"),
     ("Tallinn", "development_in_reference"): ("assumed", "city_config.py [A]", "new buildings of the PALM-4U scenarios belong to BAU"),
     # ---------------- Granollers ----------------
     ("Granollers", "population_internal"): ("observed", "EN_MEADCityInput_0527_v6.xlsx row 35 (ICAEN/Ajuntament 2019)", ""),
