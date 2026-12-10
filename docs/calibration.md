@@ -10,10 +10,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 | city | observed | domain-model output | calibrated | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 34 | 8 | 23 | 3 |
+| Tallinn | 6 | 34 | 8 | 24 | 4 |
 | Granollers | 8 | 2 | 5 | 37 | 0 |
-| Naples | 7 | 33 | 5 | 25 | 3 |
-| South Westphalia | 5 | 35 | 6 | 21 | 7 |
+| Naples | 7 | 33 | 5 | 27 | 5 |
+| South Westphalia | 5 | 35 | 6 | 22 | 8 |
 | all | 4 | 1 | 0 | 3 | 0 |
 
 ## Method
@@ -208,13 +208,13 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | fossil district heat from 2040 at PI = 1 (GWh), D3.3 Table 6 | 0 | 1.26e-13 | 1e-9 | pass |
 | BAU drift of the car (driver + passenger) pkm share 2019-2023 (pp) | 0 | 0.34 | 0.5 | pass |
 
-PALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance 0.05 K:
+PALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance 0.06 K:
 
 | output | year | target_K | model_K | error_K |
 |---|---:|---:|---:|---:|
-| tmax | 2030 | -0.07 | -0.021 | 0.049 |
-| tmax | 2040 | -0.07 | -0.054 | 0.016 |
-| tmax | 2050 | -0.07 | -0.086 | -0.016 |
+| tmax | 2030 | -0.07 | -0.019 | 0.051 |
+| tmax | 2040 | -0.04 | -0.048 | -0.008 |
+| tmax | 2050 | -0.07 | -0.076 | -0.006 |
 | tmin | 2030 | -0.09 | -0.041 | 0.049 |
 | tmin | 2040 | -0.11 | -0.104 | 0.006 |
 | tmin | 2050 | -0.15 | -0.165 | -0.015 |

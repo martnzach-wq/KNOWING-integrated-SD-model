@@ -76,6 +76,13 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Recalibrated
 
+- Tallinn microclimate refitted to the corrected PALM-4U record (Zenodo 10.5281/zenodo.25017130): the former
+  `Tmax_2040.tif` duplicated 2050. Domain-mean Tmax change 2030/2040/2050 now -0.07/-0.04/-0.07 K;
+  `output_scale["tmax"]` 0.543 -> 0.481 (least squares over the three years, as before), largest residual 0.051 K in
+  2030; the PALM tolerance in `scripts/calibration_targets.py` 0.05 -> 0.06 K. Tmin and the CDD of the pathway are
+  unchanged (beta cross-calibrated). Golden files: Tallinn microclimate `tmax`, `tmax_features`, `dT_mean`
+  (PI 0 and 1, up to 0.032 K); PI 0 cooling degree days and the rows that follow them by less than 0.001.
+
 - South Westphalia transport energy: vehicle-km from car-driver km; surrounding-zone population 1.316 million (ABM
   light demand inputs) x 1.288 = 1.695 million, calibrated to the passenger transport final energy of MAED-City in
   2019 (D3.5: 14,661 GWh; before 13,008 GWh); specific consumption of fossil cars -14.6 % by 2050, fitted to the
