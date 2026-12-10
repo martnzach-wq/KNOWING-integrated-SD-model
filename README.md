@@ -17,8 +17,9 @@ Annual time step, 2019 to 2050, explicit (Euler) integration. Coupling order:
 1. **Microclimate** (`microclimate.py`, from `Submodel_MicroClimate_v4.mdl`): urban features per land-cover class
    (sealed area, building volume, young and mature trees) set the hot-day air temperature; the city-average
    cooling modifies the cooling degree days (CDD) of the MAED-City pathway. Calibrated on PALM-4U for Tallinn;
-   Naples has an optional configuration from its PALM-4U greening run (`NAPLES_MICROCLIMATE`, off by default,
-   docs/microclimate_naples.md); the other cities use the MAED-City CDD trajectory (or a constant CDD) only.
+   Naples and Granollers have optional configurations from their PALM-4U runs (`NAPLES_MICROCLIMATE`,
+   `GRANOLLERS_MICROCLIMATE`, off by default, docs/microclimate_naples.md, docs/microclimate_granollers.md); the
+   other cities use the MAED-City CDD trajectory (or a constant CDD) only.
 2. **Mobility** (`mobility.py`, from `Submodel_Mobility_v10.mdl`): trips per mode (car, car passenger, public
    transport, bicycle, walk), trip-length class, zone (internal, origin-destination) and behavioural coping type
    (D1.3). Mode change is driven by the generalised cost (cost, travel time x value of time, attractiveness),
@@ -168,7 +169,7 @@ verification (the published models run with PySD against the port, for Tallinn a
   (MPI-ESM1-2-HR, SSP3-7.0; 40-81 over the GCMs).
 - Granollers: the pathway-figure measures with the transferred mode choice stay above the v8 car checkpoints after
   2019 (car-driver pkm share 2050 about 51 % against 16 %; `docs/calibration.md`); the v8 model adds street
-  greening and car-occupancy measures. Microclimate (PALM-4U, Zenodo 18328226) and flooding are not yet coupled.
+  greening and car-occupancy measures. Flooding (Congost) is not yet coupled.
 
 ## How to cite
 

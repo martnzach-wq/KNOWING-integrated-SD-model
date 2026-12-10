@@ -1495,6 +1495,22 @@ NAPLES_MICROCLIMATE = MicroclimateConfig(
     cdd_includes_pathway=False,
 )
 
+# optional microclimate of Granollers (off: GRANOLLERS.microclimate stays None); switch on with
+# dataclasses.replace(GRANOLLERS, microclimate=GRANOLLERS_MICROCLIMATE). Calibration table from
+# scripts/build_granollers_microclimate.py: PALM-4U runs of D3.4 (Zenodo 10.5281/zenodo.18328226), the Connecta Natura
+# measures B2-B4 (2.12 ha of paving turned into vegetation) on the municipal land inside the PALM domain: +0.0167 K
+# tmin per percentage point of sealed area [D]; the tmax change does not differ from the placebo spread and is set to
+# 0 [A]. The pathway figure unseals 26,880 m2 by 2030: 1.268 times the PALM run, built up linearly from 2019 [L]. Trees
+# get no coefficient (18 tree cells in the run). CDD constant (no measure effect) [A]; relative CDD change per K from
+# Naples (0.335) [T].
+GRANOLLERS_MICROCLIMATE = MicroclimateConfig(
+    calibration_csv=_resolve_data_path("mc4_cal_granollers.csv"),
+    city_area_km2=14.95,  # GISCO LAU 2021 ES_08096 [D]
+    beta=0.335,
+    policy_unseal={2019: 1.268, 2050: 1.268},  # 2.688 ha / 2.12 ha of the PALM run
+    cdd_includes_pathway=False,
+)
+
 # optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with
 # dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH). Inputs from
 # scripts/build_swf_heat_health.py: DLNM of region Central (NRW), Winklmayr et al. 2022 [L]; population, deaths and
