@@ -43,9 +43,8 @@ INACTIVE = {
     ("tallinn", "electrolysis"): "no electrolyser demand in the IESopt table",
     ("granollers", "area_toll"): "no area toll (area_toll_applicable False)",
     ("granollers", "distance"): "no distance-adaptation policy series",
-    ("granollers", "ev"): "no BAU EV trajectory: BAU and pathway share one EV curve",
     ("granollers", "street_green"): "lever factor 0 (lever_calibration)",
-    **{("granollers", g): "no bau_growth: the group follows the CETS row in every scenario" for g in DEMAND},
+    ("granollers", "car_passenger"): "not a measure of the pathway figure (empty policy series)",
     ("granollers", "wind"): "no wind capacity", ("granollers", "hydro"): "no hydro capacity",
     ("granollers", "district_heating"): "no district heating", ("granollers", "electrolysis"): "no electrolyser demand",
     ("naples", "street_green"): "not a Naples lever (empty policy series)", ("naples", "hydro"): "no hydro capacity",
@@ -170,24 +169,22 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 
 ## Granollers: BAU and PI = 1 differ by {tot0 - tot1:.1f} kt in 2050
 
-Total emissions 2050: BAU {tot0:.1f} kt, PI = 1 {tot1:.1f} kt (the handover's 47.0 and 32.9 kt are the
-`mode_specific` pkm method).
+Total emissions 2050: BAU {tot0:.1f} kt, PI = 1 {tot1:.1f} kt.
 
 {_md(g)}
 
-- **EV fleet.** Granollers has no BAU EV trajectory (`ev_bau_trajectory` empty, `ev_bau_damping_pivot_year`
-  None), so BAU and the pathway share one EV curve ({ev0:.0f} % in 2050 in both). In Tallinn, by comparison,
-  removing the EV lever alone adds {float(t.loc[(t.city == "tallinn") & (t.lever == "ev"), "emissions (kt)"].iloc[0]):.0f} kt in 2050.
-- **Buildings and industry.** No `bau_growth` is set, so every energy-demand group follows the MAED-City CETS row
-  in both scenarios: building and industry fuels are identical ({em["em_other"]:+.2f} kt).
+- **EV fleet.** The reference keeps the 2019 fleet share ({ev0:.1f} % in 2050), the pathway reaches {ev1:.0f} %;
+  removing the EV lever alone adds {float(t.loc[(t.city == "granollers") & (t.lever == "ev"), "emissions (kt)"].iloc[0]):.1f} kt in 2050.
+- **Buildings and industry.** Granollers has no MAED-City BAU: the reference keeps the 2019 energy intensity per
+  inhabitant and grows with the population (`bau_growth` 0.78 %/a), the pathway follows the CETS row (PAESC -40 %
+  by 2030, net zero 2050). Building and industry fuels carry {-em["em_other"]:.1f} kt.
 - **Local power supply.** The supply levers carry {-em["em_elec_prod"]:.1f} kt (local fossil power); removing the
   `other` group (gas CHP) alone adds {sup["other"]:.1f} kt, the PV group {sup["pv"]:.1f} kt.
 - **Mobility.** The mode shift lowers the car-driver pkm share from {car0:.1f} % to {car1:.1f} % and transport
   emissions by {-em["em_transport"]:.1f} kt; street greening is off (lever factor 0) and there is no area toll or
   distance lever.
 
-The BAU of Granollers therefore already contains the electrification and the building pathway of the CETS table;
-the PI only moves mode choice and local supply.
+Buildings and industry carry most of the gap, followed by transport (mode shift and EV fleet) and local supply.
 """
 
 

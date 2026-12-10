@@ -84,8 +84,8 @@ def test_granollers_2019(variable):
     assert abs(_granollers(variable, 2019)) <= ct.TOL_GRANOLLERS_2019
 
 
-GAP = ("the mode-choice scale and lever factors are transferred from Tallinn and Naples (D55/D56) instead of "
-       "being fitted to the v8 checkpoints; the gap stays visible until Granollers is recalibrated")
+GAP = ("the mode-choice scale and lever factors are transferred from the donors at the intensities of the pathway "
+       "figure (D55/D56); the v8 checkpoints include street greening and car-occupancy measures it does not contain")
 
 
 @pytest.mark.parametrize("variable", GRANOLLERS_VARS[:3])

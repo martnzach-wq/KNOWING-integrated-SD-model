@@ -76,6 +76,18 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Recalibrated
 
+- Granollers on the measures of the KNOWING pathway figure (m = 1) and a population-driven reference. Mobility
+  series: road pricing 0 in 2030 and 0.30 EUR/km from 2040; cycling 66 % of the SUMP measures in 2030 (policy 1.0,
+  resistance reduction 0.231), 100 % in 2040; no car-occupancy measure (v8: 0.5/1.5/1.5). Logit scale and
+  adjustment 0.0781/0.7671 -> 0.1841/0.7789 (donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0); lever
+  factors refitted to the transferred single-measure effects (capacity 0.468, parking 2.217, road pricing 0.793,
+  cycling 1.215, PT travel time 0.663). Energy reference: `bau_growth` 0.78 %/a for every group (2019 intensity per
+  inhabitant, population 60,108 -> 76,500 by 2050); before, PI = 0 followed the CETS rows. EV reference
+  `ev_bau_trajectory` 0.2 % (fleet share of 2019) [A]; before, BAU and pathway shared the 80 % curve. Emissions 2050:
+  PI = 0 47.0 -> 249.1 kt, PI = 1 33.0 -> 33.2 kt. Golden files: Granollers PI 0 and 1. `scripts/lever_effects.py`:
+  the Granollers energy-demand groups and the EV lever are active, car occupancy is inactive. The v8 checkpoints stay strict `xfail`
+  comparisons.
+
 - Tallinn microclimate refitted to the corrected PALM-4U record (Zenodo 10.5281/zenodo.25017130): the former
   `Tmax_2040.tif` duplicated 2050. Domain-mean Tmax change 2030/2040/2050 now -0.07/-0.04/-0.07 K;
   `output_scale["tmax"]` 0.543 -> 0.481 (least squares over the three years, as before), largest residual 0.051 K in
