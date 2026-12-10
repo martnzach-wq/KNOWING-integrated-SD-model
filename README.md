@@ -169,7 +169,8 @@ verification (the published models run with PySD against the port, for Tallinn a
   (MPI-ESM1-2-HR, SSP3-7.0; 40-81 over the GCMs).
 - Granollers: the pathway-figure measures with the transferred mode choice stay above the v8 car checkpoints after
   2019 (car-driver pkm share 2050 about 51 % against 16 %; `docs/calibration.md`); the v8 model adds street
-  greening and car-occupancy measures. Flooding (Congost) is not yet coupled.
+  greening and car-occupancy measures. Congost flooding enters as a risk table of the InfoWorks ICM runs
+  (`GRANOLLERS_FLOODING`, off by default, docs/flooding.md): expected annual damage, not a hydraulic model.
 
 ## How to cite
 

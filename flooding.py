@@ -11,12 +11,15 @@ Event model (one design event per year, hourly input, Euler with step dt as the 
 Annual coupling: the design event of each year is the reference event scaled by the climate driver (rain_scale,
 e.g. the change of the annual maximum 3-day precipitation of a climate member) and lifted by sea_level_rise; the land
 cover follows the levers (depaving, permeable grey areas, building tanks, roof retention, drainage maintenance).
-City indicators, two modes:
+City indicators, three modes:
   - elasticity (default): the SFINCS flooded areas of the reference state scaled with the ratio of the event peak
     depths, area(y) = area_ref * (peak(y) / peak_ref) ** elasticity;
   - volume curve (volume_ref_million_m3 set): the peak ratio scales the SFINCS flood volume of the reference state,
     measures with a SFINCS storage volume lower it by uptake * storage, and the flooded areas follow the SFINCS
-    volume-area curve; sea-level rise adds area per metre (the event itself stays pluvial).
+    volume-area curve; sea-level rise adds area per metre (the event itself stays pluvial);
+  - risk table (risk_table_csv set): no event model; damage, flooded area and volume per climate, configuration and
+    return period of a domain model, interpolated linearly between the reference and the future climate and between
+    the configuration without and with each measure; expected annual damage over the return periods.
 """
 
 from __future__ import annotations
@@ -170,6 +173,8 @@ def run_flooding(city, years=range(2019, 2051), pi: float = 1.0) -> pd.DataFrame
     """Annual flooding indicators of a city with a FloodingConfig (city.flooding); the measure paths (event levers
     and the uptake of SFINCS measures) are pathway paths and scale with the scenario PI, the climate inputs do not."""
     fl = city.flooding
+    if fl.risk_table_csv is not None:
+        return run_risk_table(fl, years, pi)
     rain, sea = load_event(fl.event_csv)
     ref = peak_depth(rain, sea, fl.event or EventParameters(), fl.dt)
     rows = []
@@ -202,3 +207,50 @@ def _curve(points: dict, x: float) -> float:
     if x <= xs[-1]:
         return float(np.interp(x, xs, ys))
     return float(ys[-1] + (ys[-1] - ys[-2]) / (xs[-1] - xs[-2]) * (x - xs[-1]))
+
+
+def expected_annual_damage(return_periods, damages) -> float:
+    """Expected annual damage: trapezoid over the exceedance probability 1/T between the modelled return periods, and
+    the damage of the rarest event for all rarer events; events more frequent than the shortest return period add
+    nothing."""
+    order = np.argsort(np.asarray(return_periods, float))
+    p = 1.0 / np.asarray(return_periods, float)[order]
+    d = np.asarray(damages, float)[order]
+    return float(np.sum((p[:-1] - p[1:]) * (d[:-1] + d[1:]) / 2) + p[-1] * d[-1])
+
+
+RISK_COLUMNS = ("damage_eur", "area_km2", "volume_million_m3")
+
+
+def run_risk_table(fl, years=range(2019, 2051), pi: float = 1.0) -> pd.DataFrame:
+    """Risk-table mode of a FloodingConfig: state = reference climate and configuration, moved by the climate weight
+    w(y) towards the future climate and by the uptake u_i(y) = PI x measure_uptake of each measure towards its
+    configuration, the measure effect taken at the same climate weight."""
+    t = pd.read_csv(fl.risk_table_csv, dtype={"climate": str, "configuration": str})
+
+    def state(climate: str, configuration: str) -> pd.DataFrame:
+        s = t[(t.climate == climate) & (t.configuration == configuration)]
+        if s.empty:
+            raise ValueError(f"risk table has no rows for climate {climate!r}, configuration {configuration!r}")
+        return s.set_index("return_period").sort_index()[list(RISK_COLUMNS)]
+
+    c0, k0 = fl.risk_climate_ref, fl.risk_configuration_ref
+    c1 = fl.risk_climate_future or c0
+    base = {c: state(c, k0) for c in {c0, c1}}
+    delta = {(c, name): state(c, k) - base[c] for c in {c0, c1} for name, k in fl.risk_measures.items()}
+    rp = fl.risk_report_return_period
+    rows = []
+    for y in years:
+        w = series_value(fl.risk_climate_weight, y, 0.0) if c1 != c0 else 0.0
+        v = (1 - w) * base[c0] + w * base[c1]
+        row = {"year": y, "flood_climate_weight": w}
+        for name in fl.risk_measures:
+            u = pi * series_value(fl.measure_uptake.get(name, {}), y, 0.0)
+            v = v + u * ((1 - w) * delta[(c0, name)] + w * delta[(c1, name)])
+            row[f"flood_uptake_{name}"] = u
+        row |= {"flood_ead_million_eur": expected_annual_damage(v.index, v.damage_eur) / 1e6,
+                "flood_damage_million_eur": float(v.damage_eur.loc[rp]) / 1e6,
+                "flood_area_km2": float(v.area_km2.loc[rp]),
+                "flood_volume_million_m3": float(v.volume_million_m3.loc[rp])}
+        rows.append(row)
+    return pd.DataFrame(rows).set_index("year")
