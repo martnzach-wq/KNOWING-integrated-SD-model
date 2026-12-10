@@ -30,7 +30,11 @@ def main(argv=None):
     rows = []
     for f in sorted(Path(args.rasters).glob("REG_GRID_*.tif")):
         scenario = re.search(r"REG_GRID_(baseline|ssp\d+(?:_heslr)?_\d{4})", f.name).group(1)
-        measure = "sponge_city" if "enh_urb_infil" in f.name else "secap_infiltration" if "secap_infil" in f.name else "none"
+        measure = "none"
+        if "enh_urb_infil" in f.name:
+            measure = "sponge_city"
+        elif "secap_infil" in f.name:
+            measure = "secap_infiltration"
         with rasterio.open(f) as r:
             cell_km2 = abs(r.res[0] * r.res[1]) / 1e6
             depth, _ = mask(r, naples.geometry, crop=True, nodata=np.nan)
