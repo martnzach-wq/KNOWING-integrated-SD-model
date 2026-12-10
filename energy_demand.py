@@ -152,6 +152,14 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         pts = sorted(series_.items())
         return pi * np.interp(years, [y for y, _ in pts], [v for _, v in pts])
 
+    def bau_of(key, cets, growth):
+        """Reference trajectory of a row: the 2019 row grown at the group rate, or the CETS row times its BAU ratio."""
+        ratio = (getattr(edc, "bau_row_ratio", {}) or {}).get(key)
+        if ratio:
+            pts = sorted({YEARS[0]: 1.0, **ratio}.items())
+            return cets * np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+        return cets[0] * (1 + growth) ** (years - YEARS[0])
+
     def bau_cets(key):
         """Reference and CETS row of a CETS key (None for overridden or missing rows, or groups without BAU)."""
         label = CETS_ROWS[key]
@@ -161,7 +169,7 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         growth = (getattr(edc, "bau_growth", {}) or {}).get(group_of(key))
         if growth is None:
             return None
-        return cets[0] * (1 + growth) ** (years - YEARS[0]), cets
+        return bau_of(key, cets, growth), cets
 
     split = getattr(edc, "lever_split", None) or {}
     split_rows = {}  # group -> {key: (bau, cets)} of the rows the volume / mix split acts on
@@ -183,7 +191,7 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
             return cets
         # energy lever (D2.4 Table 14, D58): reference trajectory with the 2019 carrier shares, moved towards
         # the CETS row by the policy intensity
-        bau = cets[0] * (1 + growth) ** (years - YEARS[0])
+        bau = bau_of(key, cets, growth)
         if group in split and key in split_rows[group]:
             # volume / carrier-mix split of the gap (lever_split): exact linear path with both multiples at 1
             rows = split_rows[group].values()
