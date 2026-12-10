@@ -168,7 +168,8 @@ def pathway_quantities(data: MicroclimateData, city_area_km2: float | None = Non
     mature = data.uf[:, MATURE, :] * data.area[:, None] * 100
     planted = young + mature - mature[:, :1]
     out = {"years": CAL_YEARS, "trees_planted": planted.sum(axis=0)}
-    out["tree_weights"] = np.clip(planted[:, -1], 0, None) / np.clip(planted[:, -1], 0, None).sum()
+    planted_2050 = np.clip(planted[:, -1], 0, None)
+    out["tree_weights"] = planted_2050 / planted_2050.sum() if planted_2050.sum() > 0 else planted_2050
     if city_area_km2:
         class_ha = city_area_km2 * 100 * data.area / 100
         unsealed = class_ha[:, None] * (data.uf[:, SEALED, :1] - data.uf[:, SEALED, :]) / 100
@@ -182,19 +183,26 @@ def _series(points: dict, years=YEARS) -> np.ndarray:
     return np.interp(years, [a for a, _ in pts], [b for _, b in pts])
 
 
-def natural_unit_delta(data: MicroclimateData, mc, pi_scenario: float, removed=(), years=YEARS) -> np.ndarray:
+def natural_unit_delta(
+    data: MicroclimateData, mc, pi_scenario: float, removed=(), years=YEARS, uptake: dict | None = None
+) -> np.ndarray:
     """Feature changes [class, feature, year] of interventions in natural units: ``unseal_ha`` (sealed area
     removed against 2019) and ``plant_trees`` (cumulative trees planted against 2019), placed on the classes
     in the proportions of the PALM-4U pathway in 2050; planted trees count as young trees for
-    TREE_MATURITY_YEARS and as mature trees afterwards."""
+    TREE_MATURITY_YEARS and as mature trees afterwards. With ``unseal_uptake_measure`` the unsealed area is
+    ``unseal_ha_at_full_uptake`` times ``uptake``, the uptake path (0..1) of that flooding measure."""
     years = np.asarray(years)
     delta = np.zeros((len(data.classes), len(FEATURES), len(years)))
     q = pathway_quantities(data, mc.city_area_km2)
-    if mc.unseal_ha and "policy_unseal" not in removed:
+    follows = getattr(mc, "unseal_uptake_measure", None)
+    if (mc.unseal_ha or follows) and "policy_unseal" not in removed:
         if not mc.city_area_km2:
             raise ValueError("city_area_km2 is needed for unseal_ha")
         class_ha = mc.city_area_km2 * data.area  # km2 x % = ha
-        u = pi_scenario * _series(mc.unseal_ha, years)
+        if follows:
+            u = pi_scenario * mc.unseal_ha_at_full_uptake * _series(uptake or {2019: 0.0}, years)
+        else:
+            u = pi_scenario * _series(mc.unseal_ha, years)
         share = np.divide(q["unseal_weights"], class_ha, out=np.zeros(len(class_ha)), where=class_ha > 0)
         delta[:, SEALED] = -100 * share[:, None] * u[None, :]
     if mc.plant_trees and "policy_plant_trees" not in removed:
@@ -236,7 +244,8 @@ def lever_intensity(city, pi_scenario: float, removed=(), years=YEARS) -> np.nda
 
     trees = share(mc.policy_plant_trees, mc.plant_trees, "policy_plant_trees")
     inten[YOUNG] = inten[MATURE] = pi_scenario * trees
-    inten[SEALED] = pi_scenario * share(mc.policy_unseal, mc.unseal_ha, "policy_unseal")
+    natural_unseal = mc.unseal_ha or ({0: 0.0} if getattr(mc, "unseal_uptake_measure", None) else {})
+    inten[SEALED] = pi_scenario * share(mc.policy_unseal, natural_unseal, "policy_unseal")
     if mc.development_in_reference:
         inten[BUILDINGS] = 1.0
     return inten
@@ -268,14 +277,18 @@ def cross_calibrate_beta(fit: MicroclimateFit, reductions: dict = TALLINN_CDD_RE
     return float((x * y).sum() / (x * x).sum())
 
 
-def cdd_series(cdd_cets: dict, fit: MicroclimateFit | None, intensity, beta: float, years=YEARS, delta=None) -> dict:
-    """CDD per year for a policy intensity; CDD_CETS contains the full pathway."""
+def cdd_series(
+    cdd_cets: dict, fit: MicroclimateFit | None, intensity, beta: float, years=YEARS, delta=None,
+    includes_pathway: bool = True,
+) -> dict:
+    """CDD per year for a policy intensity; CDD_CETS contains the full pathway (``includes_pathway``) or no
+    measure effect."""
     ys = sorted(cdd_cets)
     base = np.interp(years, ys, [cdd_cets[y] for y in ys])
     if fit is None:
         return {"cdd": base, "cdd_cets": base, "dT_mean": np.zeros(len(years))}
     d_pi = city_temperatures(fit, intensity, years, delta)["dT_mean"]
-    d_1 = city_temperatures(fit, 1.0, years)["dT_mean"]
+    d_1 = city_temperatures(fit, 1.0, years)["dT_mean"] if includes_pathway else np.zeros(len(years))
     return {"cdd": base * (1 + beta * d_pi) / (1 + beta * d_1), "cdd_cets": base, "dT_mean": d_pi}
 
 
@@ -319,8 +332,13 @@ def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
     if mc.class_area_pct:
         fit = with_class_areas(fit, mc.class_area_pct)
     intensity = lever_intensity(city, pi_scenario, removed)
-    delta = natural_unit_delta(fit.data, mc, pi_scenario, removed) if mc.coupling is None else None
-    out = cdd_series(cdd_cets, fit, intensity, beta, delta=delta)
+    uptake = None
+    measure = getattr(mc, "unseal_uptake_measure", None)
+    if measure:
+        uptake = (getattr(getattr(city, "flooding", None), "measure_uptake", None) or {}).get(measure)
+    delta = natural_unit_delta(fit.data, mc, pi_scenario, removed, uptake=uptake) if mc.coupling is None else None
+    out = cdd_series(cdd_cets, fit, intensity, beta, delta=delta,
+                     includes_pathway=getattr(mc, "cdd_includes_pathway", True))
     out.update({k: v for k, v in city_temperatures(fit, intensity, delta=delta).items()
                 if k in OUTPUTS or k in (f"{o}_features" for o in OUTPUTS)})
     out.update(years=np.array(YEARS), beta=beta, lam=fit.lam, intensity=intensity)
