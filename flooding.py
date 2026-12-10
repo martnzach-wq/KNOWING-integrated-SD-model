@@ -234,19 +234,27 @@ def run_risk_table(fl, years=range(2019, 2051), pi: float = 1.0) -> pd.DataFrame
             raise ValueError(f"risk table has no rows for climate {climate!r}, configuration {configuration!r}")
         return s.set_index("return_period").sort_index()[list(RISK_COLUMNS)]
 
+    def mixed(mix: dict, configuration: str) -> pd.DataFrame:
+        return sum(share * state(c, configuration) for c, share in mix.items())
+
     c0, k0 = fl.risk_climate_ref, fl.risk_configuration_ref
-    c1 = fl.risk_climate_future or c0
-    base = {c: state(c, k0) for c in {c0, c1}}
-    delta = {(c, name): state(c, k) - base[c] for c in {c0, c1} for name, k in fl.risk_measures.items()}
+    future = fl.risk_climate_future or c0
+    mix = {future: 1.0} if isinstance(future, str) else {str(c): float(s) for c, s in future.items()}
+    if abs(sum(mix.values()) - 1.0) > 1e-9:
+        raise ValueError(f"risk_climate_future shares must add up to 1: {mix}")
+    off = mix == {c0: 1.0}
+    base = {"ref": state(c0, k0), "future": mixed(mix, k0)}
+    delta = {(e, name): (state(c0, k) if e == "ref" else mixed(mix, k)) - base[e]
+             for e in base for name, k in fl.risk_measures.items()}
     rp = fl.risk_report_return_period
     rows = []
     for y in years:
-        w = series_value(fl.risk_climate_weight, y, 0.0) if c1 != c0 else 0.0
-        v = (1 - w) * base[c0] + w * base[c1]
+        w = 0.0 if off else series_value(fl.risk_climate_weight, y, 0.0)
+        v = (1 - w) * base["ref"] + w * base["future"]
         row = {"year": y, "flood_climate_weight": w}
         for name in fl.risk_measures:
             u = pi * series_value(fl.measure_uptake.get(name, {}), y, 0.0)
-            v = v + u * ((1 - w) * delta[(c0, name)] + w * delta[(c1, name)])
+            v = v + u * ((1 - w) * delta[("ref", name)] + w * delta[("future", name)])
             row[f"flood_uptake_{name}"] = u
         row |= {"flood_ead_million_eur": expected_annual_damage(v.index, v.damage_eur) / 1e6,
                 "flood_damage_million_eur": float(v.damage_eur.loc[rp]) / 1e6,

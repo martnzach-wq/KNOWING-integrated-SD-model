@@ -71,3 +71,16 @@ def test_pathway_lowers_damage_and_climate_raises_it():
 def test_off_by_default():
     assert cc.GRANOLLERS.flooding is None
     assert cc.NAPLES.flooding is None and cc.NAPLES_FLOODING.risk_table_csv is None
+
+
+def test_climate_mix():
+    """A mix of future climates is the share-weighted mean of the single climates (EAD and indicators are linear)."""
+    years = (2030, 2050)
+    a = _run(years=years, risk_climate_future="a")
+    b = _run(years=years, risk_climate_future="b")
+    mix = _run(years=years, risk_climate_future={"b": 0.31, "a": 0.69})
+    for col in ("flood_ead_million_eur", "flood_damage_million_eur", "flood_area_km2", "flood_volume_million_m3"):
+        assert mix[col].to_numpy() == pytest.approx(0.31 * b[col].to_numpy() + 0.69 * a[col].to_numpy())
+    assert _run(years=years, risk_climate_future={"a": 1.0}).equals(a)
+    with pytest.raises(ValueError):
+        _run(risk_climate_future={"a": 0.5})

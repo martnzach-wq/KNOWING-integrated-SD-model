@@ -587,12 +587,13 @@ class FloodingConfig:
     # risk-table mode (off with risk_table_csv None; replaces the event model): damage, flooded area and flood volume
     # of a domain model per climate, configuration and return period (columns climate, configuration, return_period,
     # damage_eur, area_km2, volume_million_m3). The climate moves from risk_climate_ref to risk_climate_future with
-    # risk_climate_weight {year: 0-1}; each measure {name: configuration} of risk_measures moves the state from
+    # risk_climate_weight {year: 0-1} (risk_climate_future a climate code or a mix {code: share}, shares adding up to
+    # 1, e.g. for an emission path between two modelled ones); each measure {name: configuration} of risk_measures moves the state from
     # risk_configuration_ref towards its configuration by its uptake (measure_uptake x PI). Output: expected annual
     # damage over the return periods, and damage, area and volume of risk_report_return_period
     risk_table_csv: Optional[str] = None
     risk_climate_ref: str = ""
-    risk_climate_future: str = ""
+    risk_climate_future: object = ""  # str or {str: float}
     risk_climate_weight: dict = field(default_factory=dict)
     risk_configuration_ref: str = ""
     risk_measures: dict = field(default_factory=dict)
