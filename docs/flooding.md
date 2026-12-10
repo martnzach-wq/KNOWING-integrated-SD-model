@@ -129,6 +129,9 @@ each measure towards its configuration (the measure effect taken at the same w):
 
 X(y) = (1 - w) X(c0, k0) + w X(c1, k0) + Σ_i u_i [(1 - w) ΔX_i(c0) + w ΔX_i(c1)],  ΔX_i(c) = X(c, k_i) - X(c, k0).
 
+`risk_climate_future` is a climate code or a mix {code: share} with shares adding up to 1, e.g. for an emission
+path between two modelled ones; X(c1, k) is then the share-weighted mean of the climates.
+
 The expected annual damage integrates the damages over the exceedance probability 1/T: trapezoids between the
 modelled return periods, and the damage of the rarest event for all rarer events. Events more frequent than the
 shortest return period add nothing. Output columns: `flood_ead_million_eur`, and damage, flooded area and volume of

@@ -6,6 +6,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `FloodingConfig.risk_climate_future` also takes a mix {climate: share} (shares adding up to 1; default a single
+  code, no result change), e.g. SSP3-7.0 between the SSP1-2.6 and SSP5-8.5 runs of a domain model.
+
 - Risk-table mode of the flooding sub-model (`FloodingConfig.risk_table_csv`, default `None`, no result change):
   damage, flooded area and volume of a domain model per climate, configuration and return period, interpolated
   between the reference and a future climate (`risk_climate_weight`) and between the configuration without and with
