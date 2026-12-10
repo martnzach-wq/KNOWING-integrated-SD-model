@@ -429,6 +429,13 @@ class MicroclimateConfig:
     # True: building heights follow the PALM-4U pathway at every PI, i.e. the urban development of the scenarios
     # belongs to the reference and is no measure; False: they follow the PI like the other features
     development_in_reference: bool = False
+    # unsealing that follows the uptake path (0..1) of a flooding measure (flooding.measure_uptake) and the PI, in ha
+    # at full uptake; the same measure then acts on flood storage and on the microclimate. None: off
+    unseal_uptake_measure: Optional[str] = None
+    unseal_ha_at_full_uptake: float = 0.0
+    # True: the CDD trajectory (MAED-City CETS) already contains the cooling of the full pathway (Tallinn, D3.3), so
+    # the model removes it below PI 1; False: the trajectory has no measure effect and the cooling is applied on top
+    cdd_includes_pathway: bool = True
 
 
 @dataclass
@@ -1452,6 +1459,24 @@ SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True
 # Naples likewise (IESopt 157 GWh electricity for the 99 GWh hydrogen demand of 2050, D3.4a); the outputs at PI 0, 0.5
 # and 1 are unchanged, and a dashboard without an electrolysis lever keeps its reference
 NAPLES.energy_supply.electrolysis_follows_h2_demand = True
+
+# optional microclimate submodel (off: NAPLES.microclimate stays None); switch on with
+# dataclasses.replace(NAPLES, microclimate=NAPLES_MICROCLIMATE), together with NAPLES_FLOODING. Calibration table
+# from scripts/build_naples_microclimate.py: PALM-4U runs of D3.4 section 5.3 (Zenodo 10.5281/zenodo.18329617), the
+# SECAP greening areas (268.6 ha of paving replaced by shrubs) on the municipal land inside the PALM domain:
+# +0.011 K tmax and +0.078 K tmin per percentage point of sealed area [D]; trees and buildings do not change in the
+# runs and get no coefficient. The greening is the SECAP measure of the SFINCS runs, so it follows the uptake of
+# the flooding measure secap_infiltration; all greening areas lie inside the PALM domain [A]. The CDD of MAED-City
+# (326 -> 610) contain no measure effect [A]; relative CDD change per K 0.335 from ISIMIP3b daily mean temperature
+# 2005-2020 at 40.85 N, 14.27 E, CDD base 22 C, mean of five GCMs (0.32-0.35) [D].
+NAPLES_MICROCLIMATE = MicroclimateConfig(
+    calibration_csv=_resolve_data_path("mc4_cal_naples.csv"),
+    city_area_km2=119.17,  # GISCO LAU 2021 IT_063049 [D]
+    beta=0.335,
+    unseal_uptake_measure="secap_infiltration",
+    unseal_ha_at_full_uptake=268.6,
+    cdd_includes_pathway=False,
+)
 
 # optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with
 # dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH). Inputs from
