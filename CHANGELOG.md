@@ -6,6 +6,13 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Optional microclimate of Granollers, `GRANOLLERS_MICROCLIMATE` (off: `GRANOLLERS.microclimate` stays `None`, no
+  result changes). `scripts/build_granollers_microclimate.py` builds `mc4_cal_granollers.csv` from the PALM-4U runs
+  of D3.4 (Zenodo 10.5281/zenodo.18328226): Connecta Natura B2-B4, 2.12 ha of paving turned into vegetation; tmin
+  0.0167 K per pp of sealed area within 50 m of the changed cells (placebo test against random placements of the
+  mask), tmax 0 (no difference from the placebo); unsealing of the pathway figure 26,880 m2 by 2030
+  (`policy_unseal` 1.268); CDD change per K 0.335 from Naples.
+
 - `EnergyDemandConfig.bau_row_ratio` (default empty, no result change): the reference (BAU) trajectory of a row is
   the CETS row times a ratio BAU / CETS (1 in 2019, interpolated) instead of the 2019 row grown with its sector
   group. Set for household cooling in Tallinn, Naples and South Westphalia from the AC share and specific cooling
