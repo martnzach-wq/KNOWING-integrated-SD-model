@@ -82,9 +82,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   adjustment 0.0781/0.7671 -> 0.1841/0.7789 (donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0); lever
   factors refitted to the transferred single-measure effects (capacity 0.468, parking 2.217, road pricing 0.793,
   cycling 1.215, PT travel time 0.663). Energy reference: `bau_growth` 0.78 %/a for every group (2019 intensity per
-  inhabitant, population 60,108 -> 76,500 by 2050); before, PI = 0 followed the CETS rows. Emissions 2050: PI = 0
-  47.0 -> 197.7 kt, PI = 1 33.0 -> 33.2 kt. Golden files: Granollers PI 0 and 1. `scripts/lever_effects.py`: the
-  Granollers energy-demand groups are active, car occupancy is inactive. The v8 checkpoints stay strict `xfail`
+  inhabitant, population 60,108 -> 76,500 by 2050); before, PI = 0 followed the CETS rows. EV reference
+  `ev_bau_trajectory` 0.2 % (fleet share of 2019) [A]; before, BAU and pathway shared the 80 % curve. Emissions 2050:
+  PI = 0 47.0 -> 249.1 kt, PI = 1 33.0 -> 33.2 kt. Golden files: Granollers PI 0 and 1. `scripts/lever_effects.py`:
+  the Granollers energy-demand groups and the EV lever are active, car occupancy is inactive. The v8 checkpoints stay strict `xfail`
   comparisons.
 
 - Tallinn microclimate refitted to the corrected PALM-4U record (Zenodo 10.5281/zenodo.25017130): the former

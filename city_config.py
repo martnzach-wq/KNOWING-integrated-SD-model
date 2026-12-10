@@ -1464,6 +1464,7 @@ SOUTH_WESTPHALIA.energy_demand.bau_row_ratio = {"hh_cooling_electric": {2050: (7
 TALLINN.mobility.ev_bau_trajectory = {2019: 0.03, 2050: 0.4}
 NAPLES.mobility.ev_bau_trajectory = {2019: 0.3, 2050: 1.0}
 SOUTH_WESTPHALIA.mobility.ev_bau_trajectory = {2019: 0.2, 2050: 0.2}
+GRANOLLERS.mobility.ev_bau_trajectory = {2019: 0.2, 2050: 0.2}  # no MAED-City BAU: fleet share of 2019 kept [A]
 # land use (D3.5 5.2, Table 31): CLUMondo sink and the land-based measures of the integrated pathway (afforestation
 # +15 % of the forest area into cropland and pasture, reforested backlanes, calamity areas to climate-adapted mixed
 # forest); the gradual afforestation run, as D3.5 Table 31 names no speed [A]; wind turbines from the supply [T]

@@ -43,7 +43,6 @@ INACTIVE = {
     ("tallinn", "electrolysis"): "no electrolyser demand in the IESopt table",
     ("granollers", "area_toll"): "no area toll (area_toll_applicable False)",
     ("granollers", "distance"): "no distance-adaptation policy series",
-    ("granollers", "ev"): "no BAU EV trajectory: BAU and pathway share one EV curve",
     ("granollers", "street_green"): "lever factor 0 (lever_calibration)",
     ("granollers", "car_passenger"): "not a measure of the pathway figure (empty policy series)",
     ("granollers", "wind"): "no wind capacity", ("granollers", "hydro"): "no hydro capacity",
@@ -174,9 +173,8 @@ Total emissions 2050: BAU {tot0:.1f} kt, PI = 1 {tot1:.1f} kt.
 
 {_md(g)}
 
-- **EV fleet.** Granollers has no BAU EV trajectory (`ev_bau_trajectory` empty, `ev_bau_damping_pivot_year`
-  None), so BAU and the pathway share one EV curve ({ev0:.0f} % in 2050 in both). In Tallinn, by comparison,
-  removing the EV lever alone adds {float(t.loc[(t.city == "tallinn") & (t.lever == "ev"), "emissions (kt)"].iloc[0]):.0f} kt in 2050.
+- **EV fleet.** The reference keeps the 2019 fleet share ({ev0:.1f} % in 2050), the pathway reaches {ev1:.0f} %;
+  removing the EV lever alone adds {float(t.loc[(t.city == "granollers") & (t.lever == "ev"), "emissions (kt)"].iloc[0]):.1f} kt in 2050.
 - **Buildings and industry.** Granollers has no MAED-City BAU: the reference keeps the 2019 energy intensity per
   inhabitant and grows with the population (`bau_growth` 0.78 %/a), the pathway follows the CETS row (PAESC -40 %
   by 2030, net zero 2050). Building and industry fuels carry {-em["em_other"]:.1f} kt.
@@ -186,8 +184,7 @@ Total emissions 2050: BAU {tot0:.1f} kt, PI = 1 {tot1:.1f} kt.
   emissions by {-em["em_transport"]:.1f} kt; street greening is off (lever factor 0) and there is no area toll or
   distance lever.
 
-Buildings and industry carry most of the gap, followed by mode shift and local supply; the EV curve is common to
-both scenarios.
+Buildings and industry carry most of the gap, followed by transport (mode shift and EV fleet) and local supply.
 """
 
 
