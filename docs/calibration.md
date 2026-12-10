@@ -11,7 +11,7 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 | city | observed | domain-model output | calibrated | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|
 | Tallinn | 6 | 34 | 8 | 24 | 4 |
-| Granollers | 8 | 2 | 5 | 37 | 0 |
+| Granollers | 8 | 2 | 5 | 37 | 1 |
 | Naples | 7 | 33 | 5 | 27 | 5 |
 | South Westphalia | 5 | 35 | 6 | 22 | 8 |
 | all | 4 | 1 | 0 | 3 | 0 |
@@ -34,10 +34,13 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   land-cover class are estimated from the within-class changes 2019 to 2030/2040/2050 of the PALM-4U scenario runs
   (area-weighted); the CDD coefficient beta is a least-squares fit through the origin to the D3.3 CDD reductions
   (`microclimate.cross_calibrate_beta`).
-- **Granollers (transfer case).** No ABM light run exists. The logit scale and adjustment are transferred from
-  Tallinn (weight 0.71) and Naples (0.29); value of time from HEATCO (D55, D56). The checkpoints of the standalone
-  v8 model are the reference; they were met by the earlier pairwise-flow (class-R) calibration, whose parameters
-  have no effect under the logit mode choice.
+- **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
+  pathway figure (traffic calming, parking, road pricing from 2030, cycling and public transport at 66 % of the
+  SUMP measures in 2030 and 100 % in 2040, EV 20/55/80 %, PV 79.9 MWp). The logit scale and adjustment are the
+  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0); the lever factors are
+  fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
+  `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
+  2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
 - **Parameters without effect.** With the logit mode choice, `mode_change_damping`, `attr_offset`,
   `attr_distinction`, `base_attr_by_mode_and_zone`, the destination weighting and the CDD compensation of the base
   attractiveness cancel out (see `docs/data_provenance.csv`).
@@ -47,7 +50,7 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 | city | logit_scale | logit_adjustment | value_of_time_base | lever_calibration |
 |---|---|---|---|---|
 | Tallinn | 0.2375 | 0.6973 | 11.37 | capacity 0.321, parking 0.791, area_toll 0.148, road_pricing 0.259, cycling 1.951, pt_traveltime 0.145, distance 0.417, car_passenger 0.826 |
-| Granollers | 0.0781 | 0.7671 | 13.5 | capacity 0.992, parking 5.21, road_pricing 1.802, cycling 3.813, pt_traveltime 1.538, car_passenger 0.758, street_green 0 |
+| Granollers | 0.1841 | 0.7789 | 13.5 | capacity 0.468, parking 2.217, road_pricing 0.793, cycling 1.215, pt_traveltime 0.663, car_passenger 0.758, street_green 0 |
 | Naples | 0.0394 | 1 | 14 | capacity 0.526, parking 10.793, area_toll 0.257, road_pricing 4.522, cycling 100, pt_traveltime 1.193, distance 0.319, car_passenger 5.158 |
 | South Westphalia | 0.0072 | 1 | 14 | capacity 0.253, parking 100, road_pricing 10.5, cycling 0.01, pt_traveltime 6.464, distance 1.048, car_passenger 0.01 |
 
@@ -230,74 +233,75 @@ CDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance 0.5 pp:
 ## Granollers: v8 checkpoints (PI = 1)
 
 Tolerance: 3 % in 2019, 9 % afterwards (the fit of
-the class-R calibration). After 2019 the transferred mode choice does not reproduce the v8 trajectories; these
-checks are strict `xfail` tests.
+the class-R calibration). After 2019 the v8 trajectories are a comparison: the v8 model shifts mode with a street
+greening utility of +-2 and car-occupancy measures that the pathway figure does not contain; these checks are
+strict `xfail` tests.
 
 | variable | year | target | model | error_pct | status |
 |---|---:|---:|---:|---:|---|
 | car fossil (km/cap/yr) | 2019 | 4112 | 4216.5 | +2.5 | pass |
-| car fossil (km/cap/yr) | 2025 | 3350 | 3860.9 | +15.3 | outside tolerance |
-| car fossil (km/cap/yr) | 2030 | 2587 | 3260.8 | +26.0 | outside tolerance |
-| car fossil (km/cap/yr) | 2040 | 773 | 1682.5 | +117.7 | outside tolerance |
-| car fossil (km/cap/yr) | 2050 | 111 | 742.9 | +569.3 | outside tolerance |
+| car fossil (km/cap/yr) | 2025 | 3350 | 3883.3 | +15.9 | outside tolerance |
+| car fossil (km/cap/yr) | 2030 | 2587 | 3307.6 | +27.9 | outside tolerance |
+| car fossil (km/cap/yr) | 2040 | 773 | 1707.1 | +120.8 | outside tolerance |
+| car fossil (km/cap/yr) | 2050 | 111 | 752.4 | +577.8 | outside tolerance |
 | public transport (km/cap/yr) | 2019 | 1330 | 1368.1 | +2.9 | pass |
-| public transport (km/cap/yr) | 2025 | 855 | 1431.4 | +67.4 | outside tolerance |
-| public transport (km/cap/yr) | 2030 | 766 | 1493.7 | +95.0 | outside tolerance |
-| public transport (km/cap/yr) | 2040 | 1083 | 1779.9 | +64.3 | outside tolerance |
-| public transport (km/cap/yr) | 2050 | 1419 | 1799.0 | +26.8 | outside tolerance |
+| public transport (km/cap/yr) | 2025 | 855 | 1404.4 | +64.3 | outside tolerance |
+| public transport (km/cap/yr) | 2030 | 766 | 1425.9 | +86.2 | outside tolerance |
+| public transport (km/cap/yr) | 2040 | 1083 | 1718.7 | +58.7 | outside tolerance |
+| public transport (km/cap/yr) | 2050 | 1419 | 1687.9 | +19.0 | outside tolerance |
 | active (km/cap/yr) | 2019 | 681 | 684.2 | +0.5 | pass |
-| active (km/cap/yr) | 2025 | 802 | 698.1 | -13.0 | outside tolerance |
-| active (km/cap/yr) | 2030 | 906 | 714.4 | -21.1 | outside tolerance |
-| active (km/cap/yr) | 2040 | 1185 | 780.0 | -34.2 | outside tolerance |
-| active (km/cap/yr) | 2050 | 1453 | 786.4 | -45.9 | outside tolerance |
+| active (km/cap/yr) | 2025 | 802 | 698.0 | -13.0 | outside tolerance |
+| active (km/cap/yr) | 2030 | 906 | 715.5 | -21.0 | outside tolerance |
+| active (km/cap/yr) | 2040 | 1185 | 780.5 | -34.1 | outside tolerance |
+| active (km/cap/yr) | 2050 | 1453 | 826.0 | -43.2 | outside tolerance |
 | electricity emissions (kt) | 2019 | 129.4 | 129.8 | +0.3 | pass |
 | electricity emissions (kt) | 2025 | 83.4 | 89.5 | +7.3 | pass |
-| electricity emissions (kt) | 2030 | 45 | 50.9 | +13.0 | outside tolerance |
+| electricity emissions (kt) | 2030 | 45 | 50.8 | +13.0 | outside tolerance |
 | electricity emissions (kt) | 2040 | 29.1 | 31.1 | +6.7 | pass |
-| electricity emissions (kt) | 2050 | 13.3 | 6.1 | -54.0 | outside tolerance |
+| electricity emissions (kt) | 2050 | 13.3 | 6.1 | -53.9 | outside tolerance |
 
 ## Granollers: fits to the v8 checkpoints
 
 `scripts/fit_granollers.py` fits the logit scale, adjustment and lever factors of Granollers to the mobility
 checkpoints above (bounded least squares on the log ratios; the transferred configuration and four random starts):
 `free` with lever factors 0.01 to 100, `band` within 0.27 to 3.5 times the transferred factors (D56). The
-configuration `GRANOLLERS` is not changed. Results (`paper/granollers_recalibration.csv`; errors in %, shares at
+configuration `GRANOLLERS` is not changed by the script. Results (`paper/granollers_recalibration.csv`; errors in %, shares at
 PI = 1):
 
 | kind | name | transfer | free | band |
 |---|---|---|---|---|
-| fit | sum of squared log errors | 5.936 | 1.054 | 2.085 |
-| fit | starts reaching the optimum (of 5) | - | 3 | 4 |
+| fit | sum of squared log errors | 5.818 | 1.715 | 1.877 |
+| fit | starts reaching the optimum (of 5) | - | 2 | 1 |
 | error_pct | car fossil 2019 | 2.542 | 2.542 | 2.542 |
-| error_pct | car fossil 2025 | 15.25 | 12.96 | 12.74 |
-| error_pct | car fossil 2030 | 26.04 | 35.81 | 4.698 |
-| error_pct | car fossil 2040 | 117.7 | 49.48 | 5.047 |
-| error_pct | car fossil 2050 | 569.3 | 13.73 | 64.99 |
+| error_pct | car fossil 2025 | 15.92 | 12.18 | 16.17 |
+| error_pct | car fossil 2030 | 27.86 | 11.8 | 26.99 |
+| error_pct | car fossil 2040 | 120.8 | 8.013 | 17.62 |
+| error_pct | car fossil 2050 | 577.8 | 37.48 | 27.34 |
 | error_pct | public transport 2019 | 2.866 | 2.866 | 2.866 |
-| error_pct | public transport 2025 | 67.42 | 38.92 | 68.79 |
-| error_pct | public transport 2030 | 94.99 | -7.142 | 79.78 |
-| error_pct | public transport 2040 | 64.35 | 25.39 | 32.76 |
-| error_pct | public transport 2050 | 26.78 | 19.23 | 21.19 |
+| error_pct | public transport 2025 | 64.25 | 52.31 | 61.39 |
+| error_pct | public transport 2030 | 86.15 | 49.47 | 71.14 |
+| error_pct | public transport 2040 | 58.7 | 45.97 | 60.97 |
+| error_pct | public transport 2050 | 18.95 | 39.25 | 3.102 |
 | error_pct | active 2019 | 0.4649 | 0.4649 | 0.4649 |
-| error_pct | active 2025 | -12.96 | 12.42 | -5.55 |
-| error_pct | active 2030 | -21.15 | 2.996 | 41.63 |
-| error_pct | active 2040 | -34.18 | 47.69 | 101.7 |
-| error_pct | active 2050 | -45.88 | 88.74 | 97.29 |
-| parameter | logit_scale | - | 0.2448 | 0.3374 |
-| parameter | logit_adjustment | - | 0.2074 | 0.1038 |
-| lever factor | capacity | - | 7.66 | 3.472 |
-| lever factor | parking | - | 0.01024 | 1.45 |
-| lever factor | road_pricing | - | 1.186 | 0.4886 |
-| lever factor | cycling | - | 17.69 | 8.725 |
-| lever factor | pt_traveltime | - | 0.01 | 1.343 |
-| lever factor | car_passenger | - | 39.67 | 0.2371 |
-| lever factor | street_green | - | 0.01001 | - |
+| error_pct | active 2025 | -12.96 | 7.093 | -11.75 |
+| error_pct | active 2030 | -21.03 | 39.08 | -10.47 |
+| error_pct | active 2040 | -34.13 | 92.43 | 74.36 |
+| error_pct | active 2050 | -43.15 | 95.14 | 121 |
+| parameter | logit_scale | - | 0.2829 | 2 |
+| parameter | logit_adjustment | - | 0.09687 | 0.1265 |
+| lever factor | capacity | - | 0.01379 | 0.1264 |
+| lever factor | parking | - | 0.06564 | 0.5988 |
+| lever factor | road_pricing | - | 17.86 | 1.95 |
+| lever factor | cycling | - | 8.619 | 0.4542 |
+| lever factor | pt_traveltime | - | 0.01002 | 0.179 |
+| lever factor | car_passenger | - | 0.03437 | 2.525 |
+| lever factor | street_green | - | 0.01015 | - |
 | pkm share PI = 1 (%) | car driver 2019 | - | 58.07 | 58.07 |
 | pkm share PI = 1 (%) | car driver + passenger 2019 | - | 67.31 | 67.31 |
-| pkm share PI = 1 (%) | car driver 2030 | - | 20.92 | 48.12 |
-| pkm share PI = 1 (%) | car driver + passenger 2030 | - | 72.76 | 56 |
-| pkm share PI = 1 (%) | car driver 2050 | - | 0.2591 | 13.93 |
-| pkm share PI = 1 (%) | car driver + passenger 2050 | - | 12.46 | 16.64 |
+| pkm share PI = 1 (%) | car driver 2030 | - | 51.78 | 56.86 |
+| pkm share PI = 1 (%) | car driver + passenger 2030 | - | 60.05 | 65.93 |
+| pkm share PI = 1 (%) | car driver 2050 | - | 11.78 | 11.29 |
+| pkm share PI = 1 (%) | car driver + passenger 2050 | - | 13.69 | 13.14 |
 
 ## Superseded targets
 

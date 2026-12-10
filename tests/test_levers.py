@@ -38,9 +38,8 @@ def test_direction_at_pi1(city, kind, lever):
 
 
 def test_granollers_gap():
-    """BAU and PI = 1 share the EV curve and the building pathway; the gap is local power and mode shift."""
+    """BAU and PI = 1 share the EV curve; the gap is buildings and industry, mode shift and local power."""
     g = le.granollers_gap().set_index("part")["difference (kt)"]
-    assert g["em_other"] == pytest.approx(0.0, abs=1e-9)
-    assert -g["em_elec_prod"] > -g["em_transport"] > 0
+    assert -g["em_other"] > -g["em_transport"] > -g["em_elec_prod"] > 0
     ev = [le.base("granollers", pi)["mobility"].loc[2050, "ev_share_pct"] for pi in (0.0, 1.0)]
     assert ev[0] == pytest.approx(ev[1])

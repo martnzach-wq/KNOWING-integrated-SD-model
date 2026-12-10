@@ -37,21 +37,21 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | tallinn | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | mobility | capacity | +1.95 | +0.00 | +3.02 | +0.43 | +0.01 |  | car-driver pkm share (pp) up |
+| granollers | mobility | capacity | +1.99 | +0.00 | +3.12 | +0.44 | +0.02 |  | car-driver pkm share (pp) up |
 | granollers | mobility | parking | +0.26 | +0.00 | +0.41 | +0.06 | +0.00 |  | car-driver pkm share (pp) up |
 | granollers | mobility | area_toll | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | mobility | road_pricing | +2.88 | +0.00 | +4.54 | +0.65 | +0.02 |  | car-driver pkm share (pp) up |
-| granollers | mobility | cycling | +0.51 | +0.00 | +1.32 | +0.16 | +0.01 |  | car-driver pkm share (pp) up |
-| granollers | mobility | pt_traveltime | +3.22 | +0.00 | +4.53 | +0.68 | +0.03 |  | car-driver pkm share (pp) up |
+| granollers | mobility | road_pricing | +2.98 | +0.00 | +4.66 | +0.66 | +0.02 |  | car-driver pkm share (pp) up |
+| granollers | mobility | cycling | +0.91 | +0.00 | +2.31 | +0.27 | +0.01 |  | car-driver pkm share (pp) up |
+| granollers | mobility | pt_traveltime | +3.15 | +0.00 | +4.33 | +0.65 | +0.02 |  | car-driver pkm share (pp) up |
 | granollers | mobility | distance | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | mobility | car_passenger | +0.41 | +0.00 | -0.36 | -0.05 | -0.00 |  | car-driver pkm share (pp) up |
+| granollers | mobility | car_passenger | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | mobility | ev | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | energy demand | households | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | energy demand | services | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | energy demand | industry | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | energy demand | freight | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | energy demand | transport_other | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
+| granollers | energy demand | households | +0.00 | +0.00 | +13.30 | +18.15 | +0.27 |  | emissions (kt) up |
+| granollers | energy demand | services | +0.00 | +0.00 | +90.73 | +32.51 | +0.54 |  | emissions (kt) up |
+| granollers | energy demand | industry | +0.00 | +0.00 | +44.69 | +76.16 | +1.13 |  | emissions (kt) up |
+| granollers | energy demand | freight | +0.00 | +0.00 | +67.22 | +18.63 | +0.23 |  | emissions (kt) up |
+| granollers | energy demand | transport_other | +0.00 | +0.00 | +18.57 | +5.01 | +0.08 |  | emissions (kt) up |
 | granollers | energy supply | pv | +0.00 | +0.00 | +0.00 | +0.58 | +0.07 |  | emissions (kt) up |
 | granollers | energy supply | wind | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | energy supply | hydro | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
@@ -110,30 +110,30 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | south_westphalia | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -525.44 | land sink (kt) down |
 | south_westphalia | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -157.11 | land sink (kt) down |
 
-## Granollers: BAU and PI = 1 differ by 14.0 kt in 2050
+## Granollers: BAU and PI = 1 differ by 164.6 kt in 2050
 
-Total emissions 2050: BAU 47.0 kt, PI = 1 33.0 kt (the handover's 47.0 and 32.9 kt are the
-`mode_specific` pkm method).
+Total emissions 2050: BAU 197.7 kt, PI = 1 33.2 kt.
 
 | part | BAU (kt) | PI = 1 (kt) | difference (kt) |
 |---|---:|---:|---:|
-| em_transport | 19.23 | 17.43 | -1.80 |
-| em_other | 9.45 | 9.45 | +0.00 |
+| em_transport | 43.24 | 17.58 | -25.66 |
+| em_other | 136.77 | 9.45 | -127.32 |
 | em_elec_prod | 13.50 | 1.80 | -11.70 |
-| em_elec_imp | 4.81 | 4.32 | -0.49 |
+| em_elec_imp | 4.24 | 4.32 | +0.09 |
 | em_dh | 0.00 | 0.00 | +0.00 |
-| total_emissions_kt | 46.99 | 33.00 | -13.99 |
+| total_emissions_kt | 197.74 | 33.15 | -164.59 |
 
 - **EV fleet.** Granollers has no BAU EV trajectory (`ev_bau_trajectory` empty, `ev_bau_damping_pivot_year`
   None), so BAU and the pathway share one EV curve (80 % in 2050 in both). In Tallinn, by comparison,
   removing the EV lever alone adds 100 kt in 2050.
-- **Buildings and industry.** No `bau_growth` is set, so every energy-demand group follows the MAED-City CETS row
-  in both scenarios: building and industry fuels are identical (+0.00 kt).
+- **Buildings and industry.** Granollers has no MAED-City BAU: the reference keeps the 2019 energy intensity per
+  inhabitant and grows with the population (`bau_growth` 0.78 %/a), the pathway follows the CETS row (PAESC -40 %
+  by 2030, net zero 2050). Building and industry fuels carry 127.3 kt.
 - **Local power supply.** The supply levers carry 11.7 kt (local fossil power); removing the
   `other` group (gas CHP) alone adds 11.6 kt, the PV group 0.6 kt.
-- **Mobility.** The mode shift lowers the car-driver pkm share from 59.1 % to 50.1 % and transport
-  emissions by 1.8 kt; street greening is off (lever factor 0) and there is no area toll or
+- **Mobility.** The mode shift lowers the car-driver pkm share from 60.5 % to 51.6 % and transport
+  emissions by 25.7 kt; street greening is off (lever factor 0) and there is no area toll or
   distance lever.
 
-The BAU of Granollers therefore already contains the electrification and the building pathway of the CETS table;
-the PI only moves mode choice and local supply.
+Buildings and industry carry most of the gap, followed by mode shift and local supply; the EV curve is common to
+both scenarios.

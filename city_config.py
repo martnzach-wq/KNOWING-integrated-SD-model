@@ -834,11 +834,11 @@ GRANOLLERS = CityConfig(
         policy_capacity_adaptation={2009: 1, 2019: 1, 2030: 0.95, 2040: 0.85, 2050: 0.85},  # CAS
         policy_parking_cost_adaptation={2009: 1, 2019: 1, 2030: 1.1, 2040: 1.2, 2050: 1.2},  # PAS
         policy_area_toll={},  # ARS = np.zeros(NT) -- area toll not applicable (city too small)
-        policy_road_pricing={2009: 0, 2019: 0, 2030: 0.10, 2040: 0.30, 2050: 0.30},  # RPS
-        policy_cycling_attractiveness={2009: 0, 2019: 0, 2030: 0.5, 2040: 1.5, 2050: 1.5},  # CYS
+        policy_road_pricing={2009: 0, 2019: 0, 2030: 0.0, 2040: 0.30, 2050: 0.30},  # pathway figure: introduced after 2030, 0.30 EUR/km by 2040 [L]
+        policy_cycling_attractiveness={2009: 0, 2019: 0, 2030: 1.0, 2040: 1.5, 2050: 1.5},  # pathway figure: 66 % of the SUMP cycling measures by 2030, 100 % by 2040 [L]
         policy_pt_traveltime_adaptation={2009: 1, 2019: 1, 2030: 0.95, 2040: 0.85, 2050: 0.85},  # PTS
         policy_distance_adaptation={},
-        policy_car_passenger_attractiveness={2009: 0, 2019: 0, 2030: 0.5, 2040: 1.5, 2050: 1.5},  # CPS
+        policy_car_passenger_attractiveness={},  # not a measure of the pathway figure (v8: 0.5 / 1.5 / 1.5)
         policy_ev_adoption_adaptation={},  # EV trajectory handled separately (ev_pi_trajectory below)
         policy_street_green={2019: 0.0, 2030: 0.5, 2040: 0.75, 2050: 1.0},  # = RP itself when active
         pop_net_increase_internal={},  # Granollers uses a growing-population RATE (POP_GROWTH_ARR
@@ -1422,29 +1422,33 @@ for _k, _v in dict(
     road_pricing_od_km=3.8,  # mean internal car trip
     street_green_by_pi=True,
     # perceived-time levers as in the ABM light cities (D41); cycling: mean of the three measure tables
-    cycling_resistance_reduction={2019: 0.0, 2030: 0.117, 2040: 0.35, 2050: 0.467},
+    cycling_resistance_reduction={2019: 0.0, 2030: 0.231, 2040: 0.35, 2050: 0.467},  # 2030: 66 % of 2040 (pathway figure)
     traffic_calming_time_bonus={"walk": {2019: 0.0, 2030: 0.025, 2040: 0.05, 2050: 0.075},
                                 "bicycle": {2019: 0.0, 2030: 0.0125, 2040: 0.025, 2050: 0.0375}},
 ).items():
     setattr(_g, _k, _v)
 # transferred (D55, D56): similarity-weighted donors, scale and adjustment as their weighted means, lever factors
-# fitted to the single-measure effects implied by their semi-elasticities at Granollers' intensities; empirical
-# transfer band 0.27-3.5 x: all measures 2040 -3 % to -39 % car trips around -12.5 %
-_g.logit_scale, _g.logit_adjustment = 0.0781, 0.7671  # donor weights Tallinn 0.71, Naples 0.29 (D56)
-_g.lever_calibration = {"capacity": 0.992, "parking": 5.210, "road_pricing": 1.802, "cycling": 3.813, "pt_traveltime": 1.538, "car_passenger": 0.758, "street_green": 0.0}
+# fitted to the single-measure effects implied by their semi-elasticities at the intensities of the pathway figure
+# (knowing-city-dashboards cities/granollers/scripts/transfer.py); car occupancy (v8 factor kept) and street greening
+# are not measures of the pathway
+_g.logit_scale, _g.logit_adjustment = 0.1841, 0.7789  # donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0.00 (D56)
+_g.lever_calibration = {"capacity": 0.468, "parking": 2.217, "road_pricing": 0.793, "cycling": 1.215, "pt_traveltime": 0.663, "car_passenger": 0.758, "street_green": 0.0}
 
 # MAED-City BAU of D3.x as reference trajectories of the energy levers (D58): annual growth per sector group from
 # the BAU results (Tallinn D3.3 5.3.3.2: households 2,893 -> 3,044 GWh, services 2,028 -> 2,723 GWh,
 # manufacturing 20 % and passenger transport 15 % of 9,770 GWh in 2050; Naples D3.4a: households -1 %/a, services
 # +0.8 %/a, industry +0.9 %/a, transport -0.4 %/a; South Westphalia D3.5 5.3.3.2: manufacturing 15.1 -> 18.8 TWh,
 # buildings 29 % and passenger transport 12.6 TWh of 50.2 TWh in 2050); freight and other passenger fuels as the
-# remainder of the stated total. Granollers has no MAED-City results and keeps the CETS rows.
+# remainder of the stated total. Granollers has no MAED-City results: its reference keeps the energy intensity per
+# inhabitant of 2019, every group grows with the population (60,108 -> 76,500 by 2050: 0.78 %/a) [A].
 TALLINN.energy_demand.bau_growth = {"households": 0.00164, "services": 0.00955, "industry": 0.01367,
                                     "freight": -0.00483, "transport_other": -0.00483}
 NAPLES.energy_demand.bau_growth = {"households": -0.010, "services": 0.008, "industry": 0.009,
                                    "freight": -0.004, "transport_other": -0.004}
 SOUTH_WESTPHALIA.energy_demand.bau_growth = {"households": -0.00347, "services": -0.00347, "industry": 0.00709,
                                              "freight": -0.00151, "transport_other": -0.00151}
+GRANOLLERS.energy_demand.bau_growth = dict.fromkeys(("households", "services", "industry", "freight", "transport_other"),
+                                                 round((76500 / 60108) ** (1 / 31) - 1, 5))
 # household cooling of the MAED-City BAU (decision on the BAU cooling row): AC share x specific cooling requirement
 # per dwelling of the BAU against the CETS in 2050, same dwellings and CDD in both [L]. Tallinn D3.3 Table 5:
 # 3.39 % x 164.1 against 3.39 % x 129.5 kWh/dw; Naples D3.4a Table A-15: 55.6 % x 1,227.4 against 56.8 % x 772.1

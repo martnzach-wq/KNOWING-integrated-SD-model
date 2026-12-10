@@ -160,10 +160,13 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   land-cover class are estimated from the within-class changes 2019 to 2030/2040/2050 of the PALM-4U scenario runs
   (area-weighted); the CDD coefficient beta is a least-squares fit through the origin to the D3.3 CDD reductions
   (`microclimate.cross_calibrate_beta`).
-- **Granollers (transfer case).** No ABM light run exists. The logit scale and adjustment are transferred from
-  Tallinn (weight 0.71) and Naples (0.29); value of time from HEATCO (D55, D56). The checkpoints of the standalone
-  v8 model are the reference; they were met by the earlier pairwise-flow (class-R) calibration, whose parameters
-  have no effect under the logit mode choice.
+- **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
+  pathway figure (traffic calming, parking, road pricing from 2030, cycling and public transport at 66 % of the
+  SUMP measures in 2030 and 100 % in 2040, EV 20/55/80 %, PV 79.9 MWp). The logit scale and adjustment are the
+  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0); the lever factors are
+  fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
+  `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
+  2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
 - **Parameters without effect.** With the logit mode choice, `mode_change_damping`, `attr_offset`,
   `attr_distinction`, `base_attr_by_mode_and_zone`, the destination weighting and the CDD compensation of the base
   attractiveness cancel out (see `docs/data_provenance.csv`).
@@ -187,8 +190,9 @@ single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to th
 ## Granollers: v8 checkpoints (PI = 1)
 
 Tolerance: {100 * ct.TOL_GRANOLLERS_2019:g} % in 2019, {100 * ct.TOL_GRANOLLERS_TRAJ:g} % afterwards (the fit of
-the class-R calibration). After 2019 the transferred mode choice does not reproduce the v8 trajectories; these
-checks are strict `xfail` tests.
+the class-R calibration). After 2019 the v8 trajectories are a comparison: the v8 model shifts mode with a street
+greening utility of +-2 and car-occupancy measures that the pathway figure does not contain; these checks are
+strict `xfail` tests.
 
 {granollers()}
 
@@ -197,7 +201,7 @@ checks are strict `xfail` tests.
 `scripts/fit_granollers.py` fits the logit scale, adjustment and lever factors of Granollers to the mobility
 checkpoints above (bounded least squares on the log ratios; the transferred configuration and four random starts):
 `free` with lever factors 0.01 to 100, `band` within 0.27 to 3.5 times the transferred factors (D56). The
-configuration `GRANOLLERS` is not changed. Results (`paper/granollers_recalibration.csv`; errors in %, shares at
+configuration `GRANOLLERS` is not changed by the script. Results (`paper/granollers_recalibration.csv`; errors in %, shares at
 PI = 1):
 
 {granollers_fits()}

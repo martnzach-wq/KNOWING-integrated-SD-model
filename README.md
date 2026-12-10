@@ -49,7 +49,7 @@ lever follows its own policy series (keyframes 2019, 2030, 2040, 2050 in `city_c
 | Tallinn | microclimate, mobility, energy demand, energy supply | ABM light pathway pkm shares and single-measure effects; MAED-City direct CO2 2019 (901 kt); PALM-4U scenario temperatures; district heat fossil-free by 2040 | D2.4, D3.3, D1.3 |
 | Naples | mobility, energy demand, energy supply | ABM light pathway pkm shares and single-measure effects | D3.4a, D1.3 |
 | South Westphalia | mobility, energy demand, energy supply, land use | ABM light pathway pkm shares and single-measure effects; MAED-City passenger transport energy 2019 (14,661 GWh); CLUMondo carbon sink | D3.5, D1.3 |
-| Granollers | mobility, energy demand, energy supply | checkpoints of the standalone v8 model (`granollers_integrated_model.py`); mode-choice scale and lever factors transferred from Tallinn and Naples | D3.4b, D1.3 |
+| Granollers | mobility, energy demand, energy supply | measures of the KNOWING pathway figure; mode-choice scale and lever factors transferred from Tallinn and Naples; v8 model checkpoints as comparison | D3.4b, D1.3 |
 
 Targets, tolerances, achieved values and fit metrics: [`docs/calibration.md`](docs/calibration.md), checked by
 `tests/test_calibration_targets.py`. Source of every city parameter: [`docs/data_provenance.csv`](docs/data_provenance.csv).
@@ -128,8 +128,8 @@ The tests run on every push (GitHub Actions, `.github/workflows/tests.yml`).
 |---|---|---:|---:|---:|---:|---:|---:|
 | Tallinn | BAU (PI = 0) | 2607.9 | 1416.0 | 1017.6 | -61 % | 47.82 | 9,438 |
 | Tallinn | PI = 1 | 2607.9 | 1165.2 | 144.1 | -94 % | 34.88 | 6,891 |
-| Granollers | BAU (PI = 0) | 311.9 | 197.9 | 47.0 | -85 % | 5.52 | 1,362 |
-| Granollers | PI = 1 | 311.9 | 189.9 | 33.0 | -89 % | 5.21 | 1,349 |
+| Granollers | BAU (PI = 0) | 311.9 | 244.1 | 197.7 | -37 % | 7.78 | 1,598 |
+| Granollers | PI = 1 | 311.9 | 190.6 | 33.2 | -89 % | 5.22 | 1,350 |
 | Naples | BAU (PI = 0) | 2432.5 | 2484.6 | 2350.1 | -3 % | 78.11 | 8,807 |
 | Naples | PI = 1 | 2432.5 | 1830.0 | 198.1 | -92 % | 46.02 | 5,970 |
 | South Westphalia | BAU (PI = 0) | 10938.8 | 9827.6 | 8422.9 | -23 % | 308.81 | 49,525 |
@@ -166,8 +166,9 @@ verification (the published models run with PySD against the port, for Tallinn a
   (2022), digitised from the published figure (no coefficient draws), on the weekly temperature of one Sauerland
   grid cell shifted by 0.8 K to the NRW area mean (`climate_shift_k`): about 49 heat deaths per year around 2024
   (MPI-ESM1-2-HR, SSP3-7.0; 40-81 over the GCMs).
-- Granollers: after 2019 the transferred mode choice misses the v8 checkpoints (car fossil and public transport
-  above, active modes below; `docs/calibration.md`); recalibration is open.
+- Granollers: the pathway-figure measures with the transferred mode choice stay above the v8 car checkpoints after
+  2019 (car-driver pkm share 2050 about 51 % against 16 %; `docs/calibration.md`); the v8 model adds street
+  greening and car-occupancy measures. Microclimate (PALM-4U, Zenodo 18328226) and flooding are not yet coupled.
 
 ## How to cite
 
