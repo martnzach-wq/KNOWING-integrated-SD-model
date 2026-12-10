@@ -471,6 +471,12 @@ class MobilityModel:
         if m.ev_ban_compliance_by_type is not None:
             comp = np.asarray(m.ev_ban_compliance_by_type)
             ev_gap_factor = (self.coping_dist_t @ comp) / float(self.coping_dist_t[0] @ comp)
+        # tempo of the EV path (lever_pi "ev_tempo", strategy dashboards): year t takes the full-policy fleet share of
+        # 2019 + (t - 2019) x tempo, held at the 2050 value once reached; 1: unchanged
+        tempo = float((getattr(m, "lever_pi", None) or {}).get("ev_tempo", 1.0))
+        if tempo != 1.0:
+            yy = np.asarray(self.years, dtype=float)
+            ev_target_pi1 = np.interp(np.minimum(yy[-1], yy[0] + (yy - yy[0]) * tempo), yy, ev_target_pi1)
         ev_share = ev_target_bau + (ev_target_pi1 - ev_target_bau) * self.pi_ev * ev_gap_factor
 
         car_i = MODE_IDX["car"]
