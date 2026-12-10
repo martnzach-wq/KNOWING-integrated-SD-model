@@ -157,7 +157,8 @@ verification (the published models run with PySD against the port, for Tallinn a
 
 ## Open items
 
-- Naples flooding exists as a Vensim model only; a Python port is planned. South Westphalia land use is ported from
+- Naples flooding (Simile model, Zenodo 10.5281/zenodo.18419877) is ported in `flooding.py` and off by default; its
+  scaling to the SFINCS results is being calibrated (docs/flooding.md). South Westphalia land use is ported from
   its CLUMondo results (`landuse.py`) and verified against the Vensim model; its forest calamity part is not ported
   (issue #3).
 - Heat-health sub-model: no microclimate data for Naples; South Westphalia uses the regional DLNM of Winklmayr et al.

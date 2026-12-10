@@ -545,6 +545,37 @@ class LandUseConfig:
 
 
 @dataclass
+class FloodingConfig:
+    """Flooding sub-model (flooding.py): the Simile event model of the KNOWING flooding sub-model on a design event
+    per year, scaled to the SFINCS flooded areas of the city. Lever series are {year: value}, interpolated; empty:
+    the value of the event parameters."""
+
+    event_csv: str  # design event: index; Scenario; time (h); rain (mm/h); average sea level (m)
+    area_ref_km2: float  # flooded area of the city in the reference state (SFINCS, depth >= 0.05 m)
+    area_30cm_ref_km2: float  # flooded area deeper than 0.3 m in the reference state
+    elasticity: float = 1.0  # flooded area ~ peak depth ** elasticity
+    event: Optional[object] = None  # flooding.EventParameters; None: the values of the published Simile file
+    dt: float = 0.1  # Euler step (h), as the Simile run settings
+    rain_scale: dict = field(default_factory=dict)  # design rain factor by year (climate driver)
+    sea_level_rise_m: dict = field(default_factory=dict)
+    depaving: dict = field(default_factory=dict)  # share of the area moved from grey to permeable
+    permeable_grey: dict = field(default_factory=dict)  # share of grey areas made permeable
+    tank_m3_per_ha: dict = field(default_factory=dict)  # building rainwater tanks
+    roof_mm: dict = field(default_factory=dict)  # roof retention (green roofs)
+    drainage_maintenance: dict = field(default_factory=dict)  # 0-1
+    # volume-curve mode (off with volume_ref_million_m3 None): SFINCS flood volume of the reference state, volume-area
+    # curves {million m3: km2}, storage volume of SFINCS measures {name: million m3} and their uptake {name: {year:
+    # share}}, flooded area added per metre of sea-level rise
+    volume_ref_million_m3: Optional[float] = None
+    area_curve: dict = field(default_factory=dict)
+    area_30cm_curve: dict = field(default_factory=dict)
+    measure_storage_million_m3: dict = field(default_factory=dict)
+    measure_uptake: dict = field(default_factory=dict)
+    sea_area_km2_per_m: float = 0.0
+    sea_area_30cm_km2_per_m: float = 0.0
+
+
+@dataclass
 class CityConfig:
     name: str
     country: str
@@ -555,6 +586,7 @@ class CityConfig:
     microclimate: Optional[MicroclimateConfig] = None
     heat_health: Optional[HeatHealthConfig] = None
     land_use: Optional[LandUseConfig] = None  # land use sub-model (carbon sink), where a city has one
+    flooding: Optional[FloodingConfig] = None  # flooding sub-model, off unless a city switches it on
 
 
 # ---------------------------------------------------------------------------
@@ -1236,6 +1268,39 @@ SOUTH_WESTPHALIA = CityConfig(
 )
 
 
+# optional flooding submodel (off: NAPLES.flooding stays None); switch on with
+# dataclasses.replace(NAPLES, flooding=NAPLES_FLOODING). Event model: pluvial calibration of D2.4 Table 12 on the
+# city area of 119,888,166 m2, drainage off as in the calibration, no sea inflow [T]; design event of the Zenodo file
+# (88 mm in 72 h) [T]. City scale (volume-curve mode): SFINCS runs of D3.4 on the municipal boundary (GISCO LAU
+# IT_063049, depth >= 0.05 m; scripts/build_naples_flooding.py) [D]; volume-area curve from the runs without measures
+# except the high-end sea level; storage of the measures as the mean volume difference over the six scenarios [D];
+# area per metre of sea-level rise from the 2050/2100 pairs of SSP2-4.5 and SSP5-8.5 [D]; sea-level rise 0.2 m by 2050
+# (SSP2-4.5, D3.4) [L]. Measure paths scale with the scenario PI.
+_NAP_FL = _THIS_DIR / "data" / "flooding_naples"
+
+
+def _naples_flooding() -> "FloodingConfig":
+    from flooding import EventParameters
+
+    return FloodingConfig(
+        event_csv=str(_NAP_FL / "design_event.csv"),
+        area_ref_km2=8.0037, area_30cm_ref_km2=4.1994,
+        event=EventParameters(area_m2=119_888_166.0),
+        volume_ref_million_m3=5.7963,
+        area_curve={5.3088: 7.2108, 5.5343: 7.3224, 5.7963: 8.0037, 8.5357: 11.4363, 8.9094: 11.5875},
+        area_30cm_curve={5.3088: 3.5559, 5.5343: 3.6756, 5.7963: 4.1994, 8.5357: 6.4620, 8.9094: 6.6429},
+        measure_storage_million_m3={"sponge_city": 0.950, "secap_infiltration": 0.073},
+        sea_area_km2_per_m=0.334, sea_area_30cm_km2_per_m=0.378,
+        sea_level_rise_m={2019: 0.0, 2050: 0.2},
+        # pathway (PI = 1): PAESC infiltration areas complete by 2030 [A], sponge-city scenario of D3.4 complete by
+        # 2050 [A]; the KNOWING mitigation pathway has no flood measures
+        measure_uptake={"secap_infiltration": {2019: 0.0, 2030: 1.0}, "sponge_city": {2019: 0.0, 2050: 1.0}},
+    )
+
+
+NAPLES_FLOODING = _naples_flooding()
+
+
 # ---------------------------------------------------------------------------
 # ABM light base year and populations (D47, D52): rates, length and door-to-door time per zone,
 # class and mode from the ABM light scenario exports; populations and their annual change from
@@ -1384,6 +1449,9 @@ SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF
 # electrolysers follow the industry hydrogen demand of the run (IESopt 2,621 GWh electricity for 1,662 GWh hydrogen in
 # 2050, D3.5); with every energy lever at its multiple 1 the path is the IESopt path
 SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True
+# Naples likewise (IESopt 157 GWh electricity for the 99 GWh hydrogen demand of 2050, D3.4a); the outputs at PI 0, 0.5
+# and 1 are unchanged, and a dashboard without an electrolysis lever keeps its reference
+NAPLES.energy_supply.electrolysis_follows_h2_demand = True
 
 # optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with
 # dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH). Inputs from

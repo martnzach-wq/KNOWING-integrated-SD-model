@@ -1,0 +1,121 @@
+# Flooding sub-model (Naples)
+
+## Sources
+
+| Source | Content |
+|---|---|
+| KNOWING SD Modelling Framework: Flooding sub-model v1.0, Zenodo 10.5281/zenodo.18419877 (CC BY 4.0) | Simile 7.2 model (`Flood sub-model v.1.sml`), example event (`water inputs - example data.csv`) |
+| KNOWING SFINCS Modelling Results Naples, Zenodo 10.5281/zenodo.17689560 (CC BY 4.0) | 18 maximum-depth rasters (30 m) of the Gulf of Naples: baseline, SSP2-4.5 and SSP5-8.5 for 2050 and 2100 (SSP5-8.5 2100 also with high-end sea-level rise), each without measures, with the SECAP infiltration areas and as sponge city |
+| GISCO LAU 2021, IT_063049 | municipal boundary of Naples (118.4 km²) |
+| KNOWING D2.4, section 4.2.8 (Tables 8-12) | structure and the two calibrations of the flooding sub-model (pluvial, sea flood) |
+| KNOWING D3.4, sections 4.3 and 5.2, Table A-9 | SFINCS forcing and scenario events for Naples; SD flooding runs on WRF events |
+
+## Simile model
+
+The model is a water balance of one area (73,312 m², 45 % permeable soil, 33 % grey surface, 22 % buildings) with
+an hourly time unit (72 h, Euler, step 0.1). Stocks: surface water, ponded water, roofs, building tanks, drainage
+system, surface soil, deep soil. Rain falls on roofs and on the surface; roofs drain through downpipes into the tanks
+and overflow above their retention (2 mm) to the surface; surface water infiltrates into the permeable soil (and,
+where grey areas are permeable, into the deep soil), enters the drainage system, runs off (slope) or ponds. Sea water
+enters over the coast line above the coast height. Output: surface water depth over the unbuilt area.
+
+Settings of the published file that switch parts of the model off:
+
+| Parameter | Value | Effect |
+|---|---|---|
+| Coastline | 0 m | no sea inflow; the sea-level series of the SFINCS calibration scenarios is read but has no effect |
+| drainage system maintenance | 0.75 × 0 = 0 | no drainage inflow or outflow |
+| building tanks max capacity | 0 m³ | tanks overflow back to the roofs at once |
+| permeable grey areas | 0 | no infiltration through grey areas |
+| average downpipe flow | 0.00011 m per hour (0.11 mm/h) | roofs drain almost only by overflow, so tanks and roof retention barely act |
+| surface soil permeability | 1.5 | above the declared range 0-1 |
+
+The calibration table (`water inputs - Calibration scenarios - (sfincs data).csv`) is not published; the model file
+keeps its sea-level column (219 values: three scenarios of 73 hours, maxima 1.71 / 2.22 / 2.42 m).
+
+D2.4 calibrates the model twice (Tables 10 and 12): against the spatial mean of the SFINCS depth (dry cells
+included) of the city for three synthetic rain events and two adaptation scenarios (pluvial), and against a coastal
+sub-area for sea floods. Drainage maintenance is zero in both, since SFINCS has no sewer network.
+
+| Parameter | Sea-flood calibration | Pluvial calibration | Published file |
+|---|---|---|---|
+| Simulation area | 73,312 m² | 119,888,166 m² | 73,312 m² |
+| Permeable / grey / buildings | 0.195 / 0.56 / 0.255 | 0.45 / 0.33 / 0.22 | 0.45 / 0.33 / 0.22 |
+| Slope; f; a | 0.02; 1.35; 0.22 | 0.15; 1.4; 0.01 | 0.15; 1.4; 0.01 |
+| Coastline | 912 m | inactive | 0 m |
+
+The published file combines the area of the sea-flood calibration with the pluvial parameters. The model is not
+invariant to the area (runoff and ponding are not scaled with it): the example event peaks at 11.0 mm on 73,312 m²
+and at 2.75 mm on the city area. The coupling uses the pluvial calibration on the city area.
+
+## Port
+
+`flooding.py` ports the model one to one (`simulate_event`), with the published values as defaults
+(`EventParameters`). Peak depth of the example event (88.1 mm in 72 h): 0.01104 m (step 0.1; step 0.01:
+0.01088 m). The plot saved in the Simile file shows 0.01024 m and a rain peak of 12.16 mm/h, while the input table
+peaks at 12.44 mm/h, so the saved plot comes from another run; the port is checked against its structure and the
+example event (`tests/test_flooding.py`).
+
+Sensitivity of the peak depth (example event): depaving 0.1 -9.0 %, depaving 0.3 -23.3 %, all grey areas
+permeable -7.5 %, drainage maintenance 0.75 -3.5 %, tanks 100 m³ -0.3 %, roof retention 20 mm -0.7 %, rain x 1.2
++18.9 %.
+
+## SFINCS results within Naples
+
+`scripts/build_naples_flooding.py` -> `data/flooding_naples/sfincs_naples.csv` (flooded area: cells with a maximum
+depth of at least 0.05 m).
+
+| Scenario | No measures (km²) | SECAP infiltration | Sponge city |
+|---|---|---|---|
+| baseline | 8.00 | 7.88 (-1.6 %) | 6.52 (-18.5 %) |
+| SSP2-4.5 2050 | 7.21 | 7.04 (-2.3 %) | 5.52 (-23.5 %) |
+| SSP2-4.5 2100 | 7.32 | 7.15 (-2.3 %) | 5.63 (-23.1 %) |
+| SSP5-8.5 2050 | 11.44 | 11.33 (-0.9 %) | 10.17 (-11.1 %) |
+| SSP5-8.5 2100 | 11.59 | 11.49 (-0.9 %) | 10.32 (-10.9 %) |
+| SSP5-8.5 2100, high-end sea-level rise | 12.54 | 12.44 (-0.8 %) | 11.34 (-9.6 %) |
+
+The spatial mean depth (volume over the municipal area) is 49 mm in the baseline, 72 mm for SSP5-8.5 2050 and 91 mm
+with high-end sea-level rise.
+
+D3.4 forces SFINCS with WRF precipitation (5 km) and GTSM tide and surge plus wave set-up. Each scenario uses one peak
+rain event selected over 2015-2100, so 2050 and 2100 share the rain and differ only in sea-level rise (SSP2-4.5 0.20 /
+0.51 m, SSP5-8.5 0.22 / 0.71 m, high-end 2.11 m). The SSP2-4.5 event rains less over Naples and more over Campania,
+so SSP2-4.5 floods less than the baseline (2050: -9.9 %). The scenario contrast is thus one event per SSP, not a trend.
+Table A-9 of D3.4 gives areas about 3 % larger (8.24 km² baseline) on its own boundary.
+
+The SD flooding runs of D3.4 (section 5.2) use 59 WRF events above 50 mm/day (24 hindcast, 35 SSP5-8.5 after 2040):
+peak depths stay below 3 cm and the sponge city has no significant effect. In the port on the city area, depaving all
+grey surface lowers the peak by 7 %, against -18 % volume of the sponge city in SFINCS.
+
+## Coupling to the integrated model
+
+Each year one design event: the reference event scaled by the climate driver (`rain_scale`, the change of the
+annual maximum 3-day precipitation of a climate member against 2019); the land cover follows the event levers
+(`depaving`, `permeable_grey`, `tank_m3_per_ha`, `roof_mm`, `drainage_maintenance`). Two modes give the city
+indicators (`run_flooding`):
+
+- elasticity (default): area(y) = area_ref × (peak(y) / peak_ref) ^ elasticity;
+- volume curve (`volume_ref_million_m3` set): V(y) = V_ref × peak(y) / peak_ref - PI × Σ uptake × storage; the flooded
+  areas follow the SFINCS volume-area curve through the origin; sea-level rise adds area per metre.
+
+Measure paths (event levers and uptake) are pathway paths and scale with the scenario PI: the event levers as value without the measure + PI × (path - that value). The scenario events of SFINCS are not used as a climate trend; the trend comes from the climate driver, and SFINCS
+gives the city scale and the effect of its measures. The sub-model is off unless a city sets `CityConfig.flooding`.
+
+### Naples (`NAPLES_FLOODING`)
+
+| Item | Value | Basis |
+|---|---|---|
+| Event model | pluvial calibration on 119,888,166 m², drainage and sea inflow off | D2.4 Tables 10, 12 [T] |
+| Design event | example event of the Zenodo file, 88.1 mm in 72 h | [T] |
+| Reference volume | 5.796 million m³ (baseline, no measures) | SFINCS [D] |
+| Volume-area curve | runs without measures, except high-end sea level (5 points, through the origin) | SFINCS [D] |
+| Sponge city storage | 0.950 million m³ (mean of six scenarios, 0.89-1.04) | SFINCS [D] |
+| SECAP infiltration storage | 0.073 million m³ (0.066-0.079) | SFINCS [D] |
+| Area per metre of sea-level rise | 0.334 km² (≥ 0.05 m), 0.378 km² (≥ 0.3 m), 2050/2100 pairs | SFINCS [D] |
+| Sea-level rise | 0.2 m by 2050 | D3.4, SSP2-4.5 [L] |
+| Measure uptake (PI = 1) | PAESC infiltration areas complete by 2030, sponge city by 2050 | [A]; the KNOWING mitigation pathway has no flood measures |
+
+Check against SFINCS: full sponge-city uptake gives 6.58 km² in the baseline (SFINCS 6.52 km²); rain × 1.2 raises
+the event peak by 14.6 % and the area to 9.13 km². Damages (Table A-9 of D3.4) are not converted; the indicators
+are flooded area, area deeper than 0.3 m and volume. Switch on with
+`dataclasses.replace(NAPLES, flooding=NAPLES_FLOODING)`.
