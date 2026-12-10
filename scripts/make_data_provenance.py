@@ -300,7 +300,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("South Westphalia", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
     ("South Westphalia", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52)", "close to its lower bound"),
     ("South Westphalia", "logit_adjustment"): ("calibrated", _JOINT + " (D52)", "at its upper bound 1"),
-    ("South Westphalia", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "parking, road pricing, cycling and car passenger at their bounds"),
+    ("South Westphalia", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "parking, cycling and car passenger at their bounds; road pricing refitted alone (10.5, December 2026)"),
     ("South Westphalia", "cycling_resistance_reduction"): ("domain-model output", "D3.5 Table 23 (network -25/-75/-90 %, local -5/-15/-25 %, mean; D41)", ""),
     ("South Westphalia", "traffic_calming_time_bonus"): _TIME_BONUS,
     ("South Westphalia", "fifteen_minute_time_bonus"): _TIME_BONUS,

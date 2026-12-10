@@ -85,3 +85,18 @@ def test_lever_split_mix_tempo_brings_the_carrier_mix_forward():
     assert sum(fast[k][i2030] for k in fossil) < sum(full[k][i2030] for k in fossil)
     assert np.isclose(sum(fast[k][i2030] for k in rows), sum(full[k][i2030] for k in rows), rtol=1e-3)
     assert np.isclose(sum(fast[k][i2050] for k in fossil), sum(full[k][i2050] for k in fossil), rtol=1e-9)
+
+
+def test_ev_tempo_brings_the_ev_path_forward():
+    c = cc.SOUTH_WESTPHALIA
+
+    def ev(tempo):
+        return mobility.run_mobility(_with(c, lever_pi={"ev_tempo": tempo}), 1.0)["ev_share"]
+
+    one, fast, base = ev(1.0), ev(1.5), mobility.run_mobility(c, 1.0)["ev_share"]
+    years = list(range(2019, 2051))
+    assert np.array_equal(one, base)  # tempo 1: unchanged
+    i2030, i2050 = years.index(2030), years.index(2050)
+    assert fast[i2030] > one[i2030]
+    assert np.isclose(fast[i2050], one[i2050])  # held at the 2050 share: never beyond the pathway
+    assert fast.max() <= one.max() + 1e-9

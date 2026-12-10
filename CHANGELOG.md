@@ -6,6 +6,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `MobilityConfig.lever_pi["ev_tempo"]` (default 1, no result change): brings the full-policy EV fleet path
+  forward in time (tempo > 1) or delays it; year t takes the fleet share of 2019 + (t - 2019) x tempo, held at the
+  2050 share once reached, so the fleet never goes beyond the pathway's 2050 share. For the strategy dashboards'
+  backcast.
 - `EnergyDemandConfig.lever_split[group]["mix_tempo"]` (default 1, no result change): brings the carrier mix of the
   CETS path of a sector group forward in time (tempo > 1) or delays it; year t takes the CETS shares of
   2019 + (t - 2019) x tempo, held at the 2050 mix once reached, so that no row turns negative (unlike a mix
@@ -93,6 +97,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   unchanged.
 
 ### Changed
+
+- South Westphalia: calibration factor of road pricing 0.01 -> 10.5 (golden files of South Westphalia PI = 1
+  regenerated; other cities unchanged). The joint fit had left the lever at its lower bound, so its effect was
+  0.00 pp against -3.16 pp in ABM light; refitted alone to the pathway shares and its own effect: effect -1.45 pp,
+  pathway RMSE 1.87 -> 1.58 pp (max 4.09 -> 3.55 pp), effects RMSE 1.58 -> 1.28 pp. Car (driver + passenger)
+  share 2050 at PI = 1 63.4 -> 60.2 % (ABM light 62.5 %).
 
 - Zenodo citations use concept DOIs (all versions); `docs/port_verification.md` states the version compared (1.0).
 

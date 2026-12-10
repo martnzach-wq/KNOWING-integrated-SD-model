@@ -262,7 +262,8 @@ class MobilityConfig:
     lever_calibration: dict = field(default_factory=dict)
     # strategy dashboards and backcasting: multiple m of each lever's policy intensity (PI_x = PI x m), keys
     # capacity, parking, area_toll, road_pricing, cycling, pt_traveltime, distance, car_passenger, ev, street_green;
-    # missing keys = 1 (empty: every lever at the scenario PI)
+    # ev_tempo: tempo of the full-policy EV path (year t takes its fleet share of 2019 + (t - 2019) x m, held at the
+    # 2050 value); missing keys = 1 (empty: every lever at the scenario PI)
     lever_pi: dict = field(default_factory=dict)
     # behaviour model (D1.3): compliance probability per coping type for the parking measure
     # ("Parking spaces are removed to create space for trees and green space", D3.3 Table 30);
@@ -1295,11 +1296,14 @@ _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing
 # 14,661 GWh, 50 % OD rule, vehicle-km from car-driver km): 1.288 x the ABM light value of 1.316 million = 1.695
 # million [A]
 # joint fit on the ABM light export with the corrected base year (D52) and the reference trend below:
-# squared error pathways 0.0139, effects 0.0017; parking, road pricing, cycling and car passenger at
-# their bounds (the ABM policy run lowers car passenger, which the car-side levers cannot reproduce)
+# squared error pathways 0.0139, effects 0.0017; parking, cycling and car passenger at their bounds (the ABM
+# policy run lowers car passenger, which the car-side levers cannot reproduce). Road pricing refitted alone
+# (December 2026): the joint fit had left it at its lower bound 0.01 (effect 0.00 pp against -3.16 pp); 10.5
+# minimises the squared error of the pathways and of its own effect (0.0072 -> 0.0047; effect -1.45 pp, pathway
+# max error 4.09 -> 3.55 pp); the full ABM effect would need about 22 and overshoot the pathway by 6 pp
 _apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2881, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
            **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 0.010, "cycling": 0.010, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
+           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 10.5, "cycling": 0.010, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
 # trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
 # shares 2030/2040/2050 at PI = 0: RMS 0.3 pp (without it the reference stays at the 2019 split)
 SOUTH_WESTPHALIA.mobility.reference_utility_trend = {
