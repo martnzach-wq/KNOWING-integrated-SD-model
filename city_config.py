@@ -302,6 +302,10 @@ class EnergyDemandConfig:
     # per year with the 2019 carrier shares (MAED-City BAU results of D3.x). Groups: households, services,
     # industry, freight, transport_other. Without bau_growth a group follows the CETS row in every pathway.
     bau_growth: dict = field(default_factory=dict)
+    # rows whose reference (BAU) trajectory is the CETS row times a ratio instead of the grown 2019 row, {key:
+    # {year: BAU / CETS}} with ratio 1 in 2019, interpolated; for rows the MAED-City BAU drives otherwise than its
+    # sector group, e.g. household cooling from the AC share and specific cooling requirement of the BAU. Empty: off
+    bau_row_ratio: dict = field(default_factory=dict)
     policy_energy: dict = field(default_factory=dict)
     # space heating follows the heating degree days of the run (climate response of heat demand): every
     # household space-heating row and hdd_services_heating_share of the service rows are scaled by
@@ -1441,6 +1445,14 @@ NAPLES.energy_demand.bau_growth = {"households": -0.010, "services": 0.008, "ind
                                    "freight": -0.004, "transport_other": -0.004}
 SOUTH_WESTPHALIA.energy_demand.bau_growth = {"households": -0.00347, "services": -0.00347, "industry": 0.00709,
                                              "freight": -0.00151, "transport_other": -0.00151}
+# household cooling of the MAED-City BAU (decision on the BAU cooling row): AC share x specific cooling requirement
+# per dwelling of the BAU against the CETS in 2050, same dwellings and CDD in both [L]. Tallinn D3.3 Table 5:
+# 3.39 % x 164.1 against 3.39 % x 129.5 kWh/dw; Naples D3.4a Table A-15: 55.6 % x 1,227.4 against 56.8 % x 772.1
+# kWh/dw (Table A-17 gives 1,083.5 kWh/dw for the CETS; A-15 matches the CETS row of the model); South Westphalia
+# D3.5 Table 11: 7.41 % x 748.2 against 9.38 % x 591.1 kWh/dw. The ratio rises linearly from 1 in 2019 [A].
+TALLINN.energy_demand.bau_row_ratio = {"hh_cooling_electric": {2050: (3.39 * 164.1) / (3.39 * 129.5)}}
+NAPLES.energy_demand.bau_row_ratio = {"hh_cooling_electric": {2050: (55.6 * 1227.4) / (56.8 * 772.1)}}
+SOUTH_WESTPHALIA.energy_demand.bau_row_ratio = {"hh_cooling_electric": {2050: (7.41 * 748.2) / (9.38 * 591.1)}}
 
 # reference EV fleet share of the MAED-City BAU (D59): share of e-cars in passenger transport stays at its base
 # value (Tallinn D3.3 Table 5: 0.4 % intracity, 0.3 % intercity in 2050; Naples D3.4a Table A-15: 0.71 % / 1.46 %;

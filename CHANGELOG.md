@@ -6,6 +6,13 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `EnergyDemandConfig.bau_row_ratio` (default empty, no result change): the reference (BAU) trajectory of a row is
+  the CETS row times a ratio BAU / CETS (1 in 2019, interpolated) instead of the 2019 row grown with its sector
+  group. Set for household cooling in Tallinn, Naples and South Westphalia from the AC share and specific cooling
+  requirement of the MAED-City BAU and CETS in 2050 (D3.3 Table 5, D3.4a Table A-15, D3.5 Table 11): 1.267 / 1.556 /
+  1.000. The grown 2019 row kept the 2019 cooling in the BAU although its CDD rise as in the CETS, so cooling was
+  higher in the pathway than in the BAU and the household lever raised it.
+
 - `MobilityConfig.lever_pi["ev_tempo"]` (default 1, no result change): brings the full-policy EV fleet path
   forward in time (tempo > 1) or delays it; year t takes the fleet share of 2019 + (t - 2019) x tempo, held at the
   2050 share once reached, so the fleet never goes beyond the pathway's 2050 share. For the strategy dashboards'
@@ -87,6 +94,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Golden files
 
+- `<city>/pi0/energy_demand.csv` and `energy_supply.csv` of Tallinn, Naples and South Westphalia: household cooling
+  of the BAU from the MAED-City BAU (`EnergyDemandConfig.bau_row_ratio`, below) instead of the 2019 row grown with
+  the household group. BAU cooling 2050: Tallinn 0.30 -> 0.49, Naples 25.6 -> 49.8, South Westphalia 7.1 -> 12.0 GWh;
+  BAU total emissions 2050 +0.00 / +0.24 / +0.05 kt (2030 +0.01 / +1.39 / +0.26 kt). PI = 1 unchanged.
 - `energy_supply.csv` of every city: new column `power_wind`; all other columns unchanged.
 - `south_westphalia/pi0|pi1/land_use.csv`: new. `tests/test_regression.py` compares every golden file of a case.
 - `south_westphalia/pi0|pi1/mobility.csv`, `energy_demand.csv`, `energy_supply.csv`: SWF recalibration (reference
