@@ -52,6 +52,7 @@ INACTIVE = {
     ("south_westphalia", "area_toll"): "no area toll (area_toll_applicable False)",
     ("south_westphalia", "street_green"): "not a South Westphalia lever (empty policy series)",
     ("south_westphalia", "electrolysis"): "electrolysis follows the hydrogen demand (electrolysis_follows_h2_demand)",
+    ("naples", "electrolysis"): "electrolysis follows the hydrogen demand (electrolysis_follows_h2_demand)",
     **{(c, lv): "no land use sub-model" for c in ("tallinn", "granollers", "naples") for lv in LAND_USE},
 }
 

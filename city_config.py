@@ -1275,7 +1275,7 @@ SOUTH_WESTPHALIA = CityConfig(
 # IT_063049, depth >= 0.05 m; scripts/build_naples_flooding.py) [D]; volume-area curve from the runs without measures
 # except the high-end sea level; storage of the measures as the mean volume difference over the six scenarios [D];
 # area per metre of sea-level rise from the 2050/2100 pairs of SSP2-4.5 and SSP5-8.5 [D]; sea-level rise 0.2 m by 2050
-# (SSP2-4.5, D3.4) [L].
+# (SSP2-4.5, D3.4) [L]. Measure paths scale with the scenario PI.
 _NAP_FL = _THIS_DIR / "data" / "flooding_naples"
 
 
@@ -1292,6 +1292,9 @@ def _naples_flooding() -> "FloodingConfig":
         measure_storage_million_m3={"sponge_city": 0.950, "secap_infiltration": 0.073},
         sea_area_km2_per_m=0.334, sea_area_30cm_km2_per_m=0.378,
         sea_level_rise_m={2019: 0.0, 2050: 0.2},
+        # pathway (PI = 1): PAESC infiltration areas complete by 2030 [A], sponge-city scenario of D3.4 complete by
+        # 2050 [A]; the KNOWING mitigation pathway has no flood measures
+        measure_uptake={"secap_infiltration": {2019: 0.0, 2030: 1.0}, "sponge_city": {2019: 0.0, 2050: 1.0}},
     )
 
 
@@ -1446,6 +1449,9 @@ SOUTH_WESTPHALIA.land_use = LandUseConfig(xlsx_path=_resolve_data_path("LULC_SWF
 # electrolysers follow the industry hydrogen demand of the run (IESopt 2,621 GWh electricity for 1,662 GWh hydrogen in
 # 2050, D3.5); with every energy lever at its multiple 1 the path is the IESopt path
 SOUTH_WESTPHALIA.energy_supply.electrolysis_follows_h2_demand = True
+# Naples likewise (IESopt 157 GWh electricity for the 99 GWh hydrogen demand of 2050, D3.4a); the outputs at PI 0, 0.5
+# and 1 are unchanged, and a dashboard without an electrolysis lever keeps its reference
+NAPLES.energy_supply.electrolysis_follows_h2_demand = True
 
 # optional heat-health submodel (off: SOUTH_WESTPHALIA.heat_health stays None); switch on with
 # dataclasses.replace(SOUTH_WESTPHALIA, heat_health=SOUTH_WESTPHALIA_HEAT_HEALTH). Inputs from

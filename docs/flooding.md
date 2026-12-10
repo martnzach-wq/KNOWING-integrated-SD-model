@@ -95,10 +95,10 @@ annual maximum 3-day precipitation of a climate member against 2019); the land c
 indicators (`run_flooding`):
 
 - elasticity (default): area(y) = area_ref × (peak(y) / peak_ref) ^ elasticity;
-- volume curve (`volume_ref_million_m3` set): V(y) = V_ref × peak(y) / peak_ref - Σ uptake × storage; the flooded
+- volume curve (`volume_ref_million_m3` set): V(y) = V_ref × peak(y) / peak_ref - PI × Σ uptake × storage; the flooded
   areas follow the SFINCS volume-area curve through the origin; sea-level rise adds area per metre.
 
-The scenario events of SFINCS are not used as a climate trend; the trend comes from the climate driver, and SFINCS
+Measure paths (event levers and uptake) are pathway paths and scale with the scenario PI: the event levers as value without the measure + PI × (path - that value). The scenario events of SFINCS are not used as a climate trend; the trend comes from the climate driver, and SFINCS
 gives the city scale and the effect of its measures. The sub-model is off unless a city sets `CityConfig.flooding`.
 
 ### Naples (`NAPLES_FLOODING`)
@@ -113,6 +113,7 @@ gives the city scale and the effect of its measures. The sub-model is off unless
 | SECAP infiltration storage | 0.073 million m³ (0.066-0.079) | SFINCS [D] |
 | Area per metre of sea-level rise | 0.334 km² (≥ 0.05 m), 0.378 km² (≥ 0.3 m), 2050/2100 pairs | SFINCS [D] |
 | Sea-level rise | 0.2 m by 2050 | D3.4, SSP2-4.5 [L] |
+| Measure uptake (PI = 1) | PAESC infiltration areas complete by 2030, sponge city by 2050 | [A]; the KNOWING mitigation pathway has no flood measures |
 
 Check against SFINCS: full sponge-city uptake gives 6.58 km² in the baseline (SFINCS 6.52 km²); rain × 1.2 raises
 the event peak by 14.6 % and the area to 9.13 km². Damages (Table A-9 of D3.4) are not converted; the indicators

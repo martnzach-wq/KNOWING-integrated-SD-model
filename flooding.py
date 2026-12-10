@@ -145,29 +145,36 @@ def load_event(path: str) -> tuple[np.ndarray, np.ndarray | None]:
     return d.iloc[:, 3].to_numpy(float), sea
 
 
-def event_parameters(fl, year: int) -> EventParameters:
-    """Event parameters of a FloodingConfig in a year: the base parameters with the lever values of that year."""
+def event_parameters(fl, year: int, pi: float = 1.0) -> EventParameters:
+    """Event parameters of a FloodingConfig in a year: the base parameters with the lever values of that year, each
+    at its value without the measure + pi x (path - that value)."""
     import dataclasses
 
     base = fl.event or EventParameters()
+
+    def lever(path, neutral):
+        return neutral + pi * (series_value(path, year, neutral) - neutral)
+
+    tank0 = base.tank_m3 / base.area_m2 * 1e4
     return dataclasses.replace(
         base,
-        depaving=series_value(fl.depaving, year, base.depaving),
-        permeable_grey=series_value(fl.permeable_grey, year, base.permeable_grey),
-        tank_m3=series_value(fl.tank_m3_per_ha, year, base.tank_m3 / base.area_m2 * 1e4) * base.area_m2 / 1e4,
-        roof_mm=series_value(fl.roof_mm, year, base.roof_mm),
-        drainage_maintenance=series_value(fl.drainage_maintenance, year, base.drainage_maintenance),
+        depaving=lever(fl.depaving, base.depaving),
+        permeable_grey=lever(fl.permeable_grey, base.permeable_grey),
+        tank_m3=lever(fl.tank_m3_per_ha, tank0) * base.area_m2 / 1e4,
+        roof_mm=lever(fl.roof_mm, base.roof_mm),
+        drainage_maintenance=lever(fl.drainage_maintenance, base.drainage_maintenance),
     )
 
 
-def run_flooding(city, years=range(2019, 2051)) -> pd.DataFrame:
-    """Annual flooding indicators of a city with a FloodingConfig (city.flooding)."""
+def run_flooding(city, years=range(2019, 2051), pi: float = 1.0) -> pd.DataFrame:
+    """Annual flooding indicators of a city with a FloodingConfig (city.flooding); the measure paths (event levers
+    and the uptake of SFINCS measures) are pathway paths and scale with the scenario PI, the climate inputs do not."""
     fl = city.flooding
     rain, sea = load_event(fl.event_csv)
     ref = peak_depth(rain, sea, fl.event or EventParameters(), fl.dt)
     rows = []
     for y in years:
-        p = event_parameters(fl, y)
+        p = event_parameters(fl, y, pi)
         scale = series_value(fl.rain_scale, y, 1.0)
         lift = series_value(fl.sea_level_rise_m, y, 0.0)
         pk = peak_depth(rain * scale, None if sea is None else sea + lift, p, fl.dt)
@@ -178,7 +185,7 @@ def run_flooding(city, years=range(2019, 2051)) -> pd.DataFrame:
         else:
             vol = fl.volume_ref_million_m3 * (pk / ref if ref > 0 else 1.0)
             for name, storage in fl.measure_storage_million_m3.items():
-                vol -= series_value(fl.measure_uptake.get(name, {}), y, 0.0) * storage
+                vol -= pi * series_value(fl.measure_uptake.get(name, {}), y, 0.0) * storage
             vol = max(vol, 0.0)
             row |= {"flood_volume_million_m3": vol,
                     "flood_area_km2": _curve(fl.area_curve, vol) + fl.sea_area_km2_per_m * lift,

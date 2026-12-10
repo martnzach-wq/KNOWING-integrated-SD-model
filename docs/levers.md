@@ -73,14 +73,14 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | naples | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | energy demand | households | +0.00 | +0.00 | +319.14 | +199.66 | +2.63 |  | emissions (kt) up |
 | naples | energy demand | services | +0.00 | +0.00 | +167.26 | +124.98 | +1.64 |  | emissions (kt) up |
-| naples | energy demand | industry | +0.00 | +0.00 | +44.46 | +56.04 | +0.68 |  | emissions (kt) up |
+| naples | energy demand | industry | +0.00 | +0.00 | +44.46 | +54.47 | +0.46 |  | emissions (kt) up |
 | naples | energy demand | freight | +0.00 | +0.00 | +62.41 | +25.13 | +0.34 |  | emissions (kt) up |
 | naples | energy demand | transport_other | +0.00 | +0.00 | +376.41 | +95.61 | +1.52 |  | emissions (kt) up |
 | naples | energy supply | pv | +0.00 | +0.00 | +0.00 | +6.82 | +0.93 |  | emissions (kt) up |
 | naples | energy supply | wind | +0.00 | +0.00 | +0.00 | +7.87 | +1.08 |  | emissions (kt) up |
 | naples | energy supply | hydro | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +3.27 | +0.46 |  | emissions (kt) up |
-| naples | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | -1.57 | -0.21 |  | emissions (kt) down |
+| naples | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | energy supply | other | +0.00 | +0.00 | +0.00 | +1256.64 | +16.66 |  | mixed |
 | naples | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |

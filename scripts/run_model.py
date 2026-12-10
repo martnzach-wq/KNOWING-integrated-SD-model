@@ -107,7 +107,7 @@ def run(city: str | city_config.CityConfig, pi: float, pkm_method: str = "centro
         lu = run_landuse(cfg, pi, es, ed)
         frames["land_use"] = _frame(lu["years"], lu)
     if getattr(cfg, "flooding", None) is not None:
-        frames["flooding"] = run_flooding(cfg, years=ed["years"])
+        frames["flooding"] = run_flooding(cfg, years=ed["years"], pi=pi)
     return frames
 
 
