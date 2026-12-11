@@ -6,6 +6,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `scripts/software_facts.py` (`docs/software_facts.md`, `docs/software_facts.json`): program and repository size,
+  tested Python versions, packages with minimum versions, run times, test counts and contact; and
+  `scripts/make_paper_facts_v5.py` (`docs/paper_facts_v5.md`): results of the v5 repository tasks and every number
+  quoted in draft v5 recomputed. `scipy>=1.15` added to `requirements.txt` and `pyproject.toml`
+  (`scripts/lever_identifiability.py`; before installed only through PySD). No model change.
+
 - `scripts/make_paper_references.py`, `data/zenodo_metadata.json` and `docs/paper_references.md`: citations of the
   published Vensim sub-models and domain-model data sets (latest version and the version used here, concept DOIs),
   HEATCO D5, regsim with the donor weighting and the commits that produced the Granollers weights (knowing-city-
