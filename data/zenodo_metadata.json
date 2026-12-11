@@ -1,0 +1,454 @@
+{
+ "10210764": {
+  "id": "10210764",
+  "doi": "10.5281/zenodo.10210764",
+  "concept_doi": "10.5281/zenodo.10210763",
+  "title": "KNOWING Qualitative SD Model (Framework)",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2023-11-27",
+  "version": null,
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "17514470": {
+  "id": "17514470",
+  "doi": "10.5281/zenodo.17514470",
+  "concept_doi": "10.5281/zenodo.17514469",
+  "title": "KNOWING behaviour model",
+  "creators": [
+   "Rudloff, Christian"
+  ],
+  "date": "2025-11-03",
+  "version": null,
+  "type": "Software",
+  "license": "cc-by-4.0"
+ },
+ "17608699": {
+  "id": "17608700",
+  "doi": "10.5281/zenodo.17608700",
+  "concept_doi": "10.5281/zenodo.17608699",
+  "title": "IESOPT KNOWING - Supply model results for Naples, SWF and Tallinn pilots  [Electricity, District Heating & H2]",
+  "creators": [
+   "Pardo Garcia, Nicolas",
+   "Suna, Demet",
+   "Hasengst, Florian",
+   "Widhalm, Peter"
+  ],
+  "date": "2025-11-14",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "17608700": {
+  "id": "17608700",
+  "doi": "10.5281/zenodo.17608700",
+  "concept_doi": "10.5281/zenodo.17608699",
+  "title": "IESOPT KNOWING - Supply model results for Naples, SWF and Tallinn pilots  [Electricity, District Heating & H2]",
+  "creators": [
+   "Pardo Garcia, Nicolas",
+   "Suna, Demet",
+   "Hasengst, Florian",
+   "Widhalm, Peter"
+  ],
+  "date": "2025-11-14",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "17689560": {
+  "id": "17689560",
+  "doi": "10.5281/zenodo.17689560",
+  "concept_doi": "10.5281/zenodo.17689559",
+  "title": "KNOWING SFINCS Modelling Results Naples, Italy",
+  "creators": [
+   "Kiesel, Joshua",
+   "Scussolini, Paolo"
+  ],
+  "date": "2025-11-23",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "17962369": {
+  "id": "17962369",
+  "doi": "10.5281/zenodo.17962369",
+  "concept_doi": "10.5281/zenodo.17962368",
+  "title": "Energy data template of the case study of Tallinn",
+  "creators": [
+   "Stortecky, Sebastian",
+   "Hainoun, Ali",
+   "Falay, Basak"
+  ],
+  "date": "2025-12-17",
+  "version": null,
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "17966780": {
+  "id": "17966780",
+  "doi": "10.5281/zenodo.17966780",
+  "concept_doi": "10.5281/zenodo.17966779",
+  "title": "Energy data template for the energy demand model of South Westphalia (SWF) for Deliverable D3.5",
+  "creators": [
+   "Stortecky, Sebastian",
+   "Falay, Basak",
+   "Hainoun, Ali"
+  ],
+  "date": "2025-12-17",
+  "version": null,
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18232841": {
+  "id": "18232841",
+  "doi": "10.5281/zenodo.18232841",
+  "concept_doi": "10.5281/zenodo.18232840",
+  "title": "KNOWING - Congost Basin  damage results",
+  "creators": [
+   "Crocianelli, Andres",
+   "Yubero, Daniel",
+   "Soler, Jesús"
+  ],
+  "date": "2026-01-13",
+  "version": null,
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18233312": {
+  "id": "18233312",
+  "doi": "10.5281/zenodo.18233312",
+  "concept_doi": "10.5281/zenodo.18233311",
+  "title": "KNOWING - Congost Basin Vehicular Risks results",
+  "creators": [
+   "Crocianelli, Andres",
+   "Yubero, Daniel",
+   "Soler, Jesús"
+  ],
+  "date": "2026-01-13",
+  "version": null,
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18256265": {
+  "id": "25017130",
+  "doi": "10.5281/zenodo.25017130",
+  "concept_doi": "10.5281/zenodo.18256265",
+  "title": "KNOWING - Results from city-scale microclimate modelling for heat and health demonstrator region Tallinn, Estonia",
+  "creators": [
+   "Hochebner, Andrea",
+   "Bügelmayer-Blaschek, Marianne",
+   "Schneider, Martin"
+  ],
+  "date": "2026-12-09",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "18312439": {
+  "id": "18312439",
+  "doi": "10.5281/zenodo.18312439",
+  "concept_doi": "10.5281/zenodo.18312438",
+  "title": "Land use maps of scenarios for South Westphalia (SWF) for Deliverable D3.5",
+  "creators": [
+   "Blacow, Callum",
+   "Chopin, Pierre"
+  ],
+  "date": "2026-01-20",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "18328226": {
+  "id": "18328226",
+  "doi": "10.5281/zenodo.18328226",
+  "concept_doi": "10.5281/zenodo.18328225",
+  "title": "PALM-4U Input and Output Data for the Granollers Domain (Deliverable D3.4)",
+  "creators": [
+   "Goler, Robert"
+  ],
+  "date": "2026-01-21",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "18329617": {
+  "id": "18329617",
+  "doi": "10.5281/zenodo.18329617",
+  "concept_doi": "10.5281/zenodo.18329616",
+  "title": "PALM-4U Input and Output Data for the Naples Domain (Deliverable D3.5)",
+  "creators": [
+   "Goler, Robert"
+  ],
+  "date": "2026-01-21",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "18412628": {
+  "id": "18412629",
+  "doi": "10.5281/zenodo.18412629",
+  "concept_doi": "10.5281/zenodo.18412628",
+  "title": "KNOWING SD Modelling Framework: Land Use sub-model",
+  "creators": [
+   "Gebetsroither-Geringer, Ernst"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18412629": {
+  "id": "18412629",
+  "doi": "10.5281/zenodo.18412629",
+  "concept_doi": "10.5281/zenodo.18412628",
+  "title": "KNOWING SD Modelling Framework: Land Use sub-model",
+  "creators": [
+   "Gebetsroither-Geringer, Ernst"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18419876": {
+  "id": "18419877",
+  "doi": "10.5281/zenodo.18419877",
+  "concept_doi": "10.5281/zenodo.18419876",
+  "title": "KNOWING SD Modelling Framework: Flooding sub-model",
+  "creators": [
+   "MORENO, MAURO"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18420254": {
+  "id": "24858392",
+  "doi": "10.5281/zenodo.24858392",
+  "concept_doi": "10.5281/zenodo.18420254",
+  "title": "KNOWING SD Modelling Framework: Microclimate sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-12-05",
+  "version": "1.1",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18420255": {
+  "id": "18420255",
+  "doi": "10.5281/zenodo.18420255",
+  "concept_doi": "10.5281/zenodo.18420254",
+  "title": "KNOWING SD Modelling Framework: Microclimate sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18420489": {
+  "id": "24858389",
+  "doi": "10.5281/zenodo.24858389",
+  "concept_doi": "10.5281/zenodo.18420489",
+  "title": "KNOWING SD Modelling Framework: Transport sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-12-05",
+  "version": "1.1",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18420490": {
+  "id": "18420490",
+  "doi": "10.5281/zenodo.18420490",
+  "concept_doi": "10.5281/zenodo.18420489",
+  "title": "KNOWING SD Modelling Framework: Transport sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18420699": {
+  "id": "18420700",
+  "doi": "10.5281/zenodo.18420700",
+  "concept_doi": "10.5281/zenodo.18420699",
+  "title": "KNOWING SD Modelling Framework: Parent Model for Tallinn Demonstrator",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18420700": {
+  "id": "18420700",
+  "doi": "10.5281/zenodo.18420700",
+  "concept_doi": "10.5281/zenodo.18420699",
+  "title": "KNOWING SD Modelling Framework: Parent Model for Tallinn Demonstrator",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18421578": {
+  "id": "24859756",
+  "doi": "10.5281/zenodo.24859756",
+  "concept_doi": "10.5281/zenodo.18421578",
+  "title": "KNOWING SD Modelling Framework: Energy demand sub-model",
+  "creators": [
+   "Gebetsroither-Geringer, Ernst"
+  ],
+  "date": "2026-12-05",
+  "version": "1.1",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18421579": {
+  "id": "18421579",
+  "doi": "10.5281/zenodo.18421579",
+  "concept_doi": "10.5281/zenodo.18421578",
+  "title": "KNOWING SD Modelling Framework: Energy demand sub-model",
+  "creators": [
+   "Gebetsroither-Geringer, Ernst"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18421633": {
+  "id": "24858384",
+  "doi": "10.5281/zenodo.24858384",
+  "concept_doi": "10.5281/zenodo.18421633",
+  "title": "KNOWING SD Modelling Framework: Energy supply sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-12-05",
+  "version": "1.1",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18421634": {
+  "id": "18421634",
+  "doi": "10.5281/zenodo.18421634",
+  "concept_doi": "10.5281/zenodo.18421633",
+  "title": "KNOWING SD Modelling Framework: Energy supply sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18421708": {
+  "id": "24859755",
+  "doi": "10.5281/zenodo.24859755",
+  "concept_doi": "10.5281/zenodo.18421708",
+  "title": "KNOWING SD Modelling Framework: Behaviour sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-12-05",
+  "version": "1.1",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18421709": {
+  "id": "18421709",
+  "doi": "10.5281/zenodo.18421709",
+  "concept_doi": "10.5281/zenodo.18421708",
+  "title": "KNOWING SD Modelling Framework: Behaviour sub-model",
+  "creators": [
+   "Zach, Martin"
+  ],
+  "date": "2026-01-29",
+  "version": "1.0",
+  "type": "Model",
+  "license": "cc-by-4.0"
+ },
+ "18606992": {
+  "id": "18606992",
+  "doi": "10.5281/zenodo.18606992",
+  "concept_doi": "10.5281/zenodo.18606991",
+  "title": "ABM light transport model input data templates and output data for Naples (Deliverable D3.4)",
+  "creators": [
+   "Benjamin Kokoll",
+   "Straub, Markus"
+  ],
+  "date": "2026-02-11",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "18607324": {
+  "id": "18607324",
+  "doi": "10.5281/zenodo.18607324",
+  "concept_doi": "10.5281/zenodo.18607323",
+  "title": "ABM light transport model input data templates and output data for Tallinn (Deliverable D3.3)",
+  "creators": [
+   "Benjamin Kokoll",
+   "Straub, Markus"
+  ],
+  "date": "2026-02-11",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "18607505": {
+  "id": "18607505",
+  "doi": "10.5281/zenodo.18607505",
+  "concept_doi": "10.5281/zenodo.18607504",
+  "title": "ABM light transport model input data templates and output data for South Westphalia (Deliverable D3.5)",
+  "creators": [
+   "Benjamin Kokoll",
+   "Straub, Markus"
+  ],
+  "date": "2026-02-11",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "20376109": {
+  "id": "20376109",
+  "doi": "10.5281/zenodo.20376109",
+  "concept_doi": "10.5281/zenodo.20376108",
+  "title": "KNOWING D3.6 - Similarity/Transferability Database v1",
+  "creators": [
+   "ESBRI PALOMARES, MIGUEL ANGEL"
+  ],
+  "date": "2026-05-25",
+  "version": "v1",
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ },
+ "25017130": {
+  "id": "25017130",
+  "doi": "10.5281/zenodo.25017130",
+  "concept_doi": "10.5281/zenodo.18256265",
+  "title": "KNOWING - Results from city-scale microclimate modelling for heat and health demonstrator region Tallinn, Estonia",
+  "creators": [
+   "Hochebner, Andrea",
+   "Bügelmayer-Blaschek, Marianne",
+   "Schneider, Martin"
+  ],
+  "date": "2026-12-09",
+  "version": null,
+  "type": "Dataset",
+  "license": "cc-by-4.0"
+ }
+}

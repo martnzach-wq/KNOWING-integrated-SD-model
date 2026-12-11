@@ -6,6 +6,11 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `scripts/make_paper_references.py`, `data/zenodo_metadata.json` and `docs/paper_references.md`: citations of the
+  published Vensim sub-models and domain-model data sets (latest version and the version used here, concept DOIs),
+  HEATCO D5, regsim with the donor weighting and the commits that produced the Granollers weights (knowing-city-
+  dashboards `c7fe8c8`, regsim `d055615`); `tests/test_paper_references.py`. No model change.
+
 - South Westphalia accounting and electricity balance (issue #14): section "South Westphalia: waste incineration" of
   `docs/calibration.md` (`calibration_targets.swf_waste_table`): with the Tallinn factor of 379 t/GWh the waste CHP
   would add 156.5 kt in 2019 and 243.7 kt at PI = 1 in 2050; the direct CO2 against D3.5 (9,229.3 against 9,340 kt)
