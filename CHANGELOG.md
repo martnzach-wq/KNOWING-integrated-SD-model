@@ -4,6 +4,17 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ## Unreleased
 
+### Added
+
+- `interpolation.py` and `CityConfig.interpolation` (`"linear"` | `"pchip"`): keyframe trajectories of all
+  sub-models (measure series, grid emission factor, MAED-City rows, PALM-4U states, EV curves and the other
+  keyframe series) can be interpolated with PCHIP. Default `"linear"` for every city, so model behaviour and golden
+  files are unchanged.
+- Smoothing study (paper v5 addendum, Task C): `scripts/refit_smoothing.py` (joint refit with the adjustment rate at
+  most 0.5, regsim `recalibrate_joint`; `docs/smoothing_refits.json`) and `scripts/make_smoothing_report.py`
+  (`docs/smoothing.md`, `docs/smoothing_metrics.csv`, `docs/figures/smoothing_*.png`). Configuration unchanged
+  pending the author decision.
+
 ### Changed
 
 - South Westphalia `lever_calibration["cycling"]` 0.01 -> 0.273 (author decision of 11 December 2026, issue #8):

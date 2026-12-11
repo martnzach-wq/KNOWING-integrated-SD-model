@@ -27,15 +27,17 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
+
+import interpolation
 import pandas as pd
 
 
 def series_value(points: dict, year: int, neutral: float) -> float:
-    """Value of a lever series in a year: linear between keyframes, flat outside; empty = neutral."""
+    """Value of a lever series in a year: interpolated between keyframes (`interpolation`), flat outside; empty = neutral."""
     if not points:
         return neutral
     ys = sorted(int(y) for y in points)
-    return float(np.interp(year, ys, [float(points[y] if y in points else points[str(y)]) for y in ys]))
+    return float(interpolation.interp(year, ys, [float(points[y] if y in points else points[str(y)]) for y in ys]))
 
 
 @dataclass
@@ -169,6 +171,7 @@ def event_parameters(fl, year: int, pi: float = 1.0) -> EventParameters:
     )
 
 
+@interpolation.follows_city
 def run_flooding(city, years=range(2019, 2051), pi: float = 1.0) -> pd.DataFrame:
     """Annual flooding indicators of a city with a FloodingConfig (city.flooding); the measure paths (event levers
     and the uptake of SFINCS measures) are pathway paths and scale with the scenario PI, the climate inputs do not."""

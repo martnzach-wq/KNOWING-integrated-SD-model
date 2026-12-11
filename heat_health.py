@@ -25,6 +25,8 @@ from __future__ import annotations
 import json
 
 import numpy as np
+
+import interpolation
 import pandas as pd
 
 TOUTS = ("tmax", "tmin")
@@ -32,11 +34,11 @@ FEATURES = ("sealed", "height", "canopy")
 
 
 def series_value(points: dict, year: int, neutral: float) -> float:
-    """Value of a lever series in a year: linear between keyframes, flat outside; empty = neutral."""
+    """Value of a lever series in a year: interpolated between keyframes (`interpolation`), flat outside; empty = neutral."""
     if not points:
         return neutral
     ys = sorted(int(y) for y in points)
-    return float(np.interp(year, ys, [float(points[y] if y in points else points[str(y)]) for y in ys]))
+    return float(interpolation.interp(year, ys, [float(points[y] if y in points else points[str(y)]) for y in ys]))
 
 
 def _read(path: str) -> pd.DataFrame:
@@ -144,6 +146,7 @@ def class_temperatures(hh, inp: dict, years) -> pd.DataFrame:
     return ddT
 
 
+@interpolation.follows_city
 def run_heat_health(city, population: dict | None = None, inputs: dict | None = None) -> pd.DataFrame:
     """Heat-attributable deaths per year (index) of a city with a heat_health configuration.
 

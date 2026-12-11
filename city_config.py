@@ -506,7 +506,7 @@ class HeatHealthConfig:
     climate_shift_k: float = 0.0  # K added to every weekly temperature (observation-anchored variant)
     heat_days_shift: float = 0.0  # heat days added with climate_shift_k
     draw: Optional[int] = None  # DLNM coefficient draw (None: central curve)
-    # levers: yearly series {year: value}, linear between keyframes, flat outside; empty = neutral
+    # levers: yearly series {year: value}, interpolated between keyframes (`CityConfig.interpolation`), flat outside; empty = neutral
     street_trees: dict = field(default_factory=dict)  # trees planted per year in street space
     courtyard_trees: dict = field(default_factory=dict)  # trees planted per year in the dense classes
     unseal_street_pp: dict = field(default_factory=dict)  # pp of street-class area unsealed per year
@@ -612,6 +612,7 @@ class CityConfig:
     heat_health: Optional[HeatHealthConfig] = None
     land_use: Optional[LandUseConfig] = None  # land use sub-model (carbon sink), where a city has one
     flooding: Optional[FloodingConfig] = None  # flooding sub-model, off unless a city switches it on
+    interpolation: str = "linear"  # keyframe trajectories: "linear" (Vensim lookups) or "pchip" (interpolation.py)
 
 
 # ---------------------------------------------------------------------------
