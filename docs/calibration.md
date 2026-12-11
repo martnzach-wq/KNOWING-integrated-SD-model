@@ -24,9 +24,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   sets of the ABM light scenario exports (`abm_base_year/abm_light_*.csv`): the passenger-km shares of the
   reference (model: PI = 0) and all-measures scenarios (model: PI = 1) in 2030, 2040 and 2050, and the effect of
   each single measure on the car-driver pkm share (model: PI = 1 with only the corresponding lever active, against
-  all levers off). Factors of 0.01 lie on the lower bound of the fit; whether the factors of 100 lie
-  on an upper bound is to be confirmed from the regsim fit log. The fit itself ran in the regsim
-  workspace (`sd_knowing.recalibrate_joint`); this repository holds the resulting values.
+  all levers off). The lever factors are bounded to 0.01 to 100
+  (`factor_bounds` of `sd_knowing.recalibrate_joint`, regsim branch `claude/amazing-albattani-91kpjq`), so factors
+  of 0.01 and 100 lie on a bound (section "Identifiability"). The fit itself ran in
+  the regsim workspace; this repository holds the resulting values.
 - **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
@@ -202,6 +203,24 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | 2040 | public_transport_optimization | pt_traveltime | -0.38 | -3.07 | -2.68 |
 | 2040 | road_pricing | road_pricing | -3.16 | -1.45 | 1.71 |
 | 2040 | traffic_calming | capacity | -0.16 | -0.06 | 0.10 |
+
+## Identifiability
+
+Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`. Objective: the
+joint-fit terms, sums of squared share errors of the ABM light pathway shares per mode group (reference at PI = 0,
+all measures at PI = 1) and of the single-measure effects on the car-driver pkm share. Each factor is profiled from
+0.001 to 10000 (four points per decade) with logit scale, adjustment and all other
+factors at their configured values, and refitted alone within that range ("refit factor"; a joint refit of all
+parameters runs in regsim). "Range within 1 %": the factors of the profile whose objective lies within 1 % of its
+minimum. Last three columns: change of the 2050 indicators at PI = 1 when the factor is set to the other end of the
+fit range.
+
+| city | lever | factor | objective | refit factor | objective change (%) | range within 1 % | reading | other end | car-driver share 2050 (pp) | emissions 2050 (kt) |
+|---|---|---|---:|---|---:|---|---|---|---:|---:|
+| Naples | cycling | 100 | 0.00453 | 5.16 | -0.41 | 1.78 to 10000 | not identifiable above 1.78: every value there fits within 1 % | 0.01 | +0.09 | +0.2 |
+| South Westphalia | parking | 100 | 0.00581 | 97.8 | -0.09 | 100 to 100 | identified: optimum 97.8, objective -0.09 % | 0.01 | +5.23 | +11.3 |
+| South Westphalia | cycling | 0.01 | 0.00581 | 0.273 | -1.31 | 0.0562 to 0.316 | better fit at 0.273 (objective -1.31 %); the configured value lies outside the 1 % range 0.0562 to 0.316 | 100 | -1.09 | -3.7 |
+| South Westphalia | car_passenger | 0.01 | 0.00581 | 2.14 | -0.06 | 0.001 to 10 | not identifiable below 10: every value there fits within 1 % | 100 | -14.29 | -48.8 |
 
 ## Tallinn: energy and microclimate
 

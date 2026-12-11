@@ -13,6 +13,7 @@ from __future__ import annotations
 import pandas as pd
 
 import calibration_targets as ct
+import lever_identifiability as li
 import make_data_provenance as dp
 from run_model import ROOT, get_city
 
@@ -119,6 +120,15 @@ def granollers_fits() -> str:
     return md(t)
 
 
+def identifiability() -> str:
+    s = li.summary()
+    s["factor"] = s["factor"].map("{:g}".format)
+    s["other end"] = s["other end"].map("{:g}".format)
+    s["refit factor"] = s["refit factor"].map("{:.3g}".format)
+    return md(s, {"objective": "{:.5f}", "objective change (%)": "{:+.2f}", "car-driver share 2050 (pp)": "{:+.2f}",
+                  "emissions 2050 (kt)": "{:+.1f}"})
+
+
 def superseded() -> str:
     return md(pd.DataFrame([
         dict(target="Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4)", value="20 %",
@@ -150,9 +160,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   sets of the ABM light scenario exports (`abm_base_year/abm_light_*.csv`): the passenger-km shares of the
   reference (model: PI = 0) and all-measures scenarios (model: PI = 1) in 2030, 2040 and 2050, and the effect of
   each single measure on the car-driver pkm share (model: PI = 1 with only the corresponding lever active, against
-  all levers off). Factors of 0.01 lie on the lower bound of the fit; whether the factors of 100 lie
-  on an upper bound is to be confirmed from the regsim fit log. The fit itself ran in the regsim
-  workspace (`sd_knowing.recalibrate_joint`); this repository holds the resulting values.
+  all levers off). The lever factors are bounded to {li.FIT_BOUNDS[0]:g} to {li.FIT_BOUNDS[1]:g}
+  (`factor_bounds` of `sd_knowing.recalibrate_joint`, regsim branch `claude/amazing-albattani-91kpjq`), so factors
+  of {li.FIT_BOUNDS[0]:g} and {li.FIT_BOUNDS[1]:g} lie on a bound (section "Identifiability"). The fit itself ran in
+  the regsim workspace; this repository holds the resulting values.
 - **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
@@ -182,6 +193,19 @@ surrounding-zone population is calibrated to the MAED-City transport energy); pa
 single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to the ABM light share.
 
 {transport()}
+
+## Identifiability
+
+Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`. Objective: the
+joint-fit terms, sums of squared share errors of the ABM light pathway shares per mode group (reference at PI = 0,
+all measures at PI = 1) and of the single-measure effects on the car-driver pkm share. Each factor is profiled from
+{li.WIDE_BOUNDS[0]:g} to {li.WIDE_BOUNDS[1]:g} (four points per decade) with logit scale, adjustment and all other
+factors at their configured values, and refitted alone within that range ("refit factor"; a joint refit of all
+parameters runs in regsim). "Range within 1 %": the factors of the profile whose objective lies within 1 % of its
+minimum. Last three columns: change of the 2050 indicators at PI = 1 when the factor is set to the other end of the
+fit range.
+
+{identifiability()}
 
 ## Tallinn: energy and microclimate
 

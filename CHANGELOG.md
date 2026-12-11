@@ -6,6 +6,11 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `scripts/lever_identifiability.py` and section "Identifiability" of `docs/calibration.md` (issue #8): profile of
+  the joint-fit objective over the lever factors on a bound of the fit (0.01 to 100, regsim
+  `sd_knowing.recalibrate_joint`), a refit of each alone from 0.001 to 10,000 and the 2050 sensitivity at the other
+  end of the range. `tests/test_lever_identifiability.py`. No configuration change.
+
 - `scripts/make_paper_figures.py`: Figures 1-5 of the paper (draft v5) from `paper/*.csv` into `paper/figures/`
   (PNG and PDF); the PALM-4U and ABM light points from `scripts/calibration_targets.py`. `tests/test_paper_figures.py`.
 
