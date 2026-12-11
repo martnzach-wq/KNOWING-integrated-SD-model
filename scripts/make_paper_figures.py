@@ -12,7 +12,7 @@ Paper figure -> data file:
     Fig. 3  fig3_tallinn_transport          fig5_tallinn_interventions.csv, fig5_tallinn_car_share.csv; ABM light
                                             pathway shares (abm_base_year/abm_light_tallinn.csv)
     Fig. 4  fig4_tallinn_energy_emissions   fig6_tallinn_energy_demand.csv, fig6_tallinn_emissions.csv
-    Fig. 5  fig5_granollers_car_share       fig8b_granollers_car_share.csv
+    Fig. 5  fig5_granollers_transfer        granollers_emissions_band.csv, fig8b_granollers_car_share.csv
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ FILES = [
     "fig2_tallinn_microclimate",
     "fig3_tallinn_transport",
     "fig4_tallinn_energy_emissions",
-    "fig5_granollers_car_share",
+    "fig5_granollers_transfer",
 ]
 PALM = ct.PALM_DT  # PALM-4U hot-day temperature change of the pathway against 2019 (K)
 
@@ -413,20 +413,59 @@ def fig4(data, out):
 
 
 def fig5(data, out):
-    gr = pd.read_csv(os.path.join(data, "fig8b_granollers_car_share.csv"))
-    v1 = next(v for v in gr.variant.unique() if "similarity" in v)
-    v2 = next(v for v in gr.variant.unique() if "Tallinn" in v)
-    fig, ax = plt.subplots(figsize=(90 * MM, 62 * MM))
-    d = gr[(gr.variant == v1) & (gr.scenario == "BAU")]
-    ax.plot(d.year, d.car_driver_pct, color="k", ls="--", label="BAU")
-    for v, ls, lb in [(v1, "-", "similarity-weighted donors"), (v2, ":", "Tallinn parameters only")]:
-        d = gr[(gr.variant == v) & (gr.scenario == "PI = 1")]
-        ax.plot(d.year, d.car_driver_pct, color=OI[6], ls=ls, label="pathway, " + lb)
+    """Granollers transfer: emissions (a) and car-driver share (b), BAU and pathway, with the D69 transfer band."""
+    g = pd.read_csv(os.path.join(data, "granollers_emissions_band.csv"))
+    cs = pd.read_csv(os.path.join(data, "fig8b_granollers_car_share.csv"))
+    orange = OI[6]
+
+    def ser(v, pi, col):
+        d = g[(g.variant == v) & (g.pi == pi)].sort_values("year")
+        return d.year.values, d[col].values
+
+    fig, axs = plt.subplots(1, 2, figsize=(190 * MM, 74 * MM))
+    ax = axs[0]
+    y, b = ser("current", 0.0, "total")
+    ax.plot(y, b, "k--", label="BAU, total")
+    y, tb = ser("current", 0.0, "transport")
+    ax.plot(y, tb, "k:", label="BAU, transport")
+    y, w = ser("weak", 1.0, "total")
+    _, s = ser("strong", 1.0, "total")
+    ax.fill_between(y, s, w, color=orange, alpha=0.25, lw=0, label="transfer band")
+    y, c = ser("current", 1.0, "total")
+    ax.plot(y, c, color=orange, label="pathway, total")
+    y, tw = ser("weak", 1.0, "transport")
+    _, ts = ser("strong", 1.0, "transport")
+    ax.fill_between(y, ts, tw, color=orange, alpha=0.25, lw=0)
+    y, t = ser("current", 1.0, "transport")
+    ax.plot(y, t, color=orange, ls=":", label="pathway, transport")
+    ax.set_ylabel("Emissions (kt CO$_2$)")
+    ax.set_xlim(2019, 2050)
+    ax.set_ylim(0, 330)
+    ax.set_title("Emissions", loc="left")
+    panel(ax, "a")
+
+    ax = axs[1]
+    pick = {
+        k: cs[cs.variant.str.contains(p)]
+        for k, p in [("cur", "similarity"), ("weak", "weak end"), ("strong", "strong end")]
+    }
+    d = pick["cur"][pick["cur"].scenario == "BAU"]
+    ax.plot(d.year, d.car_driver_pct, "k--")
+    dw = pick["weak"][pick["weak"].scenario == "PI = 1"].set_index("year").car_driver_pct
+    ds = pick["strong"][pick["strong"].scenario == "PI = 1"].set_index("year").car_driver_pct
+    ax.fill_between(dw.index, ds.values, dw.values, color=orange, alpha=0.25, lw=0)
+    d = pick["cur"][pick["cur"].scenario == "PI = 1"]
+    ax.plot(d.year, d.car_driver_pct, color=orange)
     ax.set_ylabel("Car-driver share of passenger-km (%)")
     ax.set_xlim(2019, 2050)
-    ax.set_ylim(45, 62)
-    ax.legend(loc="lower left", fontsize=6.5)
-    save(fig, out, "fig5_granollers_car_share")
+    ax.set_ylim(25, 62)
+    ax.set_title("Car-driver share", loc="left")
+    panel(ax, "b")
+
+    h, lab = axs[0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="lower center", ncol=5, bbox_to_anchor=(0.5, -0.03), fontsize=7)
+    fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=2)
+    save(fig, out, "fig5_granollers_transfer")
 
 
 def make_all(

@@ -321,6 +321,7 @@ def section4() -> pd.DataFrame:
 
 
 V5_MAIN, V5_FIGURES = "6918933", "ff05a52"  # state of main and of the figure data used by draft v5
+SWF_CYCLING = "South Westphalia cycling factor 0.01 -> 0.273 (author decision of 11 December 2026, issue #8)"
 CAUSES = {
     "Commits": "commits of the v5 repository tasks (this branch)",
     "Provenance (observed / DM output / calibrated / assumed / TODO)": "Task 1: sources of the Granollers transfer, "
@@ -414,7 +415,9 @@ def report(sw: dict) -> str:
     )
     s4 = section4()
     s4["changed"] = ["no" if same(a, b) else "yes" for a, b in zip(s4.v5, s4["release candidate"], strict=True)]
-    s4["cause"] = [CAUSES.get(i, "") if c == "yes" else "" for i, c in zip(s4["item"], s4["changed"], strict=True)]
+    s4["cause"] = [
+        CAUSES.get(i, SWF_CYCLING) if c == "yes" else "" for i, c in zip(s4["item"], s4["changed"], strict=True)
+    ]
     tests = sw.get("tests", {})
     counts = ", ".join(f"{n} {k}" for k, n in tests.get("counts", {}).items())
     f8 = pd.read_csv(ROOT / "paper" / "fig8b_granollers_car_share.csv")
@@ -432,8 +435,9 @@ CI runs Python 3.11 and 3.13.
 
 ## Identifiability of the lever factors on a bound (Task 3, issue #8)
 
-From `scripts/lever_identifiability.py`; section "Identifiability" of `docs/calibration.md`. No configuration
-change (author decision).
+From `scripts/lever_identifiability.py`; section "Identifiability" of `docs/calibration.md`. South Westphalia
+cycling is configured with its refit value 0.273 (author decision of 11 December 2026); the other factors are
+unchanged.
 
 {identifiability()}
 
@@ -443,7 +447,10 @@ change (author decision).
 
 ## Fig. 5 variants: Granollers car-driver pkm share (Task 5)
 
-`paper/fig8b_granollers_car_share.csv`, `paper/README.md` (which variants to show: author decision).
+`paper/fig8b_granollers_car_share.csv`, `paper/README.md`. Fig. 5 of the paper
+(`paper/figures/fig5_granollers_transfer`) shows the current configuration with the D69 band, for the emissions
+(`paper/granollers_emissions_band.csv`) and the car-driver share; the variant with Tallinn's parameters stays in
+the CSV only.
 
 {mpr.variants_table(f8)}
 

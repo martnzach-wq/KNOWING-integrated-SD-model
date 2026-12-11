@@ -4,6 +4,21 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ## Unreleased
 
+### Changed
+
+- South Westphalia `lever_calibration["cycling"]` 0.01 -> 0.273 (author decision of 11 December 2026, issue #8):
+  the joint fit ended at the bound 0.01, which switched the measure off; 0.273 is the refit value of
+  `scripts/lever_identifiability.py` and reproduces the ABM light bicycle-share effect 2040 (+0.38 against +0.35 pp).
+  Golden files: South Westphalia PI = 1 (mobility, energy demand, energy supply); PI = 0 and the other cities
+  unchanged. Cycling effect on the car-driver share 2040 -0.01 -> -0.22 pp (ABM light -0.43); pathway RMSE
+  1.58 -> 1.57 pp, MAPE 3.49 -> 3.85 %, max 3.55 -> 3.60 pp; effects RMSE 1.28 -> 1.27 pp; 2050 at PI = 1:
+  car-driver share 52.80 -> 52.66 %, emissions 202.0 -> 201.5 kt, net import 620.4 -> 609.4 GWh; cumulative
+  2019-2050 157.16 -> 157.10 Mt.
+- Fig. 5 of the paper: `fig5_granollers_transfer` (emissions and car-driver share of Granollers with the D69
+  transfer band) replaces `fig5_granollers_car_share`; new `paper/granollers_emissions_band.csv`. The variant with
+  Tallinn's parameters stays in `paper/fig8b_granollers_car_share.csv`.
+- `docs/port_verification.md`: the text of the South Westphalia 2050 balance is generated with its table.
+
 ### Added
 
 - `scripts/software_facts.py` (`docs/software_facts.md`, `docs/software_facts.json`): program and repository size,

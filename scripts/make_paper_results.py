@@ -166,6 +166,21 @@ def granollers_car_share() -> pd.DataFrame:
     return pd.concat([a, b, *ends])[["variant", "year", "scenario", "car_driver_pct", "car_driver_and_passenger_pct"]]
 
 
+def granollers_emissions_band() -> pd.DataFrame:
+    """Total and transport emissions of Granollers (kt CO2) for the current configuration and the two ends of the
+    D69 transfer band, BAU (pi 0) and pathway (pi 1)."""
+    cities = {"current": get_city("granollers"), "weak": granollers_band_end("weak"),
+              "strong": granollers_band_end("strong")}
+    rows = []
+    for v, c in cities.items():
+        for pi in (0.0, 1.0):
+            es = run(c, pi, PKM_METHOD)["energy_supply"]
+            frame = {"variant": v, "pi": pi, "year": es.index, "total": es["total_emissions_kt"].values,
+                     "transport": es["em_transport"].values}
+            rows.append(pd.DataFrame(frame))
+    return pd.concat(rows, ignore_index=True)
+
+
 def targets(city: str) -> pd.DataFrame:
     """ABM light pathway pkm shares (targets) against the model, by mode group (%)."""
     p = ct.pathway_table(city)
@@ -319,6 +334,7 @@ category; quick-look plots in `quicklook/`. For the final figures, re-run from t
 | `fig6_tallinn_supply.csv` | 6 | Electricity and district-heat supply by source (GWh). |
 | `fig6_tallinn_emissions.csv` | 6 | Emissions by contribution (kt) and cumulative (Mt), BAU and PI = 1. |
 | `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers, BAU and PI = 1, in four variants: the similarity-weighted transfer of the current configuration (Tallinn 0.73, Naples 0.27, South Westphalia 0; D56; measures of the KNOWING pathway figure), Tallinn's calibrated logit scale, adjustment and lever factors (Granollers street greening kept off, Granollers value of time), and the weak and strong ends of the D69 transfer band (section below). |
+| `granollers_emissions_band.csv` | 5a | Total and transport emissions of Granollers (kt CO2), BAU (`pi` 0) and pathway (`pi` 1), for the current configuration and the lever factors of the weak and strong ends of the D69 transfer band. |
 | `granollers_recalibration.csv` | - | Fits of the Granollers logit to the v8 checkpoints (`scripts/fit_granollers.py`): parameters, checkpoint errors and car pkm shares per variant, with the transfer for comparison. |
 | `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
 | `targets_naples.csv`, `targets_south_westphalia.csv` | - | Calibration targets: ABM light pathway pkm shares per mode group against the model (BAU = reference, PI = 1 = all measures). |
@@ -336,7 +352,7 @@ The "Figure" column gives the numbering of the earlier drafts; the CSV names kee
 | Fig. 2 | `fig2_tallinn_microclimate` | `fig4_tallinn_microclimate.csv`, PALM-4U targets |
 | Fig. 3 | `fig3_tallinn_transport` | `fig5_tallinn_interventions.csv`, `fig5_tallinn_car_share.csv`, ABM light pathway shares |
 | Fig. 4 | `fig4_tallinn_energy_emissions` | `fig6_tallinn_energy_demand.csv`, `fig6_tallinn_emissions.csv` |
-| Fig. 5 | `fig5_granollers_car_share` | `fig8b_granollers_car_share.csv` |
+| Fig. 5 | `fig5_granollers_transfer` | `granollers_emissions_band.csv` (a), `fig8b_granollers_car_share.csv` (b; current configuration and the D69 band; the variant with Tallinn's parameters is kept in the CSV but not drawn) |
 
 ## Fig. 8b (Fig. 5 of draft v5): variants
 
@@ -378,6 +394,7 @@ def main() -> int:
         "fig6_tallinn_supply": supply(t),
         "fig6_tallinn_emissions": emissions(t),
         "fig8b_granollers_car_share": granollers_car_share(),
+        "granollers_emissions_band": granollers_emissions_band(),
         "emissions_naples": emissions(frames("naples")),
         "emissions_south_westphalia": emissions(frames("south_westphalia")),
         "targets_naples": targets("naples"),

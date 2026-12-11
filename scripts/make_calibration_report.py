@@ -232,7 +232,8 @@ single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to th
 
 ## Identifiability
 
-Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`. Objective: the
+Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`; South Westphalia
+cycling ended at 0.01 and is configured with its refit value since 11 December 2026. Objective: the
 joint-fit terms, sums of squared share errors of the ABM light pathway shares per mode group (reference at PI = 0,
 all measures at PI = 1) and of the single-measure effects on the car-driver pkm share. Each factor is profiled from
 {li.WIDE_BOUNDS[0]:g} to {li.WIDE_BOUNDS[1]:g} (four points per decade) with logit scale, adjustment and all other

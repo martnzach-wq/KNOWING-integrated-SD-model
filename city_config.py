@@ -1393,7 +1393,9 @@ _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing
 # max error 4.09 -> 3.55 pp); the full ABM effect would need about 22 and overshoot the pathway by 6 pp
 _apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2881, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
            **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 10.5, "cycling": 0.010, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
+           # cycling refitted alone (issue #8): joint fit ended at the bound 0.01, which switched the measure off; 0.273
+           # reproduces the ABM light bicycle-share effect 2040 (+0.38 against +0.35 pp)
+           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 10.5, "cycling": 0.273, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
 # trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
 # shares 2030/2040/2050 at PI = 0: RMS 0.3 pp (without it the reference stays at the 2019 split)
 SOUTH_WESTPHALIA.mobility.reference_utility_trend = {

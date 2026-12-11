@@ -42,6 +42,8 @@ GRID = np.logspace(-3, 4, 29)  # four points per decade
 FLAT_REL = 0.01  # a factor range whose objective lies within 1 % of the profile minimum counts as flat
 AFFECTED = [("naples", "cycling"), ("south_westphalia", "parking"), ("south_westphalia", "cycling"),
             ("south_westphalia", "car_passenger")]
+# Factors that ended on a bound of the joint fit and are now configured with their refit value; they stay profiled.
+REFITTED = {("south_westphalia", "cycling")}
 CITY_NAME = {"tallinn": "Tallinn", "naples": "Naples", "south_westphalia": "South Westphalia"}
 
 

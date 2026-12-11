@@ -93,7 +93,7 @@ Parameters per class (city: parameters):
 | Tallinn | 0.2375 | 0.6973 | 11.37 | capacity 0.321, parking 0.791, area_toll 0.148, road_pricing 0.259, cycling 1.951, pt_traveltime 0.145, distance 0.417, car_passenger 0.826 |
 | Granollers | 0.1841 | 0.7789 | 13.5 | capacity 0.468, parking 2.217, road_pricing 0.793, cycling 1.215, pt_traveltime 0.663, car_passenger 0.758, street_green 0 |
 | Naples | 0.0394 | 1 | 14 | capacity 0.526, parking 10.793, area_toll 0.257, road_pricing 4.522, cycling 100, pt_traveltime 1.193, distance 0.319, car_passenger 5.158 |
-| South Westphalia | 0.0072 | 1 | 14 | capacity 0.253, parking 100, road_pricing 10.5, cycling 0.01, pt_traveltime 6.464, distance 1.048, car_passenger 0.01 |
+| South Westphalia | 0.0072 | 1 | 14 | capacity 0.253, parking 100, road_pricing 10.5, cycling 0.273, pt_traveltime 6.464, distance 1.048, car_passenger 0.01 |
 
 ## Transport: ABM light targets
 
@@ -105,7 +105,7 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
 | Tallinn | 0.00 | 1.20 | 3.97 | 2.14 | 3.00 | 1.07 | 3.88 | 2.00 | pass |
 | Naples | 0.00 | 1.54 | 4.29 | 2.81 | 3.00 | 0.54 | 0.88 | 2.00 | pass |
-| South Westphalia | 0.10 | 1.58 | 3.49 | 3.55 | 5.00 | 1.28 | 2.68 | 2.00 | pass |
+| South Westphalia | 0.10 | 1.57 | 3.85 | 3.60 | 5.00 | 1.27 | 2.68 | 2.00 | pass |
 
 ### Tallinn: pathway pkm shares
 
@@ -212,21 +212,21 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | 2019 | base year | car (driver + passenger) | 79.50 | 79.40 | -0.10 |
 | 2019 | base year | public transport | 15.24 | 15.33 | 0.09 |
 | 2019 | base year | active (bicycle + walk) | 5.26 | 5.27 | 0.01 |
-| 2030 | all_measures | car (driver + passenger) | 71.46 | 74.90 | 3.44 |
-| 2030 | all_measures | public transport | 22.73 | 19.17 | -3.55 |
-| 2030 | all_measures | active (bicycle + walk) | 5.82 | 5.92 | 0.11 |
+| 2030 | all_measures | car (driver + passenger) | 71.46 | 74.83 | 3.37 |
+| 2030 | all_measures | public transport | 22.73 | 19.13 | -3.60 |
+| 2030 | all_measures | active (bicycle + walk) | 5.82 | 6.04 | 0.23 |
 | 2030 | reference | car (driver + passenger) | 78.65 | 78.19 | -0.46 |
 | 2030 | reference | public transport | 16.07 | 16.35 | 0.29 |
 | 2030 | reference | active (bicycle + walk) | 5.28 | 5.46 | 0.17 |
-| 2040 | all_measures | car (driver + passenger) | 65.69 | 67.97 | 2.28 |
-| 2040 | all_measures | public transport | 27.55 | 25.58 | -1.98 |
-| 2040 | all_measures | active (bicycle + walk) | 6.76 | 6.46 | -0.30 |
+| 2040 | all_measures | car (driver + passenger) | 65.69 | 67.78 | 2.09 |
+| 2040 | all_measures | public transport | 27.55 | 25.36 | -2.19 |
+| 2040 | all_measures | active (bicycle + walk) | 6.76 | 6.85 | 0.10 |
 | 2040 | reference | car (driver + passenger) | 77.42 | 77.06 | -0.36 |
 | 2040 | reference | public transport | 17.02 | 17.32 | 0.30 |
 | 2040 | reference | active (bicycle + walk) | 5.56 | 5.63 | 0.06 |
-| 2050 | all_measures | car (driver + passenger) | 62.47 | 60.17 | -2.29 |
-| 2050 | all_measures | public transport | 30.85 | 33.16 | 2.30 |
-| 2050 | all_measures | active (bicycle + walk) | 6.68 | 6.67 | -0.01 |
+| 2050 | all_measures | car (driver + passenger) | 62.47 | 60.00 | -2.46 |
+| 2050 | all_measures | public transport | 30.85 | 32.79 | 1.93 |
+| 2050 | all_measures | active (bicycle + walk) | 6.68 | 7.21 | 0.53 |
 | 2050 | reference | car (driver + passenger) | 75.47 | 75.90 | 0.43 |
 | 2050 | reference | public transport | 18.54 | 18.30 | -0.24 |
 | 2050 | reference | active (bicycle + walk) | 5.99 | 5.79 | -0.19 |
@@ -237,7 +237,7 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 |---:|---|---|---:|---:|---:|
 | 2040 | 15min_city | distance | -0.77 | -0.15 | 0.63 |
 | 2040 | car_occupancy_bonus | car_passenger | 0.22 | -0.00 | -0.22 |
-| 2040 | cycling_optimization | cycling | -0.43 | -0.01 | 0.42 |
+| 2040 | cycling_optimization | cycling | -0.43 | -0.22 | 0.21 |
 | 2040 | fleet_transformation | ev | 1.42 | 0.17 | -1.25 |
 | 2040 | parking_management | parking | -2.21 | -3.06 | -0.85 |
 | 2040 | public_transport_optimization | pt_traveltime | -0.38 | -3.07 | -2.68 |
@@ -258,9 +258,9 @@ fit range.
 | city | lever | factor | objective | refit factor | objective change (%) | range within 1 % | reading | other end | car-driver share 2050 (pp) | emissions 2050 (kt) |
 |---|---|---|---:|---|---:|---|---|---|---:|---:|
 | Naples | cycling | 100 | 0.00453 | 5.16 | -0.41 | 1.78 to 10000 | not identifiable above 1.78: every value there fits within 1 % | 0.01 | +0.09 | +0.2 |
-| South Westphalia | parking | 100 | 0.00581 | 97.8 | -0.09 | 100 to 100 | identified: optimum 97.8, objective -0.09 % | 0.01 | +5.23 | +11.3 |
-| South Westphalia | cycling | 0.01 | 0.00581 | 0.273 | -1.31 | 0.0562 to 0.316 | better fit at 0.273 (objective -1.31 %); the configured value lies outside the 1 % range 0.0562 to 0.316 | 100 | -1.09 | -3.7 |
-| South Westphalia | car_passenger | 0.01 | 0.00581 | 2.14 | -0.06 | 0.001 to 10 | not identifiable below 10: every value there fits within 1 % | 100 | -14.29 | -48.8 |
+| South Westphalia | parking | 100 | 0.00574 | 97.9 | -0.08 | 100 to 100 | identified: optimum 97.9, objective -0.08 % | 0.01 | +5.20 | +11.2 |
+| South Westphalia | cycling | 0.273 | 0.00574 | 0.273 | -0.00 | 0.0562 to 0.316 | identified: optimum 0.273, objective -0.00 % | 100 | -0.95 | -3.2 |
+| South Westphalia | car_passenger | 0.01 | 0.00574 | 1.73 | -0.04 | 0.001 to 10 | not identifiable below 10: every value there fits within 1 % | 100 | -14.26 | -48.6 |
 
 ## Tallinn: energy and microclimate
 
@@ -306,9 +306,9 @@ district heat; with the Tallinn factor they would be higher by:
 | 0 | 2040 | 413.0 | 9349.3 | 9505.9 | +156.5 | +1.7 |
 | 0 | 2050 | 413.0 | 8422.9 | 8579.5 | +156.5 | +1.9 |
 | 1 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
-| 1 | 2030 | 494.6 | 6395.7 | 6583.1 | +187.5 | +2.9 |
-| 1 | 2040 | 568.8 | 2582.9 | 2798.5 | +215.6 | +8.3 |
-| 1 | 2050 | 643.0 | 202.0 | 445.6 | +243.7 | +120.7 |
+| 1 | 2030 | 494.6 | 6393.7 | 6581.2 | +187.5 | +2.9 |
+| 1 | 2040 | 568.8 | 2580.4 | 2796.0 | +215.6 | +8.4 |
+| 1 | 2050 | 643.0 | 201.5 | 445.2 | +243.7 | +121.0 |
 
 ## Granollers: v8 checkpoints (PI = 1)
 

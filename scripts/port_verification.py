@@ -31,6 +31,7 @@ Usage: python scripts/port_verification.py [--zenodo DIR]
 from __future__ import annotations
 
 import argparse
+import textwrap
 import copy
 import csv
 import dataclasses
@@ -772,6 +773,34 @@ def replace_block(text: str, name: str, body: str) -> str:
     return a + start + "\n" + body + end + b
 
 
+def swf_balance_text(df: pd.DataFrame) -> str:
+    """The South Westphalia 2050 balance in words: the difference of the net import split into demand, local
+    generation and battery."""
+    df = df.set_index("item") if "item" in df.columns else df
+    v = df[["model_centroid", "model_mode_specific", "iesopt_ny_2050"]].apply(pd.to_numeric, errors="coerce")
+    m, ms, io = v["model_centroid"], v["model_mode_specific"], v["iesopt_ny_2050"]
+    d = m - io
+    dem = "electricity demand without exports and storage"
+    other = d[dem] - d["core electricity demand"]
+    text = (
+        f"- **Net import.** The model imports {m['net import']:,.1f} GWh net (pkm method `centroid`; `mode_specific` "
+        f"{ms['net import']:,.1f} GWh), IESopt {'exports' if io['net import'] < 0 else 'imports'} "
+        f"{abs(io['net import']):,.1f} GWh net (imports D8 minus exports D38). Of the difference of "
+        f"{d['net import']:,.1f} GWh, {d[dem]:,.1f} GWh come from the demand (core electricity demand "
+        f"{d['core electricity demand']:+,.1f} GWh, MAED-City CETS against the IESopt exogenous demand; electrolyser "
+        f"and district heat {other:+,.1f} GWh), {-d['local generation']:,.1f} GWh from the lower local generation of "
+        f"the model (the plants of the supply table with the yields of the model) and "
+        f"{-io['battery charge - discharge']:,.1f} GWh from the battery losses that only IESopt has.\n"
+        f"- **Electrolysis and district heat** follow the IESopt path (electrolyser electricity "
+        f"{m['electrolyser']:,.1f} GWh, district-heat electricity "
+        f"{m['district heat (heat pumps, electric boilers)']:,.1f} GWh). The hydrogen demand of the energy demand run "
+        f"(industry, {m['hydrogen demand']:,.1f} GWh) is not the IESopt core hydrogen demand "
+        f"({io['hydrogen demand']:,.1f} GWh); only the ratio of run to CETS hydrogen demand enters the electrolysis."
+    )
+    wrap = textwrap.TextWrapper(width=117, subsequent_indent="  ", break_on_hyphens=False)
+    return "\n".join(wrap.fill(line) for line in text.split("\n"))
+
+
 def main(argv: list[str] | None = None) -> int:
     import pysd
 
@@ -790,7 +819,8 @@ def main(argv: list[str] | None = None) -> int:
         summary, diffs = iesopt_check(a.zenodo)
         blocks["iesopt"] = _md(summary) + "\n\n" + _md(_one_decimal(diffs))
         blocks["iesopt-heat-wave"] = _md(_one_decimal(iesopt_scenarios(a.zenodo)))
-        blocks["iesopt-swf-balance"] = _md(_one_decimal(swf_balance(a.zenodo)).fillna(""))
+        bal = swf_balance(a.zenodo)
+        blocks["iesopt-swf-balance"] = _md(_one_decimal(bal).fillna("")) + "\n\n" + swf_balance_text(bal)
     s = DOC.read_text(encoding="utf-8")
     for name, body in blocks.items():
         s = replace_block(s, name, body + "\n")

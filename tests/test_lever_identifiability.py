@@ -16,7 +16,7 @@ import lever_identifiability as li  # noqa: E402
 def test_every_factor_on_a_bound_is_profiled():
     on_bound = {(city, k) for city in ("tallinn", "naples", "south_westphalia")
                 for k, v in ct.get_city(city).mobility.lever_calibration.items() if v in li.FIT_BOUNDS}
-    assert on_bound == set(li.AFFECTED)
+    assert on_bound == set(li.AFFECTED) - li.REFITTED
 
 
 @pytest.mark.parametrize("city", ["naples", "south_westphalia"])
