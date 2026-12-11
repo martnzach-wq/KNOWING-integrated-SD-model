@@ -292,7 +292,7 @@ category; quick-look plots in `quicklook/`. For the final figures, re-run from t
 | `fig6_tallinn_energy_demand.csv` | 6 | Final energy by sector and carrier (GWh); industry carriers not given in the CETS table appear as "not specified". |
 | `fig6_tallinn_supply.csv` | 6 | Electricity and district-heat supply by source (GWh). |
 | `fig6_tallinn_emissions.csv` | 6 | Emissions by contribution (kt) and cumulative (Mt), BAU and PI = 1. |
-| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers, BAU and PI = 1, in two variants: the similarity-weighted transfer of the current configuration (Tallinn 0.71, Naples 0.29; D56) and Tallinn's calibrated logit scale, adjustment and lever factors (Granollers street greening kept off, Granollers value of time). |
+| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers, BAU and PI = 1, in two variants: the similarity-weighted transfer of the current configuration (Tallinn 0.73, Naples 0.27, South Westphalia 0; D56; measures of the KNOWING pathway figure) and Tallinn's calibrated logit scale, adjustment and lever factors (Granollers street greening kept off, Granollers value of time). |
 | `granollers_recalibration.csv` | - | Fits of the Granollers logit to the v8 checkpoints (`scripts/fit_granollers.py`): parameters, checkpoint errors and car pkm shares per variant, with the transfer for comparison. |
 | `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
 | `targets_naples.csv`, `targets_south_westphalia.csv` | - | Calibration targets: ABM light pathway pkm shares per mode group against the model (BAU = reference, PI = 1 = all measures). |
