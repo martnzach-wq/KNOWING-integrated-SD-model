@@ -81,7 +81,7 @@ def abm_car_share(city: str = "tallinn") -> dict[str, dict[int, float]]:
 
 def save(fig, out, name):
     fig.savefig(os.path.join(out, name + ".png"), bbox_inches="tight")
-    fig.savefig(os.path.join(out, name + ".pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(out, name + ".pdf"), bbox_inches="tight", metadata={"CreationDate": None})  # reproducible
     plt.close(fig)
 
 
