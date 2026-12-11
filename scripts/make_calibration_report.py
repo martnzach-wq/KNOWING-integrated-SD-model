@@ -142,6 +142,13 @@ def identifiability() -> str:
                   "emissions 2050 (kt)": "{:+.1f}"})
 
 
+def swf_waste() -> str:
+    t = ct.swf_waste_table()
+    t["PI"] = t["PI"].map("{:g}".format)
+    return md(t, {c: ("{:+.1f}" if "difference (kt)" in c else "{:+.1f}" if "%" in c else "{:.1f}")
+                  for c in t.columns if c not in ("PI", "year")})
+
+
 def superseded() -> str:
     return md(pd.DataFrame([
         dict(target="Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4)", value="20 %",
@@ -239,6 +246,18 @@ fit range.
 ## Tallinn: energy and microclimate
 
 {tallinn()}
+
+## South Westphalia: waste incineration
+
+The fossil part of the waste CHP output is not counted for South Westphalia (`waste_fossil_ef_t_per_gwh = 0`,
+decision of Martin Zach, 9 December 2026); the Tallinn factor
+({get_city("tallinn").energy_supply.waste_fossil_ef_t_per_gwh:g} t/GWh of heat and power output) is a calibration
+residual of the Tallinn direct CO2, not a measured fossil share. The direct CO2 compared with MAED-City (transport
+and building fuels) does not contain the waste CHP: {ct.swf_direct_co2_2019():,.1f} kt in 2019 against
+{ct.SWF_DIRECT_CO2_2019:,.0f} kt (D3.5) with either factor. The waste CHP enters the total emissions through the
+district heat; with the Tallinn factor they would be higher by:
+
+{swf_waste()}
 
 ## Granollers: v8 checkpoints (PI = 1)
 

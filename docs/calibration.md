@@ -289,6 +289,27 @@ CDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance 0.5 pp:
 | 2040 | 1.00 | 0.87 | -0.13 |
 | 2050 | 1.20 | 1.39 | 0.19 |
 
+## South Westphalia: waste incineration
+
+The fossil part of the waste CHP output is not counted for South Westphalia (`waste_fossil_ef_t_per_gwh = 0`,
+decision of Martin Zach, 9 December 2026); the Tallinn factor
+(379 t/GWh of heat and power output) is a calibration
+residual of the Tallinn direct CO2, not a measured fossil share. The direct CO2 compared with MAED-City (transport
+and building fuels) does not contain the waste CHP: 9,229.3 kt in 2019 against
+9,340 kt (D3.5) with either factor. The waste CHP enters the total emissions through the
+district heat; with the Tallinn factor they would be higher by:
+
+| PI | year | waste CHP heat + power (GWh) | total emissions (kt) | with 379 t/GWh (kt) | difference (kt) | difference (%) |
+|---|---:|---:|---:|---:|---:|---:|
+| 0 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
+| 0 | 2030 | 413.0 | 9827.6 | 9984.1 | +156.5 | +1.6 |
+| 0 | 2040 | 413.0 | 9349.3 | 9505.9 | +156.5 | +1.7 |
+| 0 | 2050 | 413.0 | 8422.9 | 8579.5 | +156.5 | +1.9 |
+| 1 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
+| 1 | 2030 | 494.6 | 6395.7 | 6583.1 | +187.5 | +2.9 |
+| 1 | 2040 | 568.8 | 2582.9 | 2798.5 | +215.6 | +8.3 |
+| 1 | 2050 | 643.0 | 202.0 | 445.6 | +243.7 | +120.7 |
+
 ## Granollers: v8 checkpoints (PI = 1)
 
 Tolerance: 3 % in 2019, 9 % afterwards (the fit of

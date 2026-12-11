@@ -75,7 +75,7 @@ results. Net import = imports - exports (negative: net export; South Westphalia 
 
 ## 4. Points to note
 
-- **Model and IESopt differ in 2050 already in NY.** At PI = 1 the model imports 689.7 GWh net in South
+- **Model and IESopt differ in 2050 already in NY.** At PI = 1 the model imports 620.4 GWh net in South
   Westphalia, IESopt NY 2050 exports 220.9 GWh net, because the MAED-City electricity demand of the model is
   higher than the IESopt core demand (`docs/paper_facts.md`, section 4). Show the IESopt range as IESopt values,
   not as an offset of the model line (except the emissions estimate of item 3, which uses only the difference).

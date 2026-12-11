@@ -6,6 +6,15 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- South Westphalia accounting and electricity balance (issue #14): section "South Westphalia: waste incineration" of
+  `docs/calibration.md` (`calibration_targets.swf_waste_table`): with the Tallinn factor of 379 t/GWh the waste CHP
+  would add 156.5 kt in 2019 and 243.7 kt at PI = 1 in 2050; the direct CO2 against D3.5 (9,229.3 against 9,340 kt)
+  does not contain it. `docs/port_verification.md`: electricity and hydrogen balance 2050 against IESopt NY 2050
+  with sheet and cells (model net import 620.4 GWh, IESopt net export 220.9 GWh) and the inventory data needed for
+  the land sink. `outputs/iesopt_model_2050.csv` regenerated from the current model (it predated the South
+  Westphalia road-pricing refit and the BAU cooling rows; South Westphalia net import PI = 1 689.7 -> 620.4 GWh,
+  Naples PI = 0 -352.0 -> -327.9 GWh). No model change.
+
 - `paper/fig8b_granollers_car_share.csv`: the weak and strong ends of the D69 transfer band of Granollers as further
   variants (lever factors of `data/transfer_band_granollers/response_band.json`, copied from knowing-city-dashboards);
   `paper/README.md` describes the four variants (issue #13).
