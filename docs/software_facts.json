@@ -1,0 +1,20 @@
+{
+ "tests": {
+  "counts": {
+   "passed": 326,
+   "xfailed": 16
+  },
+  "seconds": 134.67306639700018,
+  "python": "3.11.18",
+  "pysd": true,
+  "commit": "a0fc6ef"
+ },
+ "run_times": {
+  "tallinn": 0.08742726599984962,
+  "naples": 0.07037095500027135,
+  "south_westphalia": 0.3506787189999159,
+  "granollers": 0.0410104349998619
+ },
+ "python": "3.11.18",
+ "machine": "x86_64, Linux"
+}

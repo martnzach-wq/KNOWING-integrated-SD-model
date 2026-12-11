@@ -175,7 +175,8 @@ Optional, for the scripts that build input data from domain-model rasters (`scri
 
 ## Run times
 
-One model run (all sub-models, 2019-2050, PI = 1, pkm method `centroid`), fastest of {REPEAT} runs, seconds:
+One model run (all sub-models, 2019-2050, PI = 1, pkm method `centroid`), fastest of {REPEAT} runs after one warm-up run
+(imports and input files read), seconds:
 
 | city | seconds |
 |---|---:|

@@ -368,6 +368,11 @@ def doc_section(path: Path, heading: str) -> str:
     return t[i : j if j > 0 else None].strip()
 
 
+def software_facts() -> str:
+    t = (ROOT / "docs" / "software_facts.md").read_text(encoding="utf-8")
+    return t.split("\n", 1)[1].strip().replace("\n## ", "\n### ")
+
+
 def identifiability() -> str:
     s = li.summary()
     return md(s.assign(**{c: s[c].map(lambda v: f"{v:.4g}" if isinstance(v, float) else v) for c in s.columns}))
@@ -460,7 +465,7 @@ data sets, HEATCO D5, regsim with the donor weighting and the commits that produ
 
 ## Software facts (Task 8)
 
-{doc_section(ROOT / "docs" / "software_facts.md", "# Software facts").replace("## ", "### ")}
+{software_facts()}
 
 ## Numbers quoted in draft v5
 
