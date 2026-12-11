@@ -10,10 +10,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 | city | observed | domain-model output | calibrated | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 34 | 8 | 24 | 4 |
-| Granollers | 8 | 2 | 5 | 38 | 2 |
-| Naples | 7 | 33 | 5 | 27 | 5 |
-| South Westphalia | 5 | 35 | 6 | 22 | 8 |
+| Tallinn | 6 | 35 | 8 | 23 | 3 |
+| Granollers | 8 | 2 | 5 | 38 | 0 |
+| Naples | 7 | 34 | 5 | 26 | 3 |
+| South Westphalia | 5 | 36 | 7 | 20 | 4 |
 | all | 4 | 1 | 0 | 3 | 0 |
 
 ## Method

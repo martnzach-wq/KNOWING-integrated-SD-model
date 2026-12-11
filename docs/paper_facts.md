@@ -195,7 +195,7 @@ GitHub issues of martnzach-wq/KNOWING-integrated-SD-model (#1 is the earlier reg
 | #4 | Heat-health calibration |
 | #5 | Mobility port verification: `mob_cal_all_measures.xlsx` and a Vensim-equivalent configuration |
 | #6 | Energy demand inputs: negative Tallinn freight "other" row, industry carriers below total (published table: resolved) |
-| #7 | Provenance gaps (19 parameters whose source names a TODO, `docs/calibration.md`) and the decision log D32-D60 |
+| #7 | Provenance gaps (10 parameters whose source names a TODO, `docs/calibration.md`) and the decision log D32-D60 |
 | #8 | Lever factors on the fit bounds (Naples cycling 100; South Westphalia parking 100, cycling 0.01, car passenger 0.01) |
 | #9 | Parameters without effect under the logit mode choice |
 | #10 | Review record of the AI-assisted work |
