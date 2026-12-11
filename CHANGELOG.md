@@ -6,6 +6,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `scripts/make_paper_figures.py`: Figures 1-5 of the paper (draft v5) from `paper/*.csv` into `paper/figures/`
+  (PNG and PDF); the PALM-4U and ABM light points from `scripts/calibration_targets.py`. `tests/test_paper_figures.py`.
+
 - `FloodingConfig.risk_climate_future` also takes a mix {climate: share} (shares adding up to 1; default a single
   code, no result change), e.g. SSP3-7.0 between the SSP1-2.6 and SSP5-8.5 runs of a domain model.
 

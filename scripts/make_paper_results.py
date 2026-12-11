@@ -297,6 +297,21 @@ category; quick-look plots in `quicklook/`. For the final figures, re-run from t
 | `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
 | `targets_naples.csv`, `targets_south_westphalia.csv` | - | Calibration targets: ABM light pathway pkm shares per mode group against the model (BAU = reference, PI = 1 = all measures). |
 
+The "Figure" column gives the numbering of the earlier drafts; the CSV names keep it.
+
+## Figures of draft v5
+
+`scripts/make_paper_figures.py` draws the figures of draft v5 (11 December 2026) from these files into `figures/`
+(PNG at 300 dpi and PDF); the PALM-4U and ABM light points come from `scripts/calibration_targets.py`.
+
+| Draft v5 | File in `figures/` | Data |
+|---|---|---|
+| Fig. 1 | `fig1_framework` | none (diagram) |
+| Fig. 2 | `fig2_tallinn_microclimate` | `fig4_tallinn_microclimate.csv`, PALM-4U targets |
+| Fig. 3 | `fig3_tallinn_transport` | `fig5_tallinn_interventions.csv`, `fig5_tallinn_car_share.csv`, ABM light pathway shares |
+| Fig. 4 | `fig4_tallinn_energy_emissions` | `fig6_tallinn_energy_demand.csv`, `fig6_tallinn_emissions.csv` |
+| Fig. 5 | `fig5_granollers_car_share` | `fig8b_granollers_car_share.csv` |
+
 ## Fig. 8b: recalibrated variant
 
 Both variants in the CSV are transfers. `scripts/fit_granollers.py` fits the logit scale, adjustment and lever
