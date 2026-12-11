@@ -6,6 +6,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `scripts/logit_no_effect.py`, `docs/logit_no_effect.json` and column `effect` of `docs/data_provenance.csv`
+  (issue #9): every mobility parameter perturbed and the model run at PI = 0 and 1 with the logit and with the flow
+  mode choice; 23 provenance rows have no effect under logit (new: the PT fare `pt_cost_by_zone` of Granollers,
+  Naples and South Westphalia), 23 none in the current configuration. `docs/calibration.md` gives the provenance
+  counts with and without them. `tests/test_logit_no_effect.py`. No model change.
+
 - `scripts/lever_identifiability.py` and section "Identifiability" of `docs/calibration.md` (issue #8): profile of
   the joint-fit objective over the lever factors on a bound of the fit (0.01 to 100, regsim
   `sd_knowing.recalibrate_joint`), a refit of each alone from 0.001 to 10,000 and the 2050 sensitivity at the other

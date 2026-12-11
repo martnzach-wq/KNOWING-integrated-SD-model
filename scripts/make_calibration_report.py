@@ -39,10 +39,23 @@ def status(ok: bool) -> str:
     return "pass" if ok else "outside tolerance"
 
 
-def provenance() -> str:
-    s = dp.summary(dp.rows())
+def provenance(exclude: tuple[str, ...] = ()) -> str:
+    s = dp.summary(dp.rows(), exclude=exclude)
     df = pd.DataFrame(s).T.reset_index(names="city")
+    df.loc[len(df)] = ["total", *df.drop(columns="city").sum()]
     return md(df, {})
+
+
+def no_effect_list() -> str:
+    rows = [r for r in dp.rows() if r.get("effect")]
+    out = []
+    for kind in dp.NO_EFFECT:
+        out.append(f"- **{kind}**")
+        for city in dp.CITIES:
+            names = sorted(r["parameter"] for r in rows if r["city"] == city and r["effect"] == kind)
+            if names:
+                out.append(f"  - {city}: " + ", ".join(f"`{n}`" for n in names))
+    return "\n".join(out)
 
 
 def parameters() -> str:
@@ -152,6 +165,21 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 {provenance()}
 
+Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
+perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
+but some do with the pairwise-flow mode choice; "no effect in this configuration": no output changes with either.
+Without the parameters of no effect under logit:
+
+{provenance(dp.NO_EFFECT[:1])}
+
+Without the parameters of no effect under logit or in this configuration:
+
+{provenance(dp.NO_EFFECT)}
+
+Parameters per class (city: parameters):
+
+{no_effect_list()}
+
 ## Method
 
 - **Transport (Tallinn, Naples, South Westphalia).** Mode choice is a pivot-point logit around the ABM light base
@@ -178,9 +206,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
   `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
   2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
-- **Parameters without effect.** With the logit mode choice, `mode_change_damping`, `attr_offset`,
-  `attr_distinction`, `base_attr_by_mode_and_zone`, the destination weighting and the CDD compensation of the base
-  attractiveness cancel out (see `docs/data_provenance.csv`).
+- **Parameters without effect.** With the logit mode choice, parameters that are constant across years cancel in
+  the pivot-point logit (`mode_change_damping`, `attr_offset`, `attr_distinction`, `base_attr_by_mode_and_zone`,
+  the destination weighting, the CDD compensation of the base attractiveness, the PT fare `pt_cost_by_zone`); they
+  are flagged in `docs/data_provenance.csv` (column `effect`, section "Parameter provenance").
 
 ## Calibrated parameters
 

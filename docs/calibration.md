@@ -15,6 +15,45 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 | Naples | 7 | 34 | 5 | 26 | 3 |
 | South Westphalia | 5 | 36 | 7 | 20 | 4 |
 | all | 4 | 1 | 0 | 3 | 0 |
+| total | 30 | 108 | 25 | 110 | 10 |
+
+Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
+perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
+but some do with the pairwise-flow mode choice; "no effect in this configuration": no output changes with either.
+Without the parameters of no effect under logit:
+
+| city | observed | domain-model output | calibrated | assumed | source TODO |
+|---|---:|---:|---:|---:|---:|
+| Tallinn | 6 | 35 | 6 | 19 | 3 |
+| Granollers | 8 | 2 | 3 | 35 | 0 |
+| Naples | 6 | 34 | 3 | 23 | 3 |
+| South Westphalia | 5 | 36 | 5 | 16 | 3 |
+| all | 4 | 1 | 0 | 3 | 0 |
+| total | 29 | 108 | 17 | 96 | 9 |
+
+Without the parameters of no effect under logit or in this configuration:
+
+| city | observed | domain-model output | calibrated | assumed | source TODO |
+|---|---:|---:|---:|---:|---:|
+| Tallinn | 6 | 32 | 6 | 17 | 3 |
+| Granollers | 6 | 2 | 3 | 31 | 0 |
+| Naples | 6 | 29 | 3 | 21 | 3 |
+| South Westphalia | 5 | 31 | 5 | 16 | 3 |
+| all | 4 | 1 | 0 | 3 | 0 |
+| total | 27 | 95 | 17 | 88 | 9 |
+
+Parameters per class (city: parameters):
+
+- **no effect under logit**
+  - Tallinn: `apply_cdd_baseattr_compensation`, `attr_distinction`, `attr_offset`, `mode_change_damping`, `mode_change_destination_blend`, `mode_change_destination_weighting`
+  - Granollers: `attr_distinction`, `attr_offset`, `base_attr_by_mode_and_zone`, `mode_change_damping`, `pt_cost_by_zone`
+  - Naples: `attr_distinction`, `attr_offset`, `base_attr_by_mode_and_zone`, `mode_change_damping`, `mode_change_destination_weighting`, `pt_cost_by_zone`
+  - South Westphalia: `attr_distinction`, `attr_offset`, `base_attr_by_mode_and_zone`, `mode_change_damping`, `mode_change_destination_weighting`, `pt_cost_by_zone`
+- **no effect in this configuration**
+  - Tallinn: `cooling_degree_days`, `initial_travel_speed`, `policy_cycling_attractiveness`, `policy_ev_adoption_adaptation`, `pop_net_increase_od`
+  - Granollers: `area_toll_applicable`, `initial_trip_length_internal`, `initial_trip_length_od`, `policy_cycling_attractiveness`, `policy_street_green`, `shorter_trips_rechoose_mode`
+  - Naples: `access_time_by_mode`, `cooling_degree_days`, `initial_travel_speed`, `initial_trip_length_internal`, `initial_trip_length_od`, `policy_cycling_attractiveness`, `pop_net_increase_od`
+  - South Westphalia: `area_toll_applicable`, `cooling_degree_days`, `initial_travel_speed`, `policy_cycling_attractiveness`, `pop_net_increase_od`
 
 ## Method
 
@@ -42,9 +81,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
   `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
   2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
-- **Parameters without effect.** With the logit mode choice, `mode_change_damping`, `attr_offset`,
-  `attr_distinction`, `base_attr_by_mode_and_zone`, the destination weighting and the CDD compensation of the base
-  attractiveness cancel out (see `docs/data_provenance.csv`).
+- **Parameters without effect.** With the logit mode choice, parameters that are constant across years cancel in
+  the pivot-point logit (`mode_change_damping`, `attr_offset`, `attr_distinction`, `base_attr_by_mode_and_zone`,
+  the destination weighting, the CDD compensation of the base attractiveness, the PT fare `pt_cost_by_zone`); they
+  are flagged in `docs/data_provenance.csv` (column `effect`, section "Parameter provenance").
 
 ## Calibrated parameters
 

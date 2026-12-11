@@ -30,6 +30,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import city_config as cc  # noqa: E402
+import logit_no_effect  # noqa: E402
 
 OUT = ROOT / "docs" / "data_provenance.csv"
 CITIES = {"Tallinn": cc.TALLINN, "Granollers": cc.GRANOLLERS, "Naples": cc.NAPLES, "South Westphalia": cc.SOUTH_WESTPHALIA}
@@ -71,9 +72,9 @@ NEVER_READ = {"spatial_structure": "metadata for the donor choice of the transfe
               "has_district_heating": "not read by the model (district heat follows the supply table)",
               "plater_pv_target_2050": "not read by the model; PV capacity comes from the supply table",
               "policy_ev_adoption_adaptation": "interpolated but not used by the model"}
-INERT_LOGIT = ("mode_change_damping", "attr_offset", "attr_distinction", "base_attr_by_mode_and_zone",
-               "mode_change_destination_weighting", "mode_change_destination_blend", "apply_cdd_baseattr_compensation")
 LOGIT_NOTE = "no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+CITY_ID = {"Tallinn": "tallinn", "Granollers": "granollers", "Naples": "naples", "South Westphalia": "south_westphalia"}
+NO_EFFECT = ("no effect under logit", "no effect in this configuration")  # column `effect` (scripts/logit_no_effect.py)
 
 ABM = "ABM light base-year export"
 _TALLINN_POLICY = ("domain-model output", "D3.3 Table 1 (ABM light optimised scenario)", "measure intensity of the domain-model scenario")
@@ -408,8 +409,8 @@ def _fmt(name: str, v) -> str:
 
 def rows() -> list[dict]:
     out = []
+    scan = logit_no_effect.load()
     for city, cfg in CITIES.items():
-        logit = cfg.mobility.mode_choice == "logit"
         for attr, sub in SUBMODELS.items():
             obj = getattr(cfg, attr)
             if obj is None:
@@ -426,7 +427,9 @@ def rows() -> list[dict]:
                 extra = []
                 if f.name in NEVER_READ:
                     extra.append(NEVER_READ[f.name])
-                if logit and f.name in INERT_LOGIT:
+                effect = scan.get(CITY_ID[city], {}).get(f.name, "") if attr == "mobility" else ""
+                effect = effect if effect in NO_EFFECT else ""
+                if effect == NO_EFFECT[0]:
                     extra.append(LOGIT_NOTE)
                 if f.name == "policy_cycling_attractiveness" and cfg.mobility.cycling_resistance_reduction:
                     extra.append("no effect: the cycling lever acts through cycling_resistance_reduction")
@@ -435,7 +438,7 @@ def rows() -> list[dict]:
                 note = "; ".join(x for x in [note, *extra] if x)
                 assert typ in TYPES, (city, f.name, typ)
                 out.append(dict(city=city, sub_model=sub, parameter=f.name, value=_fmt(f.name, v),
-                                unit=UNITS.get(f.name, ""), type=typ, source=src, note=note))
+                                unit=UNITS.get(f.name, ""), type=typ, source=src, note=note, effect=effect))
         if cfg.mobility.network_capacity is None and city == "Granollers":
             out.append(dict(city=city, sub_model="mobility", parameter="network_capacity", value="None", unit="car trips/day",
                             type="assumed", source="D55 (common logit settings)",
@@ -449,8 +452,9 @@ def rows() -> list[dict]:
     return out
 
 
-def summary(data: list[dict]) -> dict:
-    """Counts per city and type."""
+def summary(data: list[dict], exclude: tuple[str, ...] = ()) -> dict:
+    """Counts per city and type, without the parameters whose column `effect` is in ``exclude``."""
+    data = [r for r in data if r.get("effect", "") not in exclude]
     c = Counter((r["city"], r["type"]) for r in data)
     todo = Counter(r["city"] for r in data if "TODO" in r["source"])
     return {city: {**{t: c[(city, t)] for t in TYPES}, "source TODO": todo[city]} for city in [*CITIES, "all"]}
@@ -460,11 +464,16 @@ def main() -> int:
     data = rows()
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=["city", "sub_model", "parameter", "value", "unit", "type", "source", "note"])
+        w = csv.DictWriter(fh, fieldnames=["city", "sub_model", "parameter", "value", "unit", "type", "source", "note",
+                                             "effect"], restval="")
         w.writeheader()
         w.writerows(data)
     for city, counts in summary(data).items():
         print(city, counts)
+    for ex in (NO_EFFECT[:1], NO_EFFECT):
+        print("without " + " and ".join(f'"{x}"' for x in ex) + ":")
+        for city, counts in summary(data, exclude=ex).items():
+            print(city, counts)
     print(f"{len(data)} rows -> {OUT.relative_to(ROOT)}")
     return 0
 
