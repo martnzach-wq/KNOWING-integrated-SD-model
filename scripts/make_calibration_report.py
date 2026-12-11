@@ -198,7 +198,9 @@ Parameters per class (city: parameters):
   all levers off). The lever factors are bounded to {li.FIT_BOUNDS[0]:g} to {li.FIT_BOUNDS[1]:g}
   (`factor_bounds` of `sd_knowing.recalibrate_joint`, regsim branch `claude/amazing-albattani-91kpjq`), so factors
   of {li.FIT_BOUNDS[0]:g} and {li.FIT_BOUNDS[1]:g} lie on a bound (section "Identifiability"). The fit itself ran in
-  the regsim workspace; this repository holds the resulting values.
+  the regsim workspace; this repository holds the resulting values. The adjustment rate is bounded to 0.5 (author
+  decision of 11 December 2026, `docs/smoothing.md`): set alone in Tallinn and South Westphalia, with the joint
+  refit of `scripts/refit_smoothing.py` (variant `c2`) in Naples.
 - **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
@@ -209,7 +211,8 @@ Parameters per class (city: parameters):
 - **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
   pathway figure (traffic calming, parking, road pricing from 2030, cycling and public transport at 66 % of the
   SUMP measures in 2030 and 100 % in 2040, EV 20/55/80 %, PV 79.9 MWp). The logit scale and adjustment are the
-  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0); the lever factors are
+  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0), from the donor values
+  before the adjustment-rate decision of 11 December 2026; the lever factors are
   fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
   `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
   2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
@@ -233,7 +236,8 @@ single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to th
 ## Identifiability
 
 Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`; South Westphalia
-cycling ended at 0.01 and is configured with its refit value since 11 December 2026. Objective: the
+cycling ended at 0.01 and is configured with its refit value since 11 December 2026; Naples cycling ended at 100
+and is configured with the value of the joint refit with the adjustment rate at most 0.5. Objective: the
 joint-fit terms, sums of squared share errors of the ABM light pathway shares per mode group (reference at PI = 0,
 all measures at PI = 1) and of the single-measure effects on the car-driver pkm share. Each factor is profiled from
 {li.WIDE_BOUNDS[0]:g} to {li.WIDE_BOUNDS[1]:g} (four points per decade) with logit scale, adjustment and all other

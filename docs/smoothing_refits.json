@@ -10,7 +10,9 @@
     0.02,
     1.0
    ],
-   "seconds": 12.0,
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 11.8,
    "params": {
     "cal:capacity": 0.32073218520855723,
     "cal:parking": 0.7906574563681419,
@@ -34,7 +36,9 @@
     0.02,
     0.5
    ],
-   "seconds": 26.3,
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 27.8,
    "params": {
     "cal:capacity": 0.3240778435826704,
     "cal:parking": 0.8041682992217349,
@@ -58,7 +62,9 @@
     0.02,
     0.5
    ],
-   "seconds": 28.3,
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 29.4,
    "params": {
     "cal:capacity": 0.3267139031282848,
     "cal:parking": 0.8049000439085391,
@@ -82,7 +88,9 @@
     0.02,
     1.0
    ],
-   "seconds": 65.8,
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 65.9,
    "params": {
     "cal:capacity": 0.4017065836877239,
     "cal:parking": 6.878342905196142,
@@ -106,7 +114,9 @@
     0.02,
     0.5
    ],
-   "seconds": 70.2,
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 70.3,
    "params": {
     "cal:capacity": 0.32793662274003904,
     "cal:parking": 6.528328690905862,
@@ -130,7 +140,9 @@
     0.02,
     0.5
    ],
-   "seconds": 94.7,
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 87.3,
    "params": {
     "cal:capacity": 0.3165727518050374,
     "cal:parking": 6.4634496267156605,
@@ -159,7 +171,7 @@
     "cycling optimisation"
    ],
    "logit_scale_held": true,
-   "seconds": 13.6,
+   "seconds": 14.1,
    "params": {
     "cal:capacity": 0.010000000001289764,
     "cal:parking": 72.29983065901334,
@@ -185,7 +197,7 @@
     "cycling optimisation"
    ],
    "logit_scale_held": true,
-   "seconds": 13.6,
+   "seconds": 13.2,
    "params": {
     "cal:capacity": 0.010000000000671147,
     "cal:parking": 78.74819267661321,
@@ -211,7 +223,7 @@
     "cycling optimisation"
    ],
    "logit_scale_held": true,
-   "seconds": 15.0,
+   "seconds": 16.8,
    "params": {
     "cal:capacity": 0.010000000000256413,
     "cal:parking": 79.95729627384345,

@@ -10,12 +10,12 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 | city | observed | domain-model output | calibrated | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 8 | 23 | 3 |
+| Tallinn | 6 | 35 | 7 | 24 | 3 |
 | Granollers | 8 | 2 | 5 | 38 | 0 |
-| Naples | 7 | 34 | 5 | 26 | 3 |
-| South Westphalia | 5 | 36 | 7 | 20 | 4 |
+| Naples | 7 | 34 | 4 | 27 | 3 |
+| South Westphalia | 5 | 36 | 6 | 21 | 4 |
 | all | 4 | 1 | 0 | 3 | 0 |
-| total | 30 | 108 | 25 | 110 | 10 |
+| total | 30 | 108 | 22 | 113 | 10 |
 
 Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
 perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
@@ -24,23 +24,23 @@ Without the parameters of no effect under logit:
 
 | city | observed | domain-model output | calibrated | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 6 | 19 | 3 |
+| Tallinn | 6 | 35 | 5 | 20 | 3 |
 | Granollers | 8 | 2 | 3 | 35 | 0 |
-| Naples | 6 | 34 | 3 | 23 | 3 |
-| South Westphalia | 5 | 36 | 5 | 16 | 3 |
+| Naples | 6 | 34 | 2 | 24 | 3 |
+| South Westphalia | 5 | 36 | 4 | 17 | 3 |
 | all | 4 | 1 | 0 | 3 | 0 |
-| total | 29 | 108 | 17 | 96 | 9 |
+| total | 29 | 108 | 14 | 99 | 9 |
 
 Without the parameters of no effect under logit or in this configuration:
 
 | city | observed | domain-model output | calibrated | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 32 | 6 | 17 | 3 |
+| Tallinn | 6 | 32 | 5 | 18 | 3 |
 | Granollers | 6 | 2 | 3 | 31 | 0 |
-| Naples | 6 | 29 | 3 | 21 | 3 |
-| South Westphalia | 5 | 31 | 5 | 16 | 3 |
+| Naples | 6 | 29 | 2 | 22 | 3 |
+| South Westphalia | 5 | 31 | 4 | 17 | 3 |
 | all | 4 | 1 | 0 | 3 | 0 |
-| total | 27 | 95 | 17 | 88 | 9 |
+| total | 27 | 95 | 14 | 91 | 9 |
 
 Parameters per class (city: parameters):
 
@@ -66,7 +66,9 @@ Parameters per class (city: parameters):
   all levers off). The lever factors are bounded to 0.01 to 100
   (`factor_bounds` of `sd_knowing.recalibrate_joint`, regsim branch `claude/amazing-albattani-91kpjq`), so factors
   of 0.01 and 100 lie on a bound (section "Identifiability"). The fit itself ran in
-  the regsim workspace; this repository holds the resulting values.
+  the regsim workspace; this repository holds the resulting values. The adjustment rate is bounded to 0.5 (author
+  decision of 11 December 2026, `docs/smoothing.md`): set alone in Tallinn and South Westphalia, with the joint
+  refit of `scripts/refit_smoothing.py` (variant `c2`) in Naples.
 - **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
@@ -77,7 +79,8 @@ Parameters per class (city: parameters):
 - **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
   pathway figure (traffic calming, parking, road pricing from 2030, cycling and public transport at 66 % of the
   SUMP measures in 2030 and 100 % in 2040, EV 20/55/80 %, PV 79.9 MWp). The logit scale and adjustment are the
-  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0); the lever factors are
+  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0), from the donor values
+  before the adjustment-rate decision of 11 December 2026; the lever factors are
   fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
   `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
   2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
@@ -90,10 +93,10 @@ Parameters per class (city: parameters):
 
 | city | logit_scale | logit_adjustment | value_of_time_base | lever_calibration |
 |---|---|---|---|---|
-| Tallinn | 0.2375 | 0.6973 | 11.37 | capacity 0.321, parking 0.791, area_toll 0.148, road_pricing 0.259, cycling 1.951, pt_traveltime 0.145, distance 0.417, car_passenger 0.826 |
+| Tallinn | 0.2375 | 0.5 | 11.37 | capacity 0.321, parking 0.791, area_toll 0.148, road_pricing 0.259, cycling 1.951, pt_traveltime 0.145, distance 0.417, car_passenger 0.826 |
 | Granollers | 0.1841 | 0.7789 | 13.5 | capacity 0.468, parking 2.217, road_pricing 0.793, cycling 1.215, pt_traveltime 0.663, car_passenger 0.758, street_green 0 |
-| Naples | 0.0394 | 1 | 14 | capacity 0.526, parking 10.793, area_toll 0.257, road_pricing 4.522, cycling 100, pt_traveltime 1.193, distance 0.319, car_passenger 5.158 |
-| South Westphalia | 0.0072 | 1 | 14 | capacity 0.253, parking 100, road_pricing 10.5, cycling 0.273, pt_traveltime 6.464, distance 1.048, car_passenger 0.01 |
+| Naples | 0.0694 | 0.5 | 14 | capacity 0.328, parking 6.528, area_toll 0.155, road_pricing 2.764, cycling 3.958, pt_traveltime 0.739, distance 0.296, car_passenger 3.108 |
+| South Westphalia | 0.0072 | 0.5 | 14 | capacity 0.253, parking 100, road_pricing 10.5, cycling 0.273, pt_traveltime 6.464, distance 1.048, car_passenger 0.01 |
 
 ## Transport: ABM light targets
 
@@ -103,9 +106,9 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 
 | city | base_max_pp | pathway_RMSE_pp | pathway_MAPE_pct | pathway_max_pp | pathway_tol_pp | effect_RMSE_pp | effect_max_pp | effect_tol_pp | status |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Tallinn | 0.00 | 1.20 | 3.97 | 2.14 | 3.00 | 1.07 | 3.88 | 2.00 | pass |
-| Naples | 0.00 | 1.54 | 4.29 | 2.81 | 3.00 | 0.54 | 0.88 | 2.00 | pass |
-| South Westphalia | 0.10 | 1.57 | 3.85 | 3.60 | 5.00 | 1.27 | 2.68 | 2.00 | pass |
+| Tallinn | 0.00 | 1.02 | 3.38 | 1.68 | 3.00 | 1.01 | 3.71 | 2.00 | pass |
+| Naples | 0.00 | 1.54 | 3.66 | 2.81 | 3.00 | 0.47 | 0.72 | 2.00 | pass |
+| South Westphalia | 0.10 | 1.70 | 3.79 | 3.99 | 5.00 | 1.22 | 2.44 | 2.00 | pass |
 
 ### Tallinn: pathway pkm shares
 
@@ -114,23 +117,23 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | 2019 | base year | car (driver + passenger) | 53.11 | 53.11 | 0.00 |
 | 2019 | base year | public transport | 44.62 | 44.62 | 0.00 |
 | 2019 | base year | active (bicycle + walk) | 2.27 | 2.27 | -0.00 |
-| 2030 | all_measures | car (driver + passenger) | 43.60 | 42.35 | -1.25 |
-| 2030 | all_measures | public transport | 53.46 | 54.85 | 1.40 |
-| 2030 | all_measures | active (bicycle + walk) | 2.94 | 2.80 | -0.14 |
-| 2030 | reference | car (driver + passenger) | 52.67 | 51.85 | -0.82 |
-| 2030 | reference | public transport | 45.04 | 45.87 | 0.83 |
+| 2030 | all_measures | car (driver + passenger) | 43.60 | 42.94 | -0.66 |
+| 2030 | all_measures | public transport | 53.46 | 54.30 | 0.84 |
+| 2030 | all_measures | active (bicycle + walk) | 2.94 | 2.77 | -0.18 |
+| 2030 | reference | car (driver + passenger) | 52.67 | 51.93 | -0.75 |
+| 2030 | reference | public transport | 45.04 | 45.80 | 0.76 |
 | 2030 | reference | active (bicycle + walk) | 2.29 | 2.28 | -0.01 |
-| 2040 | all_measures | car (driver + passenger) | 35.89 | 33.76 | -2.14 |
-| 2040 | all_measures | public transport | 59.28 | 60.57 | 1.29 |
-| 2040 | all_measures | active (bicycle + walk) | 4.83 | 5.68 | 0.85 |
-| 2040 | reference | car (driver + passenger) | 52.19 | 50.85 | -1.35 |
-| 2040 | reference | public transport | 45.50 | 46.87 | 1.37 |
+| 2040 | all_measures | car (driver + passenger) | 35.89 | 34.22 | -1.68 |
+| 2040 | all_measures | public transport | 59.28 | 60.38 | 1.11 |
+| 2040 | all_measures | active (bicycle + walk) | 4.83 | 5.40 | 0.57 |
+| 2040 | reference | car (driver + passenger) | 52.19 | 50.90 | -1.29 |
+| 2040 | reference | public transport | 45.50 | 46.81 | 1.32 |
 | 2040 | reference | active (bicycle + walk) | 2.31 | 2.28 | -0.02 |
-| 2050 | all_measures | car (driver + passenger) | 29.87 | 27.92 | -1.95 |
-| 2050 | all_measures | public transport | 62.87 | 64.18 | 1.31 |
-| 2050 | all_measures | active (bicycle + walk) | 7.26 | 7.90 | 0.64 |
-| 2050 | reference | car (driver + passenger) | 51.76 | 50.31 | -1.46 |
-| 2050 | reference | public transport | 45.91 | 47.40 | 1.49 |
+| 2050 | all_measures | car (driver + passenger) | 29.87 | 28.19 | -1.68 |
+| 2050 | all_measures | public transport | 62.87 | 63.93 | 1.06 |
+| 2050 | all_measures | active (bicycle + walk) | 7.26 | 7.89 | 0.62 |
+| 2050 | reference | car (driver + passenger) | 51.76 | 50.34 | -1.43 |
+| 2050 | reference | public transport | 45.91 | 47.38 | 1.47 |
 | 2050 | reference | active (bicycle + walk) | 2.33 | 2.29 | -0.04 |
 
 ### Tallinn: single-measure effects on the car-driver pkm share (pp)
@@ -138,32 +141,32 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | year | measure | lever | ABM light (pp) | model (pp) | error (pp) |
 |---:|---|---|---:|---:|---:|
 | 2030 | 15min_city | distance | -0.05 | -0.04 | 0.01 |
-| 2030 | car_occupancy_bonus | car_passenger | -0.04 | -0.20 | -0.16 |
+| 2030 | car_occupancy_bonus | car_passenger | -0.04 | -0.19 | -0.15 |
 | 2030 | cycling_optimization | cycling | -0.13 | -0.05 | 0.08 |
-| 2030 | fleet_transformation | ev | 0.09 | 0.31 | 0.22 |
-| 2030 | parking_management | parking | -0.59 | -0.46 | 0.14 |
-| 2030 | public_transport_optimization | pt_traveltime | -0.46 | -0.36 | 0.10 |
-| 2030 | road_pricing | road_pricing | -0.87 | -0.90 | -0.02 |
-| 2030 | traffic_calming | capacity | -0.56 | -0.48 | 0.09 |
-| 2030 | uvar_pricing | area_toll | -5.03 | -5.68 | -0.66 |
+| 2030 | fleet_transformation | ev | 0.09 | 0.26 | 0.17 |
+| 2030 | parking_management | parking | -0.59 | -0.43 | 0.16 |
+| 2030 | public_transport_optimization | pt_traveltime | -0.46 | -0.34 | 0.13 |
+| 2030 | road_pricing | road_pricing | -0.87 | -0.84 | 0.03 |
+| 2030 | traffic_calming | capacity | -0.56 | -0.45 | 0.11 |
+| 2030 | uvar_pricing | area_toll | -5.03 | -5.35 | -0.32 |
 | 2040 | 15min_city | distance | -0.24 | -0.10 | 0.14 |
-| 2040 | car_occupancy_bonus | car_passenger | -0.14 | -0.64 | -0.50 |
-| 2040 | cycling_optimization | cycling | -1.07 | -0.55 | 0.51 |
-| 2040 | fleet_transformation | ev | 0.39 | 2.03 | 1.64 |
-| 2040 | parking_management | parking | -0.35 | -0.97 | -0.63 |
-| 2040 | public_transport_optimization | pt_traveltime | -1.43 | -1.12 | 0.31 |
-| 2040 | road_pricing | road_pricing | -2.69 | -2.80 | -0.11 |
-| 2040 | traffic_calming | capacity | -0.92 | -1.53 | -0.61 |
-| 2040 | uvar_pricing | area_toll | -7.57 | -9.22 | -1.65 |
+| 2040 | car_occupancy_bonus | car_passenger | -0.14 | -0.61 | -0.48 |
+| 2040 | cycling_optimization | cycling | -1.07 | -0.50 | 0.56 |
+| 2040 | fleet_transformation | ev | 0.39 | 1.91 | 1.52 |
+| 2040 | parking_management | parking | -0.35 | -0.94 | -0.60 |
+| 2040 | public_transport_optimization | pt_traveltime | -1.43 | -1.07 | 0.35 |
+| 2040 | road_pricing | road_pricing | -2.69 | -2.69 | 0.00 |
+| 2040 | traffic_calming | capacity | -0.92 | -1.47 | -0.54 |
+| 2040 | uvar_pricing | area_toll | -7.57 | -9.05 | -1.47 |
 | 2050 | 15min_city | distance | -0.06 | -0.15 | -0.09 |
-| 2050 | car_occupancy_bonus | car_passenger | -0.23 | -1.14 | -0.91 |
+| 2050 | car_occupancy_bonus | car_passenger | -0.23 | -1.11 | -0.88 |
 | 2050 | cycling_optimization | cycling | -2.25 | -0.94 | 1.31 |
-| 2050 | fleet_transformation | ev | 0.84 | 4.72 | 3.88 |
-| 2050 | parking_management | parking | -1.12 | -1.50 | -0.38 |
-| 2050 | public_transport_optimization | pt_traveltime | -2.45 | -1.95 | 0.50 |
-| 2050 | road_pricing | road_pricing | -4.55 | -4.86 | -0.30 |
-| 2050 | traffic_calming | capacity | -2.00 | -2.75 | -0.75 |
-| 2050 | uvar_pricing | area_toll | -10.00 | -12.24 | -2.24 |
+| 2050 | fleet_transformation | ev | 0.84 | 4.56 | 3.71 |
+| 2050 | parking_management | parking | -1.12 | -1.47 | -0.35 |
+| 2050 | public_transport_optimization | pt_traveltime | -2.45 | -1.90 | 0.55 |
+| 2050 | road_pricing | road_pricing | -4.55 | -4.74 | -0.19 |
+| 2050 | traffic_calming | capacity | -2.00 | -2.68 | -0.68 |
+| 2050 | uvar_pricing | area_toll | -10.00 | -12.07 | -2.07 |
 
 ### Naples: pathway pkm shares
 
@@ -172,21 +175,21 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | 2019 | base year | car (driver + passenger) | 61.04 | 61.04 | 0.00 |
 | 2019 | base year | public transport | 35.50 | 35.50 | 0.00 |
 | 2019 | base year | active (bicycle + walk) | 3.46 | 3.46 | -0.00 |
-| 2030 | all_measures | car (driver + passenger) | 53.78 | 54.18 | 0.40 |
-| 2030 | all_measures | public transport | 42.36 | 41.68 | -0.68 |
-| 2030 | all_measures | active (bicycle + walk) | 3.86 | 4.14 | 0.27 |
-| 2030 | reference | car (driver + passenger) | 58.98 | 61.10 | 2.12 |
+| 2030 | all_measures | car (driver + passenger) | 53.78 | 54.60 | 0.82 |
+| 2030 | all_measures | public transport | 42.36 | 41.61 | -0.75 |
+| 2030 | all_measures | active (bicycle + walk) | 3.86 | 3.79 | -0.07 |
+| 2030 | reference | car (driver + passenger) | 58.98 | 61.10 | 2.11 |
 | 2030 | reference | public transport | 37.79 | 35.45 | -2.34 |
 | 2030 | reference | active (bicycle + walk) | 3.23 | 3.45 | 0.22 |
-| 2040 | all_measures | car (driver + passenger) | 45.55 | 46.77 | 1.22 |
+| 2040 | all_measures | car (driver + passenger) | 45.55 | 46.81 | 1.26 |
 | 2040 | all_measures | public transport | 49.96 | 48.75 | -1.20 |
-| 2040 | all_measures | active (bicycle + walk) | 4.49 | 4.47 | -0.02 |
-| 2040 | reference | car (driver + passenger) | 58.68 | 61.16 | 2.47 |
+| 2040 | all_measures | active (bicycle + walk) | 4.49 | 4.43 | -0.06 |
+| 2040 | reference | car (driver + passenger) | 58.68 | 61.15 | 2.47 |
 | 2040 | reference | public transport | 38.07 | 35.40 | -2.67 |
-| 2040 | reference | active (bicycle + walk) | 3.25 | 3.44 | 0.20 |
-| 2050 | all_measures | car (driver + passenger) | 38.10 | 38.89 | 0.79 |
-| 2050 | all_measures | public transport | 56.79 | 56.40 | -0.39 |
-| 2050 | all_measures | active (bicycle + walk) | 5.11 | 4.71 | -0.40 |
+| 2040 | reference | active (bicycle + walk) | 3.25 | 3.45 | 0.20 |
+| 2050 | all_measures | car (driver + passenger) | 38.10 | 38.56 | 0.46 |
+| 2050 | all_measures | public transport | 56.79 | 56.31 | -0.49 |
+| 2050 | all_measures | active (bicycle + walk) | 5.11 | 5.13 | 0.02 |
 | 2050 | reference | car (driver + passenger) | 58.59 | 61.21 | 2.62 |
 | 2050 | reference | public transport | 38.16 | 35.35 | -2.81 |
 | 2050 | reference | active (bicycle + walk) | 3.25 | 3.44 | 0.19 |
@@ -196,14 +199,14 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | year | measure | lever | ABM light (pp) | model (pp) | error (pp) |
 |---:|---|---|---:|---:|---:|
 | 2040 | 15min_city | distance | -0.01 | -0.03 | -0.02 |
-| 2040 | car_occupancy_bonus | car_passenger | -1.40 | -2.16 | -0.75 |
-| 2040 | cycling_optimization | cycling | -0.49 | -0.16 | 0.33 |
-| 2040 | fleet_transformation | ev | 1.22 | 0.34 | -0.88 |
-| 2040 | parking_management | parking | -1.34 | -1.31 | 0.03 |
-| 2040 | public_transport_optimization | pt_traveltime | -2.72 | -2.22 | 0.50 |
-| 2040 | road_pricing | road_pricing | -6.64 | -6.04 | 0.59 |
+| 2040 | car_occupancy_bonus | car_passenger | -1.40 | -2.12 | -0.72 |
+| 2040 | cycling_optimization | cycling | -0.49 | -0.15 | 0.34 |
+| 2040 | fleet_transformation | ev | 1.22 | 0.56 | -0.66 |
+| 2040 | parking_management | parking | -1.34 | -1.32 | 0.02 |
+| 2040 | public_transport_optimization | pt_traveltime | -2.72 | -2.34 | 0.38 |
+| 2040 | road_pricing | road_pricing | -6.64 | -6.04 | 0.60 |
 | 2040 | traffic_calming | capacity | -0.24 | -0.39 | -0.15 |
-| 2040 | uvar_pricing | area_toll | -3.09 | -2.39 | 0.71 |
+| 2040 | uvar_pricing | area_toll | -3.09 | -2.45 | 0.65 |
 
 ### South Westphalia: pathway pkm shares
 
@@ -212,24 +215,24 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 | 2019 | base year | car (driver + passenger) | 79.50 | 79.40 | -0.10 |
 | 2019 | base year | public transport | 15.24 | 15.33 | 0.09 |
 | 2019 | base year | active (bicycle + walk) | 5.26 | 5.27 | 0.01 |
-| 2030 | all_measures | car (driver + passenger) | 71.46 | 74.83 | 3.37 |
-| 2030 | all_measures | public transport | 22.73 | 19.13 | -3.60 |
-| 2030 | all_measures | active (bicycle + walk) | 5.82 | 6.04 | 0.23 |
-| 2030 | reference | car (driver + passenger) | 78.65 | 78.19 | -0.46 |
-| 2030 | reference | public transport | 16.07 | 16.35 | 0.29 |
-| 2030 | reference | active (bicycle + walk) | 5.28 | 5.46 | 0.17 |
-| 2040 | all_measures | car (driver + passenger) | 65.69 | 67.78 | 2.09 |
-| 2040 | all_measures | public transport | 27.55 | 25.36 | -2.19 |
-| 2040 | all_measures | active (bicycle + walk) | 6.76 | 6.85 | 0.10 |
-| 2040 | reference | car (driver + passenger) | 77.42 | 77.06 | -0.36 |
-| 2040 | reference | public transport | 17.02 | 17.32 | 0.30 |
-| 2040 | reference | active (bicycle + walk) | 5.56 | 5.63 | 0.06 |
-| 2050 | all_measures | car (driver + passenger) | 62.47 | 60.00 | -2.46 |
-| 2050 | all_measures | public transport | 30.85 | 32.79 | 1.93 |
-| 2050 | all_measures | active (bicycle + walk) | 6.68 | 7.21 | 0.53 |
-| 2050 | reference | car (driver + passenger) | 75.47 | 75.90 | 0.43 |
-| 2050 | reference | public transport | 18.54 | 18.30 | -0.24 |
-| 2050 | reference | active (bicycle + walk) | 5.99 | 5.79 | -0.19 |
+| 2030 | all_measures | car (driver + passenger) | 71.46 | 75.28 | 3.82 |
+| 2030 | all_measures | public transport | 22.73 | 18.74 | -3.99 |
+| 2030 | all_measures | active (bicycle + walk) | 5.82 | 5.98 | 0.16 |
+| 2030 | reference | car (driver + passenger) | 78.65 | 78.30 | -0.35 |
+| 2030 | reference | public transport | 16.07 | 16.26 | 0.19 |
+| 2030 | reference | active (bicycle + walk) | 5.28 | 5.44 | 0.16 |
+| 2040 | all_measures | car (driver + passenger) | 65.69 | 68.52 | 2.83 |
+| 2040 | all_measures | public transport | 27.55 | 24.69 | -2.87 |
+| 2040 | all_measures | active (bicycle + walk) | 6.76 | 6.79 | 0.04 |
+| 2040 | reference | car (driver + passenger) | 77.42 | 77.17 | -0.25 |
+| 2040 | reference | public transport | 17.02 | 17.22 | 0.20 |
+| 2040 | reference | active (bicycle + walk) | 5.56 | 5.61 | 0.05 |
+| 2050 | all_measures | car (driver + passenger) | 62.47 | 60.78 | -1.69 |
+| 2050 | all_measures | public transport | 30.85 | 32.02 | 1.17 |
+| 2050 | all_measures | active (bicycle + walk) | 6.68 | 7.20 | 0.52 |
+| 2050 | reference | car (driver + passenger) | 75.47 | 76.02 | 0.55 |
+| 2050 | reference | public transport | 18.54 | 18.20 | -0.34 |
+| 2050 | reference | active (bicycle + walk) | 5.99 | 5.78 | -0.21 |
 
 ### South Westphalia: single-measure effects on the car-driver pkm share (pp)
 
@@ -237,16 +240,18 @@ single-measure effects RMSE 2 pp. MAPE is relative to the ABM light share.
 |---:|---|---|---:|---:|---:|
 | 2040 | 15min_city | distance | -0.77 | -0.15 | 0.63 |
 | 2040 | car_occupancy_bonus | car_passenger | 0.22 | -0.00 | -0.22 |
-| 2040 | cycling_optimization | cycling | -0.43 | -0.22 | 0.21 |
-| 2040 | fleet_transformation | ev | 1.42 | 0.17 | -1.25 |
-| 2040 | parking_management | parking | -2.21 | -3.06 | -0.85 |
-| 2040 | public_transport_optimization | pt_traveltime | -0.38 | -3.07 | -2.68 |
-| 2040 | road_pricing | road_pricing | -3.16 | -1.45 | 1.71 |
-| 2040 | traffic_calming | capacity | -0.16 | -0.06 | 0.10 |
+| 2040 | cycling_optimization | cycling | -0.43 | -0.20 | 0.23 |
+| 2040 | fleet_transformation | ev | 1.42 | 0.16 | -1.27 |
+| 2040 | parking_management | parking | -2.21 | -2.89 | -0.67 |
+| 2040 | public_transport_optimization | pt_traveltime | -0.38 | -2.82 | -2.44 |
+| 2040 | road_pricing | road_pricing | -3.16 | -1.34 | 1.82 |
+| 2040 | traffic_calming | capacity | -0.16 | -0.06 | 0.11 |
 
 ## Identifiability
 
-Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`. Objective: the
+Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`; South Westphalia
+cycling ended at 0.01 and is configured with its refit value since 11 December 2026; Naples cycling ended at 100
+and is configured with the value of the joint refit with the adjustment rate at most 0.5. Objective: the
 joint-fit terms, sums of squared share errors of the ABM light pathway shares per mode group (reference at PI = 0,
 all measures at PI = 1) and of the single-measure effects on the car-driver pkm share. Each factor is profiled from
 0.001 to 10000 (four points per decade) with logit scale, adjustment and all other
@@ -257,10 +262,10 @@ fit range.
 
 | city | lever | factor | objective | refit factor | objective change (%) | range within 1 % | reading | other end | car-driver share 2050 (pp) | emissions 2050 (kt) |
 |---|---|---|---:|---|---:|---|---|---|---:|---:|
-| Naples | cycling | 100 | 0.00453 | 5.16 | -0.41 | 1.78 to 10000 | not identifiable above 1.78: every value there fits within 1 % | 0.01 | +0.09 | +0.2 |
-| South Westphalia | parking | 100 | 0.00574 | 97.9 | -0.08 | 100 to 100 | identified: optimum 97.9, objective -0.08 % | 0.01 | +5.20 | +11.2 |
-| South Westphalia | cycling | 0.273 | 0.00574 | 0.273 | -0.00 | 0.0562 to 0.316 | identified: optimum 0.273, objective -0.00 % | 100 | -0.95 | -3.2 |
-| South Westphalia | car_passenger | 0.01 | 0.00574 | 1.73 | -0.04 | 0.001 to 10 | not identifiable below 10: every value there fits within 1 % | 100 | -14.26 | -48.6 |
+| Naples | cycling | 3.958 | 0.00448 | 3.35 | -0.14 | 1.78 to 5.62 | identified: optimum 3.35, objective -0.14 % | 100 | -0.01 | -0.0 |
+| South Westphalia | parking | 100 | 0.00638 | 113 | -2.28 | 100 to 100 | better fit at 113 (objective -2.28 %); the configured value lies outside the 1 % range 100 to 100 | 0.01 | +5.01 | +10.8 |
+| South Westphalia | cycling | 0.273 | 0.00638 | 0.237 | -0.02 | 0.001 to 0.316 | not identifiable below 0.316: every value there fits within 1 % | 100 | -1.00 | -3.3 |
+| South Westphalia | car_passenger | 0.01 | 0.00638 | 0.001 | -0.00 | 0.001 to 3.16 | not identifiable below 3.16: every value there fits within 1 % | 100 | -13.68 | -46.4 |
 
 ## Tallinn: energy and microclimate
 
@@ -268,7 +273,7 @@ fit range.
 |---|---|---|---|---|
 | direct CO2 2019 (kt), MAED-City, D3.3 | 901 | 901.1 | 1 % | pass |
 | fossil district heat from 2040 at PI = 1 (GWh), D3.3 Table 6 | 0 | 1.26e-13 | 1e-9 | pass |
-| BAU drift of the car (driver + passenger) pkm share 2019-2023 (pp) | 0 | 0.34 | 0.5 | pass |
+| BAU drift of the car (driver + passenger) pkm share 2019-2023 (pp) | 0 | 0.28 | 0.5 | pass |
 
 PALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance 0.06 K:
 
@@ -303,12 +308,12 @@ district heat; with the Tallinn factor they would be higher by:
 |---|---:|---:|---:|---:|---:|---:|
 | 0 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
 | 0 | 2030 | 413.0 | 9827.6 | 9984.1 | +156.5 | +1.6 |
-| 0 | 2040 | 413.0 | 9349.3 | 9505.9 | +156.5 | +1.7 |
-| 0 | 2050 | 413.0 | 8422.9 | 8579.5 | +156.5 | +1.9 |
+| 0 | 2040 | 413.0 | 9349.7 | 9506.2 | +156.5 | +1.7 |
+| 0 | 2050 | 413.0 | 8423.4 | 8579.9 | +156.5 | +1.9 |
 | 1 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
-| 1 | 2030 | 494.6 | 6393.7 | 6581.2 | +187.5 | +2.9 |
-| 1 | 2040 | 568.8 | 2580.4 | 2796.0 | +215.6 | +8.4 |
-| 1 | 2050 | 643.0 | 201.5 | 445.2 | +243.7 | +121.0 |
+| 1 | 2030 | 494.6 | 6400.8 | 6588.3 | +187.5 | +2.9 |
+| 1 | 2040 | 568.8 | 2586.3 | 2801.8 | +215.6 | +8.3 |
+| 1 | 2050 | 643.0 | 202.7 | 446.4 | +243.7 | +120.2 |
 
 ## Granollers: v8 checkpoints (PI = 1)
 
@@ -389,5 +394,5 @@ Kept as strict `xfail` tests.
 
 | target | value | model | replaced_by |
 |---|---|---|---|
-| Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4) | 20 % | 27.9 % | ABM light all-measures pathway (table above) |
-| Naples car share 2050 at PI = 1 (calibrate_naples.py) | 35 % | 38.9 % | ABM light all-measures pathway |
+| Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4) | 20 % | 28.2 % | ABM light all-measures pathway (table above) |
+| Naples car share 2050 at PI = 1 (calibrate_naples.py) | 35 % | 38.6 % | ABM light all-measures pathway |

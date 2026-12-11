@@ -322,12 +322,26 @@ def section4() -> pd.DataFrame:
 
 V5_MAIN, V5_FIGURES = "6918933", "ff05a52"  # state of main and of the figure data used by draft v5
 SWF_CYCLING = "South Westphalia cycling factor 0.01 -> 0.273 (author decision of 11 December 2026, issue #8)"
+ADJUSTMENT = (
+    "adjustment rate at most 0.5 in Tallinn, Naples and South Westphalia (author decision of 11 December 2026, "
+    "docs/smoothing.md)"
+)
 CAUSES = {
     "Commits": "commits of the v5 repository tasks (this branch)",
     "Provenance (observed / DM output / calibrated / assumed / TODO)": "Task 1: sources of the Granollers transfer, "
     "bau_row_ratio, electrolysis_follows_h2_demand and South Westphalia vkm_from_driver_km / "
-    "car_fossil_efficiency_index added; nine TODO sources resolved",
+    "car_fossil_efficiency_index added; nine TODO sources resolved; adjustment rate counted as assumed (author "
+    "decision of 11 December 2026)",
 }
+
+
+def cause(item: str) -> str:
+    """Cause of a changed section-4 value: the two configuration decisions of 11 December 2026."""
+    if item in CAUSES:
+        return CAUSES[item]
+    if "South Westphalia" not in item and ("Tallinn" in item or "Naples" in item):
+        return ADJUSTMENT
+    return f"{SWF_CYCLING}; {ADJUSTMENT}"
 
 
 def same(a: str, b: str) -> bool:
@@ -415,9 +429,7 @@ def report(sw: dict) -> str:
     )
     s4 = section4()
     s4["changed"] = ["no" if same(a, b) else "yes" for a, b in zip(s4.v5, s4["release candidate"], strict=True)]
-    s4["cause"] = [
-        CAUSES.get(i, SWF_CYCLING) if c == "yes" else "" for i, c in zip(s4["item"], s4["changed"], strict=True)
-    ]
+    s4["cause"] = [cause(i) if c == "yes" else "" for i, c in zip(s4["item"], s4["changed"], strict=True)]
     tests = sw.get("tests", {})
     counts = ", ".join(f"{n} {k}" for k, n in tests.get("counts", {}).items())
     f8 = pd.read_csv(ROOT / "paper" / "fig8b_granollers_car_share.csv")
@@ -436,8 +448,9 @@ CI runs Python 3.11 and 3.13.
 ## Identifiability of the lever factors on a bound (Task 3, issue #8)
 
 From `scripts/lever_identifiability.py`; section "Identifiability" of `docs/calibration.md`. South Westphalia
-cycling is configured with its refit value 0.273 (author decision of 11 December 2026); the other factors are
-unchanged.
+cycling is configured with its refit value 0.273 (author decision of 11 December 2026). Naples cycling comes from
+the joint refit with the adjustment rate at most 0.5 (author decision of 11 December 2026, `docs/smoothing.md`); the
+other factors are those of the joint fit.
 
 {identifiability()}
 

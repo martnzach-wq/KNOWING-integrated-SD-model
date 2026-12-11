@@ -46,8 +46,8 @@ documented. Tallinn and Naples have no climate band (no climate driver in this r
    a secondary mark or in the tooltip. Items: PV, wind (not Tallinn), imports, exports, net import, core
    electricity demand, core heat demand, heat from DH heat pumps.
 3. **Optional, emissions 2050.** On the model's 2050 emissions at PI = 1 (`model_emissions_2050_kt_pi1`), a
-   one-sided whisker of `hw_minus_ny_emissions_kt_estimate` (South Westphalia +21.0 kt on 208.5 kt, Naples
-   +8.6 kt on 198.1 kt, Tallinn +1.0 kt on 144.1 kt), marked as an estimate: the HW - NY change of the IESopt net
+   one-sided whisker of `hw_minus_ny_emissions_kt_estimate` (South Westphalia +21.0 kt on 202.7 kt, Naples
+   +8.6 kt on 197.7 kt, Tallinn +1.0 kt on 144.4 kt), marked as an estimate: the HW - NY change of the IESopt net
    import priced at the configuration's grid emission factor 2050; the SD model itself does not run the HW system.
 
 **Labels.** Title "Weather-year variability of the 2050 energy system (IESopt)". Do not use "heat-wave impact",
@@ -75,7 +75,7 @@ results. Net import = imports - exports (negative: net export; South Westphalia 
 
 ## 4. Points to note
 
-- **Model and IESopt differ in 2050 already in NY.** At PI = 1 the model imports 609.4 GWh net in South
+- **Model and IESopt differ in 2050 already in NY.** At PI = 1 the model imports 619.9 GWh net in South
   Westphalia, IESopt NY 2050 exports 220.9 GWh net, because the MAED-City electricity demand of the model is
   higher than the IESopt core demand (`docs/paper_facts.md`, section 4). Show the IESopt range as IESopt values,
   not as an offset of the model line (except the emissions estimate of item 3, which uses only the difference).

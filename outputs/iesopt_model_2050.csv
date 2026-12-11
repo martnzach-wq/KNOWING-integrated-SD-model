@@ -1,4 +1,4 @@
 city,grid_emission_factor_2050_kg_per_kwh,hw_minus_ny_net_import_gwh,hw_minus_ny_emissions_kt_estimate,model_net_import_2050_gwh_pi0,model_emissions_2050_kt_pi0,model_net_import_2050_gwh_pi1,model_emissions_2050_kt_pi1
-tallinn,0.02,50.1979,1.00396,3304.9,1017.63,4375.99,144.063
-naples,0.01,856.472,8.56472,-327.865,2350.12,2508.54,198.119
-south_westphalia,0.01,2103.53,21.0353,4703.27,8422.92,609.384,201.458
+tallinn,0.02,50.1979,1.00396,3304.87,1017.75,4376.97,144.383
+naples,0.01,856.472,8.56472,-327.864,2350.11,2505.33,197.748
+south_westphalia,0.01,2103.53,21.0353,4701.94,8423.42,619.858,202.689

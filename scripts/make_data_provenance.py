@@ -85,6 +85,7 @@ _HEATCO = ("assumed", "HEATCO D5 Tables 0.3/0.4 (car, short trips), updated to 2
            "literature value transfer")
 _TIME_BONUS = ("domain-model output", "ABM light measure tables (D41); deliverable table TODO", "perceived-time bonus")
 _JOINT = "joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38)"
+_ADJ = "author decision of 11 December 2026 (docs/smoothing.md): adjustment rate bounded to 0.5, time constant 1.44 years"
 
 ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     # ---------------- Tallinn ----------------
@@ -123,7 +124,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Tallinn", "shorter_trips_rechoose_mode"): ("assumed", "D49", "model option"),
     ("Tallinn", "mode_choice"): ("assumed", "D51", "model option: pivot-point logit"),
     ("Tallinn", "logit_scale"): ("calibrated", _JOINT, ""),
-    ("Tallinn", "logit_adjustment"): ("calibrated", _JOINT, ""),
+    ("Tallinn", "logit_adjustment"): ("assumed", _ADJ, "the joint fit gave 0.6973; one-at-a-time, other parameters unchanged"),
     ("Tallinn", "lever_calibration"): ("calibrated", _JOINT, "TR Cal per intervention"),
     ("Tallinn", "cycling_resistance_reduction"): ("domain-model output", "D3.3 Table 1 (cycling: core network -25/-75/-90 %, citywide -5/-15/-25 %, mean; D41)", ""),
     ("Tallinn", "traffic_calming_time_bonus"): _TIME_BONUS,
@@ -239,9 +240,9 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Naples", "road_pricing_km_scale"): ("domain-model output", "ABM light in-area car vkm per trip (abm_light_pricing_proxies.csv, D53)", "6.987 / 8.26"),
     ("Naples", "shorter_trips_rechoose_mode"): ("assumed", "D49", "model option"),
     ("Naples", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
-    ("Naples", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52)", "at its lower bound: scale and lever factors act only as products"),
-    ("Naples", "logit_adjustment"): ("calibrated", _JOINT + " (D52)", "at its upper bound 1"),
-    ("Naples", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "cycling at its bound 100"),
+    ("Naples", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52), adjustment rate at most 0.5", "scale and lever factors act only as products"),
+    ("Naples", "logit_adjustment"): ("assumed", _ADJ, "the joint refit ends at this bound (scripts/refit_smoothing.py, variant c2)"),
+    ("Naples", "lever_calibration"): ("calibrated", _JOINT + " (D52), adjustment rate at most 0.5", "identifiability profile in docs/calibration.md"),
     ("Naples", "cycling_resistance_reduction"): ("domain-model output", "D3.4a Table A-27 (citywide -5/-15/-25 %; D41)", ""),
     ("Naples", "traffic_calming_time_bonus"): _TIME_BONUS,
     ("Naples", "fifteen_minute_time_bonus"): _TIME_BONUS,
@@ -305,7 +306,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("South Westphalia", "spatial_structure"): ("assumed", "D56", "polycentric rural"),
     ("South Westphalia", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
     ("South Westphalia", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52)", "close to its lower bound"),
-    ("South Westphalia", "logit_adjustment"): ("calibrated", _JOINT + " (D52)", "at its upper bound 1"),
+    ("South Westphalia", "logit_adjustment"): ("assumed", _ADJ, "the joint fit gave 1 (upper bound); one-at-a-time, other parameters unchanged"),
     ("South Westphalia", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "parking, cycling and car passenger at their bounds; road pricing refitted alone (10.5, December 2026)"),
     ("South Westphalia", "cycling_resistance_reduction"): ("domain-model output", "D3.5 Table 23 (network -25/-75/-90 %, local -5/-15/-25 %, mean; D41)", ""),
     ("South Westphalia", "traffic_calming_time_bonus"): _TIME_BONUS,
@@ -407,6 +408,10 @@ def _fmt(name: str, v) -> str:
     return str(v)
 
 
+# set equal to their dataclass default, but decided per city
+ALWAYS = {(c, "logit_adjustment") for c in ("Tallinn", "Naples", "South Westphalia")}
+
+
 def rows() -> list[dict]:
     out = []
     scan = logit_no_effect.load()
@@ -418,7 +423,7 @@ def rows() -> list[dict]:
             for f in dataclasses.fields(obj):
                 v = getattr(obj, f.name)
                 d = _default(f)
-                if d is not dataclasses.MISSING and not callable(v) and v == d:
+                if d is not dataclasses.MISSING and not callable(v) and v == d and not (city, f.name) in ALWAYS:
                     continue
                 key = f.name if not (attr == "energy_supply" and f.name == "xlsx_path") else "xlsx_path:supply"
                 typ, src, note = ANNOT.get((city, key), ANNOT.get((city, f.name), ANNOT_ALL.get(f.name, ("assumed", "TODO", ""))))

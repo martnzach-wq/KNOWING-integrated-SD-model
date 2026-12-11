@@ -17,6 +17,20 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Changed
 
+- Adjustment rate of the logit mode choice at most 0.5, time constant 1.44 years (author decision of 11 December
+  2026, Task C5; basis `docs/smoothing.md`): Tallinn 0.6973 -> 0.5 and South Westphalia 1.0 -> 0.5 with the other
+  parameters unchanged; Naples with the joint refit with the adjustment rate at most 0.5 (logit scale 0.0394 ->
+  0.0694, lever factors from `docs/smoothing_refits.json`, variant `c2`; cycling 100 -> 3.958). The mode shares no
+  longer follow the start of the measures in 2019 at once (largest kink of the car-driver share 2020 at PI = 1:
+  Tallinn 0.668 -> 0.479, Naples 0.686 -> 0.330, South Westphalia 0.266 -> 0.138 pp). Golden files: mobility,
+  energy demand and energy supply of Tallinn, Naples and South Westphalia at PI = 0 and 1; Granollers (its transfer
+  keeps the donor values from before the decision), microclimate and land use unchanged. Pathway / single-measure
+  RMSE: Tallinn 1.20 / 1.07 -> 1.02 / 1.01 pp, Naples 1.54 / 0.54 -> 1.54 / 0.47 pp, South Westphalia 1.57 / 1.27
+  -> 1.70 / 1.22 pp. Emissions 2050 at PI = 1: Tallinn 144.1 -> 144.4 kt, Naples 198.1 -> 197.7 kt, South
+  Westphalia 201.5 -> 202.7 kt; cumulative 2019-2050 at PI = 1: 34.88 -> 34.93, 46.02 -> 46.10, 157.10 -> 157.27
+  Mt. `logit_adjustment` is listed in `docs/data_provenance.csv` as an author decision ("assumed").
+- `scripts/refit_smoothing.py` and `scripts/make_smoothing_report.py` run from the configuration before that
+  decision (`PRE_DECISION`), so `docs/smoothing.md` stays reproducible as its basis.
 - South Westphalia `lever_calibration["cycling"]` 0.01 -> 0.273 (author decision of 11 December 2026, issue #8):
   the joint fit ended at the bound 0.01, which switched the measure off; 0.273 is the refit value of
   `scripts/lever_identifiability.py` and reproduces the ABM light bicycle-share effect 2040 (+0.38 against +0.35 pp).

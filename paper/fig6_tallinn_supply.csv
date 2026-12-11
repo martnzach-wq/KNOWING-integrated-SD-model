@@ -129,36 +129,36 @@ year,scenario,system,source,GWh
 2050,BAU,electricity,fossil power,0
 2019,BAU,electricity,net grid import,2188.25
 2020,BAU,electricity,net grid import,2217.97
-2021,BAU,electricity,net grid import,2248.13
-2022,BAU,electricity,net grid import,2278.64
-2023,BAU,electricity,net grid import,2309.48
-2024,BAU,electricity,net grid import,2340.64
-2025,BAU,electricity,net grid import,2372.13
-2026,BAU,electricity,net grid import,2404.02
-2027,BAU,electricity,net grid import,2436.25
-2028,BAU,electricity,net grid import,2468.67
-2029,BAU,electricity,net grid import,2501.44
-2030,BAU,electricity,net grid import,2564.61
-2031,BAU,electricity,net grid import,2598.12
-2032,BAU,electricity,net grid import,2631.95
-2033,BAU,electricity,net grid import,2666.12
-2034,BAU,electricity,net grid import,2700.65
-2035,BAU,electricity,net grid import,2735.54
-2036,BAU,electricity,net grid import,2770.79
-2037,BAU,electricity,net grid import,2806.42
-2038,BAU,electricity,net grid import,2842.43
-2039,BAU,electricity,net grid import,2878.81
-2040,BAU,electricity,net grid import,2915.56
-2041,BAU,electricity,net grid import,2952.72
-2042,BAU,electricity,net grid import,2990.23
-2043,BAU,electricity,net grid import,3028.12
-2044,BAU,electricity,net grid import,3066.41
-2045,BAU,electricity,net grid import,3105.11
-2046,BAU,electricity,net grid import,3144.22
-2047,BAU,electricity,net grid import,3183.75
-2048,BAU,electricity,net grid import,3223.71
-2049,BAU,electricity,net grid import,3264.09
-2050,BAU,electricity,net grid import,3304.9
+2021,BAU,electricity,net grid import,2248.1
+2022,BAU,electricity,net grid import,2278.58
+2023,BAU,electricity,net grid import,2309.4
+2024,BAU,electricity,net grid import,2340.55
+2025,BAU,electricity,net grid import,2372.03
+2026,BAU,electricity,net grid import,2403.92
+2027,BAU,electricity,net grid import,2436.14
+2028,BAU,electricity,net grid import,2468.57
+2029,BAU,electricity,net grid import,2501.33
+2030,BAU,electricity,net grid import,2564.51
+2031,BAU,electricity,net grid import,2598.02
+2032,BAU,electricity,net grid import,2631.85
+2033,BAU,electricity,net grid import,2666.03
+2034,BAU,electricity,net grid import,2700.57
+2035,BAU,electricity,net grid import,2735.46
+2036,BAU,electricity,net grid import,2770.72
+2037,BAU,electricity,net grid import,2806.35
+2038,BAU,electricity,net grid import,2842.35
+2039,BAU,electricity,net grid import,2878.74
+2040,BAU,electricity,net grid import,2915.48
+2041,BAU,electricity,net grid import,2952.64
+2042,BAU,electricity,net grid import,2990.16
+2043,BAU,electricity,net grid import,3028.07
+2044,BAU,electricity,net grid import,3066.37
+2045,BAU,electricity,net grid import,3105.07
+2046,BAU,electricity,net grid import,3144.19
+2047,BAU,electricity,net grid import,3183.72
+2048,BAU,electricity,net grid import,3223.67
+2049,BAU,electricity,net grid import,3264.05
+2050,BAU,electricity,net grid import,3304.87
 2019,BAU,district heat,biomass CHP,755.789
 2020,BAU,district heat,biomass CHP,755.789
 2021,BAU,district heat,biomass CHP,755.789
@@ -481,36 +481,36 @@ year,scenario,system,source,GWh
 2050,PI = 1,electricity,fossil power,0
 2019,PI = 1,electricity,net grid import,2188.25
 2020,PI = 1,electricity,net grid import,2232.23
-2021,PI = 1,electricity,net grid import,2277.38
-2022,PI = 1,electricity,net grid import,2322.87
-2023,PI = 1,electricity,net grid import,2369.57
-2024,PI = 1,electricity,net grid import,2416.23
-2025,PI = 1,electricity,net grid import,2470.36
-2026,PI = 1,electricity,net grid import,2586.78
-2027,PI = 1,electricity,net grid import,2702.76
-2028,PI = 1,electricity,net grid import,2800.55
-2029,PI = 1,electricity,net grid import,2897.88
-2030,PI = 1,electricity,net grid import,3014.02
-2031,PI = 1,electricity,net grid import,3100.42
-2032,PI = 1,electricity,net grid import,3186.39
-2033,PI = 1,electricity,net grid import,3271.99
-2034,PI = 1,electricity,net grid import,3357.21
-2035,PI = 1,electricity,net grid import,3442.07
-2036,PI = 1,electricity,net grid import,3522.37
-2037,PI = 1,electricity,net grid import,3602.27
-2038,PI = 1,electricity,net grid import,3681.77
-2039,PI = 1,electricity,net grid import,3760.85
-2040,PI = 1,electricity,net grid import,3839.42
-2041,PI = 1,electricity,net grid import,3897.01
-2042,PI = 1,electricity,net grid import,3954.76
-2043,PI = 1,electricity,net grid import,4012.35
-2044,PI = 1,electricity,net grid import,4069.7
-2045,PI = 1,electricity,net grid import,4127.32
-2046,PI = 1,electricity,net grid import,4177.4
-2047,PI = 1,electricity,net grid import,4227.33
-2048,PI = 1,electricity,net grid import,4277.07
-2049,PI = 1,electricity,net grid import,4326.62
-2050,PI = 1,electricity,net grid import,4375.99
+2021,PI = 1,electricity,net grid import,2277.05
+2022,PI = 1,electricity,net grid import,2322.27
+2023,PI = 1,electricity,net grid import,2368.82
+2024,PI = 1,electricity,net grid import,2415.4
+2025,PI = 1,electricity,net grid import,2469.59
+2026,PI = 1,electricity,net grid import,2586.1
+2027,PI = 1,electricity,net grid import,2702.2
+2028,PI = 1,electricity,net grid import,2800.1
+2029,PI = 1,electricity,net grid import,2897.55
+2030,PI = 1,electricity,net grid import,3013.82
+2031,PI = 1,electricity,net grid import,3100.32
+2032,PI = 1,electricity,net grid import,3186.41
+2033,PI = 1,electricity,net grid import,3272.12
+2034,PI = 1,electricity,net grid import,3357.46
+2035,PI = 1,electricity,net grid import,3442.43
+2036,PI = 1,electricity,net grid import,3522.85
+2037,PI = 1,electricity,net grid import,3602.88
+2038,PI = 1,electricity,net grid import,3682.51
+2039,PI = 1,electricity,net grid import,3761.73
+2040,PI = 1,electricity,net grid import,3840.44
+2041,PI = 1,electricity,net grid import,3898.21
+2042,PI = 1,electricity,net grid import,3955.95
+2043,PI = 1,electricity,net grid import,4013.53
+2044,PI = 1,electricity,net grid import,4070.89
+2045,PI = 1,electricity,net grid import,4128.39
+2046,PI = 1,electricity,net grid import,4178.39
+2047,PI = 1,electricity,net grid import,4228.28
+2048,PI = 1,electricity,net grid import,4278.01
+2049,PI = 1,electricity,net grid import,4327.58
+2050,PI = 1,electricity,net grid import,4376.97
 2019,PI = 1,district heat,biomass CHP,755.789
 2020,PI = 1,district heat,biomass CHP,749.243
 2021,PI = 1,district heat,biomass CHP,742.697

@@ -13,8 +13,8 @@ In South Westphalia the road-pricing and cycling factors were refitted alone aft
 a joint refit would return them to the bound 0.01, so they are held at their configured values (``HELD``), and so is
 the logit scale, since only the products of scale and factor are identified (``SCALE_HELD``).
 
-The configuration is not changed; the fitted values go to ``docs/smoothing_refits.json`` for
-``scripts/make_smoothing_report.py``.
+The fits start from the configuration before the decision of 11 December 2026 (``PRE_DECISION``); the fitted values
+go to ``docs/smoothing_refits.json`` for ``scripts/make_smoothing_report.py``.
 
 Usage: python scripts/refit_smoothing.py --regsim PATH/TO/regsim/src [--workers 4]
 """
@@ -44,6 +44,39 @@ HELD = {"south_westphalia": ("road pricing", "cycling optimisation")}
 # with factors held, the logit scale is held too: only the products scale x factor are identified, so a free scale
 # would change the effect of the held levers
 SCALE_HELD = {"south_westphalia"}
+# transport parameters before the author decision of 11 December 2026 (adjustment rate at most 0.5, adopted after this
+# study): the study runs from these values, so that it reproduces the basis of the decision
+PRE_DECISION = {
+    "TALLINN": {"logit_adjustment": 0.6973},
+    "NAPLES": {
+        "logit_scale": 0.0394,
+        "logit_adjustment": 1.0,
+        "lever_calibration": {
+            "capacity": 0.526,
+            "parking": 10.793,
+            "area_toll": 0.257,
+            "road_pricing": 4.522,
+            "cycling": 100.0,
+            "pt_traveltime": 1.193,
+            "distance": 0.319,
+            "car_passenger": 5.158,
+        },
+    },
+    "SOUTH_WESTPHALIA": {"logit_adjustment": 1.0},
+}
+
+
+def install_pre_decision(city_config) -> None:
+    """Replace the transport parameters of the configured cities in ``city_config`` by PRE_DECISION."""
+    import copy
+    import dataclasses
+
+    for name, values in PRE_DECISION.items():
+        cfg = getattr(city_config, name)
+        mob = copy.copy(cfg.mobility)
+        for k, v in values.items():
+            setattr(mob, k, v)
+        setattr(city_config, name, dataclasses.replace(cfg, mobility=mob))
 
 
 def fit(regsim: str, city: str, variant: str) -> dict:
@@ -54,6 +87,7 @@ def fit(regsim: str, city: str, variant: str) -> dict:
 
     mode, adj_max = VARIANTS[variant]
     model = sk.load(ROOT)
+    install_pre_decision(model.city_config)
     path, effects = sk.abm_light_targets(ROOT / "abm_base_year" / ABM_FILES[city])
     held = HELD.get(city, ())
     effects = effects[[ms not in held for ms, _ in effects.index]]

@@ -120,20 +120,20 @@ South Westphalia, electricity and hydrogen balance 2050 at PI = 1 against IESopt
 <!-- iesopt-swf-balance:start -->
 | item | model_centroid | model_mode_specific | iesopt_ny_2050 | iesopt_cell |
 |---|---|---|---|---|
-| core electricity demand | 17,575.7 | 17,741.2 | 16,887.6 | D39 |
+| core electricity demand | 17,586.2 | 17,761.8 | 16,887.6 | D39 |
 | electrolyser | 2,621.0 | 2,621.0 | 2,620.6 | D42 |
 | district heat (heat pumps, electric boilers) | 625.0 | 625.0 | 625.8 | D43 + D41 |
-| electricity demand without exports and storage | 20,821.7 | 20,987.2 | 20,134.0 | D39 + D42 + D43 + D41 |
+| electricity demand without exports and storage | 20,832.2 | 21,007.8 | 20,134.0 | D39 + D42 + D43 + D41 |
 | battery charge - discharge | 0.0 | 0.0 | 12.2 | D40 - D10 |
 | local generation | 20,212.3 | 20,212.3 | 20,367.1 | demand + battery - net import |
 | hydrogen demand | 1,049.7 | 1,049.7 | 1,662.1 | D46 |
 | imports |  |  | 4,202.0 | D8 |
 | exports |  |  | 4,422.9 | D38 |
-| net import | 609.4 | 774.9 | -220.9 | D8 - D38 |
+| net import | 619.9 | 795.5 | -220.9 | D8 - D38 |
 
-- **Net import.** The model imports 609.4 GWh net (pkm method `centroid`; `mode_specific` 774.9 GWh), IESopt exports
-  220.9 GWh net (imports D8 minus exports D38). Of the difference of 830.3 GWh, 687.7 GWh come from the demand (core
-  electricity demand +688.0 GWh, MAED-City CETS against the IESopt exogenous demand; electrolyser and district heat
+- **Net import.** The model imports 619.9 GWh net (pkm method `centroid`; `mode_specific` 795.5 GWh), IESopt exports
+  220.9 GWh net (imports D8 minus exports D38). Of the difference of 840.8 GWh, 698.1 GWh come from the demand (core
+  electricity demand +698.5 GWh, MAED-City CETS against the IESopt exogenous demand; electrolyser and district heat
   -0.4 GWh), 154.8 GWh from the lower local generation of the model (the plants of the supply table with the yields
   of the model) and -12.2 GWh from the battery losses that only IESopt has.
 - **Electrolysis and district heat** follow the IESopt path (electrolyser electricity 2,621.0 GWh, district-heat

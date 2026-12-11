@@ -709,7 +709,9 @@ TALLINN = CityConfig(
         mode_change_destination_blend=0.25,  # Tallinn's bicycle share is close to 0 in the base year
         mode_choice="logit",  # D51
         logit_scale=0.2375,
-        logit_adjustment=0.6973,
+        # adjustment rate bounded to 0.5 (time constant 1.44 years; author decision of 11 December 2026,
+        # docs/smoothing.md): the fitted 0.6973 let the shares follow the start of the measures at once
+        logit_adjustment=0.5,
         mode_change_damping=0.3400,
         attr_offset={"car passenger": -5.435, "public transport": 0.665, "bicycle": -1.646, "walk": 5.793},
         # perceived-time levers of the ABM light measure tables (D41): cycling resistance (D3.3 Table 1: core network -25/-75/-90 %, citywide -5/-15/-25 %, mean),
@@ -1378,11 +1380,12 @@ _ABM_LOGIT = dict(mode_choice="logit", logit_scale=0.25, logit_adjustment=0.67, 
                   push_levers_by_compliance=True, shorter_trips_rechoose_mode=True)
 # value of time: HEATCO D5 Table 0.3/0.4 car, short trips (30 % commute, 60 % other, 10 % business),
 # updated to 2019 with GDP per capita elasticity 0.7 and HICP (Eurostat): Italy 14.0, Germany 14.0 EUR/h (D52)
-# joint fit on the ABM light export (D52): squared error pathways 0.0072, effects 0.0007;
-# the logit scale goes to its lower bound, so scale and factors act only as products
+# joint fit on the ABM light export (D52) with the adjustment rate bounded to 0.5 (author decision of 11 December
+# 2026, docs/smoothing.md, scripts/refit_smoothing.py variant c2): squared error pathways 0.0068, effects 0.0006;
+# scale and factors act only as products (identifiability, docs/calibration.md)
 _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing_km_scale=6.987 / 8.26, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0394, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.526, "parking": 10.793, "area_toll": 0.257, "road_pricing": 4.522, "cycling": 100.000, "pt_traveltime": 1.193, "distance": 0.319, "car_passenger": 5.158})
+           **{**_ABM_LOGIT, "logit_scale": 0.0694, "logit_adjustment": 0.5000},
+           lever_calibration={"capacity": 0.328, "parking": 6.528, "area_toll": 0.155, "road_pricing": 2.764, "cycling": 3.958, "pt_traveltime": 0.739, "distance": 0.296, "car_passenger": 3.108})
 # surrounding-zone population calibrated to the passenger transport final energy 2019 of MAED-City (D3.5,
 # 14,661 GWh, 50 % OD rule, vehicle-km from car-driver km): 1.288 x the ABM light value of 1.316 million = 1.695
 # million [A]
@@ -1393,7 +1396,9 @@ _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing
 # minimises the squared error of the pathways and of its own effect (0.0072 -> 0.0047; effect -1.45 pp, pathway
 # max error 4.09 -> 3.55 pp); the full ABM effect would need about 22 and overshoot the pathway by 6 pp
 _apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2881, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 1.0000},
+           # adjustment rate bounded to 0.5, other parameters unchanged (author decision of 11 December 2026,
+           # docs/smoothing.md)
+           **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 0.5000},
            # cycling refitted alone (issue #8): joint fit ended at the bound 0.01, which switched the measure off; 0.273
            # reproduces the ABM light bicycle-share effect 2040 (+0.38 against +0.35 pp)
            lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 10.5, "cycling": 0.273, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
