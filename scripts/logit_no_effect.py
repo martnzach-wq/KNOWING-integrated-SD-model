@@ -30,10 +30,14 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from run_model import ROOT, get_city, run  # noqa: E402  (puts the model directory on sys.path)
+from run_model import (  # noqa: E402  (puts the model directory on sys.path)
+    ROOT,
+    get_city,
+    run,
+)
+from update_golden import PKM_METHOD  # noqa: E402
 
 import city_config as cc  # noqa: E402
-from update_golden import PKM_METHOD  # noqa: E402
 
 CITIES = ["tallinn", "granollers", "naples", "south_westphalia"]
 PIS = (0.0, 1.0)

@@ -1,0 +1,62 @@
+{
+ "year": 2040,
+ "rule": "similarity-weighted transfer from Tallinn, Naples and South Westphalia; measure-specific band (D69)",
+ "effects": {
+  "traffic calming": -2.591145723414638,
+  "parking management": -0.4273874110216316,
+  "road pricing": -3.9503950703497206,
+  "cycling optimisation": -1.3949432387549707,
+  "public transport optimisation": -3.0237930105338156
+ },
+ "weak": {
+  "traffic calming": -0.7773437170243914,
+  "parking management": -0.14103784563713842,
+  "road pricing": -1.0666066689944247,
+  "cycling optimisation": -0.4045335392389415,
+  "public transport optimisation": -0.7338950686348934
+ },
+ "strong": {
+  "traffic calming": -7.332942397263426,
+  "parking management": -0.9530739265782384,
+  "road pricing": -13.470847189892547,
+  "cycling optimisation": -4.129031986714713,
+  "public transport optimisation": -10.432085886341664
+ },
+ "single": {
+  "TALLINN": {
+   "traffic calming": -3.124524113069271,
+   "parking management": -0.3656572390555457,
+   "road pricing": -2.7659638912857174,
+   "cycling optimisation": -1.264947327499113,
+   "public transport optimisation": -2.5657662713708507
+  },
+  "NAPLES": {
+   "traffic calming": -1.1469129449810933,
+   "parking management": -0.5983882435122201,
+   "road pricing": -7.2314662117434105,
+   "cycling optimisation": -1.7469394768095836,
+   "public transport optimisation": -4.26401000578217
+  },
+  "SOUTH_WESTPHALIA": {
+   "traffic calming": -0.8497412610875998,
+   "parking management": -0.6398358178228011,
+   "road pricing": -1.2166883499900256,
+   "cycling optimisation": -0.4303510428035673,
+   "public transport optimisation": -0.7338950686348934
+  }
+ },
+ "cal_weak": {
+  "capacity": 0.14733290313913971,
+  "parking": 0.7315804632964205,
+  "road_pricing": 0.2187855120675896,
+  "cycling": 0.4272563426214432,
+  "pt_traveltime": 0.16724034211368458
+ },
+ "cal_strong": {
+  "capacity": 1.1805941868502963,
+  "parking": 4.939602562755379,
+  "road_pricing": 2.561281280555439,
+  "cycling": 2.4022816645793656,
+  "pt_traveltime": 2.070054611926596
+ }
+}

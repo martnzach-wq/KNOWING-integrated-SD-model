@@ -6,6 +6,10 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `paper/fig8b_granollers_car_share.csv`: the weak and strong ends of the D69 transfer band of Granollers as further
+  variants (lever factors of `data/transfer_band_granollers/response_band.json`, copied from knowing-city-dashboards);
+  `paper/README.md` describes the four variants (issue #13).
+
 - `scripts/logit_no_effect.py`, `docs/logit_no_effect.json` and column `effect` of `docs/data_provenance.csv`
   (issue #9): every mobility parameter perturbed and the model run at PI = 0 and 1 with the logit and with the flow
   mode choice; 23 provenance rows have no effect under logit (new: the PT fare `pt_cost_by_zone` of Granollers,

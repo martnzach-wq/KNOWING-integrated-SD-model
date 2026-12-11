@@ -29,7 +29,8 @@ def test_no_effect_under_logit(city, field):
 
 
 def test_provenance_column_follows_the_scan():
-    names = {"Tallinn": "tallinn", "Granollers": "granollers", "Naples": "naples", "South Westphalia": "south_westphalia"}
+    names = {"Tallinn": "tallinn", "Granollers": "granollers", "Naples": "naples",
+             "South Westphalia": "south_westphalia"}
     with open(ROOT / "docs" / "data_provenance.csv", encoding="utf-8") as fh:
         for r in csv.DictReader(fh):
             if r["sub_model"] != "mobility" or r["city"] not in names:
