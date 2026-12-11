@@ -26,7 +26,7 @@ year,scenario,sector,carrier,GWh
 2020,BAU,freight,other,-38.7272
 2020,BAU,households,biomass,757.253
 2020,BAU,households,dh,1180.94
-2020,BAU,households,electric,637.293
+2020,BAU,households,electric,637.299
 2020,BAU,households,fossil,322.529
 2020,BAU,households,solar,0
 2020,BAU,industry,biofuel,0
@@ -48,7 +48,7 @@ year,scenario,sector,carrier,GWh
 2021,BAU,freight,other,-38.5402
 2021,BAU,households,biomass,758.495
 2021,BAU,households,dh,1182.87
-2021,BAU,households,electric,638.338
+2021,BAU,households,electric,638.349
 2021,BAU,households,fossil,323.058
 2021,BAU,households,solar,0
 2021,BAU,industry,biofuel,0
@@ -70,7 +70,7 @@ year,scenario,sector,carrier,GWh
 2022,BAU,freight,other,-38.354
 2022,BAU,households,biomass,759.739
 2022,BAU,households,dh,1184.81
-2022,BAU,households,electric,639.385
+2022,BAU,households,electric,639.402
 2022,BAU,households,fossil,323.587
 2022,BAU,households,solar,0
 2022,BAU,industry,biofuel,0
@@ -92,7 +92,7 @@ year,scenario,sector,carrier,GWh
 2023,BAU,freight,other,-38.1688
 2023,BAU,households,biomass,760.985
 2023,BAU,households,dh,1186.76
-2023,BAU,households,electric,640.433
+2023,BAU,households,electric,640.457
 2023,BAU,households,fossil,324.118
 2023,BAU,households,solar,0
 2023,BAU,industry,biofuel,0
@@ -114,7 +114,7 @@ year,scenario,sector,carrier,GWh
 2024,BAU,freight,other,-37.9844
 2024,BAU,households,biomass,762.233
 2024,BAU,households,dh,1188.7
-2024,BAU,households,electric,641.484
+2024,BAU,households,electric,641.513
 2024,BAU,households,fossil,324.65
 2024,BAU,households,solar,0
 2024,BAU,industry,biofuel,0
@@ -136,7 +136,7 @@ year,scenario,sector,carrier,GWh
 2025,BAU,freight,other,-37.801
 2025,BAU,households,biomass,763.483
 2025,BAU,households,dh,1190.65
-2025,BAU,households,electric,642.536
+2025,BAU,households,electric,642.571
 2025,BAU,households,fossil,325.182
 2025,BAU,households,solar,0
 2025,BAU,industry,biofuel,0
@@ -158,7 +158,7 @@ year,scenario,sector,carrier,GWh
 2026,BAU,freight,other,-37.6184
 2026,BAU,households,biomass,764.735
 2026,BAU,households,dh,1192.6
-2026,BAU,households,electric,643.59
+2026,BAU,households,electric,643.631
 2026,BAU,households,fossil,325.715
 2026,BAU,households,solar,0
 2026,BAU,industry,biofuel,0
@@ -180,7 +180,7 @@ year,scenario,sector,carrier,GWh
 2027,BAU,freight,other,-37.4367
 2027,BAU,households,biomass,765.989
 2027,BAU,households,dh,1194.56
-2027,BAU,households,electric,644.645
+2027,BAU,households,electric,644.693
 2027,BAU,households,fossil,326.25
 2027,BAU,households,solar,0
 2027,BAU,industry,biofuel,0
@@ -202,7 +202,7 @@ year,scenario,sector,carrier,GWh
 2028,BAU,freight,other,-37.2559
 2028,BAU,households,biomass,767.245
 2028,BAU,households,dh,1196.52
-2028,BAU,households,electric,645.702
+2028,BAU,households,electric,645.756
 2028,BAU,households,fossil,326.785
 2028,BAU,households,solar,0
 2028,BAU,industry,biofuel,0
@@ -224,7 +224,7 @@ year,scenario,sector,carrier,GWh
 2029,BAU,freight,other,-37.0759
 2029,BAU,households,biomass,768.504
 2029,BAU,households,dh,1198.48
-2029,BAU,households,electric,646.761
+2029,BAU,households,electric,646.822
 2029,BAU,households,fossil,327.321
 2029,BAU,households,solar,0
 2029,BAU,industry,biofuel,0
@@ -246,7 +246,7 @@ year,scenario,sector,carrier,GWh
 2030,BAU,freight,other,-36.8969
 2030,BAU,households,biomass,769.764
 2030,BAU,households,dh,1200.45
-2030,BAU,households,electric,647.822
+2030,BAU,households,electric,647.889
 2030,BAU,households,fossil,327.857
 2030,BAU,households,solar,0
 2030,BAU,industry,biofuel,0
@@ -268,7 +268,7 @@ year,scenario,sector,carrier,GWh
 2031,BAU,freight,other,-36.7186
 2031,BAU,households,biomass,771.026
 2031,BAU,households,dh,1202.42
-2031,BAU,households,electric,648.884
+2031,BAU,households,electric,648.958
 2031,BAU,households,fossil,328.395
 2031,BAU,households,solar,0
 2031,BAU,industry,biofuel,0
@@ -290,7 +290,7 @@ year,scenario,sector,carrier,GWh
 2032,BAU,freight,other,-36.5413
 2032,BAU,households,biomass,772.291
 2032,BAU,households,dh,1204.39
-2032,BAU,households,electric,649.949
+2032,BAU,households,electric,650.03
 2032,BAU,households,fossil,328.934
 2032,BAU,households,solar,0
 2032,BAU,industry,biofuel,0
@@ -312,7 +312,7 @@ year,scenario,sector,carrier,GWh
 2033,BAU,freight,other,-36.3648
 2033,BAU,households,biomass,773.557
 2033,BAU,households,dh,1206.36
-2033,BAU,households,electric,651.015
+2033,BAU,households,electric,651.103
 2033,BAU,households,fossil,329.473
 2033,BAU,households,solar,0
 2033,BAU,industry,biofuel,0
@@ -334,7 +334,7 @@ year,scenario,sector,carrier,GWh
 2034,BAU,freight,other,-36.1892
 2034,BAU,households,biomass,774.826
 2034,BAU,households,dh,1208.34
-2034,BAU,households,electric,652.082
+2034,BAU,households,electric,652.178
 2034,BAU,households,fossil,330.013
 2034,BAU,households,solar,0
 2034,BAU,industry,biofuel,0
@@ -356,7 +356,7 @@ year,scenario,sector,carrier,GWh
 2035,BAU,freight,other,-36.0144
 2035,BAU,households,biomass,776.097
 2035,BAU,households,dh,1210.32
-2035,BAU,households,electric,653.152
+2035,BAU,households,electric,653.255
 2035,BAU,households,fossil,330.555
 2035,BAU,households,solar,0
 2035,BAU,industry,biofuel,0
@@ -378,7 +378,7 @@ year,scenario,sector,carrier,GWh
 2036,BAU,freight,other,-35.8404
 2036,BAU,households,biomass,777.369
 2036,BAU,households,dh,1212.31
-2036,BAU,households,electric,654.223
+2036,BAU,households,electric,654.334
 2036,BAU,households,fossil,331.097
 2036,BAU,households,solar,0
 2036,BAU,industry,biofuel,0
@@ -400,7 +400,7 @@ year,scenario,sector,carrier,GWh
 2037,BAU,freight,other,-35.6673
 2037,BAU,households,biomass,778.644
 2037,BAU,households,dh,1214.3
-2037,BAU,households,electric,655.296
+2037,BAU,households,electric,655.414
 2037,BAU,households,fossil,331.64
 2037,BAU,households,solar,0
 2037,BAU,industry,biofuel,0
@@ -422,7 +422,7 @@ year,scenario,sector,carrier,GWh
 2038,BAU,freight,other,-35.495
 2038,BAU,households,biomass,779.921
 2038,BAU,households,dh,1216.29
-2038,BAU,households,electric,656.371
+2038,BAU,households,electric,656.496
 2038,BAU,households,fossil,332.184
 2038,BAU,households,solar,0
 2038,BAU,industry,biofuel,0
@@ -444,7 +444,7 @@ year,scenario,sector,carrier,GWh
 2039,BAU,freight,other,-35.3236
 2039,BAU,households,biomass,781.2
 2039,BAU,households,dh,1218.28
-2039,BAU,households,electric,657.447
+2039,BAU,households,electric,657.581
 2039,BAU,households,fossil,332.728
 2039,BAU,households,solar,0
 2039,BAU,industry,biofuel,0
@@ -466,7 +466,7 @@ year,scenario,sector,carrier,GWh
 2040,BAU,freight,other,-35.153
 2040,BAU,households,biomass,782.482
 2040,BAU,households,dh,1220.28
-2040,BAU,households,electric,658.526
+2040,BAU,households,electric,658.667
 2040,BAU,households,fossil,333.274
 2040,BAU,households,solar,0
 2040,BAU,industry,biofuel,0
@@ -488,7 +488,7 @@ year,scenario,sector,carrier,GWh
 2041,BAU,freight,other,-34.9832
 2041,BAU,households,biomass,783.765
 2041,BAU,households,dh,1222.28
-2041,BAU,households,electric,659.606
+2041,BAU,households,electric,659.755
 2041,BAU,households,fossil,333.821
 2041,BAU,households,solar,0
 2041,BAU,industry,biofuel,0
@@ -510,7 +510,7 @@ year,scenario,sector,carrier,GWh
 2042,BAU,freight,other,-34.8142
 2042,BAU,households,biomass,785.05
 2042,BAU,households,dh,1224.29
-2042,BAU,households,electric,660.688
+2042,BAU,households,electric,660.845
 2042,BAU,households,fossil,334.368
 2042,BAU,households,solar,0
 2042,BAU,industry,biofuel,0
@@ -532,7 +532,7 @@ year,scenario,sector,carrier,GWh
 2043,BAU,freight,other,-34.6461
 2043,BAU,households,biomass,786.338
 2043,BAU,households,dh,1226.29
-2043,BAU,households,electric,661.771
+2043,BAU,households,electric,661.937
 2043,BAU,households,fossil,334.916
 2043,BAU,households,solar,0
 2043,BAU,industry,biofuel,0
@@ -554,7 +554,7 @@ year,scenario,sector,carrier,GWh
 2044,BAU,freight,other,-34.4787
 2044,BAU,households,biomass,787.627
 2044,BAU,households,dh,1228.31
-2044,BAU,households,electric,662.857
+2044,BAU,households,electric,663.031
 2044,BAU,households,fossil,335.466
 2044,BAU,households,solar,0
 2044,BAU,industry,biofuel,0
@@ -576,7 +576,7 @@ year,scenario,sector,carrier,GWh
 2045,BAU,freight,other,-34.3122
 2045,BAU,households,biomass,788.919
 2045,BAU,households,dh,1230.32
-2045,BAU,households,electric,663.944
+2045,BAU,households,electric,664.126
 2045,BAU,households,fossil,336.016
 2045,BAU,households,solar,0
 2045,BAU,industry,biofuel,0
@@ -598,7 +598,7 @@ year,scenario,sector,carrier,GWh
 2046,BAU,freight,other,-34.1465
 2046,BAU,households,biomass,790.213
 2046,BAU,households,dh,1232.34
-2046,BAU,households,electric,665.033
+2046,BAU,households,electric,665.224
 2046,BAU,households,fossil,336.567
 2046,BAU,households,solar,0
 2046,BAU,industry,biofuel,0
@@ -620,7 +620,7 @@ year,scenario,sector,carrier,GWh
 2047,BAU,freight,other,-33.9815
 2047,BAU,households,biomass,791.509
 2047,BAU,households,dh,1234.36
-2047,BAU,households,electric,666.124
+2047,BAU,households,electric,666.323
 2047,BAU,households,fossil,337.119
 2047,BAU,households,solar,0
 2047,BAU,industry,biofuel,0
@@ -642,7 +642,7 @@ year,scenario,sector,carrier,GWh
 2048,BAU,freight,other,-33.8174
 2048,BAU,households,biomass,792.807
 2048,BAU,households,dh,1236.38
-2048,BAU,households,electric,667.216
+2048,BAU,households,electric,667.424
 2048,BAU,households,fossil,337.672
 2048,BAU,households,solar,0
 2048,BAU,industry,biofuel,0
@@ -664,7 +664,7 @@ year,scenario,sector,carrier,GWh
 2049,BAU,freight,other,-33.6541
 2049,BAU,households,biomass,794.107
 2049,BAU,households,dh,1238.41
-2049,BAU,households,electric,668.311
+2049,BAU,households,electric,668.527
 2049,BAU,households,fossil,338.226
 2049,BAU,households,solar,0
 2049,BAU,industry,biofuel,0
@@ -686,7 +686,7 @@ year,scenario,sector,carrier,GWh
 2050,BAU,freight,other,-33.4915
 2050,BAU,households,biomass,795.409
 2050,BAU,households,dh,1240.44
-2050,BAU,households,electric,669.407
+2050,BAU,households,electric,669.633
 2050,BAU,households,fossil,338.78
 2050,BAU,households,solar,0
 2050,BAU,industry,biofuel,0
