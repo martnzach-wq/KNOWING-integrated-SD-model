@@ -2,7 +2,7 @@
 
 All changes of model behaviour or of the golden files in `tests/golden/` are listed here with their reason.
 
-## Unreleased
+## 1.0.0-rc1 - 2026-12-12
 
 ### Added
 

@@ -1,7 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "KNOWING integrated SD model"
-version: 0.9.0
+version: 1.0.0-rc1
+date-released: 2026-12-12
 abstract: >-
   Integrated System Dynamics model of urban and regional climate-mitigation pathways (microclimate, mobility,
   energy demand, energy supply; 2019-2050), developed in the Horizon Europe project KNOWING. One code base runs
