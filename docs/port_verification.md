@@ -114,6 +114,33 @@ core electricity demand is 451.1 GWh higher, 56.0 GWh of it in summer, and the c
 -1.2 GWh of it in summer. The HW scenario is a different weather year of the 2050 system, mainly in winter and
 spring, rather than a summer heat wave.
 
+South Westphalia, electricity and hydrogen balance 2050 at PI = 1 against IESopt NY 2050 (GWh; sheet
+`Yearly balance` of `IESOPT KNOWING results SWF - 20251113.xlsx`, column D; model with both pkm methods):
+
+<!-- iesopt-swf-balance:start -->
+| item | model_centroid | model_mode_specific | iesopt_ny_2050 | iesopt_cell |
+|---|---|---|---|---|
+| core electricity demand | 17,586.2 | 17,761.8 | 16,887.6 | D39 |
+| electrolyser | 2,621.0 | 2,621.0 | 2,620.6 | D42 |
+| district heat (heat pumps, electric boilers) | 625.0 | 625.0 | 625.8 | D43 + D41 |
+| electricity demand without exports and storage | 20,832.2 | 21,007.8 | 20,134.0 | D39 + D42 + D43 + D41 |
+| battery charge - discharge | 0.0 | 0.0 | 12.2 | D40 - D10 |
+| local generation | 20,212.3 | 20,212.3 | 20,367.1 | demand + battery - net import |
+| hydrogen demand | 1,049.7 | 1,049.7 | 1,662.1 | D46 |
+| imports |  |  | 4,202.0 | D8 |
+| exports |  |  | 4,422.9 | D38 |
+| net import | 619.9 | 795.5 | -220.9 | D8 - D38 |
+
+- **Net import.** The model imports 619.9 GWh net (pkm method `centroid`; `mode_specific` 795.5 GWh), IESopt exports
+  220.9 GWh net (imports D8 minus exports D38). Of the difference of 840.8 GWh, 698.1 GWh come from the demand (core
+  electricity demand +698.5 GWh, MAED-City CETS against the IESopt exogenous demand; electrolyser and district heat
+  -0.4 GWh), 154.8 GWh from the lower local generation of the model (the plants of the supply table with the yields
+  of the model) and -12.2 GWh from the battery losses that only IESopt has.
+- **Electrolysis and district heat** follow the IESopt path (electrolyser electricity 2,621.0 GWh, district-heat
+  electricity 625.0 GWh). The hydrogen demand of the energy demand run (industry, 1,049.7 GWh) is not the IESopt core
+  hydrogen demand (1,662.1 GWh); only the ratio of run to CETS hydrogen demand enters the electrolysis.
+<!-- iesopt-swf-balance:end -->
+
 ## PySD-compatible copies
 
 PySD 3.15 does not run the models as published. The script runs temporary copies with four changes that keep the
@@ -164,11 +191,11 @@ Python `city_temperatures` and the Vensim `CL TempChangeContribution`), PI = 1.
 | variable | unit | max_diff_calibration_years | max_diff_all_years | python_2050 | vensim_2050 |
 |---|---|---|---|---|---|
 | urban feature: Sealed area percentage | relative | 0 | 1.88e-16 | nan | nan |
-| tmax contribution: Sealed area percentage | K | 8.85e-17 | 4.86e-16 | -0.0727 | -0.0727 |
+| tmax contribution: Sealed area percentage | K | 9.71e-17 | 4.91e-16 | -0.0727 | -0.0727 |
 | tmin contribution: Sealed area percentage | K | 2.64e-16 | 3.4e-16 | -0.0589 | -0.0589 |
 | urban feature: Buildings height | relative | 1.18e-16 | 0.0623 | nan | nan |
-| tmax contribution: Buildings height | K | 1.39e-16 | 0.000367 | -0.0729 | -0.0729 |
-| tmin contribution: Buildings height | K | 8.33e-17 | 0.000291 | -0.0577 | -0.0577 |
+| tmax contribution: Buildings height | K | 1.53e-16 | 0.000367 | -0.0729 | -0.0729 |
+| tmin contribution: Buildings height | K | 1.32e-16 | 0.000291 | -0.0577 | -0.0577 |
 | urban feature: Young Trees | relative | 1 | 1 | nan | nan |
 | tmax contribution: Young Trees | K | 0.00866 | 0.00866 | -0.00866 | 0 |
 | tmin contribution: Young Trees | K | 0.0104 | 0.0104 | -0.0104 | 0 |
@@ -315,6 +342,13 @@ supply; the comparison sets them apart and compares the land part. Python is fed
 - **Defaults:** the Vensim model runs fast afforestation by default (`fast vs grad Aff` = 1), the South Westphalia
   configuration the gradual run (D3.5 Table 31 names no speed); the port has both (`LandUseConfig.afforestation`).
 - **Not ported:** the forest calamity part of the Vensim model (`activateCalamity`, off by default; issue #3).
+- **Inventory comparison:** the repository holds no inventory data for the region, so the CLUMondo baseline sink
+  (table above) is not compared with an inventory. Needed: the forest-land (LULUCF 4.A) removals for the districts
+  of South Westphalia (Hochsauerlandkreis, Märkischer Kreis, Olpe, Siegen-Wittgenstein, Soest), for example from
+  the greenhouse-gas inventory of North Rhine-Westphalia (LANUV / IT.NRW) or from the carbon stock changes of the
+  national forest inventory (Thünen Institute, Bundeswaldinventur 2012 / 2017 / 2022) for these districts. The
+  forest calamities since 2018 (drought, bark beetle) are not in the CLUMondo baseline, so a comparison after 2018
+  tests the calamity part as well.
 
 ## Mobility
 

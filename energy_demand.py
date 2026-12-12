@@ -27,6 +27,8 @@ Architecture decision (confirmed explicitly):
 
 from __future__ import annotations
 import numpy as np
+
+import interpolation
 import openpyxl
 from city_config import CityConfig, YEARS
 
@@ -83,7 +85,7 @@ def _read_cets_sheet(xlsx_path: str, sheet_name: str = "CETS") -> dict:
 
 
 def _interp_to_annual(keyframe_values, years=YEARS):
-    return np.interp(years, KEYFRAME_YEARS, keyframe_values)
+    return interpolation.interp(years, KEYFRAME_YEARS, keyframe_values)
 
 
 class TallinnConversionFactors:
@@ -120,6 +122,7 @@ class TallinnConversionFactors:
     other_transport_kwh_per_km = 0.10  # placeholder for "other" (motorcycles etc.), low share
 
 
+@interpolation.follows_city
 def run_energy_demand(city: CityConfig, mobility_results: dict,
                        pkm_method: str = "centroid",
                        conversion_factors=TallinnConversionFactors):
@@ -150,14 +153,14 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         if not series_:
             return np.full(len(YEARS), pi)
         pts = sorted(series_.items())
-        return pi * np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+        return pi * interpolation.interp(years, [y for y, _ in pts], [v for _, v in pts])
 
     def bau_of(key, cets, growth):
         """Reference trajectory of a row: the 2019 row grown at the group rate, or the CETS row times its BAU ratio."""
         ratio = (getattr(edc, "bau_row_ratio", {}) or {}).get(key)
         if ratio:
             pts = sorted({YEARS[0]: 1.0, **ratio}.items())
-            return cets * np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+            return cets * interpolation.interp(years, [y for y, _ in pts], [v for _, v in pts])
         return cets[0] * (1 + growth) ** (years - YEARS[0])
 
     def bau_cets(key):
@@ -181,7 +184,7 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
         label = CETS_ROWS[key]
         if label in overrides:
             pts = sorted(overrides[label].items())
-            return np.interp(YEARS, [y for y, _ in pts], [v for _, v in pts])
+            return interpolation.interp(YEARS, [y for y, _ in pts], [v for _, v in pts])
         if label not in raw:
             return np.zeros(len(YEARS))
         cets = _interp_to_annual(raw[label])
@@ -245,7 +248,7 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
 
         def path(d):
             pts = sorted(d.items())
-            return np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+            return interpolation.interp(years, [y for y, _ in pts], [v for _, v in pts])
 
         hdd = path(hdd_path)
         f = hdd / (path(ref) if isinstance(ref, dict) else ref)
@@ -299,7 +302,7 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
             lf = te.load_factor
         eff = getattr(te, "car_fossil_efficiency_index", None) or {}
         if eff:
-            car_fossil_km_cap = car_fossil_km_cap * np.interp(years, sorted(eff), [eff[y] for y in sorted(eff)])
+            car_fossil_km_cap = car_fossil_km_cap * interpolation.interp(years, sorted(eff), [eff[y] for y in sorted(eff)])
         out["transport_car_fossil"] = car_fossil_km_cap * pop * te.car_fossil_kwh_per_vkm / lf / 1e6
         out["transport_car_electric"] = car_electric_km_cap * pop * te.car_electric_kwh_per_vkm / lf / 1e6
         cf = te
@@ -319,7 +322,7 @@ def run_energy_demand(city: CityConfig, mobility_results: dict,
     # biofuel and hydrogen blending of the non-electric passenger transport fuels
     te_cfg = getattr(city, "transport_energy", None)
     blend = (
-        np.interp(YEARS, sorted(te_cfg.non_fossil_fuel_share), [te_cfg.non_fossil_fuel_share[y] for y in sorted(te_cfg.non_fossil_fuel_share)])
+        interpolation.interp(YEARS, sorted(te_cfg.non_fossil_fuel_share), [te_cfg.non_fossil_fuel_share[y] for y in sorted(te_cfg.non_fossil_fuel_share)])
         if te_cfg is not None and te_cfg.non_fossil_fuel_share
         else np.zeros(len(YEARS))
     )

@@ -1,0 +1,240 @@
+{
+ "regsim_commit": "d055615",
+ "function": "regsim.causal.sd_knowing.recalibrate_joint",
+ "fits": [
+  {
+   "city": "tallinn",
+   "variant": "control",
+   "interpolation": "linear",
+   "adjustment_bounds": [
+    0.02,
+    1.0
+   ],
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 11.8,
+   "params": {
+    "cal:capacity": 0.32073218520855723,
+    "cal:parking": 0.7906574563681419,
+    "cal:area_toll": 0.1480720909449353,
+    "cal:road_pricing": 0.25920498908795914,
+    "cal:cycling": 1.951141064365216,
+    "cal:pt_traveltime": 0.14476521434428716,
+    "cal:distance": 0.41718894958279956,
+    "cal:car_passenger": 0.8264315152404326,
+    "logit_scale": 0.2374704972669623,
+    "logit_adjustment": 0.6975136064189139
+   },
+   "loss_pathway": 0.0035997860915960487,
+   "loss_effects": 0.002340608302367554
+  },
+  {
+   "city": "tallinn",
+   "variant": "c2",
+   "interpolation": "linear",
+   "adjustment_bounds": [
+    0.02,
+    0.5
+   ],
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 27.8,
+   "params": {
+    "cal:capacity": 0.3240778435826704,
+    "cal:parking": 0.8041682992217349,
+    "cal:area_toll": 0.14998443753180057,
+    "cal:road_pricing": 0.2631266983504152,
+    "cal:cycling": 1.998327316686886,
+    "cal:pt_traveltime": 0.14651357522664527,
+    "cal:distance": 0.4176917743205568,
+    "cal:car_passenger": 0.8434778614288945,
+    "logit_scale": 0.2398523445798792,
+    "logit_adjustment": 0.49999999999999994
+   },
+   "loss_pathway": 0.003513735019160894,
+   "loss_effects": 0.002499970438273314
+  },
+  {
+   "city": "tallinn",
+   "variant": "c1_c2",
+   "interpolation": "pchip",
+   "adjustment_bounds": [
+    0.02,
+    0.5
+   ],
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 29.4,
+   "params": {
+    "cal:capacity": 0.3267139031282848,
+    "cal:parking": 0.8049000439085391,
+    "cal:area_toll": 0.1493719059876399,
+    "cal:road_pricing": 0.26538122710541934,
+    "cal:cycling": 1.9530075707330563,
+    "cal:pt_traveltime": 0.14802538819450783,
+    "cal:distance": 0.3960988646579333,
+    "cal:car_passenger": 0.8479249102495615,
+    "logit_scale": 0.23908971621548572,
+    "logit_adjustment": 0.49999999999999994
+   },
+   "loss_pathway": 0.00353184046166583,
+   "loss_effects": 0.0023664892622537515
+  },
+  {
+   "city": "naples",
+   "variant": "control",
+   "interpolation": "linear",
+   "adjustment_bounds": [
+    0.02,
+    1.0
+   ],
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 65.9,
+   "params": {
+    "cal:capacity": 0.4017065836877239,
+    "cal:parking": 6.878342905196142,
+    "cal:area_toll": 0.16234879516829487,
+    "cal:road_pricing": 2.8750680265569937,
+    "cal:cycling": 3.9580336515397097,
+    "cal:pt_traveltime": 0.7759998038058813,
+    "cal:distance": 0.29546594814964683,
+    "cal:car_passenger": 3.2275554740514774,
+    "logit_scale": 0.06251628314473469,
+    "logit_adjustment": 0.999999999999335
+   },
+   "loss_pathway": 0.006745981414829398,
+   "loss_effects": 0.0005799984266777582
+  },
+  {
+   "city": "naples",
+   "variant": "c2",
+   "interpolation": "linear",
+   "adjustment_bounds": [
+    0.02,
+    0.5
+   ],
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 70.3,
+   "params": {
+    "cal:capacity": 0.32793662274003904,
+    "cal:parking": 6.528328690905862,
+    "cal:area_toll": 0.15458225134825296,
+    "cal:road_pricing": 2.7641378171169517,
+    "cal:cycling": 3.9584155793897318,
+    "cal:pt_traveltime": 0.7387899053346361,
+    "cal:distance": 0.29631767346339394,
+    "cal:car_passenger": 3.1075217176682863,
+    "logit_scale": 0.06935469548362051,
+    "logit_adjustment": 0.4999999999595549
+   },
+   "loss_pathway": 0.006824158762439127,
+   "loss_effects": 0.0005805814571424441
+  },
+  {
+   "city": "naples",
+   "variant": "c1_c2",
+   "interpolation": "pchip",
+   "adjustment_bounds": [
+    0.02,
+    0.5
+   ],
+   "held_measures": [],
+   "logit_scale_held": false,
+   "seconds": 87.3,
+   "params": {
+    "cal:capacity": 0.3165727518050374,
+    "cal:parking": 6.4634496267156605,
+    "cal:area_toll": 0.15317938389174215,
+    "cal:road_pricing": 2.7643914825626217,
+    "cal:cycling": 3.958373623172434,
+    "cal:pt_traveltime": 0.7430851496062127,
+    "cal:distance": 0.2745405400408335,
+    "cal:car_passenger": 3.1065821702836414,
+    "logit_scale": 0.06986738896434878,
+    "logit_adjustment": 0.49999999988082183
+   },
+   "loss_pathway": 0.006830144184106778,
+   "loss_effects": 0.0005813544688927535
+  },
+  {
+   "city": "south_westphalia",
+   "variant": "control",
+   "interpolation": "linear",
+   "adjustment_bounds": [
+    0.02,
+    1.0
+   ],
+   "held_measures": [
+    "road pricing",
+    "cycling optimisation"
+   ],
+   "logit_scale_held": true,
+   "seconds": 14.1,
+   "params": {
+    "cal:capacity": 0.010000000001289764,
+    "cal:parking": 72.29983065901334,
+    "cal:pt_traveltime": 5.577299414146452,
+    "cal:distance": 1.017848998169505,
+    "cal:car_passenger": 0.010000000000000012,
+    "logit_scale": 0.007199999992800006,
+    "logit_adjustment": 0.9999999999999999
+   },
+   "loss_pathway": 0.015048073940217585,
+   "loss_effects": 0.0017169700555334055
+  },
+  {
+   "city": "south_westphalia",
+   "variant": "c2",
+   "interpolation": "linear",
+   "adjustment_bounds": [
+    0.02,
+    0.5
+   ],
+   "held_measures": [
+    "road pricing",
+    "cycling optimisation"
+   ],
+   "logit_scale_held": true,
+   "seconds": 13.2,
+   "params": {
+    "cal:capacity": 0.010000000000671147,
+    "cal:parking": 78.74819267661321,
+    "cal:pt_traveltime": 5.878039985125154,
+    "cal:distance": 1.0185682724831087,
+    "cal:car_passenger": 0.010000000000000012,
+    "logit_scale": 0.007199999992800006,
+    "logit_adjustment": 0.49999999999999994
+   },
+   "loss_pathway": 0.01553637064633808,
+   "loss_effects": 0.0016739589189884996
+  },
+  {
+   "city": "south_westphalia",
+   "variant": "c1_c2",
+   "interpolation": "pchip",
+   "adjustment_bounds": [
+    0.02,
+    0.5
+   ],
+   "held_measures": [
+    "road pricing",
+    "cycling optimisation"
+   ],
+   "logit_scale_held": true,
+   "seconds": 16.8,
+   "params": {
+    "cal:capacity": 0.010000000000256413,
+    "cal:parking": 79.95729627384345,
+    "cal:pt_traveltime": 5.821790251183202,
+    "cal:distance": 0.9532991801818691,
+    "cal:car_passenger": 0.010000000000000012,
+    "logit_scale": 0.007199999992800006,
+    "logit_adjustment": 0.49999999999999994
+   },
+   "loss_pathway": 0.015583494732641718,
+   "loss_effects": 0.0017043401136117439
+  }
+ ]
+}

@@ -33,36 +33,36 @@ variant,year,scenario,car_driver_pct,car_driver_and_passenger_pct
 "transferred, similarity-weighted (D56; current configuration)",2050,BAU,58.0673,67.3061
 "transferred, similarity-weighted (D56; current configuration)",2019,PI = 1,58.0673,67.3061
 "transferred, similarity-weighted (D56; current configuration)",2020,PI = 1,58.0673,67.3061
-"transferred, similarity-weighted (D56; current configuration)",2021,PI = 1,57.9418,67.1626
-"transferred, similarity-weighted (D56; current configuration)",2022,PI = 1,57.7872,66.9858
-"transferred, similarity-weighted (D56; current configuration)",2023,PI = 1,57.6245,66.7997
-"transferred, similarity-weighted (D56; current configuration)",2024,PI = 1,57.4952,66.6522
-"transferred, similarity-weighted (D56; current configuration)",2025,PI = 1,57.3719,66.5116
-"transferred, similarity-weighted (D56; current configuration)",2026,PI = 1,57.2484,66.3709
-"transferred, similarity-weighted (D56; current configuration)",2027,PI = 1,57.1366,66.2435
-"transferred, similarity-weighted (D56; current configuration)",2028,PI = 1,57.0257,66.1172
-"transferred, similarity-weighted (D56; current configuration)",2029,PI = 1,56.9133,65.9892
-"transferred, similarity-weighted (D56; current configuration)",2030,PI = 1,56.8165,65.8793
-"transferred, similarity-weighted (D56; current configuration)",2031,PI = 1,56.7213,65.7711
-"transferred, similarity-weighted (D56; current configuration)",2032,PI = 1,56.2989,65.2869
-"transferred, similarity-weighted (D56; current configuration)",2033,PI = 1,55.798,64.7125
-"transferred, similarity-weighted (D56; current configuration)",2034,PI = 1,55.2736,64.1108
-"transferred, similarity-weighted (D56; current configuration)",2035,PI = 1,54.7379,63.4961
-"transferred, similarity-weighted (D56; current configuration)",2036,PI = 1,54.1936,62.8714
-"transferred, similarity-weighted (D56; current configuration)",2037,PI = 1,53.6416,62.2376
-"transferred, similarity-weighted (D56; current configuration)",2038,PI = 1,53.0821,61.595
-"transferred, similarity-weighted (D56; current configuration)",2039,PI = 1,52.5151,60.9438
-"transferred, similarity-weighted (D56; current configuration)",2040,PI = 1,51.9409,60.284
-"transferred, similarity-weighted (D56; current configuration)",2041,PI = 1,51.3597,59.616
-"transferred, similarity-weighted (D56; current configuration)",2042,PI = 1,51.2761,59.5201
-"transferred, similarity-weighted (D56; current configuration)",2043,PI = 1,51.3014,59.5492
-"transferred, similarity-weighted (D56; current configuration)",2044,PI = 1,51.3495,59.6046
-"transferred, similarity-weighted (D56; current configuration)",2045,PI = 1,51.4014,59.6643
-"transferred, similarity-weighted (D56; current configuration)",2046,PI = 1,51.4529,59.7236
-"transferred, similarity-weighted (D56; current configuration)",2047,PI = 1,51.503,59.7812
-"transferred, similarity-weighted (D56; current configuration)",2048,PI = 1,51.5513,59.8369
-"transferred, similarity-weighted (D56; current configuration)",2049,PI = 1,51.5979,59.8904
-"transferred, similarity-weighted (D56; current configuration)",2050,PI = 1,51.6426,59.9418
+"transferred, similarity-weighted (D56; current configuration)",2021,PI = 1,57.9827,67.2094
+"transferred, similarity-weighted (D56; current configuration)",2022,PI = 1,57.8548,67.0632
+"transferred, similarity-weighted (D56; current configuration)",2023,PI = 1,57.7042,66.8909
+"transferred, similarity-weighted (D56; current configuration)",2024,PI = 1,57.5658,66.7329
+"transferred, similarity-weighted (D56; current configuration)",2025,PI = 1,57.4326,66.5809
+"transferred, similarity-weighted (D56; current configuration)",2026,PI = 1,57.3009,66.4307
+"transferred, similarity-weighted (D56; current configuration)",2027,PI = 1,57.1777,66.2903
+"transferred, similarity-weighted (D56; current configuration)",2028,PI = 1,57.0578,66.1537
+"transferred, similarity-weighted (D56; current configuration)",2029,PI = 1,56.9382,66.0176
+"transferred, similarity-weighted (D56; current configuration)",2030,PI = 1,56.8296,65.894
+"transferred, similarity-weighted (D56; current configuration)",2031,PI = 1,56.725,65.7752
+"transferred, similarity-weighted (D56; current configuration)",2032,PI = 1,56.3954,65.3976
+"transferred, similarity-weighted (D56; current configuration)",2033,PI = 1,55.9487,64.8854
+"transferred, similarity-weighted (D56; current configuration)",2034,PI = 1,55.4389,64.3007
+"transferred, similarity-weighted (D56; current configuration)",2035,PI = 1,54.8933,63.6746
+"transferred, similarity-weighted (D56; current configuration)",2036,PI = 1,54.3254,63.0227
+"transferred, similarity-weighted (D56; current configuration)",2037,PI = 1,53.7422,62.353
+"transferred, similarity-weighted (D56; current configuration)",2038,PI = 1,53.1471,61.6695
+"transferred, similarity-weighted (D56; current configuration)",2039,PI = 1,52.5419,60.9743
+"transferred, similarity-weighted (D56; current configuration)",2040,PI = 1,51.9278,60.2686
+"transferred, similarity-weighted (D56; current configuration)",2041,PI = 1,51.3054,59.5531
+"transferred, similarity-weighted (D56; current configuration)",2042,PI = 1,51.0247,59.2305
+"transferred, similarity-weighted (D56; current configuration)",2043,PI = 1,50.9138,59.1031
+"transferred, similarity-weighted (D56; current configuration)",2044,PI = 1,50.8869,59.0724
+"transferred, similarity-weighted (D56; current configuration)",2045,PI = 1,50.9013,59.0889
+"transferred, similarity-weighted (D56; current configuration)",2046,PI = 1,50.9353,59.1281
+"transferred, similarity-weighted (D56; current configuration)",2047,PI = 1,50.9782,59.1775
+"transferred, similarity-weighted (D56; current configuration)",2048,PI = 1,51.0246,59.2309
+"transferred, similarity-weighted (D56; current configuration)",2049,PI = 1,51.0718,59.2852
+"transferred, similarity-weighted (D56; current configuration)",2050,PI = 1,51.1182,59.3386
 Tallinn mode-choice parameters,2019,BAU,58.0673,67.3061
 Tallinn mode-choice parameters,2020,BAU,58.0673,67.3061
 Tallinn mode-choice parameters,2021,BAU,58.0673,67.3061
@@ -97,33 +97,161 @@ Tallinn mode-choice parameters,2049,BAU,58.0673,67.3061
 Tallinn mode-choice parameters,2050,BAU,58.0673,67.3061
 Tallinn mode-choice parameters,2019,PI = 1,58.0673,67.3061
 Tallinn mode-choice parameters,2020,PI = 1,58.0673,67.3061
-Tallinn mode-choice parameters,2021,PI = 1,57.9944,67.2229
-Tallinn mode-choice parameters,2022,PI = 1,57.8954,67.1099
-Tallinn mode-choice parameters,2023,PI = 1,57.7838,66.9823
-Tallinn mode-choice parameters,2024,PI = 1,57.7048,66.8925
-Tallinn mode-choice parameters,2025,PI = 1,57.6293,66.8066
-Tallinn mode-choice parameters,2026,PI = 1,57.5472,66.7132
-Tallinn mode-choice parameters,2027,PI = 1,57.4691,66.6244
-Tallinn mode-choice parameters,2028,PI = 1,57.3816,66.5247
-Tallinn mode-choice parameters,2029,PI = 1,57.2784,66.4069
-Tallinn mode-choice parameters,2030,PI = 1,57.1756,66.2895
-Tallinn mode-choice parameters,2031,PI = 1,57.0549,66.1515
-Tallinn mode-choice parameters,2032,PI = 1,56.8509,65.919
-Tallinn mode-choice parameters,2033,PI = 1,56.6133,65.6483
-Tallinn mode-choice parameters,2034,PI = 1,56.3564,65.3553
-Tallinn mode-choice parameters,2035,PI = 1,56.0836,65.0442
-Tallinn mode-choice parameters,2036,PI = 1,55.7954,64.715
-Tallinn mode-choice parameters,2037,PI = 1,55.4907,64.367
-Tallinn mode-choice parameters,2038,PI = 1,55.1684,63.9985
-Tallinn mode-choice parameters,2039,PI = 1,54.8272,63.6082
-Tallinn mode-choice parameters,2040,PI = 1,54.4657,63.1943
-Tallinn mode-choice parameters,2041,PI = 1,54.0824,62.7554
-Tallinn mode-choice parameters,2042,PI = 1,53.8494,62.4871
-Tallinn mode-choice parameters,2043,PI = 1,53.6459,62.2521
-Tallinn mode-choice parameters,2044,PI = 1,53.4343,62.0075
-Tallinn mode-choice parameters,2045,PI = 1,53.2024,61.7394
-Tallinn mode-choice parameters,2046,PI = 1,52.9455,61.4425
-Tallinn mode-choice parameters,2047,PI = 1,52.6616,61.1143
-Tallinn mode-choice parameters,2048,PI = 1,52.3491,60.7532
-Tallinn mode-choice parameters,2049,PI = 1,52.0072,60.3581
-Tallinn mode-choice parameters,2050,PI = 1,51.6351,59.9281
+Tallinn mode-choice parameters,2021,PI = 1,58.015,67.2464
+Tallinn mode-choice parameters,2022,PI = 1,57.9337,67.1536
+Tallinn mode-choice parameters,2023,PI = 1,57.8345,67.0403
+Tallinn mode-choice parameters,2024,PI = 1,57.7525,66.9469
+Tallinn mode-choice parameters,2025,PI = 1,57.6745,66.8582
+Tallinn mode-choice parameters,2026,PI = 1,57.5931,66.7654
+Tallinn mode-choice parameters,2027,PI = 1,57.5142,66.6757
+Tallinn mode-choice parameters,2028,PI = 1,57.4289,66.5786
+Tallinn mode-choice parameters,2029,PI = 1,57.3313,66.4673
+Tallinn mode-choice parameters,2030,PI = 1,57.2312,66.3529
+Tallinn mode-choice parameters,2031,PI = 1,57.1169,66.2224
+Tallinn mode-choice parameters,2032,PI = 1,56.9397,66.0204
+Tallinn mode-choice parameters,2033,PI = 1,56.725,65.7757
+Tallinn mode-choice parameters,2034,PI = 1,56.4851,65.5021
+Tallinn mode-choice parameters,2035,PI = 1,56.2253,65.2058
+Tallinn mode-choice parameters,2036,PI = 1,55.9479,64.8892
+Tallinn mode-choice parameters,2037,PI = 1,55.6534,64.5527
+Tallinn mode-choice parameters,2038,PI = 1,55.3412,64.1959
+Tallinn mode-choice parameters,2039,PI = 1,55.0104,63.8176
+Tallinn mode-choice parameters,2040,PI = 1,54.6599,63.4165
+Tallinn mode-choice parameters,2041,PI = 1,54.2883,62.9911
+Tallinn mode-choice parameters,2042,PI = 1,54.0186,62.6813
+Tallinn mode-choice parameters,2043,PI = 1,53.7884,62.416
+Tallinn mode-choice parameters,2044,PI = 1,53.5657,62.159
+Tallinn mode-choice parameters,2045,PI = 1,53.334,61.8914
+Tallinn mode-choice parameters,2046,PI = 1,53.0844,61.603
+Tallinn mode-choice parameters,2047,PI = 1,52.8118,61.2879
+Tallinn mode-choice parameters,2048,PI = 1,52.5132,60.9428
+Tallinn mode-choice parameters,2049,PI = 1,52.1866,60.5654
+Tallinn mode-choice parameters,2050,PI = 1,51.8308,60.1543
+"transfer band (D69), weak end",2019,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2020,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2021,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2022,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2023,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2024,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2025,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2026,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2027,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2028,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2029,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2030,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2031,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2032,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2033,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2034,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2035,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2036,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2037,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2038,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2039,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2040,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2041,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2042,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2043,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2044,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2045,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2046,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2047,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2048,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2049,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2050,BAU,58.0673,67.3061
+"transfer band (D69), weak end",2019,PI = 1,58.0673,67.3061
+"transfer band (D69), weak end",2020,PI = 1,58.0673,67.3061
+"transfer band (D69), weak end",2021,PI = 1,58.0484,67.2846
+"transfer band (D69), weak end",2022,PI = 1,58.02,67.2522
+"transfer band (D69), weak end",2023,PI = 1,57.9867,67.2143
+"transfer band (D69), weak end",2024,PI = 1,57.9751,67.2015
+"transfer band (D69), weak end",2025,PI = 1,57.9743,67.2011
+"transfer band (D69), weak end",2026,PI = 1,57.9788,67.2069
+"transfer band (D69), weak end",2027,PI = 1,57.9944,67.2255
+"transfer band (D69), weak end",2028,PI = 1,58.0155,67.2504
+"transfer band (D69), weak end",2029,PI = 1,58.0392,67.2783
+"transfer band (D69), weak end",2030,PI = 1,58.0755,67.3208
+"transfer band (D69), weak end",2031,PI = 1,58.1178,67.3703
+"transfer band (D69), weak end",2032,PI = 1,58.1099,67.3622
+"transfer band (D69), weak end",2033,PI = 1,58.0767,67.3251
+"transfer band (D69), weak end",2034,PI = 1,58.0307,67.2733
+"transfer band (D69), weak end",2035,PI = 1,57.9781,67.214
+"transfer band (D69), weak end",2036,PI = 1,57.9221,67.1507
+"transfer band (D69), weak end",2037,PI = 1,57.8642,67.0853
+"transfer band (D69), weak end",2038,PI = 1,57.8053,67.0187
+"transfer band (D69), weak end",2039,PI = 1,57.7457,66.9512
+"transfer band (D69), weak end",2040,PI = 1,57.6855,66.8832
+"transfer band (D69), weak end",2041,PI = 1,57.625,66.8148
+"transfer band (D69), weak end",2042,PI = 1,57.6338,66.8256
+"transfer band (D69), weak end",2043,PI = 1,57.677,66.8758
+"transfer band (D69), weak end",2044,PI = 1,57.7373,66.9456
+"transfer band (D69), weak end",2045,PI = 1,57.806,67.0249
+"transfer band (D69), weak end",2046,PI = 1,57.8787,67.1088
+"transfer band (D69), weak end",2047,PI = 1,57.9531,67.1947
+"transfer band (D69), weak end",2048,PI = 1,58.0284,67.2815
+"transfer band (D69), weak end",2049,PI = 1,58.1038,67.3685
+"transfer band (D69), weak end",2050,PI = 1,58.1791,67.4554
+"transfer band (D69), strong end",2019,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2020,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2021,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2022,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2023,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2024,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2025,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2026,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2027,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2028,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2029,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2030,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2031,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2032,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2033,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2034,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2035,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2036,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2037,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2038,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2039,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2040,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2041,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2042,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2043,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2044,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2045,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2046,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2047,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2048,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2049,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2050,BAU,58.0673,67.3061
+"transfer band (D69), strong end",2019,PI = 1,58.0673,67.3061
+"transfer band (D69), strong end",2020,PI = 1,58.0673,67.3061
+"transfer band (D69), strong end",2021,PI = 1,57.8195,67.0224
+"transfer band (D69), strong end",2022,PI = 1,57.4417,66.5898
+"transfer band (D69), strong end",2023,PI = 1,56.9924,66.0754
+"transfer band (D69), strong end",2024,PI = 1,56.5263,65.5417
+"transfer band (D69), strong end",2025,PI = 1,56.0451,64.9906
+"transfer band (D69), strong end",2026,PI = 1,55.549,64.4224
+"transfer band (D69), strong end",2027,PI = 1,55.0469,63.8472
+"transfer band (D69), strong end",2028,PI = 1,54.5332,63.2587
+"transfer band (D69), strong end",2029,PI = 1,54.0041,62.6523
+"transfer band (D69), strong end",2030,PI = 1,53.4697,62.0397
+"transfer band (D69), strong end",2031,PI = 1,52.921,61.4104
+"transfer band (D69), strong end",2032,PI = 1,51.558,59.8425
+"transfer band (D69), strong end",2033,PI = 1,49.7495,57.7603
+"transfer band (D69), strong end",2034,PI = 1,47.6878,55.3849
+"transfer band (D69), strong end",2035,PI = 1,45.4773,52.8364
+"transfer band (D69), strong end",2036,PI = 1,43.1794,50.1855
+"transfer band (D69), strong end",2037,PI = 1,40.8344,47.4788
+"transfer band (D69), strong end",2038,PI = 1,38.4721,44.7505
+"transfer band (D69), strong end",2039,PI = 1,36.1169,42.029
+"transfer band (D69), strong end",2040,PI = 1,33.7898,39.3385
+"transfer band (D69), strong end",2041,PI = 1,31.5091,36.7003
+"transfer band (D69), strong end",2042,PI = 1,30.3512,35.3606
+"transfer band (D69), strong end",2043,PI = 1,29.747,34.6613
+"transfer band (D69), strong end",2044,PI = 1,29.4137,34.2753
+"transfer band (D69), strong end",2045,PI = 1,29.2101,34.0393
+"transfer band (D69), strong end",2046,PI = 1,29.106,33.9184
+"transfer band (D69), strong end",2047,PI = 1,29.0978,33.9087
+"transfer band (D69), strong end",2048,PI = 1,29.1378,33.9548
+"transfer band (D69), strong end",2049,PI = 1,29.2019,34.0289
+"transfer band (D69), strong end",2050,PI = 1,29.2782,34.117

@@ -6,6 +6,92 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- `interpolation.py` and `CityConfig.interpolation` (`"linear"` | `"pchip"`): keyframe trajectories of all
+  sub-models (measure series, grid emission factor, MAED-City rows, PALM-4U states, EV curves and the other
+  keyframe series) can be interpolated with PCHIP. Default `"linear"` for every city, so model behaviour and golden
+  files are unchanged.
+- Smoothing study (paper v5 addendum, Task C): `scripts/refit_smoothing.py` (joint refit with the adjustment rate at
+  most 0.5, regsim `recalibrate_joint`; `docs/smoothing_refits.json`) and `scripts/make_smoothing_report.py`
+  (`docs/smoothing.md`, `docs/smoothing_metrics.csv`, `docs/figures/smoothing_*.png`). Configuration unchanged
+  pending the author decision.
+
+### Changed
+
+- Adjustment rate of the logit mode choice at most 0.5, time constant 1.44 years (author decision of 11 December
+  2026, Task C5; basis `docs/smoothing.md`): Tallinn 0.6973 -> 0.5 and South Westphalia 1.0 -> 0.5 with the other
+  parameters unchanged; Naples with the joint refit with the adjustment rate at most 0.5 (logit scale 0.0394 ->
+  0.0694, lever factors from `docs/smoothing_refits.json`, variant `c2`; cycling 100 -> 3.958). The mode shares no
+  longer follow the start of the measures in 2019 at once (largest kink of the car-driver share 2020 at PI = 1:
+  Tallinn 0.668 -> 0.479, Naples 0.686 -> 0.330, South Westphalia 0.266 -> 0.138 pp). Golden files: mobility,
+  energy demand and energy supply of Tallinn, Naples and South Westphalia at PI = 0 and 1; microclimate and land use
+  unchanged; Granollers in the next entry. Pathway / single-measure
+  RMSE: Tallinn 1.20 / 1.07 -> 1.02 / 1.01 pp, Naples 1.54 / 0.54 -> 1.54 / 0.47 pp, South Westphalia 1.57 / 1.27
+  -> 1.70 / 1.22 pp. Emissions 2050 at PI = 1: Tallinn 144.1 -> 144.4 kt, Naples 198.1 -> 197.7 kt, South
+  Westphalia 201.5 -> 202.7 kt; cumulative 2019-2050 at PI = 1: 34.88 -> 34.93, 46.02 -> 46.10, 157.10 -> 157.27
+  Mt. `logit_adjustment` is listed in `docs/data_provenance.csv` as an author decision ("assumed").
+- Granollers transfer rerun with the donor values after that decision (knowing-city-dashboards commit `e15090c`;
+  `data/transfer_band_granollers/`): logit scale 0.1841 -> 0.1922, adjustment rate 0.7789 -> 0.5, donor weights
+  Tallinn 0.73, Naples 0.27, South Westphalia 0.00; lever factors refitted (capacity 0.473, parking 2.208, road
+  pricing 0.827, cycling 1.193, PT travel time 0.669, car passenger 0.758). Golden files: Granollers PI = 1
+  (mobility, energy demand, energy supply); PI = 0 unchanged, as BAU carries no mode-choice lever. 2050 at PI = 1:
+  car-driver share 51.6 -> 51.1 %, emissions 33.2 -> 33.0 kt (transport 17.58 -> 17.46 kt), final energy 1,350 ->
+  1,349 GWh; cumulative 2019-2050 5.22 Mt unchanged at this precision. D69 band 2050 at PI = 1: weak end 34.6 kt,
+  strong end 28.0 kt. Fig. 5 regenerated.
+- `scripts/refit_smoothing.py` and `scripts/make_smoothing_report.py` run from the configuration before that
+  decision (`PRE_DECISION`), so `docs/smoothing.md` stays reproducible as its basis.
+- South Westphalia `lever_calibration["cycling"]` 0.01 -> 0.273 (author decision of 11 December 2026, issue #8):
+  the joint fit ended at the bound 0.01, which switched the measure off; 0.273 is the refit value of
+  `scripts/lever_identifiability.py` and reproduces the ABM light bicycle-share effect 2040 (+0.38 against +0.35 pp).
+  Golden files: South Westphalia PI = 1 (mobility, energy demand, energy supply); PI = 0 and the other cities
+  unchanged. Cycling effect on the car-driver share 2040 -0.01 -> -0.22 pp (ABM light -0.43); pathway RMSE
+  1.58 -> 1.57 pp, MAPE 3.49 -> 3.85 %, max 3.55 -> 3.60 pp; effects RMSE 1.28 -> 1.27 pp; 2050 at PI = 1:
+  car-driver share 52.80 -> 52.66 %, emissions 202.0 -> 201.5 kt, net import 620.4 -> 609.4 GWh; cumulative
+  2019-2050 157.16 -> 157.10 Mt.
+- Fig. 5 of the paper: `fig5_granollers_transfer` (emissions and car-driver share of Granollers with the D69
+  transfer band) replaces `fig5_granollers_car_share`; new `paper/granollers_emissions_band.csv`. The variant with
+  Tallinn's parameters stays in `paper/fig8b_granollers_car_share.csv`.
+- `docs/port_verification.md`: the text of the South Westphalia 2050 balance is generated with its table.
+
+### Added
+
+- `scripts/software_facts.py` (`docs/software_facts.md`, `docs/software_facts.json`): program and repository size,
+  tested Python versions, packages with minimum versions, run times, test counts and contact; and
+  `scripts/make_paper_facts_v5.py` (`docs/paper_facts_v5.md`): results of the v5 repository tasks and every number
+  quoted in draft v5 recomputed. `scipy>=1.15` added to `requirements.txt` and `pyproject.toml`
+  (`scripts/lever_identifiability.py`; before installed only through PySD). No model change.
+
+- `scripts/make_paper_references.py`, `data/zenodo_metadata.json` and `docs/paper_references.md`: citations of the
+  published Vensim sub-models and domain-model data sets (latest version and the version used here, concept DOIs),
+  HEATCO D5, regsim with the donor weighting and the commits that produced the Granollers weights (knowing-city-
+  dashboards `c7fe8c8`, regsim `d055615`); `tests/test_paper_references.py`. No model change.
+
+- South Westphalia accounting and electricity balance (issue #14): section "South Westphalia: waste incineration" of
+  `docs/calibration.md` (`calibration_targets.swf_waste_table`): with the Tallinn factor of 379 t/GWh the waste CHP
+  would add 156.5 kt in 2019 and 243.7 kt at PI = 1 in 2050; the direct CO2 against D3.5 (9,229.3 against 9,340 kt)
+  does not contain it. `docs/port_verification.md`: electricity and hydrogen balance 2050 against IESopt NY 2050
+  with sheet and cells (model net import 620.4 GWh, IESopt net export 220.9 GWh) and the inventory data needed for
+  the land sink. `outputs/iesopt_model_2050.csv` regenerated from the current model (it predated the South
+  Westphalia road-pricing refit and the BAU cooling rows; South Westphalia net import PI = 1 689.7 -> 620.4 GWh,
+  Naples PI = 0 -352.0 -> -327.9 GWh). No model change.
+
+- `paper/fig8b_granollers_car_share.csv`: the weak and strong ends of the D69 transfer band of Granollers as further
+  variants (lever factors of `data/transfer_band_granollers/response_band.json`, copied from knowing-city-dashboards);
+  `paper/README.md` describes the four variants (issue #13).
+
+- `scripts/logit_no_effect.py`, `docs/logit_no_effect.json` and column `effect` of `docs/data_provenance.csv`
+  (issue #9): every mobility parameter perturbed and the model run at PI = 0 and 1 with the logit and with the flow
+  mode choice; 23 provenance rows have no effect under logit (new: the PT fare `pt_cost_by_zone` of Granollers,
+  Naples and South Westphalia), 23 none in the current configuration. `docs/calibration.md` gives the provenance
+  counts with and without them. `tests/test_logit_no_effect.py`. No model change.
+
+- `scripts/lever_identifiability.py` and section "Identifiability" of `docs/calibration.md` (issue #8): profile of
+  the joint-fit objective over the lever factors on a bound of the fit (0.01 to 100, regsim
+  `sd_knowing.recalibrate_joint`), a refit of each alone from 0.001 to 10,000 and the 2050 sensitivity at the other
+  end of the range. `tests/test_lever_identifiability.py`. No configuration change.
+
+- `scripts/make_paper_figures.py`: Figures 1-5 of the paper (draft v5) from `paper/*.csv` into `paper/figures/`
+  (PNG and PDF); the PALM-4U and ABM light points from `scripts/calibration_targets.py`. `tests/test_paper_figures.py`.
+
 - `FloodingConfig.risk_climate_future` also takes a mix {climate: share} (shares adding up to 1; default a single
   code, no result change), e.g. SSP3-7.0 between the SSP1-2.6 and SSP5-8.5 runs of a domain model.
 

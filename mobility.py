@@ -25,6 +25,8 @@ request, not silently resolved):
 
 from __future__ import annotations
 import numpy as np
+
+import interpolation
 from city_config import (
     CityConfig, MODES, CAR_MODES, ACTIVE_MODES, NON_CAR_MODES,
     TRIP_LENGTHS, TRAFFIC_TYPES, COPING_TYPES, YEARS,
@@ -93,12 +95,12 @@ TT_IDX = {t: i for i, t in enumerate(TRAFFIC_TYPES)}
 
 
 def _interp_series(policy_dict: dict, years=YEARS) -> np.ndarray:
-    """Vensim GET XLS Lookup-style linear interpolation from sparse keyframes."""
+    """Annual series from sparse keyframes: Vensim GET XLS LOOKUPS (linear) or PCHIP, see `interpolation`."""
     if not policy_dict:
         return np.zeros(len(years))
     xs = sorted(policy_dict.keys())
     ys = [policy_dict[x] for x in xs]
-    return np.interp(years, xs, ys)
+    return interpolation.interp(years, xs, ys)
 
 
 class MobilityModel:
@@ -386,10 +388,10 @@ class MobilityModel:
         if self.m.ev_pi_trajectory is not None:
             years_anchor = sorted(self.m.ev_pi_trajectory.keys())
             values_anchor = [self.m.ev_pi_trajectory[y] for y in years_anchor]
-            return np.interp(self.years, years_anchor, values_anchor)
+            return interpolation.interp(self.years, years_anchor, values_anchor)
         anchor_years = [2019, 2022, 2023, 2024, 2026, 2030, 2035, 2040, 2050]
         anchor_values = [0.03, 0.2, 0.35, 1.0, 1.1, 8.0, 30.0, 55.0, 85.0]
-        return np.interp(self.years, anchor_years, anchor_values)
+        return interpolation.interp(self.years, anchor_years, anchor_values)
 
     # ------------------------------------------------------------------
     def run(self):
@@ -466,7 +468,7 @@ class MobilityModel:
         # sales ban, relative to the 2019 coping-type distribution (1 without a coping scenario)
         if m.ev_bau_trajectory:  # reference EV fleet share of the MAED-City BAU (D59)
             pts = sorted(m.ev_bau_trajectory.items())
-            ev_target_bau = np.interp(self.years, [y for y, _ in pts], [v for _, v in pts])
+            ev_target_bau = interpolation.interp(self.years, [y for y, _ in pts], [v for _, v in pts])
         ev_gap_factor = np.ones(n)
         if m.ev_ban_compliance_by_type is not None:
             comp = np.asarray(m.ev_ban_compliance_by_type)
@@ -497,7 +499,7 @@ class MobilityModel:
                 ref_trend = np.zeros((N_MODE, n))
                 for mode, pts in self.m.reference_utility_trend.items():
                     p = sorted(pts.items())
-                    ref_trend[MODE_IDX[mode]] = np.interp(self.years, [y for y, _ in p], [v for _, v in p])
+                    ref_trend[MODE_IDX[mode]] = interpolation.interp(self.years, [y for y, _ in p], [v for _, v in p])
             heat_beta = np.array([self.m.heat_active_per_cdd if mo in ACTIVE_MODES
                                   else self.m.heat_pt_per_cdd if mo == "public transport" else 0.0
                                   for mo in MODES])
@@ -954,6 +956,7 @@ class MobilityModel:
         return out
 
 
+@interpolation.follows_city
 def run_mobility(city: CityConfig, pi_scenario: float = 1.0):
     model = MobilityModel(city, pi_scenario=pi_scenario)
     return model.run()

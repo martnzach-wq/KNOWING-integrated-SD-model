@@ -6,3 +6,5 @@ __pycache__/
 nul
 outputs/*/
 .pytest_cache/
+!paper/figures/*.png
+!docs/figures/*.png

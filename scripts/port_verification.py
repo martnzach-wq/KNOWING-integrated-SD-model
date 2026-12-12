@@ -31,6 +31,7 @@ Usage: python scripts/port_verification.py [--zenodo DIR]
 from __future__ import annotations
 
 import argparse
+import textwrap
 import copy
 import csv
 import dataclasses
@@ -656,6 +657,80 @@ def iesopt_monthly(path: Path, sheet: str) -> dict[str, pd.DataFrame]:
     return out
 
 
+SWF_BALANCE = [  # (item, IESopt section of 'Yearly balance', IESopt row, model column, sign)
+    ("core electricity demand", "Electricity Demand", "Core Elec. Demand", "ED_CoreElectricityDemand", 1),
+    ("electrolyser", "Electricity Demand", "Electrolyzer", "electrolyser_electricity_demand", 1),
+    ("district heat (heat pumps, electric boilers)", "Electricity Demand", ("DH Heat Pump", "DH Electric Boiler"),
+     "dh_electricity_demand", 1),
+    ("electricity demand without exports and storage", "Electricity Demand",
+     ("Core Elec. Demand", "Electrolyzer", "DH Heat Pump", "DH Electric Boiler"), "total_electricity_demand", 1),
+    ("battery charge - discharge", None, None, None, 1),
+    ("local generation", None, None, None, 1),
+    ("hydrogen demand", "Hydrogen Demand", "Core H2 Demand", "ED_CoreH2Demand", 1),
+    ("imports", "Electricity Supply", "Elec. Imports", None, 1),
+    ("exports", "Electricity Demand", "Elec. Exports", None, 1),
+    ("net import", None, None, "net_imported_electricity", 1),
+]
+
+
+def _yearly_cells(path: Path) -> dict[tuple[str, str], tuple[str, float]]:
+    """{(section, row name): (cell, value of NY 2050)} of the sheet 'Yearly balance' (first block, columns A-E)."""
+    import openpyxl
+
+    ws = openpyxl.load_workbook(path, read_only=True, data_only=True)["Yearly balance"]
+    out, sec, col = {}, None, None
+    for row in ws.iter_rows(max_col=5):
+        vals = [c.value for c in row]
+        if "NY 2050" in vals:
+            col = vals.index("NY 2050")
+            continue
+        if isinstance(vals[0], str):
+            sec = " ".join(vals[0].split())
+        if col is not None and isinstance(vals[1], str) and isinstance(row[col].value, (int, float)):
+            out[(sec, vals[1].strip())] = (row[col].coordinate, float(row[col].value))
+    return out
+
+
+def swf_balance(zdir: Path | None = None) -> pd.DataFrame:
+    """Electricity and hydrogen balance of South Westphalia in 2050, PI = 1 (pkm methods centroid and mode_specific),
+    against IESopt NY 2050 (sheet 'Yearly balance', cell given). Without ``zdir`` the IESopt columns are empty."""
+    from run_model import run
+
+    runs = {m: run("south_westphalia", 1.0, m) for m in ("centroid", "mode_specific")}
+    cells = _yearly_cells(zdir / IESOPT_RECORD / "IESOPT KNOWING results SWF - 20251113.xlsx") if zdir else {}
+    rows = []
+    for item, sec, name, col, _ in SWF_BALANCE:
+        r = {"item": item}
+        for m, f in runs.items():
+            frame = f["energy_supply"] if col in f["energy_supply"] else f["energy_demand"]
+            r[f"model_{m}"] = float(frame.loc[2050, col]) if col else np.nan
+        names = name if isinstance(name, tuple) else (name,)
+        hits = [cells.get((sec, n)) for n in names if name is not None]
+        if hits and all(hits):
+            r["iesopt_ny_2050"] = sum(h[1] for h in hits)
+            r["iesopt_cell"] = " + ".join(h[0] for h in hits)
+        rows.append(r)
+    df = pd.DataFrame(rows).set_index("item")
+    for m in runs:  # the model has no storage: local generation = demand - net import
+        demand = df.loc["electricity demand without exports and storage", f"model_{m}"]
+        df.loc["local generation", f"model_{m}"] = demand - df.loc["net import", f"model_{m}"]
+        df.loc["battery charge - discharge", f"model_{m}"] = 0.0
+    if cells:
+        supply = ("Battery Discharge", "Elec. Imports")
+        v = {k: cells[("Electricity Supply" if k in supply else "Electricity Demand", k)]
+             for k in ("Elec. Imports", "Elec. Exports", "Battery Charge", "Battery Discharge")}
+        imp, exp = v["Elec. Imports"][1], v["Elec. Exports"][1]
+        net_cell = f"{v['Elec. Imports'][0]} - {v['Elec. Exports'][0]}"
+        df.loc["net import", ["iesopt_ny_2050", "iesopt_cell"]] = [imp - exp, net_cell]
+        bat = v["Battery Charge"][1] - v["Battery Discharge"][1]
+        df.loc["battery charge - discharge", ["iesopt_ny_2050", "iesopt_cell"]] = [
+            bat, f"{v['Battery Charge'][0]} - {v['Battery Discharge'][0]}"]
+        df.loc["local generation", ["iesopt_ny_2050", "iesopt_cell"]] = [
+            df.loc["electricity demand without exports and storage", "iesopt_ny_2050"] + bat - (imp - exp),
+            "demand + battery - net import"]
+    return df.reset_index()
+
+
 IESOPT_ITEMS = [("ELECTRICITY", "Solar", "PV"), ("ELECTRICITY", "Wind", "wind"),
                 ("ELECTRICITY", "Electricity Imports", "imports"), ("ELECTRICITY", "Electricity exports", "exports"),
                 ("ELECTRICITY", "Exogenous Electricity Demand", "core electricity demand"),
@@ -698,6 +773,34 @@ def replace_block(text: str, name: str, body: str) -> str:
     return a + start + "\n" + body + end + b
 
 
+def swf_balance_text(df: pd.DataFrame) -> str:
+    """The South Westphalia 2050 balance in words: the difference of the net import split into demand, local
+    generation and battery."""
+    df = df.set_index("item") if "item" in df.columns else df
+    v = df[["model_centroid", "model_mode_specific", "iesopt_ny_2050"]].apply(pd.to_numeric, errors="coerce")
+    m, ms, io = v["model_centroid"], v["model_mode_specific"], v["iesopt_ny_2050"]
+    d = m - io
+    dem = "electricity demand without exports and storage"
+    other = d[dem] - d["core electricity demand"]
+    text = (
+        f"- **Net import.** The model imports {m['net import']:,.1f} GWh net (pkm method `centroid`; `mode_specific` "
+        f"{ms['net import']:,.1f} GWh), IESopt {'exports' if io['net import'] < 0 else 'imports'} "
+        f"{abs(io['net import']):,.1f} GWh net (imports D8 minus exports D38). Of the difference of "
+        f"{d['net import']:,.1f} GWh, {d[dem]:,.1f} GWh come from the demand (core electricity demand "
+        f"{d['core electricity demand']:+,.1f} GWh, MAED-City CETS against the IESopt exogenous demand; electrolyser "
+        f"and district heat {other:+,.1f} GWh), {-d['local generation']:,.1f} GWh from the lower local generation of "
+        f"the model (the plants of the supply table with the yields of the model) and "
+        f"{-io['battery charge - discharge']:,.1f} GWh from the battery losses that only IESopt has.\n"
+        f"- **Electrolysis and district heat** follow the IESopt path (electrolyser electricity "
+        f"{m['electrolyser']:,.1f} GWh, district-heat electricity "
+        f"{m['district heat (heat pumps, electric boilers)']:,.1f} GWh). The hydrogen demand of the energy demand run "
+        f"(industry, {m['hydrogen demand']:,.1f} GWh) is not the IESopt core hydrogen demand "
+        f"({io['hydrogen demand']:,.1f} GWh); only the ratio of run to CETS hydrogen demand enters the electrolysis."
+    )
+    wrap = textwrap.TextWrapper(width=117, subsequent_indent="  ", break_on_hyphens=False)
+    return "\n".join(wrap.fill(line) for line in text.split("\n"))
+
+
 def main(argv: list[str] | None = None) -> int:
     import pysd
 
@@ -716,6 +819,8 @@ def main(argv: list[str] | None = None) -> int:
         summary, diffs = iesopt_check(a.zenodo)
         blocks["iesopt"] = _md(summary) + "\n\n" + _md(_one_decimal(diffs))
         blocks["iesopt-heat-wave"] = _md(_one_decimal(iesopt_scenarios(a.zenodo)))
+        bal = swf_balance(a.zenodo)
+        blocks["iesopt-swf-balance"] = _md(_one_decimal(bal).fillna("")) + "\n\n" + swf_balance_text(bal)
     s = DOC.read_text(encoding="utf-8")
     for name, body in blocks.items():
         s = replace_block(s, name, body + "\n")

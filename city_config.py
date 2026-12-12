@@ -506,7 +506,7 @@ class HeatHealthConfig:
     climate_shift_k: float = 0.0  # K added to every weekly temperature (observation-anchored variant)
     heat_days_shift: float = 0.0  # heat days added with climate_shift_k
     draw: Optional[int] = None  # DLNM coefficient draw (None: central curve)
-    # levers: yearly series {year: value}, linear between keyframes, flat outside; empty = neutral
+    # levers: yearly series {year: value}, interpolated between keyframes (`CityConfig.interpolation`), flat outside; empty = neutral
     street_trees: dict = field(default_factory=dict)  # trees planted per year in street space
     courtyard_trees: dict = field(default_factory=dict)  # trees planted per year in the dense classes
     unseal_street_pp: dict = field(default_factory=dict)  # pp of street-class area unsealed per year
@@ -612,6 +612,7 @@ class CityConfig:
     heat_health: Optional[HeatHealthConfig] = None
     land_use: Optional[LandUseConfig] = None  # land use sub-model (carbon sink), where a city has one
     flooding: Optional[FloodingConfig] = None  # flooding sub-model, off unless a city switches it on
+    interpolation: str = "linear"  # keyframe trajectories: "linear" (Vensim lookups) or "pchip" (interpolation.py)
 
 
 # ---------------------------------------------------------------------------
@@ -708,7 +709,9 @@ TALLINN = CityConfig(
         mode_change_destination_blend=0.25,  # Tallinn's bicycle share is close to 0 in the base year
         mode_choice="logit",  # D51
         logit_scale=0.2375,
-        logit_adjustment=0.6973,
+        # adjustment rate bounded to 0.5 (time constant 1.44 years; author decision of 11 December 2026,
+        # docs/smoothing.md): the fitted 0.6973 let the shares follow the start of the measures at once
+        logit_adjustment=0.5,
         mode_change_damping=0.3400,
         attr_offset={"car passenger": -5.435, "public transport": 0.665, "bicycle": -1.646, "walk": 5.793},
         # perceived-time levers of the ABM light measure tables (D41): cycling resistance (D3.3 Table 1: core network -25/-75/-90 %, citywide -5/-15/-25 %, mean),
@@ -1377,11 +1380,12 @@ _ABM_LOGIT = dict(mode_choice="logit", logit_scale=0.25, logit_adjustment=0.67, 
                   push_levers_by_compliance=True, shorter_trips_rechoose_mode=True)
 # value of time: HEATCO D5 Table 0.3/0.4 car, short trips (30 % commute, 60 % other, 10 % business),
 # updated to 2019 with GDP per capita elasticity 0.7 and HICP (Eurostat): Italy 14.0, Germany 14.0 EUR/h (D52)
-# joint fit on the ABM light export (D52): squared error pathways 0.0072, effects 0.0007;
-# the logit scale goes to its lower bound, so scale and factors act only as products
+# joint fit on the ABM light export (D52) with the adjustment rate bounded to 0.5 (author decision of 11 December
+# 2026, docs/smoothing.md, scripts/refit_smoothing.py variant c2): squared error pathways 0.0068, effects 0.0006;
+# scale and factors act only as products (identifiability, docs/calibration.md)
 _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing_km_scale=6.987 / 8.26, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0394, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.526, "parking": 10.793, "area_toll": 0.257, "road_pricing": 4.522, "cycling": 100.000, "pt_traveltime": 1.193, "distance": 0.319, "car_passenger": 5.158})
+           **{**_ABM_LOGIT, "logit_scale": 0.0694, "logit_adjustment": 0.5000},
+           lever_calibration={"capacity": 0.328, "parking": 6.528, "area_toll": 0.155, "road_pricing": 2.764, "cycling": 3.958, "pt_traveltime": 0.739, "distance": 0.296, "car_passenger": 3.108})
 # surrounding-zone population calibrated to the passenger transport final energy 2019 of MAED-City (D3.5,
 # 14,661 GWh, 50 % OD rule, vehicle-km from car-driver km): 1.288 x the ABM light value of 1.316 million = 1.695
 # million [A]
@@ -1392,8 +1396,12 @@ _apply_abm(NAPLES, "naples.json", "naples", road_pricing_od_km=8.4, road_pricing
 # minimises the squared error of the pathways and of its own effect (0.0072 -> 0.0047; effect -1.45 pp, pathway
 # max error 4.09 -> 3.55 pp); the full ABM effect would need about 22 and overshoot the pathway by 6 pp
 _apply_abm(SOUTH_WESTPHALIA, "swf.json", "SWF", od_population_scale=1.2881, spatial_structure="polycentric_rural", road_pricing_od_km=8.4, road_pricing_km_scale=8.909 / 8.37, value_of_time_base=14.0,
-           **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 1.0000},
-           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 10.5, "cycling": 0.010, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
+           # adjustment rate bounded to 0.5, other parameters unchanged (author decision of 11 December 2026,
+           # docs/smoothing.md)
+           **{**_ABM_LOGIT, "logit_scale": 0.0072, "logit_adjustment": 0.5000},
+           # cycling refitted alone (issue #8): joint fit ended at the bound 0.01, which switched the measure off; 0.273
+           # reproduces the ABM light bicycle-share effect 2040 (+0.38 against +0.35 pp)
+           lever_calibration={"capacity": 0.253, "parking": 100.000, "road_pricing": 10.5, "cycling": 0.273, "pt_traveltime": 6.464, "distance": 1.048, "car_passenger": 0.010})
 # trend of the reference against the car (utility units, linear from 2019), fitted to the ABM light reference
 # shares 2030/2040/2050 at PI = 0: RMS 0.3 pp (without it the reference stays at the 2019 split)
 SOUTH_WESTPHALIA.mobility.reference_utility_trend = {
@@ -1445,8 +1453,9 @@ for _k, _v in dict(
 # fitted to the single-measure effects implied by their semi-elasticities at the intensities of the pathway figure
 # (knowing-city-dashboards cities/granollers/scripts/transfer.py); car occupancy (v8 factor kept) and street greening
 # are not measures of the pathway
-_g.logit_scale, _g.logit_adjustment = 0.1841, 0.7789  # donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0.00 (D56)
-_g.lever_calibration = {"capacity": 0.468, "parking": 2.217, "road_pricing": 0.793, "cycling": 1.215, "pt_traveltime": 0.663, "car_passenger": 0.758, "street_green": 0.0}
+# rerun on 12 December 2026 with the donor values after the adjustment-rate decision of 11 December 2026
+_g.logit_scale, _g.logit_adjustment = 0.1922, 0.5000  # donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0.00 (D56)
+_g.lever_calibration = {"capacity": 0.473, "parking": 2.208, "road_pricing": 0.827, "cycling": 1.193, "pt_traveltime": 0.669, "car_passenger": 0.758, "street_green": 0.0}
 
 # MAED-City BAU of D3.x as reference trajectories of the energy levers (D58): annual growth per sector group from
 # the BAU results (Tallinn D3.3 5.3.3.2: households 2,893 -> 3,044 GWh, services 2,028 -> 2,723 GWh,

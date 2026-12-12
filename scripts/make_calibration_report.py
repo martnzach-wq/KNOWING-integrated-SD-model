@@ -13,6 +13,7 @@ from __future__ import annotations
 import pandas as pd
 
 import calibration_targets as ct
+import lever_identifiability as li
 import make_data_provenance as dp
 from run_model import ROOT, get_city
 
@@ -38,10 +39,23 @@ def status(ok: bool) -> str:
     return "pass" if ok else "outside tolerance"
 
 
-def provenance() -> str:
-    s = dp.summary(dp.rows())
+def provenance(exclude: tuple[str, ...] = ()) -> str:
+    s = dp.summary(dp.rows(), exclude=exclude)
     df = pd.DataFrame(s).T.reset_index(names="city")
+    df.loc[len(df)] = ["total", *df.drop(columns="city").sum()]
     return md(df, {})
+
+
+def no_effect_list() -> str:
+    rows = [r for r in dp.rows() if r.get("effect")]
+    out = []
+    for kind in dp.NO_EFFECT:
+        out.append(f"- **{kind}**")
+        for city in dp.CITIES:
+            names = sorted(r["parameter"] for r in rows if r["city"] == city and r["effect"] == kind)
+            if names:
+                out.append(f"  - {city}: " + ", ".join(f"`{n}`" for n in names))
+    return "\n".join(out)
 
 
 def parameters() -> str:
@@ -119,6 +133,22 @@ def granollers_fits() -> str:
     return md(t)
 
 
+def identifiability() -> str:
+    s = li.summary()
+    s["factor"] = s["factor"].map("{:g}".format)
+    s["other end"] = s["other end"].map("{:g}".format)
+    s["refit factor"] = s["refit factor"].map("{:.3g}".format)
+    return md(s, {"objective": "{:.5f}", "objective change (%)": "{:+.2f}", "car-driver share 2050 (pp)": "{:+.2f}",
+                  "emissions 2050 (kt)": "{:+.1f}"})
+
+
+def swf_waste() -> str:
+    t = ct.swf_waste_table()
+    t["PI"] = t["PI"].map("{:g}".format)
+    return md(t, {c: ("{:+.1f}" if "difference (kt)" in c else "{:+.1f}" if "%" in c else "{:.1f}")
+                  for c in t.columns if c not in ("PI", "year")})
+
+
 def superseded() -> str:
     return md(pd.DataFrame([
         dict(target="Tallinn car (driver + passenger) share 2050 at PI = 1 (Vensim run, D2.4)", value="20 %",
@@ -142,6 +172,21 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 {provenance()}
 
+Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
+perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
+but some do with the pairwise-flow mode choice; "no effect in this configuration": no output changes with either.
+Without the parameters of no effect under logit:
+
+{provenance(dp.NO_EFFECT[:1])}
+
+Without the parameters of no effect under logit or in this configuration:
+
+{provenance(dp.NO_EFFECT)}
+
+Parameters per class (city: parameters):
+
+{no_effect_list()}
+
 ## Method
 
 - **Transport (Tallinn, Naples, South Westphalia).** Mode choice is a pivot-point logit around the ABM light base
@@ -150,9 +195,12 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   sets of the ABM light scenario exports (`abm_base_year/abm_light_*.csv`): the passenger-km shares of the
   reference (model: PI = 0) and all-measures scenarios (model: PI = 1) in 2030, 2040 and 2050, and the effect of
   each single measure on the car-driver pkm share (model: PI = 1 with only the corresponding lever active, against
-  all levers off). Factors of 0.01 lie on the lower bound of the fit; whether the factors of 100 lie
-  on an upper bound is to be confirmed from the regsim fit log. The fit itself ran in the regsim
-  workspace (`sd_knowing.recalibrate_joint`); this repository holds the resulting values.
+  all levers off). The lever factors are bounded to {li.FIT_BOUNDS[0]:g} to {li.FIT_BOUNDS[1]:g}
+  (`factor_bounds` of `sd_knowing.recalibrate_joint`, regsim branch `claude/amazing-albattani-91kpjq`), so factors
+  of {li.FIT_BOUNDS[0]:g} and {li.FIT_BOUNDS[1]:g} lie on a bound (section "Identifiability"). The fit itself ran in
+  the regsim workspace; this repository holds the resulting values. The adjustment rate is bounded to 0.5 (author
+  decision of 11 December 2026, `docs/smoothing.md`): set alone in Tallinn and South Westphalia, with the joint
+  refit of `scripts/refit_smoothing.py` (variant `c2`) in Naples.
 - **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
@@ -167,9 +215,10 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
   fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
   `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
   2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.
-- **Parameters without effect.** With the logit mode choice, `mode_change_damping`, `attr_offset`,
-  `attr_distinction`, `base_attr_by_mode_and_zone`, the destination weighting and the CDD compensation of the base
-  attractiveness cancel out (see `docs/data_provenance.csv`).
+- **Parameters without effect.** With the logit mode choice, parameters that are constant across years cancel in
+  the pivot-point logit (`mode_change_damping`, `attr_offset`, `attr_distinction`, `base_attr_by_mode_and_zone`,
+  the destination weighting, the CDD compensation of the base attractiveness, the PT fare `pt_cost_by_zone`); they
+  are flagged in `docs/data_provenance.csv` (column `effect`, section "Parameter provenance").
 
 ## Calibrated parameters
 
@@ -183,9 +232,36 @@ single-measure effects RMSE {ct.TOL_EFFECT_RMSE_PP:g} pp. MAPE is relative to th
 
 {transport()}
 
+## Identifiability
+
+Lever factors on a bound of the joint fit (issue #8), from `scripts/lever_identifiability.py`; South Westphalia
+cycling ended at 0.01 and is configured with its refit value since 11 December 2026; Naples cycling ended at 100
+and is configured with the value of the joint refit with the adjustment rate at most 0.5. Objective: the
+joint-fit terms, sums of squared share errors of the ABM light pathway shares per mode group (reference at PI = 0,
+all measures at PI = 1) and of the single-measure effects on the car-driver pkm share. Each factor is profiled from
+{li.WIDE_BOUNDS[0]:g} to {li.WIDE_BOUNDS[1]:g} (four points per decade) with logit scale, adjustment and all other
+factors at their configured values, and refitted alone within that range ("refit factor"; a joint refit of all
+parameters runs in regsim). "Range within 1 %": the factors of the profile whose objective lies within 1 % of its
+minimum. Last three columns: change of the 2050 indicators at PI = 1 when the factor is set to the other end of the
+fit range.
+
+{identifiability()}
+
 ## Tallinn: energy and microclimate
 
 {tallinn()}
+
+## South Westphalia: waste incineration
+
+The fossil part of the waste CHP output is not counted for South Westphalia (`waste_fossil_ef_t_per_gwh = 0`,
+decision of Martin Zach, 9 December 2026); the Tallinn factor
+({get_city("tallinn").energy_supply.waste_fossil_ef_t_per_gwh:g} t/GWh of heat and power output) is a calibration
+residual of the Tallinn direct CO2, not a measured fossil share. The direct CO2 compared with MAED-City (transport
+and building fuels) does not contain the waste CHP: {ct.swf_direct_co2_2019():,.1f} kt in 2019 against
+{ct.SWF_DIRECT_CO2_2019:,.0f} kt (D3.5) with either factor. The waste CHP enters the total emissions through the
+district heat; with the Tallinn factor they would be higher by:
+
+{swf_waste()}
 
 ## Granollers: v8 checkpoints (PI = 1)
 

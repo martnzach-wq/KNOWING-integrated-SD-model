@@ -32,6 +32,8 @@ add up (the CLUMondo combination runs are not used). Deviations from the Vensim 
 from __future__ import annotations
 
 import numpy as np
+
+import interpolation
 import pandas as pd
 
 YEARS = np.arange(2019, 2051)
@@ -105,13 +107,14 @@ def _series(points: dict | None, years=YEARS) -> np.ndarray:
     if not points:
         return np.ones(len(years))
     pts = sorted(points.items())
-    return np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+    return interpolation.interp(years, [y for y, _ in pts], [v for _, v in pts])
 
 
 def _on_years(s: pd.Series, before: float) -> np.ndarray:
     return np.array([float(s.loc[y]) if y in s.index else before for y in YEARS])
 
 
+@interpolation.follows_city
 def run_landuse(city, pi_scenario: float = 1.0, supply_results: dict | None = None,
                 demand_results: dict | None = None) -> dict:
     """Land-use sink of `city` (kt CO2 per year, positive = removal); `supply_results` (run_energy_supply) gives

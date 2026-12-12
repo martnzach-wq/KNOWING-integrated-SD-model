@@ -72,6 +72,8 @@ from pathlib import Path
 
 import numpy as np
 
+import interpolation
+
 from city_config import YEARS
 
 FEATURES = ["Sealed area percentage", "Buildings height", "Young Trees", "Mature Trees"]
@@ -150,7 +152,7 @@ def _feature_path(data: MicroclimateData, intensity, years=YEARS, delta=None) ->
     out = np.empty((len(data.classes), len(FEATURES), len(years)))
     for i in range(len(data.classes)):
         for f in range(len(FEATURES)):
-            path = np.interp(years, CAL_YEARS, data.uf[i, f])
+            path = interpolation.interp(years, CAL_YEARS, data.uf[i, f])
             out[i, f] = data.uf[i, f, 0] + inten[f] * (path - data.uf[i, f, 0])
     return out if delta is None else out + delta
 
@@ -180,7 +182,7 @@ def pathway_quantities(data: MicroclimateData, city_area_km2: float | None = Non
 
 def _series(points: dict, years=YEARS) -> np.ndarray:
     pts = sorted(points.items())
-    return np.interp(years, [a for a, _ in pts], [b for _, b in pts])
+    return interpolation.interp(years, [a for a, _ in pts], [b for _, b in pts])
 
 
 def natural_unit_delta(
@@ -284,7 +286,7 @@ def cdd_series(
     """CDD per year for a policy intensity; CDD_CETS contains the full pathway (``includes_pathway``) or no
     measure effect."""
     ys = sorted(cdd_cets)
-    base = np.interp(years, ys, [cdd_cets[y] for y in ys])
+    base = interpolation.interp(years, ys, [cdd_cets[y] for y in ys])
     if fit is None:
         return {"cdd": base, "cdd_cets": base, "dT_mean": np.zeros(len(years))}
     d_pi = city_temperatures(fit, intensity, years, delta)["dT_mean"]
@@ -309,10 +311,11 @@ def _with_reference(city, out: dict) -> dict:
     ref = getattr(city.mobility, "cooling_degree_days_reference", None)
     if ref:
         ys = sorted(ref)
-        out["cdd_cets"] = np.interp(YEARS, ys, [ref[y] for y in ys])
+        out["cdd_cets"] = interpolation.interp(YEARS, ys, [ref[y] for y in ys])
     return out
 
 
+@interpolation.follows_city
 def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
     """Microclimate outputs for a city: CDD per year and, where calibrated,
     city-average hot-day temperatures. The coupled levers (capacity

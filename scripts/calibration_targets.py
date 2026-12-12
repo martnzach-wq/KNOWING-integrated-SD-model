@@ -61,6 +61,7 @@ TOL_BASE_YEAR_CITY = {"south_westphalia": 2e-3}
 TOL_PATHWAY_PP = {"tallinn": 3.0, "naples": 3.0, "south_westphalia": 5.0}  # max |error| per mode group, pp
 TOL_EFFECT_RMSE_PP = 2.0  # RMSE of the single-measure effects, pp of the car-driver pkm share
 TALLINN_DIRECT_CO2_2019 = 901.0  # kt, MAED-City (D3.3)
+SWF_DIRECT_CO2_2019 = 9340.0  # kt, MAED-City (D3.5)
 TOL_DIRECT_CO2 = 0.01  # relative
 TOL_BAU_DRIFT_PP = 0.5  # Tallinn BAU 2019-2023, car (driver + passenger) pkm share
 PALM_DT = {"tmax": {2030: -0.07, 2040: -0.04, 2050: -0.07}, "tmin": {2030: -0.09, 2040: -0.11, 2050: -0.15}}  # K
@@ -159,6 +160,32 @@ def tallinn_direct_co2_2019() -> float:
     """Direct CO2 in the city 2019 (kt): transport and building fuels, local fossil power, fossil district heat."""
     es = model("tallinn", 1.0)["energy_supply"]
     return float(es.loc[2019, ["em_transport", "em_other", "em_elec_prod", "em_dh"]].sum())
+
+
+def swf_waste_table(ef: float | None = None) -> pd.DataFrame:
+    """South Westphalia waste CHP: output and emissions without and with the Tallinn fossil factor (PI 0 and 1)."""
+    ef = get_city("tallinn").energy_supply.waste_fossil_ef_t_per_gwh if ef is None else ef
+    city = get_city("south_westphalia")
+    es_cfg = copy.copy(city.energy_supply)
+    es_cfg.waste_fossil_ef_t_per_gwh = ef
+    counted = dataclasses.replace(city, energy_supply=es_cfg)
+    rows = []
+    for pi in (0.0, 1.0):
+        a = run(city, pi, PKM_METHOD)["energy_supply"]
+        b = run(counted, pi, PKM_METHOD)["energy_supply"]
+        for y in (2019, 2030, 2040, 2050):
+            out = a.loc[y, "heat_waste_chp"] + a.loc[y, "power_waste_chp_el"]
+            rows.append({"PI": pi, "year": y, "waste CHP heat + power (GWh)": out,
+                         "total emissions (kt)": a.loc[y, "total_emissions_kt"],
+                         f"with {ef:g} t/GWh (kt)": b.loc[y, "total_emissions_kt"],
+                         "difference (kt)": b.loc[y, "total_emissions_kt"] - a.loc[y, "total_emissions_kt"],
+                         "difference (%)": 100 * (b.loc[y, "total_emissions_kt"] / a.loc[y, "total_emissions_kt"] - 1)})
+    return pd.DataFrame(rows)
+
+
+def swf_direct_co2_2019() -> float:
+    """Direct combustion CO2 2019 (kt): transport and building fuels, the D3.5 definition."""
+    return float(model("south_westphalia", 1.0)["energy_supply"].loc[2019, "emissions_direct_combustion_kt"])
 
 
 def tallinn_dh_fossil_heat(pi: float = 1.0) -> pd.Series:

@@ -32,6 +32,8 @@ Key structural facts (verified against the .mdl):
 
 from __future__ import annotations
 import numpy as np
+
+import interpolation
 import openpyxl
 from city_config import CityConfig, YEARS
 
@@ -54,9 +56,10 @@ def _read_supply_xlsx(xlsx_path: str, sheet_name: str = "ES_inputs") -> dict:
 
 
 def _lin_interp_2pt(v2019, v2050, years=YEARS):
-    return np.interp(years, [2019, 2050], [v2019, v2050])
+    return interpolation.interp(years, [2019, 2050], [v2019, v2050])
 
 
+@interpolation.follows_city
 def run_energy_supply(city: CityConfig, energy_demand_results: dict):
     """
     energy_demand_results: output of energy_demand.run_energy_demand(...)
@@ -92,10 +95,10 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
 
     def lever(group):
         pts = sorted((policy.get(group) or {2019: 1.0, 2050: 1.0}).items())
-        return pi * np.interp(years, [y for y, _ in pts], [v for _, v in pts])
+        return pi * interpolation.interp(years, [y for y, _ in pts], [v for _, v in pts])
 
     def interp_lever(v2019, v2050, group):
-        full = np.interp(years, [2019, 2050], [v2019, v2050])
+        full = interpolation.interp(years, [2019, 2050], [v2019, v2050])
         return v2019 + lever(group) * (full - v2019)
 
     # --- Capacity & supply trajectories (linear interpolation 2019->2050) ---
@@ -195,7 +198,7 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
         # the run's hydrogen demand to that of the CETS rows (the electrolysis lever has no effect then)
         h2, h2_full = energy_demand_results["ED_CoreH2Demand"], energy_demand_results["ED_CoreH2Demand_cets"]
         ratio = np.divide(h2, h2_full, out=np.zeros(n), where=np.asarray(h2_full) > 0)
-        el_demand_electrolyser = np.interp(years, [2019, 2050], el_electrolyser_2019_2050) * ratio
+        el_demand_electrolyser = interpolation.interp(years, [2019, 2050], el_electrolyser_2019_2050) * ratio
     else:
         el_demand_electrolyser = interp_lever(*el_electrolyser_2019_2050, "electrolysis")
     total_elec_demand = ed_core_elec + dh_elec_demand + el_demand_electrolyser
@@ -258,7 +261,7 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
     FUEL_EF_T_PER_GWH = 270.0
     CHP_EF_KT_PER_GWH = 0.45  # kt CO2/GWh, identical factor to Granollers' Gas CHP
 
-    grid_ef = np.interp(years, sorted(city.energy_supply.grid_emission_factor.keys()),
+    grid_ef = interpolation.interp(years, sorted(city.energy_supply.grid_emission_factor.keys()),
                          [city.energy_supply.grid_emission_factor[y]
                           for y in sorted(city.energy_supply.grid_emission_factor.keys())])
 

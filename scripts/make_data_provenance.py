@@ -30,6 +30,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import city_config as cc  # noqa: E402
+import logit_no_effect  # noqa: E402
 
 OUT = ROOT / "docs" / "data_provenance.csv"
 CITIES = {"Tallinn": cc.TALLINN, "Granollers": cc.GRANOLLERS, "Naples": cc.NAPLES, "South Westphalia": cc.SOUTH_WESTPHALIA}
@@ -71,9 +72,9 @@ NEVER_READ = {"spatial_structure": "metadata for the donor choice of the transfe
               "has_district_heating": "not read by the model (district heat follows the supply table)",
               "plater_pv_target_2050": "not read by the model; PV capacity comes from the supply table",
               "policy_ev_adoption_adaptation": "interpolated but not used by the model"}
-INERT_LOGIT = ("mode_change_damping", "attr_offset", "attr_distinction", "base_attr_by_mode_and_zone",
-               "mode_change_destination_weighting", "mode_change_destination_blend", "apply_cdd_baseattr_compensation")
 LOGIT_NOTE = "no effect with the logit mode choice: constant across years, cancels in the pivot-point logit (D51)"
+CITY_ID = {"Tallinn": "tallinn", "Granollers": "granollers", "Naples": "naples", "South Westphalia": "south_westphalia"}
+NO_EFFECT = ("no effect under logit", "no effect in this configuration")  # column `effect` (scripts/logit_no_effect.py)
 
 ABM = "ABM light base-year export"
 _TALLINN_POLICY = ("domain-model output", "D3.3 Table 1 (ABM light optimised scenario)", "measure intensity of the domain-model scenario")
@@ -84,6 +85,7 @@ _HEATCO = ("assumed", "HEATCO D5 Tables 0.3/0.4 (car, short trips), updated to 2
            "literature value transfer")
 _TIME_BONUS = ("domain-model output", "ABM light measure tables (D41); deliverable table TODO", "perceived-time bonus")
 _JOINT = "joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38)"
+_ADJ = "author decision of 11 December 2026 (docs/smoothing.md): adjustment rate bounded to 0.5, time constant 1.44 years"
 
 ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     # ---------------- Tallinn ----------------
@@ -122,13 +124,14 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Tallinn", "shorter_trips_rechoose_mode"): ("assumed", "D49", "model option"),
     ("Tallinn", "mode_choice"): ("assumed", "D51", "model option: pivot-point logit"),
     ("Tallinn", "logit_scale"): ("calibrated", _JOINT, ""),
-    ("Tallinn", "logit_adjustment"): ("calibrated", _JOINT, ""),
+    ("Tallinn", "logit_adjustment"): ("assumed", _ADJ, "the joint fit gave 0.6973; one-at-a-time, other parameters unchanged"),
     ("Tallinn", "lever_calibration"): ("calibrated", _JOINT, "TR Cal per intervention"),
     ("Tallinn", "cycling_resistance_reduction"): ("domain-model output", "D3.3 Table 1 (cycling: core network -25/-75/-90 %, citywide -5/-15/-25 %, mean; D41)", ""),
     ("Tallinn", "traffic_calming_time_bonus"): _TIME_BONUS,
     ("Tallinn", "fifteen_minute_time_bonus"): _TIME_BONUS,
     ("Tallinn", "xlsx_path"): ("domain-model output", "MAED-City CETS table (Tallinn), D3.3", ""),
     ("Tallinn", "bau_growth"): ("domain-model output", "MAED-City BAU results, D3.3 section 5.3.3.2 (D58)", "annual growth per sector group"),
+    ("Tallinn", "bau_row_ratio"): ("domain-model output", "household cooling, MAED-City BAU against CETS 2050: AC share x specific cooling requirement, D3.3 Table 5", "ratio rises linearly from 1 in 2019 [A]"),
     ("Tallinn", "dh_boiler_efficiency"): ("assumed", "city_config.py [A]", "district heat boilers by fuel input"),
     ("Tallinn", "waste_fossil_ef_t_per_gwh"): ("calibrated", "MAED-City direct CO2 2019 = 901 kt, D3.3", "fossil part of the Iru waste CHP"),
     ("Tallinn", "policy_supply"): ("assumed", "IESopt district-heat state reached by 2040, implied by the CO2 KPIs of D3.3 Table 6", "[A]"),
@@ -160,13 +163,15 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Granollers", "cooling_degree_days"): ("observed", "PVGIS / Catalan climate data", ""),
     ("Granollers", "policy_capacity_adaptation"): ("assumed", f"{_V8} (CAS)", ""),
     ("Granollers", "policy_parking_cost_adaptation"): ("assumed", f"{_V8} (PAS)", ""),
-    ("Granollers", "policy_road_pricing"): ("assumed", f"{_V8} (RPS)", ""),
-    ("Granollers", "policy_cycling_attractiveness"): ("assumed", f"{_V8} (CYS)", ""),
+    ("Granollers", "policy_road_pricing"): ("assumed", "KNOWING pathway figure: introduced after 2030, 0.30 EUR/km by 2040", ""),
+    ("Granollers", "policy_cycling_attractiveness"): ("assumed", "KNOWING pathway figure: 66 % of the SUMP cycling measures by 2030, 100 % by 2040", ""),
     ("Granollers", "policy_pt_traveltime_adaptation"): ("assumed", f"{_V8} (PTS)", ""),
     ("Granollers", "policy_car_passenger_attractiveness"): ("assumed", f"{_V8} (CPS)", ""),
     ("Granollers", "policy_street_green"): ("assumed", f"{_V8} (ramp RP)", ""),
     ("Granollers", "area_toll_applicable"): ("assumed", _V8, "city too small for a cordon"),
-    ("Granollers", "ev_pi_trajectory"): ("assumed", f"{_V8} (EV_PI)", "no BAU trajectory: BAU follows the same curve"),
+    ("Granollers", "ev_pi_trajectory"): ("assumed", f"{_V8} (EV_PI); KNOWING pathway figure (20 / 55 / 80 %)", ""),
+    ("Granollers", "ev_bau_trajectory"): ("assumed", "fleet share of 2019 kept (no MAED-City BAU for Granollers)", ""),
+    ("Granollers", "bau_growth"): ("assumed", "2019 energy intensity per inhabitant; population 60,108 -> 76,500 by 2050 (EN_MEADCityInput_0527_v6.xlsx row 35)", "every group grows with the population"),
     ("Granollers", "value_of_time_base"): _HEATCO,
     ("Granollers", "value_of_time_dist"): ("assumed", _V8, ""),
     ("Granollers", "access_time_by_mode"): ("assumed", f"{_V8} (TR_AccessTime)", "primary source TODO"),
@@ -180,9 +185,9 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Granollers", "shorter_trips_rechoose_mode"): ("assumed", "D49, D55", "model option"),
     ("Granollers", "street_green_by_pi"): ("assumed", "D55", "model option"),
     ("Granollers", "mode_choice"): ("assumed", "D51, D55", "model option: pivot-point logit"),
-    ("Granollers", "logit_scale"): ("calibrated", "transferred: similarity-weighted mean of the donors Tallinn (0.71) and Naples (0.29), D56", "not fitted to Granollers data"),
-    ("Granollers", "logit_adjustment"): ("calibrated", "transferred: similarity-weighted mean of the donors Tallinn (0.71) and Naples (0.29), D56", "not fitted to Granollers data"),
-    ("Granollers", "lever_calibration"): ("calibrated", "transferred: fitted to the single-measure effects implied by the donors' semi-elasticities at Granollers' intensities (D55, D56)",
+    ("Granollers", "logit_scale"): ("calibrated", "transferred: similarity-weighted mean of the donors Tallinn (0.73), Naples (0.27) and South Westphalia (0), D56", "not fitted to Granollers data"),
+    ("Granollers", "logit_adjustment"): ("calibrated", "transferred: similarity-weighted mean of the donors Tallinn (0.73), Naples (0.27) and South Westphalia (0), D56", "not fitted to Granollers data"),
+    ("Granollers", "lever_calibration"): ("calibrated", "transferred: fitted to the single-measure effects implied by the donors' semi-elasticities at the intensities of the KNOWING pathway figure (D55, D56; knowing-city-dashboards cities/granollers/scripts/transfer.py)",
                                          "street_green = 0 switches street greening off"),
     ("Granollers", "cycling_resistance_reduction"): ("domain-model output", "mean of the cycling measures of the three ABM light cities (D41, D55)", "transferred"),
     ("Granollers", "traffic_calming_time_bonus"): ("domain-model output", "ABM light measure tables (D41, D55)", "transferred"),
@@ -235,15 +240,17 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Naples", "road_pricing_km_scale"): ("domain-model output", "ABM light in-area car vkm per trip (abm_light_pricing_proxies.csv, D53)", "6.987 / 8.26"),
     ("Naples", "shorter_trips_rechoose_mode"): ("assumed", "D49", "model option"),
     ("Naples", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
-    ("Naples", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52)", "at its lower bound: scale and lever factors act only as products"),
-    ("Naples", "logit_adjustment"): ("calibrated", _JOINT + " (D52)", "at its upper bound 1"),
-    ("Naples", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "cycling at its bound 100"),
+    ("Naples", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52), adjustment rate at most 0.5", "scale and lever factors act only as products"),
+    ("Naples", "logit_adjustment"): ("assumed", _ADJ, "the joint refit ends at this bound (scripts/refit_smoothing.py, variant c2)"),
+    ("Naples", "lever_calibration"): ("calibrated", _JOINT + " (D52), adjustment rate at most 0.5", "identifiability profile in docs/calibration.md"),
     ("Naples", "cycling_resistance_reduction"): ("domain-model output", "D3.4a Table A-27 (citywide -5/-15/-25 %; D41)", ""),
     ("Naples", "traffic_calming_time_bonus"): _TIME_BONUS,
     ("Naples", "fifteen_minute_time_bonus"): _TIME_BONUS,
     ("Naples", "xlsx_path"): ("domain-model output", "MAED-City results of D3.4a (Tables A-13, A-15, A-16, A-20 to A-22, Fig. A-62), reconstructed by build_naples_d34a_xlsx.py",
                               "reconstruction; a draft MAED-City CETS export was used only as a check"),
     ("Naples", "bau_growth"): ("domain-model output", "MAED-City BAU results, D3.4a (D58)", ""),
+    ("Naples", "bau_row_ratio"): ("domain-model output", "household cooling, MAED-City BAU against CETS 2050: AC share x specific cooling requirement, D3.4a Table A-15", "ratio rises linearly from 1 in 2019 [A]"),
+    ("Naples", "electrolysis_follows_h2_demand"): ("assumed", "model option: electrolyser electricity = IESopt path x hydrogen demand of the run / CETS hydrogen demand", ""),
     ("Naples", "grid_emission_factor"): ("assumed", "2019: Terna / Nowtricity (observed); 2030: PNIEC 2023; 2050: full decarbonisation", ""),
     ("Naples", "plater_pv_target_2050"): ("domain-model output", "D3.4a Table A-24", ""),
     ("Naples", "fossil_power_dispatch_mode"): ("assumed", "as Granollers", ""),
@@ -299,7 +306,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("South Westphalia", "spatial_structure"): ("assumed", "D56", "polycentric rural"),
     ("South Westphalia", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
     ("South Westphalia", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52)", "close to its lower bound"),
-    ("South Westphalia", "logit_adjustment"): ("calibrated", _JOINT + " (D52)", "at its upper bound 1"),
+    ("South Westphalia", "logit_adjustment"): ("assumed", _ADJ, "the joint fit gave 1 (upper bound); one-at-a-time, other parameters unchanged"),
     ("South Westphalia", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "parking, cycling and car passenger at their bounds; road pricing refitted alone (10.5, December 2026)"),
     ("South Westphalia", "cycling_resistance_reduction"): ("domain-model output", "D3.5 Table 23 (network -25/-75/-90 %, local -5/-15/-25 %, mean; D41)", ""),
     ("South Westphalia", "traffic_calming_time_bonus"): _TIME_BONUS,
@@ -307,6 +314,10 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("South Westphalia", "xlsx_path"): ("domain-model output", "MAED-City results of D3.5 (Tables 9, 11, 12, 13, 16-18, Fig. 22), reconstructed by build_southwestphalia_xlsx.py",
                                         "reconstruction; to be replaced by the MAED-City CETS export"),
     ("South Westphalia", "bau_growth"): ("domain-model output", "MAED-City BAU results, D3.5 section 5.3.3.2 (D58)", ""),
+    ("South Westphalia", "bau_row_ratio"): ("domain-model output", "household cooling, MAED-City BAU against CETS 2050: AC share x specific cooling requirement, D3.5 Table 11", "ratio rises linearly from 1 in 2019 [A]"),
+    ("South Westphalia", "electrolysis_follows_h2_demand"): ("assumed", "model option: electrolyser electricity = IESopt path x hydrogen demand of the run / CETS hydrogen demand", ""),
+    ("South Westphalia", "vkm_from_driver_km"): ("assumed", "model option: vehicle-km = car-driver km, occupancy from the mode choice as in ABM light", ""),
+    ("South Westphalia", "car_fossil_efficiency_index"): ("calibrated", "fitted to the MAED-City BAU passenger transport final energy 2050 (D3.5 section 5.3.3.2: 12.6 TWh)", "specific consumption of fossil cars, linear from 2019"),
     ("South Westphalia", "grid_emission_factor"): ("assumed", "2019: UBA (observed); 2030, 2050 assumed (80 % RE by 2030, climate neutrality 2045)", "not from D3.5"),
     ("South Westphalia", "plater_pv_target_2050"): ("domain-model output", "IESopt, D3.5", ""),
     ("South Westphalia", "fuel_ef_transport_t_per_gwh"): ("observed", "IPCC 2006 defaults weighted with the fuels of D3.5 Table 9", ""),
@@ -397,10 +408,14 @@ def _fmt(name: str, v) -> str:
     return str(v)
 
 
+# set equal to their dataclass default, but decided per city
+ALWAYS = {(c, "logit_adjustment") for c in ("Tallinn", "Naples", "South Westphalia")}
+
+
 def rows() -> list[dict]:
     out = []
+    scan = logit_no_effect.load()
     for city, cfg in CITIES.items():
-        logit = cfg.mobility.mode_choice == "logit"
         for attr, sub in SUBMODELS.items():
             obj = getattr(cfg, attr)
             if obj is None:
@@ -408,7 +423,7 @@ def rows() -> list[dict]:
             for f in dataclasses.fields(obj):
                 v = getattr(obj, f.name)
                 d = _default(f)
-                if d is not dataclasses.MISSING and not callable(v) and v == d:
+                if d is not dataclasses.MISSING and not callable(v) and v == d and not (city, f.name) in ALWAYS:
                     continue
                 key = f.name if not (attr == "energy_supply" and f.name == "xlsx_path") else "xlsx_path:supply"
                 typ, src, note = ANNOT.get((city, key), ANNOT.get((city, f.name), ANNOT_ALL.get(f.name, ("assumed", "TODO", ""))))
@@ -417,7 +432,9 @@ def rows() -> list[dict]:
                 extra = []
                 if f.name in NEVER_READ:
                     extra.append(NEVER_READ[f.name])
-                if logit and f.name in INERT_LOGIT:
+                effect = scan.get(CITY_ID[city], {}).get(f.name, "") if attr == "mobility" else ""
+                effect = effect if effect in NO_EFFECT else ""
+                if effect == NO_EFFECT[0]:
                     extra.append(LOGIT_NOTE)
                 if f.name == "policy_cycling_attractiveness" and cfg.mobility.cycling_resistance_reduction:
                     extra.append("no effect: the cycling lever acts through cycling_resistance_reduction")
@@ -426,7 +443,7 @@ def rows() -> list[dict]:
                 note = "; ".join(x for x in [note, *extra] if x)
                 assert typ in TYPES, (city, f.name, typ)
                 out.append(dict(city=city, sub_model=sub, parameter=f.name, value=_fmt(f.name, v),
-                                unit=UNITS.get(f.name, ""), type=typ, source=src, note=note))
+                                unit=UNITS.get(f.name, ""), type=typ, source=src, note=note, effect=effect))
         if cfg.mobility.network_capacity is None and city == "Granollers":
             out.append(dict(city=city, sub_model="mobility", parameter="network_capacity", value="None", unit="car trips/day",
                             type="assumed", source="D55 (common logit settings)",
@@ -440,8 +457,9 @@ def rows() -> list[dict]:
     return out
 
 
-def summary(data: list[dict]) -> dict:
-    """Counts per city and type."""
+def summary(data: list[dict], exclude: tuple[str, ...] = ()) -> dict:
+    """Counts per city and type, without the parameters whose column `effect` is in ``exclude``."""
+    data = [r for r in data if r.get("effect", "") not in exclude]
     c = Counter((r["city"], r["type"]) for r in data)
     todo = Counter(r["city"] for r in data if "TODO" in r["source"])
     return {city: {**{t: c[(city, t)] for t in TYPES}, "source TODO": todo[city]} for city in [*CITIES, "all"]}
@@ -451,11 +469,16 @@ def main() -> int:
     data = rows()
     OUT.parent.mkdir(exist_ok=True)
     with open(OUT, "w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=["city", "sub_model", "parameter", "value", "unit", "type", "source", "note"])
+        w = csv.DictWriter(fh, fieldnames=["city", "sub_model", "parameter", "value", "unit", "type", "source", "note",
+                                             "effect"], restval="")
         w.writeheader()
         w.writerows(data)
     for city, counts in summary(data).items():
         print(city, counts)
+    for ex in (NO_EFFECT[:1], NO_EFFECT):
+        print("without " + " and ".join(f'"{x}"' for x in ex) + ":")
+        for city, counts in summary(data, exclude=ex).items():
+            print(city, counts)
     print(f"{len(data)} rows -> {OUT.relative_to(ROOT)}")
     return 0
 

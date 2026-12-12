@@ -1,0 +1,62 @@
+{
+ "year": 2040,
+ "rule": "similarity-weighted transfer from Tallinn, Naples and South Westphalia; measure-specific band (D69)",
+ "effects": {
+  "cycling optimisation": -1.394943238754971,
+  "parking management": -0.4273874110216316,
+  "public transport optimisation": -3.023793010533816,
+  "road pricing": -3.9503950703497206,
+  "traffic calming": -2.5911457234146384
+ },
+ "weak": {
+  "cycling optimisation": -0.40453353923894153,
+  "parking management": -0.14103784563713842,
+  "public transport optimisation": -0.7338950686348934,
+  "road pricing": -1.0666066689944247,
+  "traffic calming": -0.7773437170243915
+ },
+ "strong": {
+  "cycling optimisation": -4.129031986714714,
+  "parking management": -0.9530739265782384,
+  "public transport optimisation": -10.432085886341666,
+  "road pricing": -13.470847189892547,
+  "traffic calming": -7.332942397263427
+ },
+ "single": {
+  "TALLINN": {
+   "cycling optimisation": -1.264947327499113,
+   "parking management": -0.3656572390555457,
+   "public transport optimisation": -2.5657662713708507,
+   "road pricing": -2.7659638912857174,
+   "traffic calming": -3.124524113069271
+  },
+  "NAPLES": {
+   "cycling optimisation": -1.7469394768095836,
+   "parking management": -0.5983882435122201,
+   "public transport optimisation": -4.26401000578217,
+   "road pricing": -7.2314662117434105,
+   "traffic calming": -1.1469129449810933
+  },
+  "SOUTH_WESTPHALIA": {
+   "cycling optimisation": -0.4303510428035673,
+   "parking management": -0.6398358178228011,
+   "public transport optimisation": -0.7338950686348934,
+   "road pricing": -1.2166883499900256,
+   "traffic calming": -0.8497412610875998
+  }
+ },
+ "cal_weak": {
+  "cycling": 0.41982110093682073,
+  "parking": 0.7299015077731967,
+  "pt_traveltime": 0.16897883387383217,
+  "road_pricing": 0.22824145119107253,
+  "capacity": 0.14857424860296053
+ },
+ "cal_strong": {
+  "cycling": 2.356717052618869,
+  "parking": 4.918287951319014,
+  "pt_traveltime": 2.0893403927976606,
+  "road_pricing": 2.668694445622244,
+  "capacity": 1.1953690224027993
+ }
+}
