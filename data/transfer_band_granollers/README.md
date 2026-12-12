@@ -1,7 +1,8 @@
 # Transfer band of Granollers (D69)
 
 `response_band.json` is copied unchanged from knowing-city-dashboards, `cities/granollers/data/response_band.json`
-(commit `1da0c19`, 10 December 2026), written by `cities/granollers/scripts/transfer.py` with regsim
+(commit `e15090c` on branch `claude/kind-cerf-g4pz6m`, 12 December 2026: rerun with the donor values after the
+adjustment-rate decision of 11 December 2026), written by `cities/granollers/scripts/transfer.py` with regsim
 `sd_knowing.transfer_effects_weighted` (D55, D56, D69).
 
 - `effects`: central transferred single-measure effects on the car-driver pkm share in 2040 (pp).

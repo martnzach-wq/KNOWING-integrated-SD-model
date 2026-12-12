@@ -1453,8 +1453,9 @@ for _k, _v in dict(
 # fitted to the single-measure effects implied by their semi-elasticities at the intensities of the pathway figure
 # (knowing-city-dashboards cities/granollers/scripts/transfer.py); car occupancy (v8 factor kept) and street greening
 # are not measures of the pathway
-_g.logit_scale, _g.logit_adjustment = 0.1841, 0.7789  # donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0.00 (D56)
-_g.lever_calibration = {"capacity": 0.468, "parking": 2.217, "road_pricing": 0.793, "cycling": 1.215, "pt_traveltime": 0.663, "car_passenger": 0.758, "street_green": 0.0}
+# rerun on 12 December 2026 with the donor values after the adjustment-rate decision of 11 December 2026
+_g.logit_scale, _g.logit_adjustment = 0.1922, 0.5000  # donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0.00 (D56)
+_g.lever_calibration = {"capacity": 0.473, "parking": 2.208, "road_pricing": 0.827, "cycling": 1.193, "pt_traveltime": 0.669, "car_passenger": 0.758, "street_green": 0.0}
 
 # MAED-City BAU of D3.x as reference trajectories of the energy levers (D58): annual growth per sector group from
 # the BAU results (Tallinn D3.3 5.3.3.2: households 2,893 -> 3,044 GWh, services 2,028 -> 2,723 GWh,

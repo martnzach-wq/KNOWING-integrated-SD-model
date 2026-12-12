@@ -23,12 +23,20 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   0.0694, lever factors from `docs/smoothing_refits.json`, variant `c2`; cycling 100 -> 3.958). The mode shares no
   longer follow the start of the measures in 2019 at once (largest kink of the car-driver share 2020 at PI = 1:
   Tallinn 0.668 -> 0.479, Naples 0.686 -> 0.330, South Westphalia 0.266 -> 0.138 pp). Golden files: mobility,
-  energy demand and energy supply of Tallinn, Naples and South Westphalia at PI = 0 and 1; Granollers (its transfer
-  keeps the donor values from before the decision), microclimate and land use unchanged. Pathway / single-measure
+  energy demand and energy supply of Tallinn, Naples and South Westphalia at PI = 0 and 1; microclimate and land use
+  unchanged; Granollers in the next entry. Pathway / single-measure
   RMSE: Tallinn 1.20 / 1.07 -> 1.02 / 1.01 pp, Naples 1.54 / 0.54 -> 1.54 / 0.47 pp, South Westphalia 1.57 / 1.27
   -> 1.70 / 1.22 pp. Emissions 2050 at PI = 1: Tallinn 144.1 -> 144.4 kt, Naples 198.1 -> 197.7 kt, South
   Westphalia 201.5 -> 202.7 kt; cumulative 2019-2050 at PI = 1: 34.88 -> 34.93, 46.02 -> 46.10, 157.10 -> 157.27
   Mt. `logit_adjustment` is listed in `docs/data_provenance.csv` as an author decision ("assumed").
+- Granollers transfer rerun with the donor values after that decision (knowing-city-dashboards commit `e15090c`;
+  `data/transfer_band_granollers/`): logit scale 0.1841 -> 0.1922, adjustment rate 0.7789 -> 0.5, donor weights
+  Tallinn 0.73, Naples 0.27, South Westphalia 0.00; lever factors refitted (capacity 0.473, parking 2.208, road
+  pricing 0.827, cycling 1.193, PT travel time 0.669, car passenger 0.758). Golden files: Granollers PI = 1
+  (mobility, energy demand, energy supply); PI = 0 unchanged, as BAU carries no mode-choice lever. 2050 at PI = 1:
+  car-driver share 51.6 -> 51.1 %, emissions 33.2 -> 33.0 kt (transport 17.58 -> 17.46 kt), final energy 1,350 ->
+  1,349 GWh; cumulative 2019-2050 5.22 Mt unchanged at this precision. D69 band 2050 at PI = 1: weak end 34.6 kt,
+  strong end 28.0 kt. Fig. 5 regenerated.
 - `scripts/refit_smoothing.py` and `scripts/make_smoothing_report.py` run from the configuration before that
   decision (`PRE_DECISION`), so `docs/smoothing.md` stays reproducible as its basis.
 - South Westphalia `lever_calibration["cycling"]` 0.01 -> 0.273 (author decision of 11 December 2026, issue #8):

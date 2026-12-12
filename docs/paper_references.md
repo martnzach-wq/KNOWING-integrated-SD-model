@@ -72,11 +72,12 @@ transfer band of the cross test, in which each demonstrator was transferred from
 of ABM light effect over transferred effect 0.27 and 3.47, median 0.61, 23 effects in 2040 (D56); D69 scales this
 band per measure with the spread of its single-donor ratios (44 ratios), shrunk to the pooled spread
 (`TRANSFER_BAND_BY_MEASURE`). For Granollers the weights are Tallinn 0.73, Naples 0.27 and South Westphalia 0.00
-(logit scale 0.1841, adjustment 0.7789), written to `cities/granollers/data/transfer.json` by
-`cities/granollers/scripts/transfer.py` of knowing-city-dashboards, commit `c7fe8c8` (10 December 2026), with
-regsim at commit `d055615` (pinned in its `requirements.txt`; functions `donor_weights` and
-`transfer_effects_weighted` in `src/regsim/causal/sd_knowing.py`), and taken into `city_config.py` in commit
-`6ced612` of this repository.
+(logit scale 0.1922, adjustment 0.5), written to `cities/granollers/data/transfer.json` by
+`cities/granollers/scripts/transfer.py` of knowing-city-dashboards (first run commit `c7fe8c8`, 10 December 2026;
+rerun on 12 December 2026 with the donor values after the adjustment-rate decision of 11 December 2026, branch
+`claude/kind-cerf-g4pz6m`), with regsim at commit `d055615` (pinned in its `requirements.txt`; functions
+`donor_weights` and `transfer_effects_weighted` in `src/regsim/causal/sd_knowing.py`), and taken into
+`city_config.py` of this repository (`CHANGELOG.md`).
 
 ## KNOWING deliverables
 

@@ -63,6 +63,20 @@ PRE_DECISION = {
         },
     },
     "SOUTH_WESTPHALIA": {"logit_adjustment": 1.0},
+    # transfer from the donor values before the decision (rerun on 12 December 2026)
+    "GRANOLLERS": {
+        "logit_scale": 0.1841,
+        "logit_adjustment": 0.7789,
+        "lever_calibration": {
+            "capacity": 0.468,
+            "parking": 2.217,
+            "road_pricing": 0.793,
+            "cycling": 1.215,
+            "pt_traveltime": 0.663,
+            "car_passenger": 0.758,
+            "street_green": 0.0,
+        },
+    },
 }
 
 

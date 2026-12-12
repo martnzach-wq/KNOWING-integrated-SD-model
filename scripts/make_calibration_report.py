@@ -211,8 +211,7 @@ Parameters per class (city: parameters):
 - **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
   pathway figure (traffic calming, parking, road pricing from 2030, cycling and public transport at 66 % of the
   SUMP measures in 2030 and 100 % in 2040, EV 20/55/80 %, PV 79.9 MWp). The logit scale and adjustment are the
-  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0), from the donor values
-  before the adjustment-rate decision of 11 December 2026; the lever factors are
+  similarity-weighted means of the donors (Tallinn 0.73, Naples 0.27, South Westphalia 0); the lever factors are
   fitted to the transferred single-measure effects at these intensities (knowing-city-dashboards
   `cities/granollers/scripts/transfer.py`); value of time from HEATCO (D55, D56). The reference (PI = 0) keeps the
   2019 energy intensity per inhabitant. The checkpoints of the standalone v8 model are a comparison, not a target.

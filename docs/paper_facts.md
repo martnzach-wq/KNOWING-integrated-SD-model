@@ -36,7 +36,7 @@ the car-driver pkm share by each single measure in 2040.
 | Tallinn | microclimate, mobility, energy demand, energy supply | ABM light base year, pathway shares, 9 single measures; MAED-City direct CO2 2019; district heat fossil-free by 2040; BAU stability 2019-2023; PALM-4U hot-day temperatures; D3.3 CDD reductions | base year exact; pathway RMSE 1.02 pp, MAPE 3.38 %, max 1.68 pp; effects RMSE 1.01 pp, max 3.71 pp; direct CO2 901.1 kt (target 901); BAU drift 0.28 pp; PALM-4U Tmax/Tmin max error 0.051 K (corrected record, Zenodo 10.5281/zenodo.25017130); CDD reductions 0.34 / 0.87 / 1.39 % against 0.8 / 1.0 / 1.2 % (2030 / 2040 / 2050) | D3.3, D2.4, D1.3, PALM-4U (Zenodo 10.5281/zenodo.18256265) |
 | Naples | mobility, energy demand, energy supply (flooding and microclimate optional) | ABM light base year, pathway shares, single measures | base year exact; pathway RMSE 1.54 pp, MAPE 3.66 %, max 2.81 pp; effects RMSE 0.47 pp, max 0.72 pp | D3.4a, D1.3 |
 | South Westphalia | mobility, energy demand, energy supply, land use (heat-health optional) | ABM light base year, pathway and reference shares, single measures; MAED-City passenger transport energy 2019; CLUMondo carbon sink | base year within 0.10 pp; pathway RMSE 1.70 pp, MAPE 3.79 %, max 3.99 pp; effects RMSE 1.22 pp, max 2.44 pp (PT travel time: model -2.82 pp against -0.38 pp; road pricing -1.34 pp against -3.16 pp) | D3.5, D1.3, Zenodo 10.5281/zenodo.18412628 |
-| Granollers (transfer) | mobility, energy demand, energy supply (flooding and microclimate optional) | measures of the KNOWING pathway figure; mode choice transferred from Tallinn (0.73) and Naples (0.27), D56: logit scale 0.1841, adjustment 0.7789, lever factors fitted to the transferred single-measure effects; reference: 2019 energy intensity per inhabitant (`bau_growth` 0.78 %/a), EV fleet share of 2019 (0.2 %); v8 checkpoints (`granollers_integrated_model.py`) as comparison | 2019 within 3 % of v8 (car fossil +2.5 %, PT +2.9 %, active +0.5 %, electricity emissions +0.3 %); after 2019 the v8 trajectories are not reached (strict `xfail`): 2030 car fossil +27.9 %, PT +86.2 %, active -21.0 %; 2050 car fossil +578 %, PT +19.0 %, active -43.2 %, electricity emissions -53.9 % | D3.4b, D1.3, D55, D56, HEATCO |
+| Granollers (transfer) | mobility, energy demand, energy supply (flooding and microclimate optional) | measures of the KNOWING pathway figure; mode choice transferred from Tallinn (0.73) and Naples (0.27), D56: logit scale 0.1922, adjustment 0.5 (donor values after the adjustment-rate decision of 11 December 2026), lever factors fitted to the transferred single-measure effects; reference: 2019 energy intensity per inhabitant (`bau_growth` 0.78 %/a), EV fleet share of 2019 (0.2 %); v8 checkpoints (`granollers_integrated_model.py`) as comparison | 2019 within 3 % of v8 (car fossil +2.5 %, PT +2.9 %, active +0.5 %, electricity emissions +0.3 %); after 2019 the v8 trajectories are not reached (strict `xfail`): 2030 car fossil +27.9 %, PT +86.3 %, active -21.2 %; 2050 car fossil +571 %, PT +21.3 %, active -42.7 %, electricity emissions -54.0 % | D3.4b, D1.3, D55, D56, HEATCO |
 
 Superseded targets, kept as strict `xfail`: Tallinn car share 20 % in 2050 (model 27.9 %, ABM light all measures
 29.87 %), Naples 35 % (model 38.9 %, ABM light 38.10 %).
@@ -102,11 +102,11 @@ in 4 cities.
   reason (for instance no area toll in Granollers and South Westphalia, street greening only in Granollers and
   there with factor 0, no car-occupancy or distance measure in Granollers, land use only in South Westphalia,
   electrolysis in South Westphalia following the hydrogen demand).
-- Granollers: BAU 249.1 kt and PI = 1 33.2 kt in 2050 (gap 216.0 kt; before the recalibration 47.0 and 33.0 kt,
+- Granollers: BAU 249.1 kt and PI = 1 33.0 kt in 2050 (gap 216.1 kt; before the recalibration 47.0 and 33.0 kt,
   when BAU and pathway shared the EV curve and the CETS building and industry rows). The gap 2050
-  (emissions by contribution as in `scripts/make_paper_results.py`): building and industry fuels 127.3 kt, transport fuels 77.3 kt (EV share 0.2 %
-  against 80 %, car-driver pkm share 58.1 % against 51.6 %), local gas CHP power 11.7 kt, grid import -0.4 kt.
-  Removing the EV lever adds 43.0 kt in 2050 in Granollers and 99.8 kt in Tallinn.
+  (emissions by contribution as in `scripts/make_paper_results.py`): building and industry fuels 127.3 kt, transport fuels 77.4 kt (EV share 0.2 %
+  against 80 %, car-driver pkm share 58.1 % against 51.1 %), local gas CHP power 11.7 kt, grid import -0.4 kt.
+  Removing the EV lever adds 42.4 kt in 2050 in Granollers and 99.8 kt in Tallinn.
 
 ## 6. Results table and golden files
 
@@ -117,7 +117,7 @@ Results (`README.md`, `docs/results_table.md`, `scripts/make_results_table.py`, 
 | Tallinn | BAU (PI = 0) | 2607.9 | 1416.3 | 1017.8 | -61 % | 47.82 | 9,439 |
 | Tallinn | PI = 1 | 2607.9 | 1167.8 | 144.4 | -94 % | 34.93 | 6,893 |
 | Granollers | BAU (PI = 0) | 311.9 | 254.6 | 249.1 | -20 % | 8.47 | 1,731 |
-| Granollers | PI = 1 | 311.9 | 190.6 | 33.2 | -89 % | 5.22 | 1,350 |
+| Granollers | PI = 1 | 311.9 | 190.6 | 33.0 | -89 % | 5.22 | 1,349 |
 | Naples | BAU (PI = 0) | 2432.5 | 2484.5 | 2350.1 | -3 % | 78.11 | 8,807 |
 | Naples | PI = 1 | 2432.5 | 1834.4 | 197.7 | -92 % | 46.10 | 5,965 |
 | South Westphalia | BAU (PI = 0) | 10938.8 | 9827.6 | 8423.4 | -23 % | 308.81 | 49,526 |
@@ -143,6 +143,8 @@ Golden-file changes since the handover (`CHANGELOG.md`):
   Tallinn and South Westphalia with the adjustment rate alone, Naples with the joint refit; mobility, energy demand
   and supply of these three cities at PI = 0 and 1. Emissions 2050 at PI = 1: Tallinn 144.1 -> 144.4 kt, Naples
   198.1 -> 197.7 kt, South Westphalia 201.5 -> 202.7 kt.
+- Granollers transfer rerun with these donor values (logit scale 0.1841 -> 0.1922, adjustment 0.7789 -> 0.5, lever
+  factors refitted): mobility, energy demand and supply at PI = 1. Emissions 2050 at PI = 1 33.2 -> 33.0 kt.
 - Granollers recalibration (pathway-figure measures, own reference): PI = 0 and PI = 1. Emissions 2050: BAU 47.0 ->
   249.1 kt, PI = 1 33.0 -> 33.2 kt.
 - Tallinn microclimate refitted to the corrected PALM-4U record: `tmax`, `tmax_features`, `dT_mean` (PI 0 and 1, up
@@ -163,8 +165,8 @@ Changes against the previous generation (`57f9216`):
 - Fig. 6 (`fig6_tallinn_*.csv`) and `emissions_naples.csv`, `emissions_south_westphalia.csv`: BAU household cooling
   (all three) and the South Westphalia road-pricing refit.
 - Fig. 8b (`fig8b_granollers_car_share.csv`): the current Granollers configuration. Car-driver pkm share 2050:
-  BAU 58.1 % (constant from 2019; before 59.1 %), PI = 1 51.6 % (before 50.1 %); with Tallinn's mode-choice
-  parameters BAU 58.1 %, PI = 1 51.6 % (before 61.1 % and 50.1 %).
+  BAU 58.1 % (constant from 2019; before 59.1 %), PI = 1 51.1 % (before 50.1 %; 51.6 % with the donor values before the
+  adjustment-rate decision); with Tallinn's mode-choice parameters BAU 58.1 %, PI = 1 51.8 % (before 61.1 % and 50.1 %).
 
 ## 8. Optional modules (off in the results above)
 
@@ -223,7 +225,7 @@ recalibration):
 - `band` (0.27 to 3.5 times the transferred factors, D56): sum 1.877. Off by up to +121 % (active modes 2050),
   +71 % (PT 2030) and +27 % (car fossil 2030, 2050); logit scale on its upper bound 2. Car-driver share at PI = 1
   56.9 % in 2030 and 11.3 % in 2050.
-- Transfer (`GRANOLLERS`, Fig. 8b now): car-driver share at PI = 1 51.6 % in 2050
+- Transfer (`GRANOLLERS`, Fig. 8b now): car-driver share at PI = 1 51.1 % in 2050
   (`paper/fig8b_granollers_car_share.csv`).
 
 Neither fit reproduces the v8 trajectories. The v8 pathway (car fossil -97 %, PT -42 % by 2030 and back above

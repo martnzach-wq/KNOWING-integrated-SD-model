@@ -37,15 +37,15 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | tallinn | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | mobility | capacity | +1.99 | +0.00 | +3.12 | +0.44 | +0.02 |  | car-driver pkm share (pp) up |
-| granollers | mobility | parking | +0.26 | +0.00 | +0.41 | +0.06 | +0.00 |  | car-driver pkm share (pp) up |
+| granollers | mobility | capacity | +2.12 | +0.00 | +3.31 | +0.46 | +0.02 |  | car-driver pkm share (pp) up |
+| granollers | mobility | parking | +0.27 | +0.00 | +0.43 | +0.06 | +0.00 |  | car-driver pkm share (pp) up |
 | granollers | mobility | area_toll | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | mobility | road_pricing | +2.98 | +0.00 | +4.66 | +0.66 | +0.02 |  | car-driver pkm share (pp) up |
-| granollers | mobility | cycling | +0.91 | +0.00 | +2.31 | +0.27 | +0.01 |  | car-driver pkm share (pp) up |
-| granollers | mobility | pt_traveltime | +3.15 | +0.00 | +4.33 | +0.65 | +0.02 |  | car-driver pkm share (pp) up |
+| granollers | mobility | road_pricing | +3.26 | +0.00 | +5.11 | +0.72 | +0.02 |  | car-driver pkm share (pp) up |
+| granollers | mobility | cycling | +0.92 | +0.00 | +2.34 | +0.28 | +0.01 |  | car-driver pkm share (pp) up |
+| granollers | mobility | pt_traveltime | +3.34 | +0.00 | +4.59 | +0.69 | +0.02 |  | car-driver pkm share (pp) up |
 | granollers | mobility | distance | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | mobility | car_passenger | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| granollers | mobility | ev | -3.00 | -79.80 | +109.76 | +42.96 | +0.60 |  | emissions (kt) up |
+| granollers | mobility | ev | -3.08 | -79.80 | +108.26 | +42.42 | +0.60 |  | emissions (kt) up |
 | granollers | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | energy demand | households | +0.00 | +0.00 | +13.30 | +18.15 | +0.27 |  | emissions (kt) up |
 | granollers | energy demand | services | +0.00 | +0.00 | +90.73 | +32.51 | +0.54 |  | emissions (kt) up |
@@ -110,28 +110,28 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | south_westphalia | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -525.44 | land sink (kt) down |
 | south_westphalia | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -157.11 | land sink (kt) down |
 
-## Granollers: BAU and PI = 1 differ by 216.0 kt in 2050
+## Granollers: BAU and PI = 1 differ by 216.1 kt in 2050
 
-Total emissions 2050: BAU 249.1 kt, PI = 1 33.2 kt.
+Total emissions 2050: BAU 249.1 kt, PI = 1 33.0 kt.
 
 | part | BAU (kt) | PI = 1 (kt) | difference (kt) |
 |---|---:|---:|---:|
-| em_transport | 94.89 | 17.58 | -77.32 |
+| em_transport | 94.89 | 17.46 | -77.43 |
 | em_other | 136.77 | 9.45 | -127.32 |
 | em_elec_prod | 13.50 | 1.80 | -11.70 |
 | em_elec_imp | 3.94 | 4.32 | +0.38 |
 | em_dh | 0.00 | 0.00 | +0.00 |
-| total_emissions_kt | 249.10 | 33.15 | -215.95 |
+| total_emissions_kt | 249.10 | 33.04 | -216.07 |
 
 - **EV fleet.** The reference keeps the 2019 fleet share (0.2 % in 2050), the pathway reaches 80 %;
-  removing the EV lever alone adds 43.0 kt in 2050.
+  removing the EV lever alone adds 42.4 kt in 2050.
 - **Buildings and industry.** Granollers has no MAED-City BAU: the reference keeps the 2019 energy intensity per
   inhabitant and grows with the population (`bau_growth` 0.78 %/a), the pathway follows the CETS row (PAESC -40 %
   by 2030, net zero 2050). Building and industry fuels carry 127.3 kt.
 - **Local power supply.** The supply levers carry 11.7 kt (local fossil power); removing the
   `other` group (gas CHP) alone adds 11.6 kt, the PV group 0.6 kt.
-- **Mobility.** The mode shift lowers the car-driver pkm share from 58.1 % to 51.6 % and transport
-  emissions by 77.3 kt; street greening is off (lever factor 0) and there is no area toll or
+- **Mobility.** The mode shift lowers the car-driver pkm share from 58.1 % to 51.1 % and transport
+  emissions by 77.4 kt; street greening is off (lever factor 0) and there is no area toll or
   distance lever.
 
 Buildings and industry carry most of the gap, followed by transport (mode shift and EV fleet) and local supply.
