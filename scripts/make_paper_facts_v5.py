@@ -332,7 +332,8 @@ CAUSES = {
     "sources of the Granollers transfer, "
     "bau_row_ratio, electrolysis_follows_h2_demand and South Westphalia vkm_from_driver_km / "
     "car_fossil_efficiency_index added; nine TODO sources resolved; new type literature for the adjustment rate "
-    "(bound 0.5 inside the short-run / long-run ratios of the literature, docs/calibration.md)",
+    "(bound 0.5 inside the short-run / long-run ratios of the literature, docs/calibration.md); "
+    "dh_chp_boiler_import_heat of Tallinn and South Westphalia added (14 December 2026)",
 }
 
 
@@ -355,6 +356,12 @@ POPULATION_ITEMS = {
 }
 # of these, items whose value at 86c6c55 equals draft v5 (changed by 1ebf5aa only)
 POPULATION_ONLY = {"Remaining transport share of 2050 PI = 1 emissions"}
+DH_HEAT = (
+    "heat of fossil CHP plants of the supply table fills the district-heat gap in Tallinn and South Westphalia "
+    "instead of the electric boilers (`dh_chp_boiler_import_heat`, CHANGELOG Unreleased, 14 December 2026)"
+)
+# items whose value differs between 1ebf5aa (switch off) and the switch on (section 4 run at both, 14 December 2026)
+DH_HEAT_ONLY = {"Tallinn 2019 grid import share"}
 
 
 def cause(item: str) -> str:
@@ -363,6 +370,8 @@ def cause(item: str) -> str:
         return CAUSES[item]
     if item in POPULATION_ONLY:
         return POPULATION
+    if item in DH_HEAT_ONLY:
+        return DH_HEAT
     if "South Westphalia" not in item and ("Tallinn" in item or "Naples" in item):
         dec = ADJUSTMENT
     else:

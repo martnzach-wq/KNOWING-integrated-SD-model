@@ -10,12 +10,12 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 7 | 1 | 23 | 3 |
+| Tallinn | 6 | 35 | 7 | 1 | 24 | 3 |
 | Granollers | 8 | 2 | 4 | 0 | 38 | 0 |
 | Naples | 7 | 34 | 4 | 1 | 26 | 3 |
-| South Westphalia | 5 | 36 | 6 | 1 | 20 | 4 |
+| South Westphalia | 5 | 36 | 6 | 1 | 21 | 4 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 30 | 108 | 21 | 3 | 110 | 10 |
+| total | 30 | 108 | 21 | 3 | 112 | 10 |
 
 Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
 perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
@@ -24,23 +24,23 @@ Without the parameters of no effect under logit:
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 5 | 1 | 19 | 3 |
+| Tallinn | 6 | 35 | 5 | 1 | 20 | 3 |
 | Granollers | 8 | 2 | 2 | 0 | 35 | 0 |
 | Naples | 6 | 34 | 2 | 1 | 23 | 3 |
-| South Westphalia | 5 | 36 | 4 | 1 | 16 | 3 |
+| South Westphalia | 5 | 36 | 4 | 1 | 17 | 3 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 29 | 108 | 13 | 3 | 96 | 9 |
+| total | 29 | 108 | 13 | 3 | 98 | 9 |
 
 Without the parameters of no effect under logit or in this configuration:
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 32 | 5 | 1 | 17 | 3 |
+| Tallinn | 6 | 33 | 5 | 1 | 18 | 3 |
 | Granollers | 6 | 2 | 2 | 0 | 31 | 0 |
-| Naples | 6 | 29 | 2 | 1 | 21 | 3 |
-| South Westphalia | 5 | 31 | 4 | 1 | 16 | 3 |
+| Naples | 6 | 30 | 2 | 1 | 21 | 3 |
+| South Westphalia | 5 | 32 | 4 | 1 | 17 | 3 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 27 | 95 | 13 | 3 | 88 | 9 |
+| total | 27 | 98 | 13 | 3 | 90 | 9 |
 
 Parameters per class (city: parameters):
 
@@ -50,10 +50,10 @@ Parameters per class (city: parameters):
   - Naples: `attr_distinction`, `attr_offset`, `base_attr_by_mode_and_zone`, `mode_change_damping`, `mode_change_destination_weighting`, `pt_cost_by_zone`
   - South Westphalia: `attr_distinction`, `attr_offset`, `base_attr_by_mode_and_zone`, `mode_change_damping`, `mode_change_destination_weighting`, `pt_cost_by_zone`
 - **no effect in this configuration**
-  - Tallinn: `cooling_degree_days`, `initial_travel_speed`, `policy_cycling_attractiveness`, `policy_ev_adoption_adaptation`, `pop_net_increase_od`
+  - Tallinn: `cooling_degree_days`, `initial_travel_speed`, `policy_cycling_attractiveness`, `policy_ev_adoption_adaptation`
   - Granollers: `area_toll_applicable`, `initial_trip_length_internal`, `initial_trip_length_od`, `policy_cycling_attractiveness`, `policy_street_green`, `shorter_trips_rechoose_mode`
-  - Naples: `access_time_by_mode`, `cooling_degree_days`, `initial_travel_speed`, `initial_trip_length_internal`, `initial_trip_length_od`, `policy_cycling_attractiveness`, `pop_net_increase_od`
-  - South Westphalia: `area_toll_applicable`, `cooling_degree_days`, `initial_travel_speed`, `policy_cycling_attractiveness`, `pop_net_increase_od`
+  - Naples: `access_time_by_mode`, `cooling_degree_days`, `initial_travel_speed`, `initial_trip_length_internal`, `initial_trip_length_od`, `policy_cycling_attractiveness`
+  - South Westphalia: `area_toll_applicable`, `cooling_degree_days`, `initial_travel_speed`, `policy_cycling_attractiveness`
 
 ## Method
 
@@ -347,13 +347,13 @@ district heat; with the Tallinn factor they would be higher by:
 
 | PI | year | waste CHP heat + power (GWh) | total emissions (kt) | with 379 t/GWh (kt) | difference (kt) | difference (%) |
 |---|---:|---:|---:|---:|---:|---:|
-| 0 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
-| 0 | 2030 | 413.0 | 9846.7 | 10003.2 | +156.5 | +1.6 |
-| 0 | 2040 | 413.0 | 9300.9 | 9457.4 | +156.5 | +1.7 |
-| 0 | 2050 | 413.0 | 8364.0 | 8520.6 | +156.5 | +1.9 |
-| 1 | 2019 | 413.0 | 10938.8 | 11095.3 | +156.5 | +1.4 |
-| 1 | 2030 | 494.6 | 6428.3 | 6615.8 | +187.5 | +2.9 |
-| 1 | 2040 | 568.8 | 2583.4 | 2799.0 | +215.6 | +8.3 |
+| 0 | 2019 | 413.0 | 10906.4 | 11062.9 | +156.5 | +1.4 |
+| 0 | 2030 | 413.0 | 9834.3 | 9990.8 | +156.5 | +1.6 |
+| 0 | 2040 | 413.0 | 9294.3 | 9450.8 | +156.5 | +1.7 |
+| 0 | 2050 | 413.0 | 8363.2 | 8519.7 | +156.5 | +1.9 |
+| 1 | 2019 | 413.0 | 10906.4 | 11062.9 | +156.5 | +1.4 |
+| 1 | 2030 | 494.6 | 6420.3 | 6607.8 | +187.5 | +2.9 |
+| 1 | 2040 | 568.8 | 2581.3 | 2796.9 | +215.6 | +8.4 |
 | 1 | 2050 | 643.0 | 196.5 | 440.2 | +243.7 | +124.0 |
 
 ## Granollers: v8 checkpoints (PI = 1)

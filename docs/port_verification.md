@@ -313,9 +313,11 @@ compared: the published model has no wind or hydro power (subscript `electricity
   `TR InitialTrips`. Until 1.0.0-rc1 the port left the term out.
 - **Heat of fossil CHP plants, heat-only biomass boilers and heat imports:** Vensim reads none of these rows of the
   supply table, so their heat goes to the electric boilers with the gap (Tallinn: Peat CHP 26 GWh in 2019; South
-  Westphalia: Natural Gas CHP 18 and Peat CHP 64 GWh). The port does the same by default
-  (`EnergySupplyConfig.dh_chp_boiler_import_heat` False); a city that switches it on fills the gap with these
-  sources first.
+  Westphalia: Natural Gas CHP 18 and Peat CHP 64 GWh). With `EnergySupplyConfig.dh_chp_boiler_import_heat` (on for
+  Tallinn and South Westphalia since 14 December 2026, off for Granollers and Naples, which have none of these rows)
+  these sources fill the gap first. The port therefore deviates from Vensim in these two cities: the electric boilers
+  of 2019 supply 0 instead of 25.95 GWh (Tallinn) and 0 instead of 80.23 GWh (South Westphalia), and the grid-import
+  emissions of 2019 are lower by 20.5 and 32.4 kt (CHANGELOG).
 
 ## Land use
 

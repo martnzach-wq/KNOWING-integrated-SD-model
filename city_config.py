@@ -740,6 +740,7 @@ TALLINN = CityConfig(
     energy_supply=EnergySupplyConfig(
         xlsx_path=_resolve_data_path("Supply_Data_Tallinn.xlsx"),
         has_district_heating=True,
+        dh_chp_boiler_import_heat=True,  # Peat CHP heat of the supply table (26 GWh in 2019)
         # district heat accounted as in MAED-City (D3.3: 901 kt direct CO2 in 2019): boilers by fuel input [A] and the
         # fossil part of the Iru waste CHP, calibrated to the 901 kt (379 t/GWh of heat and power output) [A]
         dh_boiler_efficiency=0.9,
@@ -1287,6 +1288,7 @@ SOUTH_WESTPHALIA = CityConfig(
     energy_supply=EnergySupplyConfig(
         xlsx_path=_resolve_data_path("Supply_Data_SouthWestphalia.xlsx"),
         has_district_heating=True,
+        dh_chp_boiler_import_heat=True,  # Natural Gas CHP and Peat CHP heat of the supply table (82 GWh in 2019)
         grid_emission_factor={2019: 0.40, 2030: 0.15, 2050: 0.01},
         plater_pv_target_2050=7003.0,
         fossil_power_dispatch_mode="demand_filling",

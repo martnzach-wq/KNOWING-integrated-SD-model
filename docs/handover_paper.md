@@ -1,7 +1,7 @@
 # Handover to the paper (state of 14 December 2026)
 
-Model state: branch `claude/kind-cerf-g4pz6m`, commit `1ebf5aa` (model) and the regenerated facts after it, pull
-request #30, not yet merged. The tag `v1.0.0-rc1` is not set yet. Regenerate the quoted numbers from the merged
+Model state: head of branch `claude/kind-cerf-g4pz6m` (model changes `1ebf5aa` and the district-heat switch of item 3),
+pull request #30, not yet merged. The tag `v1.0.0-rc1` is not set yet. Regenerate the quoted numbers from the merged
 commit before submission (`scripts/make_paper_facts_v5.py`, `scripts/software_facts.py --tests`).
 
 All numbers below are taken from files written by script runs; the file is named with each item.
@@ -22,14 +22,22 @@ All numbers below are taken from files written by script runs; the file is named
    capacity per year instead of zero after ten years. South Westphalia at PI = 0: 464 (2020), 180 (2029), 162 (2030),
    20 GWh (2050); the step of -283 kt in 2030 of its reference is gone. Port verification `power_fossil` max
    difference to Vensim 9.92 -> 1.15 GWh.
-3. **Adjustment rate** (no model change): literature basis of the bound 0.5 in `docs/calibration.md`, section
+3. **District heat of fossil CHP plants** (`EnergySupplyConfig.dh_chp_boiler_import_heat`; `CHANGELOG.md`,
+   Unreleased). Vensim does not read the heat of the fossil CHP rows of the supply table and assigns it to the
+   electric boilers. The port now fills the district-heat gap with this heat first in Tallinn (Peat CHP, 25.95 GWh in
+   2019) and South Westphalia (Natural Gas CHP 18 and Peat CHP 64 GWh in 2019); both fall to 0 by 2050. This is a
+   second deliberate deviation from Vensim (`docs/port_verification.md`, section "Energy supply"). Total emissions
+   2019: Tallinn 2,607.9 -> 2,587.5 kt, South Westphalia 10,938.8 -> 10,906.4 kt; 2050 at PI = 1 unchanged (148.7 and
+   196.5 kt); results table in `README.md`.
+4. **Adjustment rate** (no model change): literature basis of the bound 0.5 in `docs/calibration.md`, section
    "Adjustment rate"; new provenance type `literature`; new `docs/limitations.md`.
 
 ## Numbers of the draft that change
 
 `docs/paper_facts_v5.md`, section "Numbers quoted in draft v5": the table gives draft v5, the current value and the
-cause of each change. Eleven items change with the fixes above (cause column names them); "Remaining transport
-share of 2050 PI = 1 emissions" changes with these fixes only. Tests: 331 passed, 16 xfailed (commit `1ebf5aa`).
+cause of each change. Eleven items change with items 1 and 2 (cause column names them); "Remaining transport
+share of 2050 PI = 1 emissions" changes with these fixes only, "Tallinn 2019 grid import share" with item 3 only
+(65 %, 1,686.4 of 2,587.5 kt). Tests: 331 passed, 16 xfailed (`docs/software_facts.md`).
 Figure data `paper/*.csv` and `paper/figures/` are regenerated (`paper/README.md`).
 
 ## Reading of the time series

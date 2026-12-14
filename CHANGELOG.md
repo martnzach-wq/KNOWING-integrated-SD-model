@@ -10,8 +10,8 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   table (`EnergySupplyConfig.dh_chp_boiler_import_heat`, default False as in Vensim). Switched on, they fill the gap
   between heat demand and the other sources in this order, each at most its stated or capacity-scaled output,
   before the electric boilers; they carry no emissions of their own (the CHP fuel is counted with the CHP
-  electricity). New outputs `heat_fossil_chp`, `heat_biomass_boiler`, `heat_import` (zero for every demonstrator):
-  the golden files of energy supply gain these three columns, all other values unchanged.
+  electricity). New outputs `heat_fossil_chp`, `heat_biomass_boiler`, `heat_import`: the golden files of energy supply
+  gain these three columns.
 
 ### Fixed
 
@@ -30,6 +30,15 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
   1.2 GWh (2050). Port verification: `power_fossil` max difference to Vensim 9.92 -> 1.15 GWh.
 
 ### Changed
+
+- Energy supply: `dh_chp_boiler_import_heat` switched on for Tallinn (Peat CHP heat, 25.95 GWh in 2019, 0 in 2050)
+  and South Westphalia (Natural Gas CHP 18 and Peat CHP 64 GWh in 2019, 0 in 2050); Granollers and Naples have none of
+  these rows. Their heat no longer goes to the electric boilers, so the electricity demand, net import and grid-import
+  emissions fall; the port deviates from Vensim here (`docs/port_verification.md`). Golden files of energy supply
+  change for both cities. Total emissions (kt): Tallinn 2019 2,607.9 -> 2,587.5, PI = 0 2030 1,429.4 -> 1,424.2 and
+  2050 1,050.4 -> 1,049.9, PI = 1 2030 1,178.6 -> 1,176.1, 2050 unchanged 148.7; South Westphalia 2019 10,938.8 ->
+  10,906.4, PI = 0 2030 9,846.7 -> 9,834.3 and 2050 8,364.0 -> 8,363.2, PI = 1 2030 6,428.3 -> 6,420.3, 2050
+  unchanged 196.5 (README results table). Final energy demand is unchanged.
 
 - `docs/calibration.md`: new section "Adjustment rate" with the literature basis of the bound 0.5 (short-run /
   long-run elasticity ratios of the partial adjustment model, inertia in panel studies of mode choice). New

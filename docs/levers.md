@@ -31,7 +31,7 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | tallinn | energy supply | pv | +0.00 | +0.00 | +0.00 | +2.19 | +0.22 |  | emissions (kt) up |
 | tallinn | energy supply | wind | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | energy supply | hydro | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| tallinn | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +228.06 | +3.91 |  | emissions (kt) up |
+| tallinn | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +228.06 | +3.99 |  | emissions (kt) up |
 | tallinn | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | energy supply | other | +0.00 | +0.00 | +0.00 | +16.56 | -0.45 |  | mixed |
 | tallinn | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
@@ -95,7 +95,7 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | south_westphalia | mobility | car_passenger | +0.00 | +0.00 | +0.05 | +0.00 | +0.00 | +0.00 | car-driver pkm share (pp) up |
 | south_westphalia | mobility | ev | -0.31 | -90.80 | +5280.60 | +1372.76 | +25.52 | +0.00 | emissions (kt) up |
 | south_westphalia | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
-| south_westphalia | energy demand | households | +0.00 | +0.00 | +4955.20 | +1654.55 | +29.97 | +0.00 | emissions (kt) up |
+| south_westphalia | energy demand | households | +0.00 | +0.00 | +4955.20 | +1654.55 | +30.21 | +0.00 | emissions (kt) up |
 | south_westphalia | energy demand | services | +0.00 | +0.00 | -92.66 | +601.42 | +7.90 | +0.00 | emissions (kt) up |
 | south_westphalia | energy demand | industry | +0.00 | +0.00 | +4257.90 | +3203.95 | +45.76 | +0.00 | emissions (kt) up |
 | south_westphalia | energy demand | freight | +0.00 | +0.00 | +1222.98 | +481.57 | +7.97 | +0.00 | emissions (kt) up |
@@ -103,7 +103,7 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | south_westphalia | energy supply | pv | +0.00 | +0.00 | +0.00 | +56.35 | +7.84 | +0.00 | emissions (kt) up |
 | south_westphalia | energy supply | wind | +0.00 | +0.00 | +0.00 | +107.69 | +14.99 | +256.12 | emissions (kt) up |
 | south_westphalia | energy supply | hydro | +0.00 | +0.00 | +0.00 | +2.11 | +0.29 | +0.00 | emissions (kt) up |
-| south_westphalia | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +80.76 | +2.07 | +0.00 | emissions (kt) up |
+| south_westphalia | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +79.94 | +1.96 | +0.00 | emissions (kt) up |
 | south_westphalia | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
 | south_westphalia | energy supply | other | +0.00 | +0.00 | +0.00 | +4.26 | -0.87 | +0.00 | mixed |
 | south_westphalia | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -452.68 | land sink (kt) down |
