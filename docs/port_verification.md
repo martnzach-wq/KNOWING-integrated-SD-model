@@ -311,6 +311,11 @@ compared: the published model has no wind or hydro power (subscript `electricity
 - **Trips of the population change:** both add trips for the change of the population (`TR DemandIncreasePop`);
   the port leaves out the factor 12 of the Vensim equation, which gives a new resident twelve times the trips of
   `TR InitialTrips`. Until 1.0.0-rc1 the port left the term out.
+- **Heat of fossil CHP plants, heat-only biomass boilers and heat imports:** Vensim reads none of these rows of the
+  supply table, so their heat goes to the electric boilers with the gap (Tallinn: Peat CHP 26 GWh in 2019; South
+  Westphalia: Natural Gas CHP 18 and Peat CHP 64 GWh). The port does the same by default
+  (`EnergySupplyConfig.dh_chp_boiler_import_heat` False); a city that switches it on fills the gap with these
+  sources first.
 
 ## Land use
 

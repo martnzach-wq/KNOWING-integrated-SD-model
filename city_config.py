@@ -371,6 +371,14 @@ class EnergySupplyConfig:
     # ES InstalledCapacity fossile / 10); 0: the capacity follows the supply table only
     fossil_power_decay_per_year: float = 0.1
 
+    # district heat also from heat imports (DH Import), heat-only biomass boilers (DH Biomass Boiler) and fossil CHP
+    # plants (Natural Gas CHP, Peat CHP) of the supply table: in this order they fill the gap between the heat demand
+    # and the other sources, each at most its stated or capacity-scaled output, before the electric boilers take the
+    # rest. No emissions of their own: the CHP fuel is counted with the CHP electricity (fossil_power_emission_factor),
+    # biomass and imports carry none. False: as the Vensim model, which reads none of these rows and gives their heat
+    # to the electric boilers
+    dh_chp_boiler_import_heat: bool = False
+
     # Local fossil power emission factor, kg CO2/kWh. Tallinn's .mdl uses
     # a blended 0.55 (oil/gas/peat/biogas mix); Granollers' script uses
     # 0.45 kt/GWh specifically for its single Gas CHP technology (the

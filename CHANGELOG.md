@@ -4,6 +4,15 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ## Unreleased
 
+### Added
+
+- Energy supply: district heat from heat imports, heat-only biomass boilers and fossil CHP plants of the supply
+  table (`EnergySupplyConfig.dh_chp_boiler_import_heat`, default False as in Vensim). Switched on, they fill the gap
+  between heat demand and the other sources in this order, each at most its stated or capacity-scaled output,
+  before the electric boilers; they carry no emissions of their own (the CHP fuel is counted with the CHP
+  electricity). New outputs `heat_fossil_chp`, `heat_biomass_boiler`, `heat_import` (zero for every demonstrator):
+  the golden files of energy supply gain these three columns, all other values unchanged.
+
 ### Fixed
 
 - Mobility: trips of the population change (Vensim `TR DemandIncreasePop`), left out of the port until now. New
