@@ -10,6 +10,8 @@ Usage: python scripts/make_calibration_report.py
 
 from __future__ import annotations
 
+import math
+
 import pandas as pd
 
 import calibration_targets as ct
@@ -20,6 +22,82 @@ from run_model import ROOT, get_city
 OUT = ct.ROOT / "docs" / "calibration.md"
 NAMES = {"tallinn": "Tallinn", "granollers": "Granollers", "naples": "Naples", "south_westphalia": "South Westphalia"}
 
+
+
+# short-run / long-run ratios of the partial adjustment model (a = SR / LR) reported in the literature
+ADJ_SOURCES = [
+    ("US transit, 198 agencies 1991-2012: fare elasticity -0.34 short run, -0.66 long run; 90 % of the adjustment "
+     "within 18 to 36 months", -0.34 / -0.66, "Schimek 2015"),
+    ("Canadian transit, 99 agencies 2002-2016: fare -0.24 / -1.1, service 0.28 / 1.3", -0.24 / -1.1, "Li et al. 2020"),
+    ("Review of price elasticities: long run 1.5 to 3 times the short run", (1 / 3, 1 / 1.5), "Goodwin 1992"),
+    ("Road traffic and fuel price: about a third of the long-run effect in the first year", 1 / 3,
+     "Goodwin, Dargay and Hanly 2004"),
+]
+
+ADJ_REFERENCES = [
+    "Cantillo, V., Ortúzar, J. de D. and Williams, H. C. W. L. (2007). Modeling discrete choices in the presence of "
+    "inertia and serial correlation. *Transportation Science*.",
+    "Goodwin, P. B. (1992). A review of new demand elasticities with special reference to short and long run "
+    "effects of price changes. *Journal of Transport Economics and Policy* 26(2).",
+    "Goodwin, P., Dargay, J. and Hanly, M. (2004). Elasticities of road traffic and fuel consumption with respect "
+    "to price and income: a review. *Transport Reviews* 24(3).",
+    "Guajardo Ortega, M. F. et al. (2024). Mode choice inertia and shock: three months of almost fare-free public "
+    "transport in Germany. *Economics of Transportation*.",
+    "La Paix Puello, L. et al. (2021). The influence of panel effects and inertia on travel cost elasticities for "
+    "car use and public transport. *Transportation*.",
+    "Li, L. et al. (2020). Empirical analysis of long-run elasticities and asymmetric effects of transit demand "
+    "determinants. *Transportation Research Record*.",
+    "Meaney, A. et al. (Oxera) (2005). How do rail passengers respond to change? European Transport Conference.",
+    "Schimek, P. (2015). Dynamic estimates of fare elasticity for U.S. public transit. *Transportation Research "
+    "Record*.",
+    "Wardman, M. (2022). Meta-analysis of price elasticities of travel demand in Great Britain: update and "
+    "extension. *Transportation Research Part A*.",
+]
+
+
+def years_to(a: float, share: float = 0.9) -> float:
+    """Years until the given share of the long-run effect is reached under partial adjustment with rate a."""
+    return math.inf if a <= 0 else (0.0 if a >= 1 else math.log(1 - share) / math.log(1 - a))
+
+
+def adjustment_literature() -> str:
+    a_cfg = 0.5
+    rates = [x for _, a, _ in ADJ_SOURCES for x in (a if isinstance(a, tuple) else (a,))]
+    rows = "\n".join(
+        f"| {a:.2f} | {100 * a:.0f} % | {years_to(a):.1f} |" for a in (1.0, 0.7, a_cfg, 0.3)
+    )
+    def fa(a) -> str:
+        return f"{a[0]:.2f} to {a[1]:.2f}" if isinstance(a, tuple) else f"{a:.2f}"
+
+    src = "\n".join(f"- {t} (a = {fa(a)}; {r})." for t, a, r in ADJ_SOURCES)
+    refs = "\n".join(f"- {r}" for r in ADJ_REFERENCES)
+    return f"""## Adjustment rate
+
+The mode shares approach the logit equilibrium by the share a of the remaining gap per year (partial adjustment).
+In the partial adjustment model of the transport-demand literature the same a is the ratio of the short-run to the
+long-run elasticity, and the long-run effect is reached to 90 % after ln 0.1 / ln(1 - a) years:
+
+| a | effect in the first year | years to 90 % |
+|---:|---:|---:|
+{rows}
+
+Reported values:
+
+{src}
+- Rail in Great Britain, over 700 flows: adjustment to the long run takes one to four years; the earlier handbook
+  assumption of the full effect within one year (a = 1) is rejected (Meaney et al. 2005). Wardman (2022) gives a
+  meta-analysis of the length of the long run (386 observations, 47 studies).
+- Panel studies of mode choice find inertia, strongest for the car; models without it overstate the response to
+  measures (Cantillo et al. 2007; La Paix Puello et al. 2021; Guajardo Ortega et al. 2024).
+
+The reported ratios span a = {min(rates):.2f} to {max(rates):.2f}. The bound a <= {a_cfg:g} lies inside this range
+(time constant {-1 / math.log(1 - a_cfg):.2f} years); a = 1, the fitted value of South Westphalia before the
+bound, lies outside it. The studies measure the response of demand to prices and service; the model applies the
+ratio to the mode shares, with one rate for all measures (`docs/limitations.md`).
+
+References:
+
+{refs}"""
 
 def md(df: pd.DataFrame, fmt: dict | None = None) -> str:
     fmt = fmt or {}
@@ -200,7 +278,7 @@ Parameters per class (city: parameters):
   of {li.FIT_BOUNDS[0]:g} and {li.FIT_BOUNDS[1]:g} lie on a bound (section "Identifiability"). The fit itself ran in
   the regsim workspace; this repository holds the resulting values. The adjustment rate is bounded to 0.5 (author
   decision of 11 December 2026, `docs/smoothing.md`): set alone in Tallinn and South Westphalia, with the joint
-  refit of `scripts/refit_smoothing.py` (variant `c2`) in Naples.
+  refit of `scripts/refit_smoothing.py` (variant `c2`) in Naples. Literature basis: section "Adjustment rate".
 - **Base year.** Trip lengths per zone, class and mode come from the ABM light export (`centroid` pkm method), so
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
@@ -219,6 +297,8 @@ Parameters per class (city: parameters):
   the pivot-point logit (`mode_change_damping`, `attr_offset`, `attr_distinction`, `base_attr_by_mode_and_zone`,
   the destination weighting, the CDD compensation of the base attractiveness, the PT fare `pt_cost_by_zone`); they
   are flagged in `docs/data_provenance.csv` (column `effect`, section "Parameter provenance").
+
+{adjustment_literature()}
 
 ## Calibrated parameters
 

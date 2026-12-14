@@ -2,6 +2,15 @@
 
 All changes of model behaviour or of the golden files in `tests/golden/` are listed here with their reason.
 
+## Unreleased
+
+### Changed
+
+- `docs/calibration.md`: new section "Adjustment rate" with the literature basis of the bound 0.5 (short-run /
+  long-run elasticity ratios of the partial adjustment model, inertia in panel studies of mode choice). New
+  provenance type `literature` in `docs/data_provenance.csv`; `logit_adjustment` of Tallinn, Naples and South
+  Westphalia moves from `assumed` to `literature`. New `docs/limitations.md`. No model or golden-file change.
+
 ## 1.0.0-rc1 - 2026-12-12
 
 ### Added

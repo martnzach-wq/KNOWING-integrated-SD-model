@@ -312,7 +312,7 @@ def section4() -> pd.DataFrame:
         ),
         ("Commits", "143 in total, 121 authored by Claude (121 + 4 co-author trailers by model version)", commits()),
         (
-            "Provenance (observed / DM output / calibrated / assumed / TODO)",
+            "Provenance (observed / DM output / calibrated / literature (release candidate only) / assumed / TODO)",
             "273 parameters: 30 / 105 / 24 / 114; 19 TODO",
             provenance(),
         ),
@@ -328,10 +328,11 @@ ADJUSTMENT = (
 )
 CAUSES = {
     "Commits": "commits of the v5 repository tasks (this branch)",
-    "Provenance (observed / DM output / calibrated / assumed / TODO)": "Task 1: sources of the Granollers transfer, "
+    "Provenance (observed / DM output / calibrated / literature (release candidate only) / assumed / TODO)": "Task 1: "
+    "sources of the Granollers transfer, "
     "bau_row_ratio, electrolysis_follows_h2_demand and South Westphalia vkm_from_driver_km / "
-    "car_fossil_efficiency_index added; nine TODO sources resolved; adjustment rate counted as assumed (author "
-    "decision of 11 December 2026)",
+    "car_fossil_efficiency_index added; nine TODO sources resolved; new type literature for the adjustment rate "
+    "(bound 0.5 inside the short-run / long-run ratios of the literature, docs/calibration.md)",
 }
 
 

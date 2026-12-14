@@ -5,7 +5,7 @@ Writes docs/data_provenance.csv: one row per city-specific input or parameter of
 model actually runs with, read from the CityConfig objects after all module-level updates) and per input file.
 Columns: city, sub_model, parameter, value, unit, type, source, note.
 
-type is one of observed, domain-model output, calibrated, assumed. The type and source annotations below are
+type is one of observed, domain-model output, calibrated, literature, assumed. The type and source annotations below are
 taken from the code comments of city_config.py and the builder scripts; a parameter without an annotation gets
 type = assumed and source = TODO. The note column also marks parameters that have no effect in the current
 configuration (checked by tests/test_levers.py and docs/calibration.md).
@@ -36,7 +36,7 @@ OUT = ROOT / "docs" / "data_provenance.csv"
 CITIES = {"Tallinn": cc.TALLINN, "Granollers": cc.GRANOLLERS, "Naples": cc.NAPLES, "South Westphalia": cc.SOUTH_WESTPHALIA}
 SUBMODELS = {"mobility": "mobility", "energy_demand": "energy demand", "energy_supply": "energy supply",
              "transport_energy": "energy demand (transport)", "microclimate": "microclimate"}
-TYPES = ("observed", "domain-model output", "calibrated", "assumed")
+TYPES = ("observed", "domain-model output", "calibrated", "literature", "assumed")
 
 UNITS = {
     "population_internal": "persons", "population_od": "persons",
@@ -85,7 +85,8 @@ _HEATCO = ("assumed", "HEATCO D5 Tables 0.3/0.4 (car, short trips), updated to 2
            "literature value transfer")
 _TIME_BONUS = ("domain-model output", "ABM light measure tables (D41); deliverable table TODO", "perceived-time bonus")
 _JOINT = "joint fit to the ABM light pathway pkm shares and single-measure effects (regsim sd_knowing.recalibrate_joint, D38)"
-_ADJ = "author decision of 11 December 2026 (docs/smoothing.md): adjustment rate bounded to 0.5, time constant 1.44 years"
+_ADJ = ("bound 0.5 inside the short-run / long-run ratios of the transport-demand literature (docs/calibration.md, "
+        "section Adjustment rate); author decision of 11 December 2026 (docs/smoothing.md), time constant 1.44 years")
 
 ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     # ---------------- Tallinn ----------------
@@ -124,7 +125,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Tallinn", "shorter_trips_rechoose_mode"): ("assumed", "D49", "model option"),
     ("Tallinn", "mode_choice"): ("assumed", "D51", "model option: pivot-point logit"),
     ("Tallinn", "logit_scale"): ("calibrated", _JOINT, ""),
-    ("Tallinn", "logit_adjustment"): ("assumed", _ADJ, "the joint fit gave 0.6973; one-at-a-time, other parameters unchanged"),
+    ("Tallinn", "logit_adjustment"): ("literature", _ADJ, "the joint fit gave 0.6973; one-at-a-time, other parameters unchanged"),
     ("Tallinn", "lever_calibration"): ("calibrated", _JOINT, "TR Cal per intervention"),
     ("Tallinn", "cycling_resistance_reduction"): ("domain-model output", "D3.3 Table 1 (cycling: core network -25/-75/-90 %, citywide -5/-15/-25 %, mean; D41)", ""),
     ("Tallinn", "traffic_calming_time_bonus"): _TIME_BONUS,
@@ -241,7 +242,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Naples", "shorter_trips_rechoose_mode"): ("assumed", "D49", "model option"),
     ("Naples", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
     ("Naples", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52), adjustment rate at most 0.5", "scale and lever factors act only as products"),
-    ("Naples", "logit_adjustment"): ("assumed", _ADJ, "the joint refit ends at this bound (scripts/refit_smoothing.py, variant c2)"),
+    ("Naples", "logit_adjustment"): ("literature", _ADJ, "the joint refit ends at this bound (scripts/refit_smoothing.py, variant c2)"),
     ("Naples", "lever_calibration"): ("calibrated", _JOINT + " (D52), adjustment rate at most 0.5", "identifiability profile in docs/calibration.md"),
     ("Naples", "cycling_resistance_reduction"): ("domain-model output", "D3.4a Table A-27 (citywide -5/-15/-25 %; D41)", ""),
     ("Naples", "traffic_calming_time_bonus"): _TIME_BONUS,
@@ -306,7 +307,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("South Westphalia", "spatial_structure"): ("assumed", "D56", "polycentric rural"),
     ("South Westphalia", "mode_choice"): ("assumed", "D51, D52", "model option: pivot-point logit"),
     ("South Westphalia", "logit_scale"): ("calibrated", _JOINT + " on the ABM light export (D52)", "close to its lower bound"),
-    ("South Westphalia", "logit_adjustment"): ("assumed", _ADJ, "the joint fit gave 1 (upper bound); one-at-a-time, other parameters unchanged"),
+    ("South Westphalia", "logit_adjustment"): ("literature", _ADJ, "the joint fit gave 1 (upper bound); one-at-a-time, other parameters unchanged"),
     ("South Westphalia", "lever_calibration"): ("calibrated", _JOINT + " (D52)", "parking, cycling and car passenger at their bounds; road pricing refitted alone (10.5, December 2026)"),
     ("South Westphalia", "cycling_resistance_reduction"): ("domain-model output", "D3.5 Table 23 (network -25/-75/-90 %, local -5/-15/-25 %, mean; D41)", ""),
     ("South Westphalia", "traffic_calming_time_bonus"): _TIME_BONUS,
