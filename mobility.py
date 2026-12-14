@@ -595,8 +595,8 @@ class MobilityModel:
             demand_increase_ct = prev * (ratio - 1)[None, None, None, :]
 
             # --- Trips of the population change (Vensim TR DemandIncreasePop) ---
-            # new residents make the trips of the base year per person, split as the base-year trips; the factor 12
-            # of the Vensim equation is left out, as it gives a new resident twelve times the trips of TR InitialTrips
+            # new residents make the trips of the base year per person, split as the base-year trips; the Vensim
+            # factor 12 converts its monthly population data, the port's data are annual
             demand_increase_pop = np.zeros_like(prev)
             for tt in TRAFFIC_TYPES:
                 tti = TT_IDX[tt]

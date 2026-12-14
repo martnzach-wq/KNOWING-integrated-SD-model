@@ -11,10 +11,14 @@ All numbers below are taken from files written by script runs; the file is named
 1. **Trips of the population change** (Vensim `TR DemandIncreasePop`; `CHANGELOG.md`, Unreleased). New residents
    make the base-year trips per person, split as the base-year trips. Before, the number of trips stayed constant and
    the distance per inhabitant fell with a growing population.
-   - The port leaves out the factor 12 of the Vensim equation: with the time step of one year it gives a new resident
-     twelve times the trips of `TR InitialTrips`. This is a deliberate deviation from the published Vensim model
-     (`docs/port_verification.md`, section "Energy supply", bullet "Trips of the population change"); it should be stated in the methods and confirmed with the
-     authors of the Vensim model.
+   - The factor 12 of the Vensim equation is no deviation: the Vensim population data `HB PopNetIncrease` are per
+     month (a remainder of the monthly model before v10), and the factor 12 converts them to the annual time step.
+     The port uses the annual change of ABM light without the factor and adds the same trips. The published Vensim
+     model integrates its population from the monthly data without the factor, so its population grows twelve times
+     too slowly (Tallinn 2019-2050 +1.6 % instead of +19.3 %) and its distance per person is 17.4 % too high in
+     2050; `TR EVChangeRate` keeps a monthly rate and the switch `Time > 120` (`docs/port_verification.md`, section
+     "Time unit of the published mobility model"; `scripts/vensim_time_unit_check.py`). The port is not affected;
+     the paper may mention it where it describes the port, and the authors of the Vensim model should be told.
    - Effect (`CHANGELOG.md`): population 2019-2050 Tallinn +19.5 %, Naples -6.2 %, South Westphalia -8.3 %;
      transport final energy 2050 at PI = 0 Tallinn +9.7 %, Naples -6.2 %, South Westphalia -2.7 %; Granollers has no
      population change. Tallinn pathway fit RMSE 1.02 -> 0.79 pp; no parameter was refitted.
@@ -26,7 +30,7 @@ All numbers below are taken from files written by script runs; the file is named
    Unreleased). Vensim does not read the heat of the fossil CHP rows of the supply table and assigns it to the
    electric boilers. The port now fills the district-heat gap with this heat first in Tallinn (Peat CHP, 25.95 GWh in
    2019) and South Westphalia (Natural Gas CHP 18 and Peat CHP 64 GWh in 2019); both fall to 0 by 2050. This is a
-   second deliberate deviation from Vensim (`docs/port_verification.md`, section "Energy supply"). Total emissions
+   deliberate deviation from Vensim (`docs/port_verification.md`, section "Energy supply"). Total emissions
    2019: Tallinn 2,607.9 -> 2,587.5 kt, South Westphalia 10,938.8 -> 10,906.4 kt; 2050 at PI = 1 unchanged (148.7 and
    196.5 kt); results table in `README.md`.
 4. **Adjustment rate** (no model change): literature basis of the bound 0.5 in `docs/calibration.md`, section

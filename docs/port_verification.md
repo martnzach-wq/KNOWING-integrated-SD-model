@@ -308,9 +308,6 @@ compared: the published model has no wind or hydro power (subscript `electricity
   (`EnergySupplyConfig.fossil_power_decay_per_year` 0.1); the port also keeps the capacity at most at the
   interpolated IESopt path, which reaches 0 in 2050 (Vensim 1.15 GWh). Until 1.0.0-rc1 the port set the output to
   zero after 10 years.
-- **Trips of the population change:** both add trips for the change of the population (`TR DemandIncreasePop`);
-  the port leaves out the factor 12 of the Vensim equation, which gives a new resident twelve times the trips of
-  `TR InitialTrips`. Until 1.0.0-rc1 the port left the term out.
 - **Heat of fossil CHP plants, heat-only biomass boilers and heat imports:** Vensim reads none of these rows of the
   supply table, so their heat goes to the electric boilers with the gap (Tallinn: Peat CHP 26 GWh in 2019; South
   Westphalia: Natural Gas CHP 18 and Peat CHP 64 GWh). With `EnergySupplyConfig.dh_chp_boiler_import_heat` (on for
@@ -367,6 +364,33 @@ Not yet compared: the PySD copy needs `mob_cal_all_measures.xlsx` (see above). A
 configuration equivalent to the Vensim run (pairwise-flow mode choice, the parameters of `mob7a.cin` and
 `mob7PI.cin`, the base-year data of `mob_inputs.csv`); the demonstrator configurations use the logit mode choice
 and ABM light trip lengths, which the Vensim model does not have.
+
+### Time unit of the published mobility model
+
+The published mobility model (v10) runs in years (`TIME STEP = 1 Year`); it was converted from a monthly model
+(`SimYear = Time`, comment "was: 2009 + Time / 12"). The behaviour (v3) and microclimate (v4) sub-models still run in
+months (`FINAL TIME = 492 Month`). Three equations of v10 keep monthly elements (`scripts/vensim_time_unit_check.py`
+for the numbers):
+
+- **Population change:** the data `HB PopNetIncrease` of `mob_inp10.xlsx` (source of `mob_inp.vdfx`) have a time
+  axis in years but values per month: Tallinn 182, 243.3 and 259.5 from 2019, 2030 and 2040, which is the annual
+  change of ABM light (2,136.0, 2,853.7 and 3,047.9 persons per year) times the ratio of the base populations
+  (436,772 / 427,216) divided by 12 (182.0, 243.1, 259.7). `TR DemandIncreasePop` multiplies these data by 12 and so
+  adds the base-year trips per person for the annual change: the factor 12 converts the unit. `HB Population =
+  INTEG(HB PopNetIncrease)` has no such factor, so the Vensim population grows twelve times too slowly: +7,030
+  persons (+1.6 %) from 2019 to 2050 instead of +84,360 (+19.3 %; ABM light +19.3 %). `HB Population` is the
+  denominator of `TR TotalDistancePerModePerYearPerPerson`, which feeds `TR dist cars fuels`, `TR dist cars electr`
+  and `TR dist publ Tr electr`; in 2050 it is 17.4 % too high. The port takes the annual change of ABM light,
+  integrates the population with it and adds the base-year trips per person for it, without a factor 12; its trips
+  of the population change therefore follow the Vensim equation, and its population grows with ABM light. Until
+  1.0.0-rc1 the port left the trip term out.
+- **EV adoption:** `TR EVChangeRate = (200 - TR PercentageOfEVs) / 2 / 12 * 0.018 * … * IF THEN ELSE(Time > 120, 1,
+  0)` keeps the division by 12 of a monthly rate, so the EV share grows a twelfth as fast per yearly step, and the
+  switch `Time > 120` (month 120, the year 2019 of the monthly model) is true for every year from 2009. The port
+  replaces this equation by the evidence-based EV trajectory (`MobilityModel._ev_share_target_curve`).
+- **Demand change:** `TR DemandChangeRate` divides the change of the generalised cost by 10; its comment refers to
+  the change against the previous month. The port keeps the equation; with the cost of the previous step the term is
+  zero in the port (`mobility.py`).
 
 ## Port deviations found earlier
 

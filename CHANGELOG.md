@@ -16,8 +16,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 ### Fixed
 
 - Mobility: trips of the population change (Vensim `TR DemandIncreasePop`), left out of the port until now. New
-  residents make the base-year trips per person, split as the base-year trips; the factor 12 of the Vensim equation
-  is left out (it gives a new resident twelve times the trips of `TR InitialTrips`). Before, the number of trips
+  residents make the base-year trips per person, split as the base-year trips, for the annual population change of ABM light. The Vensim
+  equation multiplies its population data, which are per month, by 12 and adds the same trips; the port, with annual
+  data, has no factor 12 (`docs/port_verification.md`, section "Time unit of the published mobility model"). Before, the number of trips
   stayed constant and the distance per inhabitant fell with a growing population. Golden files change for Tallinn
   (population +19.5 % 2019-2050; transport final energy 2050 at PI = 0 +9.7 %), Naples (-6.2 %; -6.2 %) and South
   Westphalia (-8.3 %; -2.7 %); Granollers has no population change. The calibration targets still pass; Tallinn's

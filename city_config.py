@@ -110,7 +110,7 @@ class MobilityConfig:
     policy_car_passenger_attractiveness: dict = field(default_factory=dict)
     policy_ev_adoption_adaptation: dict = field(default_factory=dict)
 
-    # Population net increase per traffic type (Vensim HB PopNetIncrease),
+    # Population net increase per year and traffic type (Vensim HB PopNetIncrease, which is per month),
     # {year: value}. Tallinn's original .mdl had nonzero growth; Granollers
     # used zero growth for both zones by explicit decision.
     pop_net_increase_internal: dict = field(default_factory=dict)
@@ -700,7 +700,7 @@ TALLINN = CityConfig(
         policy_distance_adaptation={2019: 0, 2030: 0.05, 2040: 0.05, 2050: 0.05},
         policy_car_passenger_attractiveness={2019: 0, 2030: 0.5, 2040: 1.5, 2050: 2.5},
         policy_ev_adoption_adaptation={2019: 1, 2030: 1.2, 2040: 1.2, 2050: 1.2},
-        pop_net_increase_internal={2009: 0, 2019: 182, 2030: 243.3, 2040: 259.5},
+        pop_net_increase_internal={2009: 0, 2019: 182, 2030: 243.3, 2040: 259.5},  # Vensim data, per month; replaced by _apply_abm
         pop_net_increase_od={2009: 0, 2019: 0, 2030: 0, 2040: 0},
         area_toll_applicable=True,
         # ZEV fleet share of the ABM light optimised scenario (D3.3 Table 1: 18/45/80 %), D42; 2019-2024 Estonian fleet anchors
