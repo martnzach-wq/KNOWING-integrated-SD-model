@@ -336,13 +336,38 @@ CAUSES = {
 }
 
 
+POPULATION = (
+    "trips of the population change and gradual fossil phase-out (`1ebf5aa`, CHANGELOG Unreleased, 14 December 2026)"
+)
+# items whose value differs between 86c6c55 and 1ebf5aa (section 4 run at both commits, 14 December 2026)
+POPULATION_ITEMS = {
+    "Transport fit, pathway RMSE / MAPE / max (pp, %, pp)",
+    "Single-measure RMSE / max (pp)",
+    "Tallinn car share (driver + passenger) 2050, ABM light / model",
+    "Tallinn single-measure effects 2050 (pp), ABM / model",
+    "Naples car share 2050, ABM / model",
+    "South Westphalia effects 2040, ABM / model",
+    "Tallinn 2050 PI = 1 parts (kt)",
+    "Naples",
+    "South Westphalia",
+    "Lever effects 2050 (kt)",
+    "Remaining transport share of 2050 PI = 1 emissions",
+}
+# of these, items whose value at 86c6c55 equals draft v5 (changed by 1ebf5aa only)
+POPULATION_ONLY = {"Remaining transport share of 2050 PI = 1 emissions"}
+
+
 def cause(item: str) -> str:
-    """Cause of a changed section-4 value: the two configuration decisions of 11 December 2026."""
+    """Cause of a changed section-4 value: the decisions of 11 December 2026 and the model fixes of 14 December."""
     if item in CAUSES:
         return CAUSES[item]
+    if item in POPULATION_ONLY:
+        return POPULATION
     if "South Westphalia" not in item and ("Tallinn" in item or "Naples" in item):
-        return ADJUSTMENT
-    return f"{SWF_CYCLING}; {ADJUSTMENT}"
+        dec = ADJUSTMENT
+    else:
+        dec = f"{SWF_CYCLING}; {ADJUSTMENT}"
+    return f"{dec}; {POPULATION}" if item in POPULATION_ITEMS else dec
 
 
 def same(a: str, b: str) -> bool:
