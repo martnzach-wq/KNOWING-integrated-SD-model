@@ -1,0 +1,61 @@
+# Handover to the paper (state of 14 December 2026)
+
+Model state: branch `claude/kind-cerf-g4pz6m`, commit `1ebf5aa` (model) and the regenerated facts after it, pull
+request #30, not yet merged. The tag `v1.0.0-rc1` is not set yet. Regenerate the quoted numbers from the merged
+commit before submission (`scripts/make_paper_facts_v5.py`, `scripts/software_facts.py --tests`).
+
+All numbers below are taken from files written by script runs; the file is named with each item.
+
+## Model changes since the release candidate
+
+1. **Trips of the population change** (Vensim `TR DemandIncreasePop`; `CHANGELOG.md`, Unreleased). New residents
+   make the base-year trips per person, split as the base-year trips. Before, the number of trips stayed constant and
+   the distance per inhabitant fell with a growing population.
+   - The port leaves out the factor 12 of the Vensim equation: with the time step of one year it gives a new resident
+     twelve times the trips of `TR InitialTrips`. This is a deliberate deviation from the published Vensim model
+     (`docs/port_verification.md`, section "Mobility"); it should be stated in the methods and confirmed with the
+     authors of the Vensim model.
+   - Effect (`CHANGELOG.md`): population 2019-2050 Tallinn +19.5 %, Naples -6.2 %, South Westphalia -8.3 %;
+     transport final energy 2050 at PI = 0 Tallinn +9.7 %, Naples -6.2 %, South Westphalia -2.7 %; Granollers has no
+     population change. Tallinn pathway fit RMSE 1.02 -> 0.79 pp; no parameter was refitted.
+2. **Gradual phase-out of the demand-filling fossil power** (Vensim `ES phase out fosssile`): a tenth of the
+   capacity per year instead of zero after ten years. South Westphalia at PI = 0: 464 (2020), 180 (2029), 162 (2030),
+   20 GWh (2050); the step of -283 kt in 2030 of its reference is gone. Port verification `power_fossil` max
+   difference to Vensim 9.92 -> 1.15 GWh.
+3. **Adjustment rate** (no model change): literature basis of the bound 0.5 in `docs/calibration.md`, section
+   "Adjustment rate"; new provenance type `literature`; new `docs/limitations.md`.
+
+## Numbers of the draft that change
+
+`docs/paper_facts_v5.md`, section "Numbers quoted in draft v5": the table gives draft v5, the current value and the
+cause of each change. Eleven items change with the fixes above (cause column names them); "Remaining transport
+share of 2050 PI = 1 emissions" changes with these fixes only. Tests: 331 passed, 16 xfailed (commit `1ebf5aa`).
+Figure data `paper/*.csv` and `paper/figures/` are regenerated (`paper/README.md`).
+
+## Reading of the time series
+
+- Tallinn emissions 2023 -> 2024: a kink, not a step. The grid emission factor of imported electricity has anchors
+  in 2019, 2024, 2030 and 2050 and is linear between them; 2023 -> 2024 is the last year of the steepest segment.
+- South Westphalia 2029 -> 2030: the former step of the reference is gone (item 2 above).
+
+## Points for the text (limitations or decisions)
+
+- One adjustment rate for all measures (`docs/limitations.md`).
+- Granollers is a transfer case: it meets the v8 checkpoints only in 2019 (car-driver share 2050 about 51 % against
+  16 %; strict `xfail` tests, `docs/calibration.md`).
+- Identifiability of lever factors (`docs/paper_facts_v5.md`, section "Identifiability"): South Westphalia parking
+  at the bound 100 (objective -1.5 % at 110); South Westphalia car passenger and cycling not identifiable below 3.16
+  and 0.316.
+- South Westphalia pathway fit RMSE 1.58 -> 1.69 pp after the cycling decision of 11 December 2026.
+- Parameters with a source still marked TODO: `docs/paper_facts_v5.md` (provenance table) and
+  `docs/data_provenance.csv`.
+- Open items of the README: Naples flooding scaling to SFINCS, South Westphalia forest calamity not ported (issue
+  #3), South Westphalia heat-health curve digitised from the published figure.
+- Citations still open: D1.3 and D2.1.
+
+## City dashboards (only if the paper covers them)
+
+Dashboard repository, decision K43 in `docs/decisions.md`: SD pin `1ebf5aa`; Naples hard target 2050 195 kt (the
+pathway residual is 194.9 kt); Tallinn response band and all backcasts recomputed
+(`cities/*/docs/backcast.md`). Several backcast solvers stop at their iteration limit with every target met (Tallinn
+least effort, South Westphalia closest to the pathway, Naples least effort within its shortfall of 0.1 kt).
