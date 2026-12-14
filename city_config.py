@@ -110,7 +110,7 @@ class MobilityConfig:
     policy_car_passenger_attractiveness: dict = field(default_factory=dict)
     policy_ev_adoption_adaptation: dict = field(default_factory=dict)
 
-    # Population net increase per traffic type (Vensim HB PopNetIncrease),
+    # Population net increase per year and traffic type (Vensim HB PopNetIncrease, which is per month),
     # {year: value}. Tallinn's original .mdl had nonzero growth; Granollers
     # used zero growth for both zones by explicit decision.
     pop_net_increase_internal: dict = field(default_factory=dict)
@@ -367,7 +367,17 @@ class EnergySupplyConfig:
     # not just a parameter -- per-city, explicit.
     fossil_power_dispatch_mode: str = "demand_filling"  # or "fixed_schedule"
 
-    fossil_power_phases_out_after_10y: bool = True
+    # demand-filling fossil capacity falls by this share of its stock each year (Vensim ES phase out fosssile =
+    # ES InstalledCapacity fossile / 10); 0: the capacity follows the supply table only
+    fossil_power_decay_per_year: float = 0.1
+
+    # district heat also from heat imports (DH Import), heat-only biomass boilers (DH Biomass Boiler) and fossil CHP
+    # plants (Natural Gas CHP, Peat CHP) of the supply table: in this order they fill the gap between the heat demand
+    # and the other sources, each at most its stated or capacity-scaled output, before the electric boilers take the
+    # rest. No emissions of their own: the CHP fuel is counted with the CHP electricity (fossil_power_emission_factor),
+    # biomass and imports carry none. False: as the Vensim model, which reads none of these rows and gives their heat
+    # to the electric boilers
+    dh_chp_boiler_import_heat: bool = False
 
     # Local fossil power emission factor, kg CO2/kWh. Tallinn's .mdl uses
     # a blended 0.55 (oil/gas/peat/biogas mix); Granollers' script uses
@@ -690,7 +700,7 @@ TALLINN = CityConfig(
         policy_distance_adaptation={2019: 0, 2030: 0.05, 2040: 0.05, 2050: 0.05},
         policy_car_passenger_attractiveness={2019: 0, 2030: 0.5, 2040: 1.5, 2050: 2.5},
         policy_ev_adoption_adaptation={2019: 1, 2030: 1.2, 2040: 1.2, 2050: 1.2},
-        pop_net_increase_internal={2009: 0, 2019: 182, 2030: 243.3, 2040: 259.5},
+        pop_net_increase_internal={2009: 0, 2019: 182, 2030: 243.3, 2040: 259.5},  # Vensim data, per month; replaced by _apply_abm
         pop_net_increase_od={2009: 0, 2019: 0, 2030: 0, 2040: 0},
         area_toll_applicable=True,
         # ZEV fleet share of the ABM light optimised scenario (D3.3 Table 1: 18/45/80 %), D42; 2019-2024 Estonian fleet anchors
@@ -730,6 +740,7 @@ TALLINN = CityConfig(
     energy_supply=EnergySupplyConfig(
         xlsx_path=_resolve_data_path("Supply_Data_Tallinn.xlsx"),
         has_district_heating=True,
+        dh_chp_boiler_import_heat=True,  # Peat CHP heat of the supply table (26 GWh in 2019)
         # district heat accounted as in MAED-City (D3.3: 901 kt direct CO2 in 2019): boilers by fuel input [A] and the
         # fossil part of the Iru waste CHP, calibrated to the 901 kt (379 t/GWh of heat and power output) [A]
         dh_boiler_efficiency=0.9,
@@ -913,7 +924,7 @@ GRANOLLERS = CityConfig(
         # 250 MWp "ambitious technical potential" assumption.
         plater_pv_target_2050=79.9,
         fossil_power_dispatch_mode="fixed_schedule",
-        fossil_power_phases_out_after_10y=False,  # not used in fixed_schedule mode, kept False for clarity
+        fossil_power_decay_per_year=0.0,  # not used in fixed_schedule mode, kept 0 for clarity
         fossil_power_emission_factor=0.45,  # kt CO2/GWh = kg/kWh, Gas-CHP-specific (vs Tallinn's blended 0.55)
         synthetic_supply_data=lambda: {
             "ES ElectricityCapacity": {
@@ -1146,7 +1157,7 @@ NAPLES = CityConfig(
         grid_emission_factor={2019: 0.362, 2030: 0.150, 2050: 0.010},
         plater_pv_target_2050=899.0,  # A24
         fossil_power_dispatch_mode="fixed_schedule",
-        fossil_power_phases_out_after_10y=False,
+        fossil_power_decay_per_year=0.0,
         fossil_power_emission_factor=0.45,
         fuel_ef_transport_t_per_gwh=254.0,  # weighted over the fuels of D3.4a Table A-13
         fuel_ef_other_t_per_gwh=205.0,
@@ -1277,10 +1288,11 @@ SOUTH_WESTPHALIA = CityConfig(
     energy_supply=EnergySupplyConfig(
         xlsx_path=_resolve_data_path("Supply_Data_SouthWestphalia.xlsx"),
         has_district_heating=True,
+        dh_chp_boiler_import_heat=True,  # Natural Gas CHP and Peat CHP heat of the supply table (82 GWh in 2019)
         grid_emission_factor={2019: 0.40, 2030: 0.15, 2050: 0.01},
         plater_pv_target_2050=7003.0,
         fossil_power_dispatch_mode="demand_filling",
-        fossil_power_phases_out_after_10y=True,
+        fossil_power_decay_per_year=0.1,
         fossil_power_emission_factor=0.55,
         fuel_ef_transport_t_per_gwh=256.0,  # weighted over the fuels of D3.5 Table 9
         fuel_ef_other_t_per_gwh=241.0,

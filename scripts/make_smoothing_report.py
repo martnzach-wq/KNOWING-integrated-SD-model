@@ -468,7 +468,8 @@ def report(df: pd.DataFrame, trajs: dict, refits: dict) -> str:
         "Joint refit with `recalibrate_joint` from the configured values, default bounds and weights except the "
         "adjustment rate. The control fit uses the bounds of the configured fit (adjustment 0.02 to 1.0) and checks "
         "that the objective reproduces the configuration. Time constant of the partial adjustment: -1/ln(1 - a) "
-        "years (a = 1: immediate).",
+        "years (a = 1: immediate). Literature basis of the bound a <= 0.5: `docs/calibration.md`, section "
+        "\"Adjustment rate\".",
         rtable,
         f"Parameters other than the adjustment rate that move by more than {100 * TOL_MOVE:.0f} % from the control "
         f"fit to C2 or C1 + C2: {moved}.",

@@ -13,15 +13,15 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 
 | city | sub_model | lever | car-driver pkm share (pp) | EV share (%) | final energy (GWh) | emissions (kt) | cumulative emissions (Mt) | land sink (kt) | expected |
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
-| tallinn | mobility | capacity | +2.06 | +0.00 | +19.71 | +2.93 | +0.09 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | parking | +1.12 | +0.00 | +11.37 | +1.69 | +0.07 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | area_toll | +10.45 | +0.00 | +107.46 | +15.93 | +0.76 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | road_pricing | +3.75 | +0.00 | +39.28 | +5.85 | +0.19 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | cycling | +0.37 | +0.00 | +17.85 | +1.66 | +0.05 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | pt_traveltime | +1.49 | +0.00 | +10.63 | +1.70 | +0.06 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | distance | +0.09 | +0.00 | +14.94 | +1.50 | +0.07 |  | final energy (GWh) up |
-| tallinn | mobility | car_passenger | +0.17 | +0.00 | -10.73 | -1.54 | -0.06 |  | car-driver pkm share (pp) up |
-| tallinn | mobility | ev | -3.37 | -79.60 | +268.11 | +101.51 | +1.49 |  | emissions (kt) up |
+| tallinn | mobility | capacity | +2.03 | +0.00 | +21.62 | +3.21 | +0.10 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | parking | +1.12 | +0.00 | +12.59 | +1.87 | +0.07 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | area_toll | +10.39 | +0.00 | +118.96 | +17.61 | +0.80 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | road_pricing | +3.77 | +0.00 | +43.86 | +6.52 | +0.20 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | cycling | +0.36 | +0.00 | +19.08 | +1.78 | +0.06 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | pt_traveltime | +1.46 | +0.00 | +11.51 | +1.84 | +0.06 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | distance | +0.08 | +0.00 | +15.83 | +1.60 | +0.07 |  | final energy (GWh) up |
+| tallinn | mobility | car_passenger | +0.17 | +0.00 | -12.02 | -1.72 | -0.06 |  | car-driver pkm share (pp) up |
+| tallinn | mobility | ev | -3.27 | -79.60 | +303.96 | +114.76 | +1.62 |  | emissions (kt) up |
 | tallinn | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | energy demand | households | +0.00 | +0.00 | +670.36 | +73.34 | +1.32 |  | emissions (kt) up |
 | tallinn | energy demand | services | +0.00 | +0.00 | +531.56 | +130.55 | +2.05 |  | emissions (kt) up |
@@ -31,9 +31,9 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | tallinn | energy supply | pv | +0.00 | +0.00 | +0.00 | +2.19 | +0.22 |  | emissions (kt) up |
 | tallinn | energy supply | wind | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | energy supply | hydro | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| tallinn | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +228.06 | +3.91 |  | emissions (kt) up |
+| tallinn | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +228.06 | +3.99 |  | emissions (kt) up |
 | tallinn | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| tallinn | energy supply | other | +0.00 | +0.00 | +0.00 | +15.95 | -0.44 |  | mixed |
+| tallinn | energy supply | other | +0.00 | +0.00 | +0.00 | +16.56 | -0.45 |  | mixed |
 | tallinn | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | tallinn | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
@@ -61,15 +61,15 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | granollers | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | granollers | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| naples | mobility | capacity | +0.60 | +0.00 | +10.25 | +0.93 | +0.04 |  | car-driver pkm share (pp) up |
-| naples | mobility | parking | +1.72 | +0.00 | +30.87 | +2.79 | +0.17 |  | car-driver pkm share (pp) up |
-| naples | mobility | area_toll | +2.79 | +0.00 | +50.34 | +4.55 | +0.35 |  | car-driver pkm share (pp) up |
-| naples | mobility | road_pricing | +9.11 | +0.00 | +168.83 | +15.32 | +0.72 |  | car-driver pkm share (pp) up |
-| naples | mobility | cycling | +0.16 | +0.00 | +8.66 | +0.44 | +0.02 |  | car-driver pkm share (pp) up |
-| naples | mobility | pt_traveltime | +3.36 | +0.00 | +51.39 | +4.90 | +0.31 |  | car-driver pkm share (pp) up |
-| naples | mobility | distance | -0.01 | +0.00 | +20.32 | +1.15 | +0.08 |  | final energy (GWh) up |
-| naples | mobility | car_passenger | +1.64 | +0.00 | -34.43 | -3.12 | -0.14 |  | car-driver pkm share (pp) up |
-| naples | mobility | ev | -0.88 | -84.00 | +875.26 | +203.59 | +3.58 |  | emissions (kt) up |
+| naples | mobility | capacity | +0.60 | +0.00 | +9.64 | +0.87 | +0.04 |  | car-driver pkm share (pp) up |
+| naples | mobility | parking | +1.72 | +0.00 | +29.06 | +2.63 | +0.17 |  | car-driver pkm share (pp) up |
+| naples | mobility | area_toll | +2.80 | +0.00 | +47.39 | +4.28 | +0.34 |  | car-driver pkm share (pp) up |
+| naples | mobility | road_pricing | +9.15 | +0.00 | +158.91 | +14.42 | +0.69 |  | car-driver pkm share (pp) up |
+| naples | mobility | cycling | +0.16 | +0.00 | +8.16 | +0.42 | +0.02 |  | car-driver pkm share (pp) up |
+| naples | mobility | pt_traveltime | +3.37 | +0.00 | +48.37 | +4.62 | +0.30 |  | car-driver pkm share (pp) up |
+| naples | mobility | distance | -0.01 | +0.00 | +19.58 | +1.11 | +0.08 |  | final energy (GWh) up |
+| naples | mobility | car_passenger | +1.65 | +0.00 | -32.41 | -2.94 | -0.14 |  | car-driver pkm share (pp) up |
+| naples | mobility | ev | -0.88 | -84.00 | +817.98 | +190.28 | +3.42 |  | emissions (kt) up |
 | naples | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | energy demand | households | +0.00 | +0.00 | +343.30 | +199.90 | +2.67 |  | emissions (kt) up |
 | naples | energy demand | services | +0.00 | +0.00 | +167.26 | +124.98 | +1.64 |  | emissions (kt) up |
@@ -85,27 +85,27 @@ electricity demand of heat pumps and e-boilers together and has no fixed directi
 | naples | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
 | naples | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 |  | none (inactive) |
-| south_westphalia | mobility | capacity | +0.10 | +0.00 | +3.07 | +0.19 | +0.01 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | parking | +5.01 | +0.00 | +165.43 | +10.79 | +0.78 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | capacity | +0.10 | +0.00 | +3.03 | +0.19 | +0.01 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | parking | +5.03 | +0.00 | +159.60 | +10.43 | +0.77 | +0.00 | car-driver pkm share (pp) up |
 | south_westphalia | mobility | area_toll | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
-| south_westphalia | mobility | road_pricing | +2.71 | +0.00 | +97.61 | +6.25 | +0.34 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | cycling | +0.15 | +0.00 | +13.42 | +0.51 | +0.05 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | pt_traveltime | +5.77 | +0.00 | +107.93 | +9.17 | +0.48 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | distance | +0.12 | +0.00 | +502.94 | +23.01 | +1.80 | +0.00 | final energy (GWh) up |
+| south_westphalia | mobility | road_pricing | +2.71 | +0.00 | +93.54 | +6.01 | +0.34 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | cycling | +0.16 | +0.00 | +13.28 | +0.50 | +0.05 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | pt_traveltime | +5.83 | +0.00 | +105.62 | +9.01 | +0.47 | +0.00 | car-driver pkm share (pp) up |
+| south_westphalia | mobility | distance | +0.12 | +0.00 | +491.62 | +22.48 | +1.77 | +0.00 | final energy (GWh) up |
 | south_westphalia | mobility | car_passenger | +0.00 | +0.00 | +0.05 | +0.00 | +0.00 | +0.00 | car-driver pkm share (pp) up |
-| south_westphalia | mobility | ev | -0.31 | -90.80 | +5478.25 | +1424.11 | +26.26 | +0.00 | emissions (kt) up |
+| south_westphalia | mobility | ev | -0.31 | -90.80 | +5280.60 | +1372.76 | +25.52 | +0.00 | emissions (kt) up |
 | south_westphalia | mobility | street_green | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
-| south_westphalia | energy demand | households | +0.00 | +0.00 | +4955.20 | +1654.55 | +29.97 | +0.00 | emissions (kt) up |
-| south_westphalia | energy demand | services | +0.00 | +0.00 | -92.66 | +601.42 | +7.92 | +0.00 | emissions (kt) up |
-| south_westphalia | energy demand | industry | +0.00 | +0.00 | +4257.90 | +3203.95 | +46.04 | +0.00 | emissions (kt) up |
+| south_westphalia | energy demand | households | +0.00 | +0.00 | +4955.20 | +1654.55 | +30.21 | +0.00 | emissions (kt) up |
+| south_westphalia | energy demand | services | +0.00 | +0.00 | -92.66 | +601.42 | +7.90 | +0.00 | emissions (kt) up |
+| south_westphalia | energy demand | industry | +0.00 | +0.00 | +4257.90 | +3203.95 | +45.76 | +0.00 | emissions (kt) up |
 | south_westphalia | energy demand | freight | +0.00 | +0.00 | +1222.98 | +481.57 | +7.97 | +0.00 | emissions (kt) up |
 | south_westphalia | energy demand | transport_other | +0.00 | +0.00 | +495.60 | +126.87 | +2.03 | +0.00 | emissions (kt) up |
 | south_westphalia | energy supply | pv | +0.00 | +0.00 | +0.00 | +56.35 | +7.84 | +0.00 | emissions (kt) up |
 | south_westphalia | energy supply | wind | +0.00 | +0.00 | +0.00 | +107.69 | +14.99 | +256.12 | emissions (kt) up |
 | south_westphalia | energy supply | hydro | +0.00 | +0.00 | +0.00 | +2.11 | +0.29 | +0.00 | emissions (kt) up |
-| south_westphalia | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +80.76 | +2.07 | +0.00 | emissions (kt) up |
+| south_westphalia | energy supply | district_heating | +0.00 | +0.00 | +0.00 | +79.94 | +1.96 | +0.00 | emissions (kt) up |
 | south_westphalia | energy supply | electrolysis | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | none (inactive) |
-| south_westphalia | energy supply | other | +0.00 | +0.00 | +0.00 | -6.35 | -0.60 | +0.00 | mixed |
+| south_westphalia | energy supply | other | +0.00 | +0.00 | +0.00 | +4.26 | -0.87 | +0.00 | mixed |
 | south_westphalia | land use | afforestation | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -452.68 | land sink (kt) down |
 | south_westphalia | land use | backlanes | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -525.44 | land sink (kt) down |
 | south_westphalia | land use | mixed_forest | +0.00 | +0.00 | +0.00 | +0.00 | +0.00 | -157.11 | land sink (kt) down |

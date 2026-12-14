@@ -191,11 +191,11 @@ Python `city_temperatures` and the Vensim `CL TempChangeContribution`), PI = 1.
 | variable | unit | max_diff_calibration_years | max_diff_all_years | python_2050 | vensim_2050 |
 |---|---|---|---|---|---|
 | urban feature: Sealed area percentage | relative | 0 | 1.88e-16 | nan | nan |
-| tmax contribution: Sealed area percentage | K | 9.71e-17 | 4.91e-16 | -0.0727 | -0.0727 |
+| tmax contribution: Sealed area percentage | K | 8.85e-17 | 4.86e-16 | -0.0727 | -0.0727 |
 | tmin contribution: Sealed area percentage | K | 2.64e-16 | 3.4e-16 | -0.0589 | -0.0589 |
 | urban feature: Buildings height | relative | 1.18e-16 | 0.0623 | nan | nan |
-| tmax contribution: Buildings height | K | 1.53e-16 | 0.000367 | -0.0729 | -0.0729 |
-| tmin contribution: Buildings height | K | 1.32e-16 | 0.000291 | -0.0577 | -0.0577 |
+| tmax contribution: Buildings height | K | 1.39e-16 | 0.000367 | -0.0729 | -0.0729 |
+| tmin contribution: Buildings height | K | 8.33e-17 | 0.000291 | -0.0577 | -0.0577 |
 | urban feature: Young Trees | relative | 1 | 1 | nan | nan |
 | tmax contribution: Young Trees | K | 0.00866 | 0.00866 | -0.00866 | 0 |
 | tmin contribution: Young Trees | K | 0.0104 | 0.0104 | -0.0104 | 0 |
@@ -290,8 +290,8 @@ compared: the published model has no wind or hydro power (subscript `electricity
 | heat_pump | ES HeatSupply heatpump | 7.96e-13 | 1.01e-15 | 788 | 788 |
 | heat_electric_boiler | ES HeatSupply electric | 38.2 | 0.497 | 38.6 | 76.8 |
 | power_pv | ES PowerProduction PV | 12.9 | 0.132 | 110 | 97.5 |
-| power_fossil | ES PowerProduction fossile | 9.92 | 0.329 | 0 | 1.15 |
-| power_total | ES PowerProduction total | 14.1 | 0.0298 | 126 | 114 |
+| power_fossil | ES PowerProduction fossile | 1.15 | 0.0382 | 0 | 1.15 |
+| power_total | ES PowerProduction total | 12.1 | 0.0257 | 126 | 114 |
 | dh_electricity_demand | ED DHElectricityDemand | 38.6 | 0.142 | 233 | 272 |
 | total_electricity_demand | ED TotalElectricityDemand | 38.6 | 0.00827 | 4.62e+03 | 4.66e+03 |
 | net_imported_electricity | ES NetImportedElectricity | 50.3 | 0.0111 | 4.5e+03 | 4.55e+03 |
@@ -304,9 +304,17 @@ compared: the published model has no wind or hydro power (subscript `electricity
   the import follow from this.
 - **PV generation:** Vensim uses the yield of the interpolated IESopt data of each year (supply / capacity), the
   port the 2019 yield throughout (2050: 97.5 against 110.3 GWh).
-- **Fossil power:** Vensim lets the fossil capacity decay by 1/10 per year (stock); the port interpolates the
-  capacity to the IESopt 2050 value and sets the output to zero after 10 years, as the comment of the Vensim
-  equation states ("zero after 10y").
+- **Fossil power:** both let the fossil capacity fall by a tenth of its stock each year
+  (`EnergySupplyConfig.fossil_power_decay_per_year` 0.1); the port also keeps the capacity at most at the
+  interpolated IESopt path, which reaches 0 in 2050 (Vensim 1.15 GWh). Until 1.0.0-rc1 the port set the output to
+  zero after 10 years.
+- **Heat of fossil CHP plants, heat-only biomass boilers and heat imports:** Vensim reads none of these rows of the
+  supply table, so their heat goes to the electric boilers with the gap (Tallinn: Peat CHP 26 GWh in 2019; South
+  Westphalia: Natural Gas CHP 18 and Peat CHP 64 GWh). With `EnergySupplyConfig.dh_chp_boiler_import_heat` (on for
+  Tallinn and South Westphalia since 14 December 2026, off for Granollers and Naples, which have none of these rows)
+  these sources fill the gap first. The port therefore deviates from Vensim in these two cities: the electric boilers
+  of 2019 supply 0 instead of 25.95 GWh (Tallinn) and 0 instead of 80.23 GWh (South Westphalia), and the grid-import
+  emissions of 2019 are lower by 20.5 and 32.4 kt (CHANGELOG).
 
 ## Land use
 
@@ -356,6 +364,33 @@ Not yet compared: the PySD copy needs `mob_cal_all_measures.xlsx` (see above). A
 configuration equivalent to the Vensim run (pairwise-flow mode choice, the parameters of `mob7a.cin` and
 `mob7PI.cin`, the base-year data of `mob_inputs.csv`); the demonstrator configurations use the logit mode choice
 and ABM light trip lengths, which the Vensim model does not have.
+
+### Time unit of the published mobility model
+
+The published mobility model (v10) runs in years (`TIME STEP = 1 Year`); it was converted from a monthly model
+(`SimYear = Time`, comment "was: 2009 + Time / 12"). The behaviour (v3) and microclimate (v4) sub-models still run in
+months (`FINAL TIME = 492 Month`). Three equations of v10 keep monthly elements (`scripts/vensim_time_unit_check.py`
+for the numbers):
+
+- **Population change:** the data `HB PopNetIncrease` of `mob_inp10.xlsx` (source of `mob_inp.vdfx`) have a time
+  axis in years but values per month: Tallinn 182, 243.3 and 259.5 from 2019, 2030 and 2040, which is the annual
+  change of ABM light (2,136.0, 2,853.7 and 3,047.9 persons per year) times the ratio of the base populations
+  (436,772 / 427,216) divided by 12 (182.0, 243.1, 259.7). `TR DemandIncreasePop` multiplies these data by 12 and so
+  adds the base-year trips per person for the annual change: the factor 12 converts the unit. `HB Population =
+  INTEG(HB PopNetIncrease)` has no such factor, so the Vensim population grows twelve times too slowly: +7,030
+  persons (+1.6 %) from 2019 to 2050 instead of +84,360 (+19.3 %; ABM light +19.3 %). `HB Population` is the
+  denominator of `TR TotalDistancePerModePerYearPerPerson`, which feeds `TR dist cars fuels`, `TR dist cars electr`
+  and `TR dist publ Tr electr`; in 2050 it is 17.4 % too high. The port takes the annual change of ABM light,
+  integrates the population with it and adds the base-year trips per person for it, without a factor 12; its trips
+  of the population change therefore follow the Vensim equation, and its population grows with ABM light. Until
+  1.0.0-rc1 the port left the trip term out.
+- **EV adoption:** `TR EVChangeRate = (200 - TR PercentageOfEVs) / 2 / 12 * 0.018 * … * IF THEN ELSE(Time > 120, 1,
+  0)` keeps the division by 12 of a monthly rate, so the EV share grows a twelfth as fast per yearly step, and the
+  switch `Time > 120` (month 120, the year 2019 of the monthly model) is true for every year from 2009. The port
+  replaces this equation by the evidence-based EV trajectory (`MobilityModel._ev_share_target_curve`).
+- **Demand change:** `TR DemandChangeRate` divides the change of the generalised cost by 10; its comment refers to
+  the change against the previous month. The port keeps the equation; with the cost of the previous step the term is
+  zero in the port (`mobility.py`).
 
 ## Port deviations found earlier
 

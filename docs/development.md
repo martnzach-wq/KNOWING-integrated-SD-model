@@ -30,6 +30,8 @@ Claude (Anthropic) under the author's direction, 9 by Martin Zach, 5 of which ca
 | Access times of public transport and car swapped against the v8 script (car 0.15, car passenger 0.10, PT 0.20) (Granollers code path) | `29d7132` | Public transport too attractive in Granollers; not quantified separately. |
 | GC-neutral base-attractiveness calibration (`_compute_baseattr_calibration`) applied to every city; the switch `apply_cdd_baseattr_compensation` existed but was never read | `29d7132` | Granollers public transport received +2.49 attractiveness, the main cause of a PT share more than 60 % too high. Switch wired in (Tallinn on, Granollers off); Tallinn's switch had been left off and was turned on. |
 | District heat: electric boilers delivered the heat-pump heat a second time | `556e322` | Heat supply and electricity demand of the boilers; not quantified in the commit. |
+| Trips of the population change (Vensim `TR DemandIncreasePop`) missing in the port | after 1.0.0-rc1 | The number of trips stayed constant, so transport did not grow with the population (Tallinn transport final energy 2050 at PI = 0 9.7 % too low, Naples 6.2 % and South Westphalia 2.7 % too high; `CHANGELOG.md`). Found through a step of Vienna's transport emissions in 2022. |
+| Fossil power set to zero after 10 years instead of the Vensim stock decay of a tenth per year | after 1.0.0-rc1 | Step of −283 kt in 2030 in South Westphalia's reference. |
 | South Westphalia ABM light base year | `bf376bd` | Base-year split of South Westphalia corrected before its calibration (`b1f327f`). |
 
 Findings of an earlier review, now covered by `tests/test_levers.py`: distance adaptation and road capacity

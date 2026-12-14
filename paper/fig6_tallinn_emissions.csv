@@ -1,36 +1,36 @@
 year,scenario,contribution,kt,cumulative_Mt
 2019,BAU,transport fuels,359.629,0.359629
-2020,BAU,transport fuels,359.295,0.718924
-2021,BAU,transport fuels,358.662,1.07759
-2022,BAU,transport fuels,357.88,1.43547
-2023,BAU,transport fuels,357.024,1.79249
-2024,BAU,transport fuels,356.133,2.14862
-2025,BAU,transport fuels,355.225,2.50385
-2026,BAU,transport fuels,354.664,2.85851
-2027,BAU,transport fuels,354.096,3.21261
-2028,BAU,transport fuels,352.938,3.56555
-2029,BAU,transport fuels,351.783,3.91733
-2030,BAU,transport fuels,350.169,4.2675
-2031,BAU,transport fuels,349.258,4.61676
-2032,BAU,transport fuels,348.428,4.96518
-2033,BAU,transport fuels,347.639,5.31282
-2034,BAU,transport fuels,346.872,5.6597
-2035,BAU,transport fuels,346.116,6.00581
-2036,BAU,transport fuels,345.367,6.35118
-2037,BAU,transport fuels,344.622,6.6958
-2038,BAU,transport fuels,343.879,7.03968
-2039,BAU,transport fuels,343.139,7.38282
-2040,BAU,transport fuels,342.284,7.7251
-2041,BAU,transport fuels,341.546,8.06665
-2042,BAU,transport fuels,340.92,8.40757
-2043,BAU,transport fuels,340.35,8.74792
-2044,BAU,transport fuels,339.809,9.08773
-2045,BAU,transport fuels,339.283,9.42701
-2046,BAU,transport fuels,338.766,9.76578
-2047,BAU,transport fuels,338.253,10.104
-2048,BAU,transport fuels,337.744,10.4418
-2049,BAU,transport fuels,337.236,10.779
-2050,BAU,transport fuels,336.731,11.1157
+2020,BAU,transport fuels,360.139,0.719768
+2021,BAU,transport fuels,360.35,1.08012
+2022,BAU,transport fuels,360.41,1.44053
+2023,BAU,transport fuels,360.394,1.80092
+2024,BAU,transport fuels,360.341,2.16126
+2025,BAU,transport fuels,360.268,2.52153
+2026,BAU,transport fuels,360.547,2.88208
+2027,BAU,transport fuels,360.819,3.2429
+2028,BAU,transport fuels,360.485,3.60338
+2029,BAU,transport fuels,360.151,3.96353
+2030,BAU,transport fuels,359.622,4.32315
+2031,BAU,transport fuels,359.812,4.68297
+2032,BAU,transport fuels,360.08,5.04305
+2033,BAU,transport fuels,360.388,5.40343
+2034,BAU,transport fuels,360.715,5.76415
+2035,BAU,transport fuels,361.051,6.1252
+2036,BAU,transport fuels,361.392,6.48659
+2037,BAU,transport fuels,361.734,6.84833
+2038,BAU,transport fuels,362.076,7.2104
+2039,BAU,transport fuels,362.418,7.57282
+2040,BAU,transport fuels,362.712,7.93553
+2041,BAU,transport fuels,363.126,8.29866
+2042,BAU,transport fuels,363.655,8.66231
+2043,BAU,transport fuels,364.241,9.02655
+2044,BAU,transport fuels,364.855,9.39141
+2045,BAU,transport fuels,365.483,9.75689
+2046,BAU,transport fuels,366.119,10.123
+2047,BAU,transport fuels,366.758,10.4898
+2048,BAU,transport fuels,367.399,10.8572
+2049,BAU,transport fuels,368.041,11.2252
+2050,BAU,transport fuels,368.683,11.5939
 2019,BAU,building and industry fuels,267.32,0.26732
 2020,BAU,building and industry fuels,269.751,0.537071
 2021,BAU,building and industry fuels,272.209,0.80928
@@ -64,69 +64,69 @@ year,scenario,contribution,kt,cumulative_Mt
 2049,BAU,building and industry fuels,353.94,9.55459
 2050,BAU,building and industry fuels,357.379,9.91197
 2019,BAU,local fossil power,16.5968,0.0165968
-2020,BAU,local fossil power,16.5968,0.0331936
-2021,BAU,local fossil power,16.5968,0.0497904
-2022,BAU,local fossil power,16.5968,0.0663872
-2023,BAU,local fossil power,16.5968,0.082984
-2024,BAU,local fossil power,16.5968,0.0995808
-2025,BAU,local fossil power,16.5968,0.116178
-2026,BAU,local fossil power,16.5968,0.132774
-2027,BAU,local fossil power,16.5968,0.149371
-2028,BAU,local fossil power,16.5968,0.165968
-2029,BAU,local fossil power,16.5968,0.182565
-2030,BAU,local fossil power,0,0.182565
-2031,BAU,local fossil power,0,0.182565
-2032,BAU,local fossil power,0,0.182565
-2033,BAU,local fossil power,0,0.182565
-2034,BAU,local fossil power,0,0.182565
-2035,BAU,local fossil power,0,0.182565
-2036,BAU,local fossil power,0,0.182565
-2037,BAU,local fossil power,0,0.182565
-2038,BAU,local fossil power,0,0.182565
-2039,BAU,local fossil power,0,0.182565
-2040,BAU,local fossil power,0,0.182565
-2041,BAU,local fossil power,0,0.182565
-2042,BAU,local fossil power,0,0.182565
-2043,BAU,local fossil power,0,0.182565
-2044,BAU,local fossil power,0,0.182565
-2045,BAU,local fossil power,0,0.182565
-2046,BAU,local fossil power,0,0.182565
-2047,BAU,local fossil power,0,0.182565
-2048,BAU,local fossil power,0,0.182565
-2049,BAU,local fossil power,0,0.182565
-2050,BAU,local fossil power,0,0.182565
-2019,BAU,grid import,1706.84,1.70684
-2020,BAU,grid import,1570.33,3.27716
-2021,BAU,grid import,1429.79,4.70695
-2022,BAU,grid import,1285.12,5.99207
-2023,BAU,grid import,1136.22,7.12829
-2024,BAU,grid import,983.03,8.11132
-2025,BAU,grid import,909.277,9.0206
-2026,BAU,grid import,833.359,9.85396
-2027,BAU,grid import,755.204,10.6092
-2028,BAU,grid import,674.742,11.2839
-2029,BAU,grid import,591.982,11.8759
-2030,BAU,grid import,512.902,12.3888
-2031,BAU,grid import,496.221,12.885
-2032,BAU,grid import,478.997,13.364
-2033,BAU,grid import,461.224,13.8252
-2034,BAU,grid import,442.893,14.2681
-2035,BAU,grid import,423.996,14.6921
-2036,BAU,grid import,404.525,15.0966
-2037,BAU,grid import,384.47,15.4811
-2038,BAU,grid import,363.821,15.8449
-2039,BAU,grid import,342.57,16.1875
-2040,BAU,grid import,320.703,16.5082
-2041,BAU,grid import,298.217,16.8064
-2042,BAU,grid import,275.095,17.0815
-2043,BAU,grid import,251.33,17.3328
-2044,BAU,grid import,226.911,17.5598
-2045,BAU,grid import,201.83,17.7616
-2046,BAU,grid import,176.074,17.9377
-2047,BAU,grid import,149.635,18.0873
-2048,BAU,grid import,122.499,18.2098
-2049,BAU,grid import,94.6575,18.3045
-2050,BAU,grid import,66.0973,18.3706
+2020,BAU,local fossil power,14.9371,0.0315339
+2021,BAU,local fossil power,13.4434,0.0449773
+2022,BAU,local fossil power,12.0991,0.0570764
+2023,BAU,local fossil power,10.8892,0.0679656
+2024,BAU,local fossil power,9.80024,0.0777658
+2025,BAU,local fossil power,8.82022,0.086586
+2026,BAU,local fossil power,7.9382,0.0945242
+2027,BAU,local fossil power,7.14438,0.101669
+2028,BAU,local fossil power,6.42994,0.108099
+2029,BAU,local fossil power,5.78695,0.113885
+2030,BAU,local fossil power,5.20825,0.119094
+2031,BAU,local fossil power,4.68743,0.123781
+2032,BAU,local fossil power,4.21868,0.128
+2033,BAU,local fossil power,3.79682,0.131797
+2034,BAU,local fossil power,3.41713,0.135214
+2035,BAU,local fossil power,3.07542,0.138289
+2036,BAU,local fossil power,2.76788,0.141057
+2037,BAU,local fossil power,2.49109,0.143548
+2038,BAU,local fossil power,2.24198,0.14579
+2039,BAU,local fossil power,2.01778,0.147808
+2040,BAU,local fossil power,1.81601,0.149624
+2041,BAU,local fossil power,1.6344,0.151258
+2042,BAU,local fossil power,1.47096,0.152729
+2043,BAU,local fossil power,1.32387,0.154053
+2044,BAU,local fossil power,1.19148,0.155245
+2045,BAU,local fossil power,1.07233,0.156317
+2046,BAU,local fossil power,0.9651,0.157282
+2047,BAU,local fossil power,0.86859,0.158151
+2048,BAU,local fossil power,0.781731,0.158932
+2049,BAU,local fossil power,0.703558,0.159636
+2050,BAU,local fossil power,0.633202,0.160269
+2019,BAU,grid import,1686.39,1.68639
+2020,BAU,grid import,1554.01,3.2404
+2021,BAU,grid import,1416.96,4.65736
+2022,BAU,grid import,1275.21,5.93257
+2023,BAU,grid import,1128.74,7.06131
+2024,BAU,grid import,977.538,8.03885
+2025,BAU,grid import,905.009,8.94385
+2026,BAU,grid import,830.111,9.77397
+2027,BAU,grid import,752.798,10.5268
+2028,BAU,grid import,673.019,11.1998
+2029,BAU,grid import,590.805,11.7906
+2030,BAU,grid import,506.124,12.2967
+2031,BAU,grid import,489.971,12.7867
+2032,BAU,grid import,473.236,13.2599
+2033,BAU,grid import,455.918,13.7158
+2034,BAU,grid import,438.012,14.1538
+2035,BAU,grid import,419.514,14.5734
+2036,BAU,grid import,400.416,14.9738
+2037,BAU,grid import,380.714,15.3545
+2038,BAU,grid import,360.399,15.7149
+2039,BAU,grid import,339.463,16.0544
+2040,BAU,grid import,317.898,16.3723
+2041,BAU,grid import,295.699,16.668
+2042,BAU,grid import,272.85,16.9408
+2043,BAU,grid import,249.347,17.1901
+2044,BAU,grid import,225.179,17.4153
+2045,BAU,grid import,200.338,17.6157
+2046,BAU,grid import,174.813,17.7905
+2047,BAU,grid import,148.596,17.9391
+2048,BAU,grid import,121.675,18.0607
+2049,BAU,grid import,94.0392,18.1548
+2050,BAU,grid import,65.6783,18.2205
 2019,BAU,fossil district heat,257.544,0.257544
 2020,BAU,fossil district heat,257.544,0.515087
 2021,BAU,fossil district heat,257.544,0.772631
@@ -159,70 +159,70 @@ year,scenario,contribution,kt,cumulative_Mt
 2048,BAU,fossil district heat,257.544,7.72631
 2049,BAU,fossil district heat,257.544,7.98385
 2050,BAU,fossil district heat,257.544,8.24139
-2019,BAU,total,2607.93,2.60793
-2020,BAU,total,2473.51,5.08144
-2021,BAU,total,2334.8,7.41624
-2022,BAU,total,2191.83,9.60807
-2023,BAU,total,2044.6,11.6527
-2024,BAU,total,1893.06,13.5457
-2025,BAU,total,1820.97,15.3667
-2026,BAU,total,1747.1,17.1138
-2027,BAU,total,1671.01,18.7848
-2028,BAU,total,1592.05,20.3769
-2029,BAU,total,1510.83,21.8877
-2030,BAU,total,1416.27,23.304
-2031,BAU,total,1401.44,24.7054
-2032,BAU,total,1386.17,26.0916
-2033,BAU,total,1370.43,27.462
-2034,BAU,total,1354.19,28.8162
-2035,BAU,total,1337.43,30.1536
-2036,BAU,total,1320.13,31.4737
-2037,BAU,total,1302.28,32.776
-2038,BAU,total,1283.88,34.0599
-2039,BAU,total,1264.92,35.3248
-2040,BAU,total,1245.26,36.5701
-2041,BAU,total,1225.13,37.7952
-2042,BAU,total,1204.51,38.9997
-2043,BAU,total,1183.35,40.1831
-2044,BAU,total,1161.6,41.3447
-2045,BAU,total,1139.23,42.4839
-2046,BAU,total,1116.24,43.6001
-2047,BAU,total,1092.61,44.6928
-2048,BAU,total,1068.33,45.7611
-2049,BAU,total,1043.38,46.8045
-2050,BAU,total,1017.75,47.8222
+2019,BAU,total,2587.48,2.58748
+2020,BAU,total,2456.38,5.04386
+2021,BAU,total,2320.51,7.36437
+2022,BAU,total,2179.96,9.54432
+2023,BAU,total,2034.78,11.5791
+2024,BAU,total,1884.98,13.4641
+2025,BAU,total,1813.97,15.2781
+2026,BAU,total,1741.07,17.0191
+2027,BAU,total,1665.87,18.685
+2028,BAU,total,1587.71,20.2727
+2029,BAU,total,1507.21,21.7799
+2030,BAU,total,1424.15,23.2041
+2031,BAU,total,1410.43,24.6145
+2032,BAU,total,1396.28,26.0108
+2033,BAU,total,1381.67,27.3925
+2034,BAU,total,1366.57,28.759
+2035,BAU,total,1350.95,30.11
+2036,BAU,total,1334.81,31.4448
+2037,BAU,total,1318.13,32.7629
+2038,BAU,total,1300.9,34.0638
+2039,BAU,total,1283.11,35.3469
+2040,BAU,total,1264.69,36.6116
+2041,BAU,total,1245.83,37.8574
+2042,BAU,total,1226.48,39.0839
+2043,BAU,total,1206.58,40.2905
+2044,BAU,total,1186.1,41.4766
+2045,BAU,total,1165.01,42.6416
+2046,BAU,total,1143.3,43.7849
+2047,BAU,total,1120.95,44.9059
+2048,BAU,total,1097.94,46.0038
+2049,BAU,total,1074.27,47.0781
+2050,BAU,total,1049.92,48.128
 2019,PI = 1,transport fuels,359.629,0.359629
-2020,PI = 1,transport fuels,358.096,0.717725
-2021,PI = 1,transport fuels,353.493,1.07122
-2022,PI = 1,transport fuels,347.326,1.41854
-2023,PI = 1,transport fuels,339.374,1.75792
-2024,PI = 1,transport fuels,331.035,2.08895
-2025,PI = 1,transport fuels,315.89,2.40484
-2026,PI = 1,transport fuels,302.215,2.70706
-2027,PI = 1,transport fuels,288.877,2.99593
-2028,PI = 1,transport fuels,275.237,3.27117
-2029,PI = 1,transport fuels,262.062,3.53323
-2030,PI = 1,transport fuels,249.042,3.78228
-2031,PI = 1,transport fuels,236.647,4.01892
-2032,PI = 1,transport fuels,224.818,4.24374
-2033,PI = 1,transport fuels,213.425,4.45717
-2034,PI = 1,transport fuels,202.401,4.65957
-2035,PI = 1,transport fuels,191.709,4.85127
-2036,PI = 1,transport fuels,180.796,5.03207
-2037,PI = 1,transport fuels,170.176,5.20225
-2038,PI = 1,transport fuels,159.837,5.36208
-2039,PI = 1,transport fuels,149.771,5.51185
-2040,PI = 1,transport fuels,139.93,5.65178
-2041,PI = 1,transport fuels,128.936,5.78072
-2042,PI = 1,transport fuels,118.494,5.89921
-2043,PI = 1,transport fuels,108.474,6.00769
-2044,PI = 1,transport fuels,98.8177,6.10651
-2045,PI = 1,transport fuels,89.5838,6.19609
-2046,PI = 1,transport fuels,80.1125,6.2762
-2047,PI = 1,transport fuels,70.9209,6.34712
-2048,PI = 1,transport fuels,61.9822,6.40911
-2049,PI = 1,transport fuels,53.2793,6.46238
-2050,PI = 1,transport fuels,44.8002,6.50718
+2020,PI = 1,transport fuels,358.94,0.718569
+2021,PI = 1,transport fuels,355.171,1.07374
+2022,PI = 1,transport fuels,349.816,1.42356
+2023,PI = 1,transport fuels,342.638,1.76619
+2024,PI = 1,transport fuels,335.036,2.10123
+2025,PI = 1,transport fuels,320.473,2.4217
+2026,PI = 1,transport fuels,307.314,2.72902
+2027,PI = 1,transport fuels,294.425,3.02344
+2028,PI = 1,transport fuels,281.157,3.3046
+2029,PI = 1,transport fuels,268.292,3.57289
+2030,PI = 1,transport fuels,255.744,3.82864
+2031,PI = 1,transport fuels,243.755,4.07239
+2032,PI = 1,transport fuels,232.259,4.30465
+2033,PI = 1,transport fuels,221.13,4.52578
+2034,PI = 1,transport fuels,210.307,4.73609
+2035,PI = 1,transport fuels,199.756,4.93584
+2036,PI = 1,transport fuels,188.927,5.12477
+2037,PI = 1,transport fuels,178.336,5.30311
+2038,PI = 1,transport fuels,167.976,5.47108
+2039,PI = 1,transport fuels,157.84,5.62892
+2040,PI = 1,transport fuels,147.923,5.77684
+2041,PI = 1,transport fuels,136.683,5.91353
+2042,PI = 1,transport fuels,125.948,6.03948
+2043,PI = 1,transport fuels,115.592,6.15507
+2044,PI = 1,transport fuels,105.558,6.26063
+2045,PI = 1,transport fuels,95.9104,6.35654
+2046,PI = 1,transport fuels,85.99,6.44253
+2047,PI = 1,transport fuels,76.3147,6.51884
+2048,PI = 1,transport fuels,66.8593,6.5857
+2049,PI = 1,transport fuels,57.6088,6.64331
+2050,PI = 1,transport fuels,48.5532,6.69186
 2019,PI = 1,building and industry fuels,267.32,0.26732
 2020,PI = 1,building and industry fuels,259.741,0.527061
 2021,PI = 1,building and industry fuels,252.161,0.779222
@@ -256,69 +256,69 @@ year,scenario,contribution,kt,cumulative_Mt
 2049,PI = 1,building and industry fuels,21.236,4.69288
 2050,PI = 1,building and industry fuels,11.698,4.70458
 2019,PI = 1,local fossil power,16.5968,0.0165968
-2020,PI = 1,local fossil power,16.0614,0.0326582
-2021,PI = 1,local fossil power,15.526,0.0481843
-2022,PI = 1,local fossil power,14.9907,0.0631749
-2023,PI = 1,local fossil power,14.4553,0.0776302
-2024,PI = 1,local fossil power,13.9199,0.0915501
-2025,PI = 1,local fossil power,13.3845,0.104935
-2026,PI = 1,local fossil power,12.8491,0.117784
-2027,PI = 1,local fossil power,12.3138,0.130097
-2028,PI = 1,local fossil power,11.7784,0.141876
-2029,PI = 1,local fossil power,11.243,0.153119
-2030,PI = 1,local fossil power,0,0.153119
-2031,PI = 1,local fossil power,0,0.153119
-2032,PI = 1,local fossil power,0,0.153119
-2033,PI = 1,local fossil power,0,0.153119
-2034,PI = 1,local fossil power,0,0.153119
-2035,PI = 1,local fossil power,0,0.153119
-2036,PI = 1,local fossil power,0,0.153119
-2037,PI = 1,local fossil power,0,0.153119
-2038,PI = 1,local fossil power,0,0.153119
-2039,PI = 1,local fossil power,0,0.153119
-2040,PI = 1,local fossil power,0,0.153119
-2041,PI = 1,local fossil power,0,0.153119
-2042,PI = 1,local fossil power,0,0.153119
-2043,PI = 1,local fossil power,0,0.153119
-2044,PI = 1,local fossil power,0,0.153119
-2045,PI = 1,local fossil power,0,0.153119
-2046,PI = 1,local fossil power,0,0.153119
-2047,PI = 1,local fossil power,0,0.153119
-2048,PI = 1,local fossil power,0,0.153119
-2049,PI = 1,local fossil power,0,0.153119
-2050,PI = 1,local fossil power,0,0.153119
-2019,PI = 1,grid import,1706.84,1.70684
-2020,PI = 1,grid import,1580.42,3.28726
-2021,PI = 1,grid import,1448.2,4.73546
-2022,PI = 1,grid import,1309.76,6.04522
-2023,PI = 1,grid import,1165.46,7.21068
-2024,PI = 1,grid import,1014.47,8.22515
-2025,PI = 1,grid import,946.675,9.17183
-2026,PI = 1,grid import,896.515,10.0683
-2027,PI = 1,grid import,837.68,10.906
-2028,PI = 1,grid import,765.361,11.6714
-2029,PI = 1,grid import,685.754,12.3571
-2030,PI = 1,grid import,602.763,12.9599
-2031,PI = 1,grid import,592.161,13.5521
-2032,PI = 1,grid import,579.927,14.132
-2033,PI = 1,grid import,566.077,14.6981
-2034,PI = 1,grid import,550.624,15.2487
-2035,PI = 1,grid import,533.577,15.7823
-2036,PI = 1,grid import,514.336,16.2966
-2037,PI = 1,grid import,493.594,16.7902
-2038,PI = 1,grid import,471.361,17.2616
-2039,PI = 1,grid import,447.645,17.7092
-2040,PI = 1,grid import,422.448,18.1316
-2041,PI = 1,grid import,393.72,18.5254
-2042,PI = 1,grid import,363.948,18.8893
-2043,PI = 1,grid import,333.123,19.2224
-2044,PI = 1,grid import,301.246,19.5237
-2045,PI = 1,grid import,268.345,19.792
-2046,PI = 1,grid import,233.99,20.026
-2047,PI = 1,grid import,198.729,20.2247
-2048,PI = 1,grid import,162.564,20.3873
-2049,PI = 1,grid import,125.5,20.5128
-2050,PI = 1,grid import,87.5393,20.6004
+2020,PI = 1,local fossil power,14.9371,0.0315339
+2021,PI = 1,local fossil power,13.4434,0.0449773
+2022,PI = 1,local fossil power,12.0991,0.0570764
+2023,PI = 1,local fossil power,10.8892,0.0679656
+2024,PI = 1,local fossil power,9.80024,0.0777658
+2025,PI = 1,local fossil power,8.82022,0.086586
+2026,PI = 1,local fossil power,7.9382,0.0945242
+2027,PI = 1,local fossil power,7.14438,0.101669
+2028,PI = 1,local fossil power,6.42994,0.108099
+2029,PI = 1,local fossil power,5.78695,0.113885
+2030,PI = 1,local fossil power,5.20825,0.119094
+2031,PI = 1,local fossil power,4.68743,0.123781
+2032,PI = 1,local fossil power,4.21868,0.128
+2033,PI = 1,local fossil power,3.79682,0.131797
+2034,PI = 1,local fossil power,3.41713,0.135214
+2035,PI = 1,local fossil power,3.07542,0.138289
+2036,PI = 1,local fossil power,2.76788,0.141057
+2037,PI = 1,local fossil power,2.49109,0.143548
+2038,PI = 1,local fossil power,2.24198,0.14579
+2039,PI = 1,local fossil power,2.01778,0.147808
+2040,PI = 1,local fossil power,1.81601,0.149624
+2041,PI = 1,local fossil power,1.6344,0.151258
+2042,PI = 1,local fossil power,1.47096,0.152729
+2043,PI = 1,local fossil power,1.32387,0.154053
+2044,PI = 1,local fossil power,1.19148,0.155245
+2045,PI = 1,local fossil power,1.07233,0.156317
+2046,PI = 1,local fossil power,0.9651,0.157282
+2047,PI = 1,local fossil power,0.86859,0.158151
+2048,PI = 1,local fossil power,0.781731,0.158932
+2049,PI = 1,local fossil power,0.535381,0.159468
+2050,PI = 1,local fossil power,0,0.159468
+2019,PI = 1,grid import,1686.39,1.68639
+2020,PI = 1,grid import,1564.3,3.25069
+2021,PI = 1,grid import,1435.73,4.68642
+2022,PI = 1,grid import,1300.32,5.98674
+2023,PI = 1,grid import,1158.53,7.14528
+2024,PI = 1,grid import,1009.59,8.15487
+2025,PI = 1,grid import,943.141,9.09801
+2026,PI = 1,grid import,894.109,9.99212
+2027,PI = 1,grid import,836.201,10.8283
+2028,PI = 1,grid import,764.621,11.5929
+2029,PI = 1,grid import,685.58,12.2785
+2030,PI = 1,grid import,599.123,12.8776
+2031,PI = 1,grid import,589.241,13.4669
+2032,PI = 1,grid import,577.666,14.0445
+2033,PI = 1,grid import,564.417,14.609
+2034,PI = 1,grid import,549.507,15.1585
+2035,PI = 1,grid import,532.947,15.6914
+2036,PI = 1,grid import,514.14,16.2056
+2037,PI = 1,grid import,493.779,16.6993
+2038,PI = 1,grid import,471.875,17.1712
+2039,PI = 1,grid import,448.438,17.6197
+2040,PI = 1,grid import,423.474,18.0431
+2041,PI = 1,grid import,394.816,18.4379
+2042,PI = 1,grid import,365.088,18.803
+2043,PI = 1,grid import,334.28,19.1373
+2044,PI = 1,grid import,302.391,19.4397
+2045,PI = 1,grid import,269.452,19.7092
+2046,PI = 1,grid import,235.031,19.9442
+2047,PI = 1,grid import,199.677,20.1439
+2048,PI = 1,grid import,163.391,20.3073
+2049,PI = 1,grid import,126.185,20.4334
+2050,PI = 1,grid import,88.0602,20.5215
 2019,PI = 1,fossil district heat,257.544,0.257544
 2020,PI = 1,fossil district heat,245.672,0.503215
 2021,PI = 1,fossil district heat,233.8,0.737016
@@ -351,35 +351,35 @@ year,scenario,contribution,kt,cumulative_Mt
 2048,PI = 1,fossil district heat,1.92427,2.96111
 2049,PI = 1,fossil district heat,1.1349,2.96224
 2050,PI = 1,fossil district heat,0.34554,2.96259
-2019,PI = 1,total,2607.93,2.60793
-2020,PI = 1,total,2459.99,5.06792
-2021,PI = 1,total,2303.18,7.3711
-2022,PI = 1,total,2138.59,9.50969
-2023,PI = 1,total,1966.35,11.476
-2024,PI = 1,total,1787.03,13.2631
-2025,PI = 1,total,1684.11,14.9472
-2026,PI = 1,total,1602.07,16.5492
-2027,PI = 1,total,1511.7,18.0609
-2028,PI = 1,total,1406.26,19.4672
-2029,PI = 1,total,1293.99,20.7612
-2030,PI = 1,total,1167.79,21.929
-2031,PI = 1,total,1124.81,23.0538
-2032,PI = 1,total,1080.75,24.1345
-2033,PI = 1,total,1035.52,25.1701
-2034,PI = 1,total,989.056,26.1591
-2035,PI = 1,total,941.327,27.1005
-2036,PI = 1,total,890.635,27.9911
-2037,PI = 1,total,838.736,28.8298
-2038,PI = 1,total,785.626,29.6155
-2039,PI = 1,total,731.306,30.3468
-2040,PI = 1,total,675.73,31.0225
-2041,PI = 1,total,626.073,31.6486
-2042,PI = 1,total,575.925,32.2245
-2043,PI = 1,total,525.146,32.7496
-2044,PI = 1,total,473.678,33.2233
-2045,PI = 1,total,421.61,33.6449
-2046,PI = 1,total,367.455,34.0124
-2047,PI = 1,total,312.676,34.325
-2048,PI = 1,total,257.245,34.5823
-2049,PI = 1,total,201.15,34.7834
-2050,PI = 1,total,144.383,34.9278
+2019,PI = 1,total,2587.48,2.58748
+2020,PI = 1,total,2443.59,5.03107
+2021,PI = 1,total,2290.3,7.32137
+2022,PI = 1,total,2128.75,9.45012
+2023,PI = 1,total,1959.12,11.4092
+2024,PI = 1,total,1782.03,13.1913
+2025,PI = 1,total,1680.59,14.8719
+2026,PI = 1,total,1599.85,16.4717
+2027,PI = 1,total,1510.6,17.9823
+2028,PI = 1,total,1406.09,19.3884
+2029,PI = 1,total,1294.59,20.683
+2030,PI = 1,total,1176.06,21.8591
+2031,PI = 1,total,1133.68,22.9927
+2032,PI = 1,total,1090.15,24.0829
+2033,PI = 1,total,1045.36,25.1283
+2034,PI = 1,total,999.262,26.1275
+2035,PI = 1,total,951.821,27.0793
+2036,PI = 1,total,901.338,27.9807
+2037,PI = 1,total,849.572,28.8303
+2038,PI = 1,total,796.521,29.6268
+2039,PI = 1,total,742.185,30.369
+2040,PI = 1,total,686.565,31.0555
+2041,PI = 1,total,636.551,31.6921
+2042,PI = 1,total,585.991,32.2781
+2043,PI = 1,total,534.745,32.8128
+2044,PI = 1,total,482.755,33.2956
+2045,PI = 1,total,430.116,33.7257
+2046,PI = 1,total,375.34,34.101
+2047,PI = 1,total,319.886,34.4209
+2048,PI = 1,total,263.73,34.6846
+2049,PI = 1,total,206.7,34.8913
+2050,PI = 1,total,148.657,35.04

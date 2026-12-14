@@ -2,6 +2,50 @@
 
 All changes of model behaviour or of the golden files in `tests/golden/` are listed here with their reason.
 
+## Unreleased
+
+### Added
+
+- Energy supply: district heat from heat imports, heat-only biomass boilers and fossil CHP plants of the supply
+  table (`EnergySupplyConfig.dh_chp_boiler_import_heat`, default False as in Vensim). Switched on, they fill the gap
+  between heat demand and the other sources in this order, each at most its stated or capacity-scaled output,
+  before the electric boilers; they carry no emissions of their own (the CHP fuel is counted with the CHP
+  electricity). New outputs `heat_fossil_chp`, `heat_biomass_boiler`, `heat_import`: the golden files of energy supply
+  gain these three columns.
+
+### Fixed
+
+- Mobility: trips of the population change (Vensim `TR DemandIncreasePop`), left out of the port until now. New
+  residents make the base-year trips per person, split as the base-year trips, for the annual population change of ABM light. The Vensim
+  equation multiplies its population data, which are per month, by 12 and adds the same trips; the port, with annual
+  data, has no factor 12 (`docs/port_verification.md`, section "Time unit of the published mobility model"). Before, the number of trips
+  stayed constant and the distance per inhabitant fell with a growing population. Golden files change for Tallinn
+  (population +19.5 % 2019-2050; transport final energy 2050 at PI = 0 +9.7 %), Naples (-6.2 %; -6.2 %) and South
+  Westphalia (-8.3 %; -2.7 %); Granollers has no population change. The calibration targets still pass; Tallinn's
+  pathway fit improves (RMSE 1.02 -> 0.79 pp, `docs/calibration.md`), so no parameter was refitted.
+- Energy supply: the demand-filling fossil power falls by a tenth of its capacity each year
+  (`EnergySupplyConfig.fossil_power_decay_per_year`, 0.1; Vensim `ES phase out fosssile`) instead of dropping to
+  zero after 10 years (`fossil_power_phases_out_after_10y`, removed). Fossil power of South Westphalia at PI = 0:
+  515 GWh until 2029 and 0 from 2030 before, now 464 (2020), 180 (2029), 162 (2030), 20 GWh (2050); the step of
+  -283 kt in 2030 of its reference is gone. Tallinn: 30.2 GWh until 2029 before, now 27.2 (2020), 9.5 (2030),
+  1.2 GWh (2050). Port verification: `power_fossil` max difference to Vensim 9.92 -> 1.15 GWh.
+
+### Changed
+
+- Energy supply: `dh_chp_boiler_import_heat` switched on for Tallinn (Peat CHP heat, 25.95 GWh in 2019, 0 in 2050)
+  and South Westphalia (Natural Gas CHP 18 and Peat CHP 64 GWh in 2019, 0 in 2050); Granollers and Naples have none of
+  these rows. Their heat no longer goes to the electric boilers, so the electricity demand, net import and grid-import
+  emissions fall; the port deviates from Vensim here (`docs/port_verification.md`). Golden files of energy supply
+  change for both cities. Total emissions (kt): Tallinn 2019 2,607.9 -> 2,587.5, PI = 0 2030 1,429.4 -> 1,424.2 and
+  2050 1,050.4 -> 1,049.9, PI = 1 2030 1,178.6 -> 1,176.1, 2050 unchanged 148.7; South Westphalia 2019 10,938.8 ->
+  10,906.4, PI = 0 2030 9,846.7 -> 9,834.3 and 2050 8,364.0 -> 8,363.2, PI = 1 2030 6,428.3 -> 6,420.3, 2050
+  unchanged 196.5 (README results table). Final energy demand is unchanged.
+
+- `docs/calibration.md`: new section "Adjustment rate" with the literature basis of the bound 0.5 (short-run /
+  long-run elasticity ratios of the partial adjustment model, inertia in panel studies of mode choice). New
+  provenance type `literature` in `docs/data_provenance.csv`; `logit_adjustment` of Tallinn, Naples and South
+  Westphalia moves from `assumed` to `literature`. New `docs/limitations.md`. No model or golden-file change.
+
 ## 1.0.0-rc1 - 2026-12-12
 
 ### Added

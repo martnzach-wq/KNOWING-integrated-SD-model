@@ -4,16 +4,16 @@
    "passed": 331,
    "xfailed": 16
   },
-  "seconds": 123.77619738400017,
+  "seconds": 142.60566512699995,
   "python": "3.11.18",
   "pysd": true,
-  "commit": "b3161c3"
+  "commit": "7a792f4"
  },
  "run_times": {
-  "tallinn": 0.05540827499999068,
-  "naples": 0.04328804700003275,
-  "south_westphalia": 0.2904517229999328,
-  "granollers": 0.04935106900006758
+  "tallinn": 0.06086437599992678,
+  "naples": 0.04902754499994444,
+  "south_westphalia": 0.28354524600001696,
+  "granollers": 0.05230405300005714
  },
  "python": "3.11.18",
  "machine": "x86_64, Linux"

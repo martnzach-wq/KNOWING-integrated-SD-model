@@ -179,9 +179,39 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
     # the gap is what remains after the heat pumps and the scaled electric-boiler output; it was
     # computed before the heat pumps, so the boilers also delivered the heat-pump heat a second time
     heat_supply_gap = np.maximum(ed_core_heat - heat_supply_so_far - heat_hp - heat_eb, 0)
+    # where the city switches them on, heat imports, heat-only biomass boilers and fossil CHP plants (in this
+    # order, each at most its capacity-scaled or stated output) fill the gap before the electric boilers
+    heat_fossil_chp, heat_biomass_boiler, heat_import = np.zeros(n), np.zeros(n), np.zeros(n)
+    if getattr(esc, "dh_chp_boiler_import_heat", False):
+        heat_import = np.minimum(heat_supply.get("DH Import", np.zeros(n)), heat_supply_gap)
+        heat_supply_gap = heat_supply_gap - heat_import
+        biomass_boiler_max = capacity_scaled(
+            raw["ES HeatSupply"].get("DH Biomass Boiler", (0, 0))[0],
+            raw["ES HeatCapacity"].get("DH Biomass Boiler", (0, 0))[0],
+            heat_capacity.get("DH Biomass Boiler", np.zeros(n)),
+        )
+        heat_biomass_boiler = np.minimum(biomass_boiler_max, heat_supply_gap)
+        heat_supply_gap = heat_supply_gap - heat_biomass_boiler
+        fossil_chp_max = sum(
+            (
+                np.minimum(
+                    capacity_scaled(
+                        raw["ES HeatSupply"].get(k, (0, 0))[0],
+                        raw["ES HeatCapacity"].get(k, (0, 0))[0],
+                        heat_capacity.get(k, np.zeros(n)),
+                    ),
+                    heat_supply.get(k, np.zeros(n)),
+                )
+                for k in ("Natural Gas CHP", "Peat CHP")
+            ),
+            np.zeros(n),
+        )
+        heat_fossil_chp = np.minimum(fossil_chp_max, heat_supply_gap)
+        heat_supply_gap = heat_supply_gap - heat_fossil_chp
+        heat_supply_so_far = heat_supply_so_far + heat_import + heat_biomass_boiler + heat_fossil_chp
     heat_eb = heat_eb + heat_supply_gap
 
-    total_heat_supply = heat_biomass_chp + heat_waste_chp + heat_gas + heat_oil + heat_other + heat_hp + heat_eb
+    total_heat_supply = heat_supply_so_far + heat_hp + heat_eb
 
     # --- DH electricity demand (heat pump + electric boiler consumption) ---
     el_demand_dh_hp_2050 = raw.get("ES ElDemand DH HP", {}).get("_scalar", (0, 0))[1]
@@ -235,11 +265,13 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
         # local sources, capped by installed capacity.
         residual_for_fossil = total_elec_demand - power_pv - power_wind - power_hydro
         power_fossil = np.minimum(np.maximum(residual_for_fossil, 0), fossil_max_output)
-        # 10-year phase-out: Tallinn's .mdl assumption ("Assumption:
-        # Preference over importing; but anyway zero after 10y",
-        # appropriate for peaker plants filling a temporary gap).
-        if esc.fossil_power_phases_out_after_10y:
-            power_fossil = np.where(years - years[0] > 10, 0.0, power_fossil)
+        # phase-out of the peaker capacity: Vensim ES phase out fosssile = ES InstalledCapacity fossile / 10, a
+        # stock falling by a tenth each year ("Assumption: Preference over importing; but anyway zero after 10y";
+        # the stock approaches zero); the supply-table path stays an upper bound
+        decay = getattr(esc, "fossil_power_decay_per_year", 0.0)
+        if decay:
+            cap = fossil_max_output[0] * (1 - decay) ** (years - years[0])
+            power_fossil = np.minimum(power_fossil, cap)
 
     power_total = (power_fossil + power_wind + power_pv + power_hydro + power_biomass_chp_el
                    + power_waste_chp_el + power_biomethane_chp_el)
@@ -356,6 +388,9 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
         "heat_oil": heat_oil,
         "heat_pump": heat_hp,
         "heat_electric_boiler": heat_eb,
+        "heat_fossil_chp": heat_fossil_chp,
+        "heat_biomass_boiler": heat_biomass_boiler,
+        "heat_import": heat_import,
         "dh_electricity_demand": dh_elec_demand,
         "electrolyser_electricity_demand": el_demand_electrolyser,
         "grid_emission_factor": grid_ef,

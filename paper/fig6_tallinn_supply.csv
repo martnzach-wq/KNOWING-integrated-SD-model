@@ -96,69 +96,69 @@ year,scenario,system,source,GWh
 2049,BAU,electricity,waste CHP,64.7968
 2050,BAU,electricity,waste CHP,64.7968
 2019,BAU,electricity,fossil power,30.176
-2020,BAU,electricity,fossil power,30.176
-2021,BAU,electricity,fossil power,30.176
-2022,BAU,electricity,fossil power,30.176
-2023,BAU,electricity,fossil power,30.176
-2024,BAU,electricity,fossil power,30.176
-2025,BAU,electricity,fossil power,30.176
-2026,BAU,electricity,fossil power,30.176
-2027,BAU,electricity,fossil power,30.176
-2028,BAU,electricity,fossil power,30.176
-2029,BAU,electricity,fossil power,30.176
-2030,BAU,electricity,fossil power,0
-2031,BAU,electricity,fossil power,0
-2032,BAU,electricity,fossil power,0
-2033,BAU,electricity,fossil power,0
-2034,BAU,electricity,fossil power,0
-2035,BAU,electricity,fossil power,0
-2036,BAU,electricity,fossil power,0
-2037,BAU,electricity,fossil power,0
-2038,BAU,electricity,fossil power,0
-2039,BAU,electricity,fossil power,0
-2040,BAU,electricity,fossil power,0
-2041,BAU,electricity,fossil power,0
-2042,BAU,electricity,fossil power,0
-2043,BAU,electricity,fossil power,0
-2044,BAU,electricity,fossil power,0
-2045,BAU,electricity,fossil power,0
-2046,BAU,electricity,fossil power,0
-2047,BAU,electricity,fossil power,0
-2048,BAU,electricity,fossil power,0
-2049,BAU,electricity,fossil power,0
-2050,BAU,electricity,fossil power,0
-2019,BAU,electricity,net grid import,2188.25
-2020,BAU,electricity,net grid import,2217.97
-2021,BAU,electricity,net grid import,2248.1
-2022,BAU,electricity,net grid import,2278.58
-2023,BAU,electricity,net grid import,2309.4
-2024,BAU,electricity,net grid import,2340.55
-2025,BAU,electricity,net grid import,2372.03
-2026,BAU,electricity,net grid import,2403.92
-2027,BAU,electricity,net grid import,2436.14
-2028,BAU,electricity,net grid import,2468.57
-2029,BAU,electricity,net grid import,2501.33
-2030,BAU,electricity,net grid import,2564.51
-2031,BAU,electricity,net grid import,2598.02
-2032,BAU,electricity,net grid import,2631.85
-2033,BAU,electricity,net grid import,2666.03
-2034,BAU,electricity,net grid import,2700.57
-2035,BAU,electricity,net grid import,2735.46
-2036,BAU,electricity,net grid import,2770.72
-2037,BAU,electricity,net grid import,2806.35
-2038,BAU,electricity,net grid import,2842.35
-2039,BAU,electricity,net grid import,2878.74
-2040,BAU,electricity,net grid import,2915.48
-2041,BAU,electricity,net grid import,2952.64
-2042,BAU,electricity,net grid import,2990.16
-2043,BAU,electricity,net grid import,3028.07
-2044,BAU,electricity,net grid import,3066.37
-2045,BAU,electricity,net grid import,3105.07
-2046,BAU,electricity,net grid import,3144.19
-2047,BAU,electricity,net grid import,3183.72
-2048,BAU,electricity,net grid import,3223.67
-2049,BAU,electricity,net grid import,3264.05
-2050,BAU,electricity,net grid import,3304.87
+2020,BAU,electricity,fossil power,27.1584
+2021,BAU,electricity,fossil power,24.4426
+2022,BAU,electricity,fossil power,21.9983
+2023,BAU,electricity,fossil power,19.7985
+2024,BAU,electricity,fossil power,17.8186
+2025,BAU,electricity,fossil power,16.0368
+2026,BAU,electricity,fossil power,14.4331
+2027,BAU,electricity,fossil power,12.9898
+2028,BAU,electricity,fossil power,11.6908
+2029,BAU,electricity,fossil power,10.5217
+2030,BAU,electricity,fossil power,9.46955
+2031,BAU,electricity,fossil power,8.52259
+2032,BAU,electricity,fossil power,7.67033
+2033,BAU,electricity,fossil power,6.9033
+2034,BAU,electricity,fossil power,6.21297
+2035,BAU,electricity,fossil power,5.59167
+2036,BAU,electricity,fossil power,5.03251
+2037,BAU,electricity,fossil power,4.52926
+2038,BAU,electricity,fossil power,4.07633
+2039,BAU,electricity,fossil power,3.6687
+2040,BAU,electricity,fossil power,3.30183
+2041,BAU,electricity,fossil power,2.97164
+2042,BAU,electricity,fossil power,2.67448
+2043,BAU,electricity,fossil power,2.40703
+2044,BAU,electricity,fossil power,2.16633
+2045,BAU,electricity,fossil power,1.9497
+2046,BAU,electricity,fossil power,1.75473
+2047,BAU,electricity,fossil power,1.57925
+2048,BAU,electricity,fossil power,1.42133
+2049,BAU,electricity,fossil power,1.2792
+2050,BAU,electricity,fossil power,1.15128
+2019,BAU,electricity,net grid import,2162.04
+2020,BAU,electricity,net grid import,2194.93
+2021,BAU,electricity,net grid import,2227.93
+2022,BAU,electricity,net grid import,2261.01
+2023,BAU,electricity,net grid import,2294.18
+2024,BAU,electricity,net grid import,2327.47
+2025,BAU,electricity,net grid import,2360.89
+2026,BAU,electricity,net grid import,2394.55
+2027,BAU,electricity,net grid import,2428.38
+2028,BAU,electricity,net grid import,2462.26
+2029,BAU,electricity,net grid import,2496.36
+2030,BAU,electricity,net grid import,2530.62
+2031,BAU,electricity,net grid import,2565.29
+2032,BAU,electricity,net grid import,2600.2
+2033,BAU,electricity,net grid import,2635.36
+2034,BAU,electricity,net grid import,2670.81
+2035,BAU,electricity,net grid import,2706.54
+2036,BAU,electricity,net grid import,2742.58
+2037,BAU,electricity,net grid import,2778.93
+2038,BAU,electricity,net grid import,2815.61
+2039,BAU,electricity,net grid import,2852.63
+2040,BAU,electricity,net grid import,2889.98
+2041,BAU,electricity,net grid import,2927.71
+2042,BAU,electricity,net grid import,2965.77
+2043,BAU,electricity,net grid import,3004.18
+2044,BAU,electricity,net grid import,3042.96
+2045,BAU,electricity,net grid import,3082.12
+2046,BAU,electricity,net grid import,3121.67
+2047,BAU,electricity,net grid import,3161.61
+2048,BAU,electricity,net grid import,3201.97
+2049,BAU,electricity,net grid import,3242.73
+2050,BAU,electricity,net grid import,3283.92
 2019,BAU,district heat,biomass CHP,755.789
 2020,BAU,district heat,biomass CHP,755.789
 2021,BAU,district heat,biomass CHP,755.789
@@ -319,38 +319,38 @@ year,scenario,system,source,GWh
 2048,BAU,district heat,heat pump,0
 2049,BAU,district heat,heat pump,0
 2050,BAU,district heat,heat pump,0
-2019,BAU,district heat,electric boiler,25.953
-2020,BAU,district heat,electric boiler,32.4611
-2021,BAU,district heat,electric boiler,39.016
-2022,BAU,district heat,electric boiler,45.6183
-2023,BAU,district heat,electric boiler,52.2682
-2024,BAU,district heat,electric boiler,58.9663
-2025,BAU,district heat,electric boiler,65.7129
-2026,BAU,district heat,electric boiler,72.5086
-2027,BAU,district heat,electric boiler,79.3537
-2028,BAU,district heat,electric boiler,86.2487
-2029,BAU,district heat,electric boiler,93.1941
-2030,BAU,district heat,electric boiler,100.19
-2031,BAU,district heat,electric boiler,107.238
-2032,BAU,district heat,electric boiler,114.337
-2033,BAU,district heat,electric boiler,121.488
-2034,BAU,district heat,electric boiler,128.692
-2035,BAU,district heat,electric boiler,135.949
-2036,BAU,district heat,electric boiler,143.26
-2037,BAU,district heat,electric boiler,150.625
-2038,BAU,district heat,electric boiler,158.045
-2039,BAU,district heat,electric boiler,165.519
-2040,BAU,district heat,electric boiler,173.05
-2041,BAU,district heat,electric boiler,180.636
-2042,BAU,district heat,electric boiler,188.279
-2043,BAU,district heat,electric boiler,195.979
-2044,BAU,district heat,electric boiler,203.737
-2045,BAU,district heat,electric boiler,211.553
-2046,BAU,district heat,electric boiler,219.427
-2047,BAU,district heat,electric boiler,227.361
-2048,BAU,district heat,electric boiler,235.355
-2049,BAU,district heat,electric boiler,243.409
-2050,BAU,district heat,electric boiler,251.524
+2019,BAU,district heat,electric boiler,0
+2020,BAU,district heat,electric boiler,6.50809
+2021,BAU,district heat,electric boiler,13.063
+2022,BAU,district heat,electric boiler,19.6653
+2023,BAU,district heat,electric boiler,26.3152
+2024,BAU,district heat,electric boiler,33.0133
+2025,BAU,district heat,electric boiler,39.7599
+2026,BAU,district heat,electric boiler,46.5556
+2027,BAU,district heat,electric boiler,53.4007
+2028,BAU,district heat,electric boiler,60.2957
+2029,BAU,district heat,electric boiler,67.2411
+2030,BAU,district heat,electric boiler,74.2372
+2031,BAU,district heat,electric boiler,81.2846
+2032,BAU,district heat,electric boiler,88.3838
+2033,BAU,district heat,electric boiler,95.5352
+2034,BAU,district heat,electric boiler,102.739
+2035,BAU,district heat,electric boiler,109.996
+2036,BAU,district heat,electric boiler,117.307
+2037,BAU,district heat,electric boiler,124.672
+2038,BAU,district heat,electric boiler,132.092
+2039,BAU,district heat,electric boiler,139.566
+2040,BAU,district heat,electric boiler,147.097
+2041,BAU,district heat,electric boiler,154.683
+2042,BAU,district heat,electric boiler,162.326
+2043,BAU,district heat,electric boiler,170.026
+2044,BAU,district heat,electric boiler,177.784
+2045,BAU,district heat,electric boiler,185.6
+2046,BAU,district heat,electric boiler,193.474
+2047,BAU,district heat,electric boiler,201.408
+2048,BAU,district heat,electric boiler,209.402
+2049,BAU,district heat,electric boiler,217.456
+2050,BAU,district heat,electric boiler,225.571
 2019,PI = 1,electricity,PV,1
 2020,PI = 1,electricity,PV,4.52632
 2021,PI = 1,electricity,PV,8.05263
@@ -448,69 +448,69 @@ year,scenario,system,source,GWh
 2049,PI = 1,electricity,waste CHP,2.31409
 2050,PI = 1,electricity,waste CHP,0.231331
 2019,PI = 1,electricity,fossil power,30.176
-2020,PI = 1,electricity,fossil power,29.2026
-2021,PI = 1,electricity,fossil power,28.2292
-2022,PI = 1,electricity,fossil power,27.2557
-2023,PI = 1,electricity,fossil power,26.2823
-2024,PI = 1,electricity,fossil power,25.3089
-2025,PI = 1,electricity,fossil power,24.3355
-2026,PI = 1,electricity,fossil power,23.3621
-2027,PI = 1,electricity,fossil power,22.3886
-2028,PI = 1,electricity,fossil power,21.4152
-2029,PI = 1,electricity,fossil power,20.4418
-2030,PI = 1,electricity,fossil power,0
-2031,PI = 1,electricity,fossil power,0
-2032,PI = 1,electricity,fossil power,0
-2033,PI = 1,electricity,fossil power,0
-2034,PI = 1,electricity,fossil power,0
-2035,PI = 1,electricity,fossil power,0
-2036,PI = 1,electricity,fossil power,0
-2037,PI = 1,electricity,fossil power,0
-2038,PI = 1,electricity,fossil power,0
-2039,PI = 1,electricity,fossil power,0
-2040,PI = 1,electricity,fossil power,0
-2041,PI = 1,electricity,fossil power,0
-2042,PI = 1,electricity,fossil power,0
-2043,PI = 1,electricity,fossil power,0
-2044,PI = 1,electricity,fossil power,0
-2045,PI = 1,electricity,fossil power,0
-2046,PI = 1,electricity,fossil power,0
-2047,PI = 1,electricity,fossil power,0
-2048,PI = 1,electricity,fossil power,0
-2049,PI = 1,electricity,fossil power,0
+2020,PI = 1,electricity,fossil power,27.1584
+2021,PI = 1,electricity,fossil power,24.4426
+2022,PI = 1,electricity,fossil power,21.9983
+2023,PI = 1,electricity,fossil power,19.7985
+2024,PI = 1,electricity,fossil power,17.8186
+2025,PI = 1,electricity,fossil power,16.0368
+2026,PI = 1,electricity,fossil power,14.4331
+2027,PI = 1,electricity,fossil power,12.9898
+2028,PI = 1,electricity,fossil power,11.6908
+2029,PI = 1,electricity,fossil power,10.5217
+2030,PI = 1,electricity,fossil power,9.46955
+2031,PI = 1,electricity,fossil power,8.52259
+2032,PI = 1,electricity,fossil power,7.67033
+2033,PI = 1,electricity,fossil power,6.9033
+2034,PI = 1,electricity,fossil power,6.21297
+2035,PI = 1,electricity,fossil power,5.59167
+2036,PI = 1,electricity,fossil power,5.03251
+2037,PI = 1,electricity,fossil power,4.52926
+2038,PI = 1,electricity,fossil power,4.07633
+2039,PI = 1,electricity,fossil power,3.6687
+2040,PI = 1,electricity,fossil power,3.30183
+2041,PI = 1,electricity,fossil power,2.97164
+2042,PI = 1,electricity,fossil power,2.67448
+2043,PI = 1,electricity,fossil power,2.40703
+2044,PI = 1,electricity,fossil power,2.16633
+2045,PI = 1,electricity,fossil power,1.9497
+2046,PI = 1,electricity,fossil power,1.75473
+2047,PI = 1,electricity,fossil power,1.57925
+2048,PI = 1,electricity,fossil power,1.42133
+2049,PI = 1,electricity,fossil power,0.973419
 2050,PI = 1,electricity,fossil power,0
-2019,PI = 1,electricity,net grid import,2188.25
-2020,PI = 1,electricity,net grid import,2232.23
-2021,PI = 1,electricity,net grid import,2277.05
-2022,PI = 1,electricity,net grid import,2322.27
-2023,PI = 1,electricity,net grid import,2368.82
-2024,PI = 1,electricity,net grid import,2415.4
-2025,PI = 1,electricity,net grid import,2469.59
-2026,PI = 1,electricity,net grid import,2586.1
-2027,PI = 1,electricity,net grid import,2702.2
-2028,PI = 1,electricity,net grid import,2800.1
-2029,PI = 1,electricity,net grid import,2897.55
-2030,PI = 1,electricity,net grid import,3013.82
-2031,PI = 1,electricity,net grid import,3100.32
-2032,PI = 1,electricity,net grid import,3186.41
-2033,PI = 1,electricity,net grid import,3272.12
-2034,PI = 1,electricity,net grid import,3357.46
-2035,PI = 1,electricity,net grid import,3442.43
-2036,PI = 1,electricity,net grid import,3522.85
-2037,PI = 1,electricity,net grid import,3602.88
-2038,PI = 1,electricity,net grid import,3682.51
-2039,PI = 1,electricity,net grid import,3761.73
-2040,PI = 1,electricity,net grid import,3840.44
-2041,PI = 1,electricity,net grid import,3898.21
-2042,PI = 1,electricity,net grid import,3955.95
-2043,PI = 1,electricity,net grid import,4013.53
-2044,PI = 1,electricity,net grid import,4070.89
-2045,PI = 1,electricity,net grid import,4128.39
-2046,PI = 1,electricity,net grid import,4178.39
-2047,PI = 1,electricity,net grid import,4228.28
-2048,PI = 1,electricity,net grid import,4278.01
-2049,PI = 1,electricity,net grid import,4327.58
-2050,PI = 1,electricity,net grid import,4376.97
+2019,PI = 1,electricity,net grid import,2162.04
+2020,PI = 1,electricity,net grid import,2209.47
+2021,PI = 1,electricity,net grid import,2257.43
+2022,PI = 1,electricity,net grid import,2305.54
+2023,PI = 1,electricity,net grid import,2354.74
+2024,PI = 1,electricity,net grid import,2403.78
+2025,PI = 1,electricity,net grid import,2460.37
+2026,PI = 1,electricity,net grid import,2579.16
+2027,PI = 1,electricity,net grid import,2697.42
+2028,PI = 1,electricity,net grid import,2797.39
+2029,PI = 1,electricity,net grid import,2896.82
+2030,PI = 1,electricity,net grid import,2995.61
+2031,PI = 1,electricity,net grid import,3085.03
+2032,PI = 1,electricity,net grid import,3173.99
+2033,PI = 1,electricity,net grid import,3262.53
+2034,PI = 1,electricity,net grid import,3350.65
+2035,PI = 1,electricity,net grid import,3438.37
+2036,PI = 1,electricity,net grid import,3521.51
+2037,PI = 1,electricity,net grid import,3604.23
+2038,PI = 1,electricity,net grid import,3686.53
+2039,PI = 1,electricity,net grid import,3768.38
+2040,PI = 1,electricity,net grid import,3849.76
+2041,PI = 1,electricity,net grid import,3909.07
+2042,PI = 1,electricity,net grid import,3968.35
+2043,PI = 1,electricity,net grid import,4027.47
+2044,PI = 1,electricity,net grid import,4086.37
+2045,PI = 1,electricity,net grid import,4145.42
+2046,PI = 1,electricity,net grid import,4196.99
+2047,PI = 1,electricity,net grid import,4248.44
+2048,PI = 1,electricity,net grid import,4299.75
+2049,PI = 1,electricity,net grid import,4351.2
+2050,PI = 1,electricity,net grid import,4403.01
 2019,PI = 1,district heat,biomass CHP,755.789
 2020,PI = 1,district heat,biomass CHP,749.243
 2021,PI = 1,district heat,biomass CHP,742.697
@@ -671,27 +671,27 @@ year,scenario,system,source,GWh
 2048,PI = 1,district heat,heat pump,788.361
 2049,PI = 1,district heat,heat pump,788.361
 2050,PI = 1,district heat,heat pump,788.361
-2019,PI = 1,district heat,electric boiler,25.953
-2020,PI = 1,district heat,electric boiler,29.6721
-2021,PI = 1,district heat,electric boiler,33.3911
-2022,PI = 1,district heat,electric boiler,37.1102
-2023,PI = 1,district heat,electric boiler,40.8293
-2024,PI = 1,district heat,electric boiler,44.5483
-2025,PI = 1,district heat,electric boiler,48.2674
-2026,PI = 1,district heat,electric boiler,56.2486
-2027,PI = 1,district heat,electric boiler,64.2298
-2028,PI = 1,district heat,electric boiler,71.0071
-2029,PI = 1,district heat,electric boiler,77.7844
-2030,PI = 1,district heat,electric boiler,84.5617
-2031,PI = 1,district heat,electric boiler,91.6099
-2032,PI = 1,district heat,electric boiler,98.6581
-2033,PI = 1,district heat,electric boiler,105.706
-2034,PI = 1,district heat,electric boiler,112.754
-2035,PI = 1,district heat,electric boiler,119.803
-2036,PI = 1,district heat,electric boiler,124.015
-2037,PI = 1,district heat,electric boiler,128.228
-2038,PI = 1,district heat,electric boiler,132.441
-2039,PI = 1,district heat,electric boiler,136.654
+2019,PI = 1,district heat,electric boiler,0
+2020,PI = 1,district heat,electric boiler,4.95492
+2021,PI = 1,district heat,electric boiler,9.90984
+2022,PI = 1,district heat,electric boiler,14.8648
+2023,PI = 1,district heat,electric boiler,19.8197
+2024,PI = 1,district heat,electric boiler,24.7746
+2025,PI = 1,district heat,electric boiler,29.7295
+2026,PI = 1,district heat,electric boiler,38.9466
+2027,PI = 1,district heat,electric boiler,48.1636
+2028,PI = 1,district heat,electric boiler,56.1768
+2029,PI = 1,district heat,electric boiler,64.1899
+2030,PI = 1,district heat,electric boiler,72.2031
+2031,PI = 1,district heat,electric boiler,80.4872
+2032,PI = 1,district heat,electric boiler,88.7712
+2033,PI = 1,district heat,electric boiler,97.0553
+2034,PI = 1,district heat,electric boiler,105.339
+2035,PI = 1,district heat,electric boiler,113.623
+2036,PI = 1,district heat,electric boiler,119.072
+2037,PI = 1,district heat,electric boiler,124.521
+2038,PI = 1,district heat,electric boiler,129.969
+2039,PI = 1,district heat,electric boiler,135.418
 2040,PI = 1,district heat,electric boiler,140.867
 2041,PI = 1,district heat,electric boiler,132.26
 2042,PI = 1,district heat,electric boiler,123.653
