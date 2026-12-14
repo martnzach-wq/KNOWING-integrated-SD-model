@@ -198,7 +198,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Granollers", "plater_pv_target_2050"): ("assumed", "PLATER (Catalonia territorial renewable energy plan)", ""),
     ("Granollers", "synthetic_supply_data"): ("assumed", f"{_V8}: PV 2 -> 79.9 MWp (PLATER) at 1.5 GWh/MWp; gas CHP 15 -> 2 MW at 2 GWh/MW", ""),
     ("Granollers", "fossil_power_dispatch_mode"): ("assumed", _V8, "gas CHP runs at its capacity-determined output"),
-    ("Granollers", "fossil_power_phases_out_after_10y"): ("assumed", _V8, ""),
+    ("Granollers", "fossil_power_decay_per_year"): ("assumed", _V8, ""),
     ("Granollers", "fossil_power_emission_factor"): ("assumed", _V8, "gas CHP"),
     ("Granollers", "has_district_heating"): ("observed", _V8, "no district heating network"),
     # ---------------- Naples ----------------
@@ -255,7 +255,7 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Naples", "grid_emission_factor"): ("assumed", "2019: Terna / Nowtricity (observed); 2030: PNIEC 2023; 2050: full decarbonisation", ""),
     ("Naples", "plater_pv_target_2050"): ("domain-model output", "D3.4a Table A-24", ""),
     ("Naples", "fossil_power_dispatch_mode"): ("assumed", "as Granollers", ""),
-    ("Naples", "fossil_power_phases_out_after_10y"): ("assumed", "as Granollers", ""),
+    ("Naples", "fossil_power_decay_per_year"): ("assumed", "as Granollers", ""),
     ("Naples", "fossil_power_emission_factor"): ("assumed", "as Granollers (gas CHP)", ""),
     ("Naples", "fuel_ef_transport_t_per_gwh"): ("observed", "IPCC 2006 defaults weighted with the fuels of D3.4a Table A-13", ""),
     ("Naples", "fuel_ef_other_t_per_gwh"): ("observed", "IPCC 2006 defaults weighted with the fuels of D3.4a Table A-13", ""),

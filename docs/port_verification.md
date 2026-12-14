@@ -191,11 +191,11 @@ Python `city_temperatures` and the Vensim `CL TempChangeContribution`), PI = 1.
 | variable | unit | max_diff_calibration_years | max_diff_all_years | python_2050 | vensim_2050 |
 |---|---|---|---|---|---|
 | urban feature: Sealed area percentage | relative | 0 | 1.88e-16 | nan | nan |
-| tmax contribution: Sealed area percentage | K | 9.71e-17 | 4.91e-16 | -0.0727 | -0.0727 |
+| tmax contribution: Sealed area percentage | K | 8.85e-17 | 4.86e-16 | -0.0727 | -0.0727 |
 | tmin contribution: Sealed area percentage | K | 2.64e-16 | 3.4e-16 | -0.0589 | -0.0589 |
 | urban feature: Buildings height | relative | 1.18e-16 | 0.0623 | nan | nan |
-| tmax contribution: Buildings height | K | 1.53e-16 | 0.000367 | -0.0729 | -0.0729 |
-| tmin contribution: Buildings height | K | 1.32e-16 | 0.000291 | -0.0577 | -0.0577 |
+| tmax contribution: Buildings height | K | 1.39e-16 | 0.000367 | -0.0729 | -0.0729 |
+| tmin contribution: Buildings height | K | 8.33e-17 | 0.000291 | -0.0577 | -0.0577 |
 | urban feature: Young Trees | relative | 1 | 1 | nan | nan |
 | tmax contribution: Young Trees | K | 0.00866 | 0.00866 | -0.00866 | 0 |
 | tmin contribution: Young Trees | K | 0.0104 | 0.0104 | -0.0104 | 0 |
@@ -290,8 +290,8 @@ compared: the published model has no wind or hydro power (subscript `electricity
 | heat_pump | ES HeatSupply heatpump | 7.96e-13 | 1.01e-15 | 788 | 788 |
 | heat_electric_boiler | ES HeatSupply electric | 38.2 | 0.497 | 38.6 | 76.8 |
 | power_pv | ES PowerProduction PV | 12.9 | 0.132 | 110 | 97.5 |
-| power_fossil | ES PowerProduction fossile | 9.92 | 0.329 | 0 | 1.15 |
-| power_total | ES PowerProduction total | 14.1 | 0.0298 | 126 | 114 |
+| power_fossil | ES PowerProduction fossile | 1.15 | 0.0382 | 0 | 1.15 |
+| power_total | ES PowerProduction total | 12.1 | 0.0257 | 126 | 114 |
 | dh_electricity_demand | ED DHElectricityDemand | 38.6 | 0.142 | 233 | 272 |
 | total_electricity_demand | ED TotalElectricityDemand | 38.6 | 0.00827 | 4.62e+03 | 4.66e+03 |
 | net_imported_electricity | ES NetImportedElectricity | 50.3 | 0.0111 | 4.5e+03 | 4.55e+03 |
@@ -304,9 +304,13 @@ compared: the published model has no wind or hydro power (subscript `electricity
   the import follow from this.
 - **PV generation:** Vensim uses the yield of the interpolated IESopt data of each year (supply / capacity), the
   port the 2019 yield throughout (2050: 97.5 against 110.3 GWh).
-- **Fossil power:** Vensim lets the fossil capacity decay by 1/10 per year (stock); the port interpolates the
-  capacity to the IESopt 2050 value and sets the output to zero after 10 years, as the comment of the Vensim
-  equation states ("zero after 10y").
+- **Fossil power:** both let the fossil capacity fall by a tenth of its stock each year
+  (`EnergySupplyConfig.fossil_power_decay_per_year` 0.1); the port also keeps the capacity at most at the
+  interpolated IESopt path, which reaches 0 in 2050 (Vensim 1.15 GWh). Until 1.0.0-rc1 the port set the output to
+  zero after 10 years.
+- **Trips of the population change:** both add trips for the change of the population (`TR DemandIncreasePop`);
+  the port leaves out the factor 12 of the Vensim equation, which gives a new resident twelve times the trips of
+  `TR InitialTrips`. Until 1.0.0-rc1 the port left the term out.
 
 ## Land use
 

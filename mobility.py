@@ -594,7 +594,17 @@ class MobilityModel:
             ratio = np.divide(ct_now, ct_prev, out=np.ones_like(ct_now), where=ct_prev > 0)
             demand_increase_ct = prev * (ratio - 1)[None, None, None, :]
 
-            new_trips = prev + demand_change + mode_change + demand_increase_ct
+            # --- Trips of the population change (Vensim TR DemandIncreasePop) ---
+            # new residents make the trips of the base year per person, split as the base-year trips; the factor 12
+            # of the Vensim equation is left out, as it gives a new resident twelve times the trips of TR InitialTrips
+            demand_increase_pop = np.zeros_like(prev)
+            for tt in TRAFFIC_TYPES:
+                tti = TT_IDX[tt]
+                pop = self.population[tt]
+                if pop[0] > 0:
+                    demand_increase_pop[:, :, tti, :] = trips[0][:, :, tti, :] * (pop[t] - pop[t - 1]) / pop[0]
+
+            new_trips = prev + demand_change + mode_change + demand_increase_ct + demand_increase_pop
             new_trips = np.maximum(new_trips, 0)
             new_trips = self._shorter_trips(new_trips, t)
             if not logit:  # the logit target carries the heat effect

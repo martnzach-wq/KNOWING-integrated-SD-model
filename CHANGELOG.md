@@ -4,6 +4,22 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ## Unreleased
 
+### Fixed
+
+- Mobility: trips of the population change (Vensim `TR DemandIncreasePop`), left out of the port until now. New
+  residents make the base-year trips per person, split as the base-year trips; the factor 12 of the Vensim equation
+  is left out (it gives a new resident twelve times the trips of `TR InitialTrips`). Before, the number of trips
+  stayed constant and the distance per inhabitant fell with a growing population. Golden files change for Tallinn
+  (population +19.5 % 2019-2050; transport final energy 2050 at PI = 0 +9.7 %), Naples (-6.2 %; -6.2 %) and South
+  Westphalia (-8.3 %; -2.7 %); Granollers has no population change. The calibration targets still pass; Tallinn's
+  pathway fit improves (RMSE 1.02 -> 0.79 pp, `docs/calibration.md`), so no parameter was refitted.
+- Energy supply: the demand-filling fossil power falls by a tenth of its capacity each year
+  (`EnergySupplyConfig.fossil_power_decay_per_year`, 0.1; Vensim `ES phase out fosssile`) instead of dropping to
+  zero after 10 years (`fossil_power_phases_out_after_10y`, removed). Fossil power of South Westphalia at PI = 0:
+  515 GWh until 2029 and 0 from 2030 before, now 464 (2020), 180 (2029), 162 (2030), 20 GWh (2050); the step of
+  -283 kt in 2030 of its reference is gone. Tallinn: 30.2 GWh until 2029 before, now 27.2 (2020), 9.5 (2030),
+  1.2 GWh (2050). Port verification: `power_fossil` max difference to Vensim 9.92 -> 1.15 GWh.
+
 ### Changed
 
 - `docs/calibration.md`: new section "Adjustment rate" with the literature basis of the bound 0.5 (short-run /

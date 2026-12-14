@@ -235,11 +235,13 @@ def run_energy_supply(city: CityConfig, energy_demand_results: dict):
         # local sources, capped by installed capacity.
         residual_for_fossil = total_elec_demand - power_pv - power_wind - power_hydro
         power_fossil = np.minimum(np.maximum(residual_for_fossil, 0), fossil_max_output)
-        # 10-year phase-out: Tallinn's .mdl assumption ("Assumption:
-        # Preference over importing; but anyway zero after 10y",
-        # appropriate for peaker plants filling a temporary gap).
-        if esc.fossil_power_phases_out_after_10y:
-            power_fossil = np.where(years - years[0] > 10, 0.0, power_fossil)
+        # phase-out of the peaker capacity: Vensim ES phase out fosssile = ES InstalledCapacity fossile / 10, a
+        # stock falling by a tenth each year ("Assumption: Preference over importing; but anyway zero after 10y";
+        # the stock approaches zero); the supply-table path stays an upper bound
+        decay = getattr(esc, "fossil_power_decay_per_year", 0.0)
+        if decay:
+            cap = fossil_max_output[0] * (1 - decay) ** (years - years[0])
+            power_fossil = np.minimum(power_fossil, cap)
 
     power_total = (power_fossil + power_wind + power_pv + power_hydro + power_biomass_chp_el
                    + power_waste_chp_el + power_biomethane_chp_el)
