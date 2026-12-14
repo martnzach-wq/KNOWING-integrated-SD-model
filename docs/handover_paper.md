@@ -13,7 +13,7 @@ All numbers below are taken from files written by script runs; the file is named
    the distance per inhabitant fell with a growing population.
    - The port leaves out the factor 12 of the Vensim equation: with the time step of one year it gives a new resident
      twelve times the trips of `TR InitialTrips`. This is a deliberate deviation from the published Vensim model
-     (`docs/port_verification.md`, section "Mobility"); it should be stated in the methods and confirmed with the
+     (`docs/port_verification.md`, section "Energy supply", bullet "Trips of the population change"); it should be stated in the methods and confirmed with the
      authors of the Vensim model.
    - Effect (`CHANGELOG.md`): population 2019-2050 Tallinn +19.5 %, Naples -6.2 %, South Westphalia -8.3 %;
      transport final energy 2050 at PI = 0 Tallinn +9.7 %, Naples -6.2 %, South Westphalia -2.7 %; Granollers has no
