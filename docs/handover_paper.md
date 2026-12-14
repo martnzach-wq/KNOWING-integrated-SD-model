@@ -67,7 +67,37 @@ Figure data `paper/*.csv` and `paper/figures/` are regenerated (`paper/README.md
 
 ## City dashboards (only if the paper covers them)
 
-Dashboard repository, decision K43 in `docs/decisions.md`: SD pin `1ebf5aa`; Naples hard target 2050 195 kt (the
-pathway residual is 194.9 kt); Tallinn response band and all backcasts recomputed
-(`cities/*/docs/backcast.md`). Several backcast solvers stop at their iteration limit with every target met (Tallinn
-least effort, South Westphalia closest to the pathway, Naples least effort within its shortfall of 0.1 kt).
+Dashboard repository, decisions K43 to K46 in `docs/decisions.md`. SD pin `ec5cad6` (K46). Naples hard target 2050
+195 kt (the pathway residual is 194.9 kt, K43). New stacked charts of the power, district-heat and household
+space-heating supply by source, with net import as a line (K44, K45). Tallinn response band and all backcasts
+recomputed (`cities/*/docs/backcast.md`); after K46 they are unchanged except a margin of 1e-5 in the South
+Westphalia least-effort solution. Several backcast solvers stop at their iteration limit with every target met
+(Tallinn least effort, South Westphalia closest to the pathway, Naples least effort within its shortfall of 0.1 kt).
+
+## Possible next steps (after publication)
+
+**Response band beyond the mobility levers.** The response band of the city dashboards (weak / strong reaction of
+people, decisions K19, K27, K33) covers the eight ABM light mobility measures only: its ends replace the mobility
+lever factors (`knowing_dash.response.with_band`). Planned as a work package of its own after publication:
+
+1. Scope: levers whose effect depends on decisions of households. First the fleet transformation (EV), then
+   refurbishment and efficiency and the heating switch. Levers of firms (industry, freight) and of implementation by
+   the city or utilities (supply, trees, unsealing, flooding infrastructure) stay out of the response band; an
+   implementation band is not planned.
+2. EV, close to D1.3: the SD model already scales the EV gap between reference and pathway with the
+   population-weighted compliance with a combustion-car sales ban per coping type (`MobilityConfig.
+   ev_ban_compliance_by_type`, D3.3 Table 30, from 0.116 to 0.701), relative to the 2019 coping-type distribution. The
+   factor is 1 as long as the distribution stays as in 2019; no demonstrator sets a distribution for 2050
+   (`coping_type_distribution_2050`). The band ends would use the coping-type distributions of the other
+   demonstrators' surveys, as the mobility band uses their transferred effects ("what if people here responded as
+   in city X"), not the extreme single types. The behaviour sub-model has a second set of compliance shares
+   (`behaviour_responses.csv`, `ECar.Ban` from 0.049 to 0.187, plus `ECar.subsedies`); which of the two sets the band
+   uses is to be decided with D1.3.
+3. Buildings: no intervention of the behaviour sub-model; a realisation factor of refurbishment (rebound and
+   prebound effects, gap between targeted and realised renovation rates) and of heat-pump uptake from a literature
+   review, as for the adjustment rate.
+4. Implementation in the dashboard package: an optional, generic section of the band file (factors per lever and
+   band end, or coping-type distributions per band end), off by default; regression tables and a K decision follow.
+   Both band ends move every lever together, which widens the band; this is stated with it.
+5. Not in the dashboards yet, but covered by the behaviour data: dynamic energy pricing, air conditioning and district
+   cooling, retrofitting of buildings against flooding.
