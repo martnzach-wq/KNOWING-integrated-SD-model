@@ -64,10 +64,10 @@ Figure data `paper/*.csv` and `paper/figures/` are regenerated (`paper/README.md
   (Granollers v8 values, energy cost per km of electric cars in Naples and South Westphalia, the South Westphalia
   public-transport placeholder, the Tallinn city area) are listed in `docs/limitations.md`, section "Parameter
   sources". The regsim decision log is public (`docs/development.md`).
-- Vensim transport sub-model: a draft of version 1.2 on Zenodo (concept DOI 10.5281/zenodo.18420489, reserved DOI
-  10.5281/zenodo.25230023, not yet published) multiplies `HB PopNetIncrease` by 12 in `HB Population`, as described
+- Vensim transport sub-model: version 1.2 on Zenodo (10.5281/zenodo.25230023, published 15 December 2026; concept
+  DOI 10.5281/zenodo.18420489) multiplies `HB PopNetIncrease` by 12 in `HB Population`, as described
   in `docs/port_verification.md`, section "Time unit of the published mobility model"; the other two monthly
-  elements are documented, not changed. Cite version 1.2 once it is published.
+  elements are documented, not changed. Cite version 1.2.
 - Open items of the README: Naples flooding scaling to SFINCS, South Westphalia forest calamity not ported (issue
   #3), South Westphalia heat-health curve digitised from the published figure.
 - Citations still open: D1.3 and D2.1.

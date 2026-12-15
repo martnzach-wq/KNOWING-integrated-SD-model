@@ -384,6 +384,8 @@ for the numbers):
   integrates the population with it and adds the base-year trips per person for it, without a factor 12; its trips
   of the population change therefore follow the Vensim equation, and its population grows with ABM light. Until
   1.0.0-rc1 the port left the trip term out.
+  Version 1.2 of the Zenodo record (10.5281/zenodo.25230023) adds the factor 12 to `HB Population`; versions 1.0
+  and 1.1 integrate the monthly values.
 - **EV adoption:** `TR EVChangeRate = (200 - TR PercentageOfEVs) / 2 / 12 * 0.018 * … * IF THEN ELSE(Time > 120, 1,
   0)` keeps the division by 12 of a monthly rate, so the EV share grows a twelfth as fast per yearly step, and the
   switch `Time > 120` (month 120, the year 2019 of the monthly model) is true for every year from 2009. The port
