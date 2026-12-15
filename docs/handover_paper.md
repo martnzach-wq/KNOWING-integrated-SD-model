@@ -1,7 +1,7 @@
-# Handover to the paper (state of 14 December 2026)
+# Handover to the paper (state of 15 December 2026)
 
-Model state: head of branch `claude/kind-cerf-g4pz6m` (model changes `1ebf5aa` and the district-heat switch of item 3),
-pull request #30, not yet merged. The tag `v1.0.0-rc1` is not set yet. Regenerate the quoted numbers from the merged
+Model state: `main` at `a45ea4a` (pull request #30 merged with a merge commit; model changes `1ebf5aa` and the
+district-heat switch of item 3). The tag `v1.0.0-rc1` is not set yet. Regenerate the quoted numbers from the merged
 commit before submission (`scripts/make_paper_facts_v5.py`, `scripts/software_facts.py --tests`).
 
 All numbers below are taken from files written by script runs; the file is named with each item.
@@ -64,10 +64,35 @@ Figure data `paper/*.csv` and `paper/figures/` are regenerated (`paper/README.md
 - Open items of the README: Naples flooding scaling to SFINCS, South Westphalia forest calamity not ported (issue
   #3), South Westphalia heat-health curve digitised from the published figure.
 - Citations still open: D1.3 and D2.1.
+- South Westphalia electricity 2050: IESopt exports on balance in the Normal Year 2050 (imports 4,202 GWh, exports
+  4,423 GWh, net export 221 GWh; self-sufficiency 101 %, D3.5 sections 5.4.8.1 and 5.4.9) and imports on balance in
+  the Heatwave Year (1,883 GWh). The model, an annual balance, imports 515.7 GWh net in 2050 at PI = 1, mainly
+  because its MAED-City core electricity demand is higher (17,482 against 16,888 GWh in IESopt;
+  `docs/port_verification.md`, section on the IESopt balance; this section, `outputs/iesopt_model_2050.csv` and
+  `docs/handover_dashboard_iesopt.md` still gave 619.9 GWh from before item 1 and are regenerated).
+- South Westphalia electricity 2019: the supply table takes D3.5 Table 20 (local generation 4,747 GWh, import
+  3,560 GWh, export 0, core demand 8,306 GWh, self-sufficiency 57 %, as section 5.4.9 states). The model's net
+  import of 3,297.9 GWh is its MAED-City demand (8,044.9 GWh) minus the same generation; the difference to
+  3,560 GWh is the demand. The text of D3.5 section 5.4.4 (about 67 % and imports of about 2,621 GWh) follows
+  Table 15, whose gas CHP (375 GWh) and biomethane CHP (333 GWh) are about ten times the values of Table 20 (38 and
+  33 GWh; `data/Supply_Data_SouthWestphalia.xlsx`, sheet provenance, already notes them as inconsistent with the
+  capacities). 2,621 GWh is also the electrolyser electricity of 2050 in Table 20. Quote the base-year import of
+  Table 20 or the model, not the 2,621 GWh of the text.
+- South Westphalia land sink: afforestation lies below the CLUMondo baseline while cropland and pasture are
+  converted (gradual run: mostly until 2047; -243.7 kt in 2030, +452.7 kt in 2050 at PI = 1). D3.5 gives the
+  causes in its method sections: a carbon loss on conversion in all four carbon pools, the soil included (section
+  5.2.3, conversion penalty from Schulp et al. 2008), and the slow build-up of young stands (section 5.2.4); no
+  existing forest is converted in the afforestation runs.
+- D3.5 p. 21 gives the no-change baseline as 1.89 "t C ha-1 yr-1"; with p. 17 (2.15 Mt C per year = +13.8 %) it is
+  1.89 Mt C per year, so the unit on p. 21 is probably a typing error.
 
 ## City dashboards (only if the paper covers them)
 
-Dashboard repository, decisions K43 to K46 in `docs/decisions.md`. SD pin `ec5cad6` (K46). Naples hard target 2050
+Dashboard repository, decisions K43 to K49 in `docs/decisions.md`. SD pin `ec5cad6` (K46), regsim pin `0c7fb60`
+(K48: the stable y axis leaves charts with categories on the y axis or several y axes alone; before, the overview of
+Tallinn, Naples and South Westphalia failed). K47: Granollers climate driver from ISIMIP3b (renumbered from K42 at
+the merge). K49: help texts of the supply and land-sink charts (net import as an annual balance, district heat of all
+sectors against household space heating, the CLUMondo baseline of the land sink); no results change. Naples hard target 2050
 195 kt (the pathway residual is 194.9 kt, K43). New stacked charts of the power, district-heat and household
 space-heating supply by source, with net import as a line (K44, K45). Tallinn response band and all backcasts
 recomputed (`cities/*/docs/backcast.md`); after K46 they are unchanged except a margin of 1e-5 in the South
