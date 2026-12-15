@@ -2,8 +2,10 @@
 
 Sources: the git history of this repository, the context handoff of June 2026 (formerly `CONTEXT_HANDOFF.md`,
 summarised in [Context handoff of June 2026](#context-handoff-of-june-2026) and kept in the git history), and the
-publication preparation of December 2026. Decision numbers D32 to D60 in the code and commit messages refer to the
-decision log of the author's regsim workspace, which is not part of this repository.
+publication preparation of December 2026. Decision numbers such as D32 to D76 in the code and commit messages refer to
+the decision log of the regsim repository, `docs/decisions.md` of
+[martnzach-wq/CollaborativeFilteringFramework](https://github.com/martnzach-wq/CollaborativeFilteringFramework/blob/main/docs/decisions.md)
+(public; merged into its `main` on 14 December 2026).
 
 ## History
 

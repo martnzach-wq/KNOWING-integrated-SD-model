@@ -10,12 +10,12 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 7 | 1 | 24 | 3 |
+| Tallinn | 6 | 35 | 7 | 1 | 24 | 0 |
 | Granollers | 8 | 2 | 4 | 0 | 38 | 0 |
-| Naples | 7 | 34 | 4 | 1 | 26 | 3 |
-| South Westphalia | 5 | 36 | 6 | 1 | 21 | 4 |
+| Naples | 7 | 34 | 4 | 1 | 26 | 0 |
+| South Westphalia | 5 | 36 | 6 | 1 | 21 | 0 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 30 | 108 | 21 | 3 | 112 | 10 |
+| total | 30 | 108 | 21 | 3 | 112 | 0 |
 
 Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
 perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
@@ -24,23 +24,23 @@ Without the parameters of no effect under logit:
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 5 | 1 | 20 | 3 |
+| Tallinn | 6 | 35 | 5 | 1 | 20 | 0 |
 | Granollers | 8 | 2 | 2 | 0 | 35 | 0 |
-| Naples | 6 | 34 | 2 | 1 | 23 | 3 |
-| South Westphalia | 5 | 36 | 4 | 1 | 17 | 3 |
+| Naples | 6 | 34 | 2 | 1 | 23 | 0 |
+| South Westphalia | 5 | 36 | 4 | 1 | 17 | 0 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 29 | 108 | 13 | 3 | 98 | 9 |
+| total | 29 | 108 | 13 | 3 | 98 | 0 |
 
 Without the parameters of no effect under logit or in this configuration:
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 33 | 5 | 1 | 18 | 3 |
+| Tallinn | 6 | 33 | 5 | 1 | 18 | 0 |
 | Granollers | 6 | 2 | 2 | 0 | 31 | 0 |
-| Naples | 6 | 30 | 2 | 1 | 21 | 3 |
-| South Westphalia | 5 | 32 | 4 | 1 | 17 | 3 |
+| Naples | 6 | 30 | 2 | 1 | 21 | 0 |
+| South Westphalia | 5 | 32 | 4 | 1 | 17 | 0 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 27 | 98 | 13 | 3 | 90 | 9 |
+| total | 27 | 98 | 13 | 3 | 90 | 0 |
 
 Parameters per class (city: parameters):
 
