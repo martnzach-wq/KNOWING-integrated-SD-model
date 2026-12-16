@@ -157,18 +157,34 @@ def granollers_band_end(end: str):
     return dataclasses.replace(g, mobility=m)
 
 
+BAND_PATHS = ROOT / "data" / "transfer_band_granollers" / "band_paths.csv"
+BAND_VARIANTS = {"(a) independent": "a", "(b) common factor": "b", "(c) Tallinn-Naples pairs": "c",
+                 "(d) centre at the median ratio": "d"}
+
+
+def band_quantile_paths() -> pd.DataFrame:
+    """Pointwise 10/50/90 % quantiles of the transfer-band variants (a)-(d) of scripts/transfer_band_analysis.py
+    (docs/transfer_band.md); (d) is a single run, reported as its 50 % quantile only."""
+    d = pd.read_csv(BAND_PATHS)
+    d = d[d.variant.isin(BAND_VARIANTS) & ((d.variant != "(d) centre at the median ratio") | (d["quantile"] == 0.5))]
+    return d.assign(key=d.variant.map(BAND_VARIANTS), q=(100 * d["quantile"]).round().astype(int))
+
+
 def granollers_car_share() -> pd.DataFrame:
     a = car_share(frames("granollers")).assign(variant="transferred, similarity-weighted (D56; current configuration)")
     b = car_share({s: run(granollers_tallinn_parameters(), pi, PKM_METHOD) for s, pi in SCENARIOS.items()}).assign(
         variant="Tallinn mode-choice parameters")
     ends = [car_share({s: run(granollers_band_end(e), pi, PKM_METHOD) for s, pi in SCENARIOS.items()}).assign(
         variant=f"transfer band (D69), {e} end") for e in ("weak", "strong")]
-    return pd.concat([a, b, *ends])[["variant", "year", "scenario", "car_driver_pct", "car_driver_and_passenger_pct"]]
+    q = band_quantile_paths()
+    q = q.assign(variant="transfer band " + q.variant + ", " + q.q.astype(str) + " % quantile",
+                 scenario=q.pi.map({0.0: "BAU", 1.0: "PI = 1"}))
+    return pd.concat([a, b, *ends, q])[["variant", "year", "scenario", "car_driver_pct", "car_driver_and_passenger_pct"]]
 
 
 def granollers_emissions_band() -> pd.DataFrame:
-    """Total and transport emissions of Granollers (kt CO2) for the current configuration and the two ends of the
-    D69 transfer band, BAU (pi 0) and pathway (pi 1)."""
+    """Total and transport emissions of Granollers (kt CO2) for the current configuration, the two ends of the D69
+    transfer band and the quantiles of the band variants (a)-(d) (``a_q10`` etc.), BAU (pi 0) and pathway (pi 1)."""
     cities = {"current": get_city("granollers"), "weak": granollers_band_end("weak"),
               "strong": granollers_band_end("strong")}
     rows = []
@@ -178,7 +194,9 @@ def granollers_emissions_band() -> pd.DataFrame:
             frame = {"variant": v, "pi": pi, "year": es.index, "total": es["total_emissions_kt"].values,
                      "transport": es["em_transport"].values}
             rows.append(pd.DataFrame(frame))
-    return pd.concat(rows, ignore_index=True)
+    q = band_quantile_paths()
+    q = q.assign(variant=q.key + "_q" + q.q.astype(str))[["variant", "pi", "year", "total", "transport"]]
+    return pd.concat([*rows, q], ignore_index=True)
 
 
 def targets(city: str) -> pd.DataFrame:
@@ -289,6 +307,7 @@ def quicklook(data: dict[str, pd.DataFrame]) -> None:
 
     fig, ax = plt.subplots(figsize=(6, 4))
     d = data["fig8b_granollers_car_share"]
+    d = d[~d.variant.str.contains("quantile")]
     for (v, s), g in d.groupby(["variant", "scenario"]):
         ax.plot(g.year, g.car_driver_and_passenger_pct, label=f"{v.split(' (')[0]}, {s}")
     ax.set_title("Granollers car pkm share, driver + passenger (%)")
@@ -333,8 +352,8 @@ category; quick-look plots in `quicklook/`. For the final figures, re-run from t
 | `fig6_tallinn_energy_demand.csv` | 6 | Final energy by sector and carrier (GWh); industry carriers not given in the CETS table appear as "not specified". |
 | `fig6_tallinn_supply.csv` | 6 | Electricity and district-heat supply by source (GWh). |
 | `fig6_tallinn_emissions.csv` | 6 | Emissions by contribution (kt) and cumulative (Mt), BAU and PI = 1. |
-| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers, BAU and PI = 1, in four variants: the similarity-weighted transfer of the current configuration (Tallinn 0.73, Naples 0.27, South Westphalia 0; D56; measures of the KNOWING pathway figure), Tallinn's calibrated logit scale, adjustment and lever factors (Granollers street greening kept off, Granollers value of time), and the weak and strong ends of the D69 transfer band (section below). |
-| `granollers_emissions_band.csv` | 5a | Total and transport emissions of Granollers (kt CO2), BAU (`pi` 0) and pathway (`pi` 1), for the current configuration and the lever factors of the weak and strong ends of the D69 transfer band. |
+| `fig8b_granollers_car_share.csv` | 8b | Car pkm share of Granollers, BAU and PI = 1, in four variants: the similarity-weighted transfer of the current configuration (Tallinn 0.73, Naples 0.27, South Westphalia 0; D56; measures of the KNOWING pathway figure), Tallinn's calibrated logit scale, adjustment and lever factors (Granollers street greening kept off, Granollers value of time), and the weak and strong ends of the D69 transfer band (section below); and the pointwise 10/50/90 % quantiles of the transfer-band variants (a)-(c) and the run (d) of `docs/transfer_band.md`. |
+| `granollers_emissions_band.csv` | 5a | Total and transport emissions of Granollers (kt CO2), BAU (`pi` 0) and pathway (`pi` 1), for the current configuration and the lever factors of the weak and strong ends of the D69 transfer band; `a_q10` ... `c_q90` and `d_q50`: quantiles of the band variants of `docs/transfer_band.md`. |
 | `granollers_recalibration.csv` | - | Fits of the Granollers logit to the v8 checkpoints (`scripts/fit_granollers.py`): parameters, checkpoint errors and car pkm shares per variant, with the transfer for comparison. |
 | `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
 | `targets_naples.csv`, `targets_south_westphalia.csv` | - | Calibration targets: ABM light pathway pkm shares per mode group against the model (BAU = reference, PI = 1 = all measures). |
@@ -353,11 +372,13 @@ The "Figure" column gives the numbering of the earlier drafts; the CSV names kee
 | Fig. 3 | `fig3_tallinn_transport` | `fig5_tallinn_interventions.csv`, `fig5_tallinn_car_share.csv`, ABM light pathway shares |
 | Fig. 4 | `fig4_tallinn_energy_emissions` | `fig6_tallinn_energy_demand.csv`, `fig6_tallinn_emissions.csv` |
 | Fig. 5 | `fig5_granollers_transfer` | `granollers_emissions_band.csv` (a), `fig8b_granollers_car_share.csv` (b; current configuration and the D69 band; the variant with Tallinn's parameters is kept in the CSV but not drawn) |
+| Fig. 5, alternatives | `fig5_granollers_transfer_alt_a`, `_alt_b`, `_alt_c` | as Fig. 5, with the 10-90 % band of variant (a), (b) or (c) of `docs/transfer_band.md` shaded and the D69 ends as thin lines |
 
 ## Fig. 8b (Fig. 5 of draft v5): variants
 
-`fig8b_granollers_car_share.csv` holds four variants of the Granollers car pkm share. Granollers has no ABM light
-run; every variant is a transfer from the donor cities. Car-driver pkm share (%):
+`fig8b_granollers_car_share.csv` holds four variants of the Granollers car pkm share and the quantiles of the
+transfer-band variants. Granollers has no ABM light run; every variant is a transfer from the donor cities.
+Car-driver pkm share (%):
 
 {variants_table(fig8b)}
 
@@ -372,6 +393,10 @@ run; every variant is a transfer from the donor cities. Car-driver pkm share (%)
   configured. The band shows the uncertainty of the transfer: the weak end keeps the car-driver share near the BAU
   (the EV lever, which lowers the cost of driving, offsets the weak measures), the strong end lowers it by more than
   20 pp.
+- **transfer band (a)-(d):** pointwise quantiles over 1,000 draws of the cross-test ratios (`docs/transfer_band.md`,
+  `scripts/transfer_band_analysis.py`, which writes `data/transfer_band_granollers/band_paths.csv`; this script reads
+  that file): (a) one ratio per measure, drawn independently; (b) one common ratio for all measures; (c) as (a),
+  ratios of the Tallinn-Naples pairs only; (d) the central effects times the median ratio.
 
 `scripts/fit_granollers.py` fits the Granollers logit instead to the v8 checkpoints of
 `granollers_integrated_model.py` (car fossil, PT and active km per resident, PI = 1), with free lever factors (0.01

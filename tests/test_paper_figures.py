@@ -23,3 +23,9 @@ def test_abm_targets_from_the_export():
     assert s["reference"][2019] == s["all measures"][2019]
     assert s["reference"][2050] == pytest.approx(51.76, abs=0.005)
     assert s["all measures"][2050] == pytest.approx(29.87, abs=0.005)
+
+
+def test_fig5_alternatives(tmp_path):
+    files = mpf.make_alternatives(ROOT / "paper", tmp_path)
+    assert len(files) == 6
+    assert all(p.stat().st_size > 1000 for p in files)
