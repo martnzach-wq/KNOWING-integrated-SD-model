@@ -286,6 +286,129 @@ cost path is a scenario assumption of the BAU, and it should be named in the tex
   Largest moves: district heating tempo x1.31 (power-to-heat target year 2035), EV x1.195 (zero-emission car share
   96 % by 2050), area toll x1.10; the other levers stay within 0.99-1.04.
 
+## Task F: Tallinn microclimate fit in the Vensim structure
+
+Branch `claude/kind-cerf-g4pz6m` from `main` at `1fb1b1a`; not merged (F6, see the end of this section).
+`scripts/microclimate_fit_tallinn.py` writes `data/microclimate_fit_tallinn/`.
+
+Code: `microclimate.calibrate(data, method, change_weight)` with the methods `within` (the default, unchanged; Naples
+and Granollers keep it), `pooled` (the structure of `Submodel_MicroClimate_v4.mdl`: one shift per output, no class
+effects, weights = class share of the city area) and `joint` (the pooled equations and the within-class changes
+together). `MicroclimateConfig.fit_method`, `change_weight` and `lam` select the method or give λ directly. In
+every method the class shifts reproduce the 2019 class levels exactly, so only λ differs. A fourth variant,
+`vensim`, uses λ of the published Vensim calibration (`mc1.cin` of the microclimate sub-model version 1, Zenodo
+10.5281/zenodo.18420255) without refitting.
+
+The pooled fit leaves out the 1.6 K trend of `CL PeakSummerTemp`. All PALM-4U runs share one forcing (D3.3
+5.5.1.2), so the trend is not in the data. The E1 pooled fit had taken it out of the PALM-4U temperatures, as a
+literal Vensim calibration would; this is the cause of its large young-tree term (F2).
+
+### F1 Coefficients and fit
+
+λ in K per feature unit (sealed area in %, buildings = built area % x height / 10 m, young trees per % of city
+area, mature trees per % of city area / 100):
+
+| method | output | sealed | buildings | young trees | mature trees | scale | 2019 levels RMSE / R2 | class changes RMSE 2030 / 2040 / 2050 |
+|---|---|---|---|---|---|---|---|---|
+| within (before) | Tmax | 0.0446 | -0.0650 | -0.0002 | -0.0054 | 1.120 | 1.130 K / -0.05 | 0.078 / 0.067 / 0.090 K |
+| within (before) | Tmin | 0.0361 | -0.0515 | -0.0003 | -0.0137 | 1.316 | 0.877 K / -0.56 | 0.056 / 0.074 / 0.095 K |
+| pooled | Tmax | 0.0118 | 0.0063 | -0.0001 | -0.0449 | 3.720 | 0.571 K / 0.73 | 0.100 / 0.134 / 0.206 K |
+| pooled | Tmin | 0.0206 | 0.0134 | -0.0021 | -0.0031 | 1.507 | 0.204 K / 0.92 | 0.095 / 0.095 / 0.119 K |
+| joint (change weight 1) | Tmax | 0.0131 | 0.0069 | -0.0014 | -0.0460 | 1.675 | 0.571 K / 0.73 | 0.085 / 0.081 / 0.137 K |
+| joint (change weight 1) | Tmin | 0.0207 | 0.0129 | -0.0020 | -0.0029 | 1.589 | 0.204 K / 0.92 | 0.089 / 0.094 / 0.121 K |
+| Vensim `mc1.cin` | Tmax | 0.0138 | 0.0185 | -0.0014 | -0.0449 | 1.982 | 0.609 K / 0.69 | 0.084 / 0.095 / 0.153 K |
+| Vensim `mc1.cin` | Tmin | 0.0203 | 0.0180 | -0.0037 | -0.0045 | 0.882 | 0.216 K / 0.91 | 0.178 / 0.134 / 0.119 K |
+
+Level RMSE and R2 refer to the Vensim structure: one shift per output, λ unscaled. The within fit cannot explain
+the class levels (negative R2); the pooled fits explain 73 % (Tmax) and 92 % (Tmin) of their variance.
+
+### F2 Signs
+
+Sealed area warms, buildings warm and trees cool in the pooled, joint and Vensim variants, for Tmax and Tmin. This
+agrees with D2.4 (Figure 28; section 4.2.4) and D3.3 (5.5.7.2-5.5.7.3: unsealing cools mostly at night, trees
+mostly by day, new insulated buildings warm the night). No coefficient keeps an implausible sign, and none is
+constrained.
+
+**Young trees.** The Vensim λ reproduce D2.4 Figure 28 for the industrial class. Unscaled Tmax terms, 2019 -> 2050:
+sealed 0.97 -> 0.86 K, buildings 0.62 -> 0.68 K, young trees 0 -> -0.18 K, mature trees -1.35 -> -1.46 K; Figure 28
+read: about +1.0 -> +0.85, +0.7, 0 -> -0.1, -1.3 -> -1.4 K. Figure 28 is therefore the `mc1.cin` calibration. The
+-0.69 K of E1 came from the pooled fit with the PeakSummerTemp trend taken out of the data. Young trees are zero in
+2019 and rise like the trend, so they absorbed it (λ -0.0053). Without the trend the young-tree λ is -0.0001
+(pooled) or -0.0014 (joint, the same as Vensim). The unit of the feature (trees per % of city area, as in the mdl)
+is the same in all variants and is not the cause.
+
+### F3 City average
+
+Output scales are fitted to the PALM-4U means within the city boundary (E1.1; the unrounded values of `PALM_DT`).
+Deviation of the scaled model from the city means, 2030 / 2040 / 2050:
+
+| method | Tmax (K) | Tmin (K) | largest | within 0.06 K |
+|---|---|---|---|---|
+| within (before) | +0.044 / -0.015 / -0.001 | +0.012 / +0.001 / -0.003 | 0.044 | yes |
+| pooled | **+0.102** / +0.032 / -0.003 | -0.045 / +0.012 / +0.022 | 0.102 | **no** |
+| joint | +0.008 / -0.012 / +0.004 | -0.044 / +0.012 / +0.020 | 0.044 | yes |
+| Vensim `mc1.cin` | +0.010 / -0.005 / -0.001 | -0.054 / +0.009 / +0.036 | 0.054 | yes |
+
+The pooled fit alone does not reproduce the Tmax change in 2030 (model +0.015 K, PALM-4U -0.087 K). The class
+levels determine its λ, and the early sealing of the 2030 scenario then outweighs the young trees. Two routes meet
+the tolerance with plausible signs:
+- the joint fit with change weight 1, where each class-year counts once as a level and once as a change. Weights
+  1-10 keep all signs and stay within 0.015 K for Tmax. From a change weight of about 30, the building λ turns
+  negative again (Tmax).
+- the published Vensim λ. Here the largest deviation is 0.054 K (Tmin 2030), close to the tolerance.
+
+A single scale per output remains necessary in both routes: the unscaled city changes are 0.5-0.6 of the PALM-4U
+city means for Tmax and Tmin.
+
+### F4 Consequences (after the output scale; β re-cross-calibrated)
+
+Contributions by feature to the city-average change against 2019, K, 2050 (2030 / 2040 in
+`data/microclimate_fit_tallinn/contributions.csv`):
+
+| | within (before) | joint | Vensim `mc1.cin` |
+|---|---|---|---|
+| PI = 1, Tmax: sealed / buildings / young / mature / total | -0.081 / -0.082 / -0.010 / -0.004 / -0.177 | -0.036 / +0.013 / -0.093 / -0.057 / -0.172 | -0.045 / +0.041 / -0.108 / -0.066 / -0.178 |
+| PI = 1, Tmin: sealed / buildings / young / mature / total | -0.078 / -0.076 / -0.014 / -0.013 / -0.180 | -0.054 / +0.023 / -0.123 / -0.003 / -0.157 | -0.029 / +0.018 / -0.127 / -0.003 / -0.141 |
+| BAU (development in reference), Tmax / Tmin | -0.082 / -0.076 | +0.013 / +0.023 | +0.041 / +0.018 |
+| share of building development in the 2050 change, Tmax / Tmin | 46 % / 42 % (cooling) | -8 % / -15 % (warming) | -23 % / -13 % (warming) |
+| β (per K) | 0.078 | 0.081 | 0.082 |
+| CDD reduction of the full pathway 2030 / 2040 / 2050 (D3.3: 0.8 / 1.0 / 1.2 %) | 0.34 / 0.87 / 1.39 % | 0.73 / 0.86 / 1.33 % | 0.78 / 0.85 / 1.31 % |
+| CDD 2050, BAU / PI = 1 | 15.118 / 15.000 | 15.225 / 15.000 | 15.236 / 15.000 |
+| car pkm share 2050, BAU / PI = 1 | 50.68 / 28.54 % | unchanged | unchanged |
+| emissions 2050, BAU / PI = 1 (total, kt) | 1,049.917 / 148.657 | 1,049.918 / 148.657 | 1,049.918 / 148.657 |
+| final energy 2050, BAU / PI = 1 (GWh) | 9,568.80 / 6,933.72 | 9,568.81 / 6,933.72 | 9,568.81 / 6,933.72 |
+
+- **PI = 1.** The CDD of the full pathway stay at CETS, so mobility and energy do not change.
+- **BAU.** It now warms instead of cooling. Its CDD rise by 0.7 % (15.12 -> 15.22 in 2050), which changes BAU
+  cooling electricity, emissions and car shares by at most 1e-5 relative.
+- **Naples and Granollers.** They have their own class tables and the within method, so they are not affected.
+
+### F5 Paper data (joint variant, as on the branch)
+
+The joint variant is configured on the branch. Regenerated: `paper/fig4_tallinn_microclimate.csv`, Figure 2,
+`paper/fig2_tallinn_class_industrial.csv`, `docs/calibration.md` (method text and PALM-4U table),
+`docs/data_provenance.csv` (`fit_method`, `change_weight`) and the golden files of Tallinn.
+
+Numbers for Sections 4.5 and 5.1, with the joint variant [Vensim variant in brackets]:
+- PALM-4U city means 2030 / 2040 / 2050: Tmax -0.087 / -0.097 / -0.176 K, Tmin -0.057 / -0.114 / -0.177 K.
+- Model 2050, PI = 1: Tmax -0.172 K [-0.178], Tmin -0.157 K [-0.141].
+- Largest deviation: 0.044 K, Tmin 2030 [0.054 K, Tmin 2030].
+- CDD reduction 2050: 1.33 % [1.31 %] against 1.2 % (D3.3).
+- Building development in the 2050 change: +0.013 K of -0.172 K Tmax and +0.023 K of -0.157 K Tmin, i.e. it
+  offsets 8 % and 15 % of the cooling [+0.041 of -0.178 and +0.018 of -0.141 K].
+
+### F6 State
+
+The pooled fit as specified in F1 misses the tolerance (Tmax 2030: 0.102 K). Following F6, the branch is not
+merged. Both routes of F3 meet the tolerance with plausible signs. The branch configures the joint fit, with its
+golden files, paper data and documents. To use the Vensim values instead, set
+`lam={"tmax": [0.0137943, 0.0184623, -0.00140281, -0.0448671], "tmin": [0.0202739, 0.0179959, -0.00368548,
+-0.00451301]}` and `output_scale={"tmax": 1.982, "tmin": 0.882}`, then regenerate. Decision for the authors:
+- the joint fit: smaller deviation, refitted in Python;
+- the Vensim values: identical to the published sub-model and to D2.4 Figure 28, best CDD match.
+
+After a merge, the dashboards pin moves. Only the Tallinn hot-day series and the BAU CDD change there.
+
 ## City dashboards (only if the paper covers them)
 
 Dashboard repository, decisions K43 to K49 in `docs/decisions.md`. SD pin `ec5cad6` (K46), regsim pin `0c7fb60`

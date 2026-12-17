@@ -32,6 +32,18 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Changed
 
+- Tallinn microclimate (paper Task F): the feature effects follow the structure of the Vensim sub-model (one shift
+  per output, the 2019 level per class) and are fitted jointly to the 2019 class levels and the within-class changes
+  2019 to 2030/2040/2050 of the PALM-4U runs (`MicroclimateConfig.fit_method = "joint"`, `change_weight = 1`; the
+  former within-class fit stays available as `"within"`, the default of the other cities). Lambda now has the
+  signs of D2.4 Figure 28 (sealed area and buildings warm, trees cool); before, buildings cooled. `output_scale`
+  refitted to the city means of the rasters, {tmax: 1.675, tmin: 1.589}; largest deviation from the city means
+  0.044 K (tolerance 0.06 K). Beta 0.078 -> 0.081 per K. Golden files change for Tallinn only: microclimate at
+  PI = 0 and 1 (2050 BAU Tmax -0.082 -> +0.013 K, Tmin -0.076 -> +0.023 K; PI = 1 Tmax -0.177 -> -0.172 K, Tmin
+  -0.180 -> -0.157 K), cooling degree days at PI = 0 (2050 15.118 -> 15.225, +0.7 %) and with them the electric
+  cooling demand (at most +0.8 %); other energy and mobility outputs at PI = 0 change by at most 4e-6 relative.
+  Results at PI = 1 outside the microclimate are unchanged. `scripts/microclimate_fit_tallinn.py` compares the
+  within, pooled, joint and Vensim (`mc1.cin`) coefficients.
 - Tallinn microclimate: `output_scale` fitted to the means of the PALM-4U scenario rasters within the city boundary
   (GISCO LAU 2021) instead of the whole model domain, {tmax: 1.12, tmin: 1.316} instead of {0.481, 1.203}. Within the
   boundary the raster levels match the class table the model is calibrated on (2019 Tmax 29.65 against 29.66 °C,

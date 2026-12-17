@@ -121,7 +121,9 @@ def fit(data: mcm.MicroclimateData, year_terms: bool = False, drop: str | None =
 
 def pooled_fit(data: mcm.MicroclimateData) -> dict:
     """Vensim structure (Submodel_MicroClimate_v4.mdl): T = PeakSummerTemp + TempShift[o] + sum lambda x UF, weighted
-    by the class share of the city area, all classes and years pooled."""
+    by the class share of the city area, all classes and years pooled, with the 1.6 K trend of PeakSummerTemp taken
+    out of the PALM-4U temperatures as in a literal Vensim calibration (the PALM-4U runs share one forcing, so the
+    trend is not in the data; microclimate.calibrate(method="pooled") leaves it out)."""
     n_c, _, n_t = data.uf.shape
     x = data.uf.transpose(0, 2, 1).reshape(-1, len(mcm.FEATURES))
     x = np.hstack([x, np.ones((len(x), 1))])
@@ -132,8 +134,10 @@ def pooled_fit(data: mcm.MicroclimateData) -> dict:
 
 
 def coefficient_table(data: mcm.MicroclimateData) -> pd.DataFrame:
-    variants = {"within (model)": fit(data), "within + year terms": fit(data, year_terms=True),
-                "pooled (Vensim structure)": pooled_fit(data)}
+    variants = {"within": fit(data), "within + year terms": fit(data, year_terms=True),
+                "pooled with the mdl trend in the data (E1)": pooled_fit(data),
+                "pooled (microclimate.calibrate)": mcm.calibrate(data, "pooled").lam,
+                "joint, change weight 1 (microclimate.calibrate)": mcm.calibrate(data, "joint").lam}
     for c in data.classes:
         variants[f"leave out: {c}"] = fit(data, drop=c)
     rows = []
@@ -148,8 +152,9 @@ def coefficient_table(data: mcm.MicroclimateData) -> pd.DataFrame:
 
 
 def industrial_panel(data: mcm.MicroclimateData) -> pd.DataFrame:
-    lam = mcm.calibrate(data).lam
-    scale = TALLINN.microclimate.output_scale
+    mc = TALLINN.microclimate
+    lam = mcm.calibrate(data, mc.fit_method, mc.change_weight).lam
+    scale = mc.output_scale
     i = data.classes.index(INDUSTRIAL)
     rows = []
     for j, y in enumerate(mcm.CAL_YEARS[1:], start=1):

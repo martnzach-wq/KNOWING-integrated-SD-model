@@ -63,7 +63,7 @@ UNITS = {
     "waste_fossil_ef_t_per_gwh": "t CO2/GWh", "dh_boiler_efficiency": "share", "plater_pv_target_2050": "MWp",
     "policy_supply": "share of the 2019-2050 change",
     "car_fossil_kwh_per_vkm": "kWh/vkm", "car_electric_kwh_per_vkm": "kWh/vkm", "load_factor": "persons/vehicle",
-    "od_energy_share": "share", "non_fossil_fuel_share": "share", "city_area_km2": "km2", "output_scale": "factor",
+    "od_energy_share": "share", "non_fossil_fuel_share": "share", "city_area_km2": "km2", "output_scale": "factor", "change_weight": "factor",
 }
 
 # fields without effect in the current configuration (note added automatically)
@@ -153,6 +153,8 @@ ANNOT: dict[tuple[str, str], tuple[str, str, str]] = {
     ("Tallinn", "coupling"): ("assumed", "D2.4 Table 14 (pathway coupling of greening with traffic calming, D60)", "model option"),
     ("Tallinn", "xlsx_path:supply"): ("domain-model output", "Supply_Data_Tallinn.xlsx from the IESopt results Tallinn of 13 November 2025, sheet Yearly balance (Zenodo 10.5281/zenodo.17608699)", "all 52 values equal (docs/port_verification.md)"),
     ("Tallinn", "output_scale"): ("calibrated", "PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), means within the city boundary (GISCO LAU 2021) 2030/2040/2050", "least squares over the three years"),
+    ("Tallinn", "fit_method"): ("assumed", "D2.4 section 4.2.4 and Submodel_MicroClimate_v4.mdl (pooled structure), with the within-class changes (paper Task F)", "joint: signs of D2.4 Figure 28 and D3.3 5.5.7"),
+    ("Tallinn", "change_weight"): ("assumed", "paper Task F (scripts/microclimate_fit_tallinn.py)", "levels and changes weighted equally"),
     ("Tallinn", "development_in_reference"): ("assumed", "city_config.py [A]", "new buildings of the PALM-4U scenarios belong to BAU"),
     # ---------------- Granollers ----------------
     ("Granollers", "population_internal"): ("observed", "EN_MEADCityInput_0527_v6.xlsx row 35 (ICAEN/Ajuntament 2019)", ""),

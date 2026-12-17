@@ -1,0 +1,41 @@
+method,output,measure,value
+within,tmax,"2019 class levels, weighted RMSE (K)",1.1304
+within,tmax,"2019 class levels, weighted R2",-0.0525
+within,tmax,"class changes 2030, weighted RMSE (K)",0.0779
+within,tmax,"class changes 2040, weighted RMSE (K)",0.067
+within,tmax,"class changes 2050, weighted RMSE (K)",0.0899
+within,tmin,"2019 class levels, weighted RMSE (K)",0.8768
+within,tmin,"2019 class levels, weighted R2",-0.5594
+within,tmin,"class changes 2030, weighted RMSE (K)",0.0562
+within,tmin,"class changes 2040, weighted RMSE (K)",0.0744
+within,tmin,"class changes 2050, weighted RMSE (K)",0.0953
+pooled,tmax,"2019 class levels, weighted RMSE (K)",0.5707
+pooled,tmax,"2019 class levels, weighted R2",0.7318
+pooled,tmax,"class changes 2030, weighted RMSE (K)",0.1001
+pooled,tmax,"class changes 2040, weighted RMSE (K)",0.1339
+pooled,tmax,"class changes 2050, weighted RMSE (K)",0.2061
+pooled,tmin,"2019 class levels, weighted RMSE (K)",0.2045
+pooled,tmin,"2019 class levels, weighted R2",0.9151
+pooled,tmin,"class changes 2030, weighted RMSE (K)",0.0946
+pooled,tmin,"class changes 2040, weighted RMSE (K)",0.0946
+pooled,tmin,"class changes 2050, weighted RMSE (K)",0.1186
+joint,tmax,"2019 class levels, weighted RMSE (K)",0.5712
+joint,tmax,"2019 class levels, weighted R2",0.7312
+joint,tmax,"class changes 2030, weighted RMSE (K)",0.0846
+joint,tmax,"class changes 2040, weighted RMSE (K)",0.0811
+joint,tmax,"class changes 2050, weighted RMSE (K)",0.1371
+joint,tmin,"2019 class levels, weighted RMSE (K)",0.2045
+joint,tmin,"2019 class levels, weighted R2",0.9152
+joint,tmin,"class changes 2030, weighted RMSE (K)",0.0892
+joint,tmin,"class changes 2040, weighted RMSE (K)",0.0944
+joint,tmin,"class changes 2050, weighted RMSE (K)",0.1211
+vensim,tmax,"2019 class levels, weighted RMSE (K)",0.6094
+vensim,tmax,"2019 class levels, weighted R2",0.6941
+vensim,tmax,"class changes 2030, weighted RMSE (K)",0.0841
+vensim,tmax,"class changes 2040, weighted RMSE (K)",0.0948
+vensim,tmax,"class changes 2050, weighted RMSE (K)",0.1532
+vensim,tmin,"2019 class levels, weighted RMSE (K)",0.2155
+vensim,tmin,"2019 class levels, weighted R2",0.9058
+vensim,tmin,"class changes 2030, weighted RMSE (K)",0.1777
+vensim,tmin,"class changes 2040, weighted RMSE (K)",0.1345
+vensim,tmin,"class changes 2050, weighted RMSE (K)",0.1187

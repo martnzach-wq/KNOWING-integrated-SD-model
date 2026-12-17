@@ -10,12 +10,12 @@ Counts of `docs/data_provenance.csv` per city and type ("source TODO": the sourc
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 7 | 1 | 24 | 0 |
+| Tallinn | 6 | 35 | 7 | 1 | 25 | 0 |
 | Granollers | 8 | 2 | 4 | 0 | 38 | 0 |
 | Naples | 7 | 34 | 4 | 1 | 26 | 0 |
 | South Westphalia | 5 | 36 | 6 | 1 | 21 | 0 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 30 | 108 | 21 | 3 | 112 | 0 |
+| total | 30 | 108 | 21 | 3 | 113 | 0 |
 
 Column `effect` of `docs/data_provenance.csv` (`scripts/logit_no_effect.py`, issue #9): each mobility parameter is
 perturbed and the model run at PI = 0 and 1; "no effect under logit": no output changes with the logit mode choice
@@ -24,23 +24,23 @@ Without the parameters of no effect under logit:
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 35 | 5 | 1 | 20 | 0 |
+| Tallinn | 6 | 35 | 5 | 1 | 21 | 0 |
 | Granollers | 8 | 2 | 2 | 0 | 35 | 0 |
 | Naples | 6 | 34 | 2 | 1 | 23 | 0 |
 | South Westphalia | 5 | 36 | 4 | 1 | 17 | 0 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 29 | 108 | 13 | 3 | 98 | 0 |
+| total | 29 | 108 | 13 | 3 | 99 | 0 |
 
 Without the parameters of no effect under logit or in this configuration:
 
 | city | observed | domain-model output | calibrated | literature | assumed | source TODO |
 |---|---:|---:|---:|---:|---:|---:|
-| Tallinn | 6 | 33 | 5 | 1 | 18 | 0 |
+| Tallinn | 6 | 33 | 5 | 1 | 19 | 0 |
 | Granollers | 6 | 2 | 2 | 0 | 31 | 0 |
 | Naples | 6 | 30 | 2 | 1 | 21 | 0 |
 | South Westphalia | 5 | 32 | 4 | 1 | 17 | 0 |
 | all | 4 | 1 | 0 | 0 | 3 | 0 |
-| total | 27 | 98 | 13 | 3 | 90 | 0 |
+| total | 27 | 98 | 13 | 3 | 91 | 0 |
 
 Parameters per class (city: parameters):
 
@@ -73,8 +73,10 @@ Parameters per class (city: parameters):
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
   waste CHP (379 t/GWh) are set so that the direct CO2 of 2019 matches MAED-City. The urban-feature effects per
-  land-cover class are estimated from the within-class changes 2019 to 2030/2040/2050 of the PALM-4U scenario runs
-  (area-weighted); the CDD coefficient beta is a least-squares fit through the origin to the D3.3 CDD reductions
+  land-cover class follow the structure of the Vensim sub-model (one shift per output and the 2019 level per
+  class) and are fitted jointly to the class levels and the within-class changes 2019 to 2030/2040/2050 of the
+  PALM-4U scenario runs (area-weighted, `fit_method="joint"`); an output scale per output matches the city means;
+  the CDD coefficient beta is a least-squares fit through the origin to the D3.3 CDD reductions
   (`microclimate.cross_calibrate_beta`).
 - **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
   pathway figure (traffic calming, parking, road pricing from 2030, cycling and public transport at 66 % of the
@@ -316,24 +318,24 @@ fit range.
 | fossil district heat from 2040 at PI = 1 (GWh), D3.3 Table 6 | 0 | 1.26e-13 | 1e-9 | pass |
 | BAU drift of the car (driver + passenger) pkm share 2019-2023 (pp) | 0 | 0.25 | 0.5 | pass |
 
-PALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance 0.06 K:
+PALM-4U hot-day temperature change of the pathway against 2019 (K), means within the city boundary, tolerance 0.06 K:
 
 | output | year | target_K | model_K | error_K |
 |---|---:|---:|---:|---:|
-| tmax | 2030 | -0.09 | -0.043 | 0.047 |
-| tmax | 2040 | -0.10 | -0.112 | -0.012 |
-| tmax | 2050 | -0.18 | -0.177 | 0.003 |
-| tmin | 2030 | -0.06 | -0.044 | 0.016 |
-| tmin | 2040 | -0.11 | -0.113 | -0.003 |
-| tmin | 2050 | -0.18 | -0.180 | -0.000 |
+| tmax | 2030 | -0.09 | -0.079 | 0.011 |
+| tmax | 2040 | -0.10 | -0.109 | -0.009 |
+| tmax | 2050 | -0.18 | -0.172 | 0.008 |
+| tmin | 2030 | -0.06 | -0.100 | -0.040 |
+| tmin | 2040 | -0.11 | -0.102 | 0.008 |
+| tmin | 2050 | -0.18 | -0.157 | 0.023 |
 
 CDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance 0.5 pp:
 
 | year | target_pct | model_pct | error_pp |
 |---:|---:|---:|---:|
-| 2030 | 0.80 | 0.34 | -0.46 |
-| 2040 | 1.00 | 0.87 | -0.13 |
-| 2050 | 1.20 | 1.39 | 0.19 |
+| 2030 | 0.80 | 0.73 | -0.07 |
+| 2040 | 1.00 | 0.86 | -0.14 |
+| 2050 | 1.20 | 1.33 | 0.13 |
 
 ## South Westphalia: waste incineration
 
