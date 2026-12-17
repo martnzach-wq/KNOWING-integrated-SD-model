@@ -357,6 +357,11 @@ category; quick-look plots in `quicklook/`. For the final figures, re-run from t
 | `granollers_recalibration.csv` | - | Fits of the Granollers logit to the v8 checkpoints (`scripts/fit_granollers.py`): parameters, checkpoint errors and car pkm shares per variant, with the transfer for comparison. |
 | `emissions_naples.csv`, `emissions_south_westphalia.csv` | - | Emissions by contribution and cumulative, BAU and PI = 1. |
 | `targets_naples.csv`, `targets_south_westphalia.csv` | - | Calibration targets: ABM light pathway pkm shares per mode group against the model (BAU = reference, PI = 1 = all measures). |
+| `fig2_tallinn_class_industrial.csv` | 2 | Industrial class of Tallinn: λ x Δfeature per feature (K), without and with the output scale, and the PALM-4U class change, 2030/2040/2050 (`scripts/microclimate_checks_tallinn.py`). |
+| `population_by_region.csv` | 4 | Population of the energy balance (MAED-City) and of the mobility zones (internal, OD), 2019-2050, four cities, BAU and pathway (`scripts/paper_per_capita.py`). |
+| `table4_per_capita.csv` | 4 | t CO2 per inhabitant (energy-balance population, the D3.3 basis) in 2019, 2030 and 2050, change, cumulative 2019-2050, final energy MWh per inhabitant 2050; total and within the city. |
+| `backcast_tallinn_series.csv` | - | CO2 per inhabitant within the city against 2019, pathway and backcast solution closest to it, with the D3.3 targets (needs `--dashboards`). |
+| `backcast_tallinn_multiples.csv` | - | Lever multiples of that backcast solution, natural-unit level and timing flag. |
 
 The "Figure" column gives the numbering of the earlier drafts; the CSV names keep it.
 

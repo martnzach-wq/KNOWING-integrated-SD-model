@@ -3,7 +3,7 @@ microclimate_checks_tallinn.py
 
 Checks of the Tallinn microclimate calibration (paper Task E1, docs/handover_paper.md):
 
-1. city-average changes of the PALM-4U class table (mc4_cal_tallinn.csv) against the domain means of the PALM-4U
+1. city-average changes of the PALM-4U class table (mc4_cal_tallinn.csv) against the means of the PALM-4U
    scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), for the whole domain, land and water
    (optional, --rasters <dir with Tmax_ref.tif ... Tmin_2050.tif>; needs rasterio and scipy), and within the city
    boundary of Tallinn, all cells and land cells (optional, --boundary <GISCO LAU 2021 GeoParquet, EPSG:4326,

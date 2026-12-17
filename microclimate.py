@@ -61,7 +61,8 @@ city-average cooling dT_PI(t) (mean of tmax and tmin, area weighted):
     CDD(t) = CDD_CETS(t) * (1 + beta * dT_PI(t)) / (1 + beta * dT_1(t))
 
 beta is cross-calibrated so that the full pathway reproduces the D3.3 CDD
-reductions from the modelled city-average cooling (beta = 0.09, i.e. 9 % per K).
+reductions from the modelled city-average cooling (Tallinn, after the output
+scale: beta = 0.078, i.e. 7.8 % per K).
 """
 
 from __future__ import annotations

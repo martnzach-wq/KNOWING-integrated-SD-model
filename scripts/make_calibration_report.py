@@ -186,7 +186,7 @@ def tallinn() -> str:
     ])
     palm = ct.tallinn_palm_table()
     cdd = ct.tallinn_cdd_table()
-    return (md(rows) + "\n\nPALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance "
+    return (md(rows) + "\n\nPALM-4U hot-day temperature change of the pathway against 2019 (K), means within the city boundary, tolerance "
             f"{ct.TOL_PALM_K:g} K:\n\n" + md(palm, {"target_K": "{:.2f}", "model_K": "{:.3f}", "error_K": "{:.3f}"})
             + f"\n\nCDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance {ct.TOL_CDD_PP:g} pp:\n\n"
             + md(cdd))
