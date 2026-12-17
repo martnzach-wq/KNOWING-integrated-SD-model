@@ -32,6 +32,17 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Changed
 
+- Tallinn microclimate: `output_scale` fitted to the means of the PALM-4U scenario rasters within the city boundary
+  (GISCO LAU 2021) instead of the whole model domain, {tmax: 1.12, tmin: 1.316} instead of {0.481, 1.203}. Within the
+  boundary the raster levels match the class table the model is calibrated on (2019 Tmax 29.65 against 29.66 °C,
+  Tmin 21.18 against 21.14 °C); the domain, three times the city, includes sea and surroundings
+  (`scripts/microclimate_checks_tallinn.py`, `docs/handover_paper.md` Task E1). `calibration_targets.PALM_DT` follows
+  (Tmax -0.09/-0.10/-0.18 K, Tmin -0.06/-0.11/-0.18 K; largest error 0.047 K, Tmax 2030). Golden files change for
+  Tallinn only: `tmax`/`tmin` and their feature parts (feature cooling of the pathway 2050 Tmax -0.076 -> -0.177 K,
+  Tmin -0.165 -> -0.180 K); β is cross-calibrated after the scaling (0.116 -> 0.078 per K), so the CDD of the full
+  pathway stay at the D3.3 reductions. At PI = 0 the CDD change by up to 0.0015 (1e-4 relative), and with them
+  cooling energy and the car shares by less than 1e-7 relative; PI = 1 energy and mobility are unchanged.
+
 - Energy supply: `dh_chp_boiler_import_heat` switched on for Tallinn (Peat CHP heat, 25.95 GWh in 2019, 0 in 2050)
   and South Westphalia (Natural Gas CHP 18 and Peat CHP 64 GWh in 2019, 0 in 2050); Granollers and Naples have none of
   these rows. Their heat no longer goes to the electric boilers, so the electricity demand, net import and grid-import

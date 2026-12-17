@@ -436,8 +436,8 @@ class MicroclimateConfig:
     # share of the city area per land-cover class (class name as in the calibration table, % of city area): the
     # calibration (lambda, class shifts, beta) stays that of the table, city averages use these shares (transfer)
     class_area_pct: dict = field(default_factory=dict)
-    # scale of the feature effects per output ({"tmax": k, "tmin": k}), fitted to the domain means of the PALM-4U
-    # scenario rasters; the CDD coupling (beta) is cross-calibrated after the scaling, so the CDD stay unchanged.
+    # scale of the feature effects per output ({"tmax": k, "tmin": k}), fitted to the PALM-4U scenario rasters
+    # within the city boundary; the CDD coupling (beta) is cross-calibrated after the scaling, so the CDD stay unchanged.
     # Empty: the effects of the class-table fit
     output_scale: dict = field(default_factory=dict)
     # True: building heights follow the PALM-4U pathway at every PI, i.e. the urban development of the scenarios
@@ -780,11 +780,13 @@ TALLINN = CityConfig(
     # demonstrator runs keep the pathway-design coupling of D2.4 Table 14 (D60)
     microclimate=MicroclimateConfig(
         calibration_csv=_resolve_data_path("mc4_cal_tallinn.csv"), city_area_km2=159.2, coupling="traffic_calming",
-        # feature effects fitted to the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130 with the corrected Tmax 2040, domain means 2030/2040/2050 against
-        # the reference, same forcing): Tmax -0.07/-0.04/-0.07 K, Tmin -0.09/-0.11/-0.15 K; least squares over the
-        # three years, residual up to 0.06 K (PALM's daytime cooling is complete by 2030, the class-table fit grows
-        # with the trees); CDD unchanged (beta cross-calibrated after the scaling) [T]
-        output_scale={"tmax": 0.481, "tmin": 1.203},
+        # feature effects fitted to the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130 with the corrected
+        # Tmax 2040) within the city boundary (GISCO LAU 2021; the area of the class table: 2019 levels Tmax 29.65,
+        # Tmin 21.18 against 29.66, 21.14 °C), 2030/2040/2050 against the reference, same forcing: Tmax
+        # -0.09/-0.10/-0.18 K, Tmin -0.06/-0.11/-0.18 K; least squares over the three years, residual up to 0.044 K
+        # (PALM's 2030 cooling is in part run-to-run variability); CDD unchanged (beta cross-calibrated after the
+        # scaling; scripts/microclimate_checks_tallinn.py) [T]
+        output_scale={"tmax": 1.12, "tmin": 1.316},
         # the new buildings of the PALM-4U scenarios happen in BAU as well (urban development, not a measure) [A]
         development_in_reference=True,
     ),

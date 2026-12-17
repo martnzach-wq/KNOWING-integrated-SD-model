@@ -320,12 +320,12 @@ PALM-4U hot-day temperature change of the pathway against 2019 (K), tolerance 0.
 
 | output | year | target_K | model_K | error_K |
 |---|---:|---:|---:|---:|
-| tmax | 2030 | -0.07 | -0.019 | 0.051 |
-| tmax | 2040 | -0.04 | -0.048 | -0.008 |
-| tmax | 2050 | -0.07 | -0.076 | -0.006 |
-| tmin | 2030 | -0.09 | -0.041 | 0.049 |
-| tmin | 2040 | -0.11 | -0.104 | 0.006 |
-| tmin | 2050 | -0.15 | -0.165 | -0.015 |
+| tmax | 2030 | -0.09 | -0.043 | 0.047 |
+| tmax | 2040 | -0.10 | -0.112 | -0.012 |
+| tmax | 2050 | -0.18 | -0.177 | 0.003 |
+| tmin | 2030 | -0.06 | -0.044 | 0.016 |
+| tmin | 2040 | -0.11 | -0.113 | -0.003 |
+| tmin | 2050 | -0.18 | -0.180 | -0.000 |
 
 CDD reduction of the PALM-4U pathway (D3.3 section 5.5.7.6), tolerance 0.5 pp:
 

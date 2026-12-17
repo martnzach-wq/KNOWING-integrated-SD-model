@@ -32,37 +32,37 @@ year,scenario,output,feature,dT_K
 2049,BAU,tmax,Sealed area percentage,0
 2050,BAU,tmax,Sealed area percentage,0
 2019,BAU,tmax,Buildings height,-0
-2020,BAU,tmax,Buildings height,-0.0017822
-2021,BAU,tmax,Buildings height,-0.00356439
-2022,BAU,tmax,Buildings height,-0.00534659
-2023,BAU,tmax,Buildings height,-0.00712879
-2024,BAU,tmax,Buildings height,-0.00891098
-2025,BAU,tmax,Buildings height,-0.0106932
-2026,BAU,tmax,Buildings height,-0.0124754
-2027,BAU,tmax,Buildings height,-0.0142576
-2028,BAU,tmax,Buildings height,-0.0160398
-2029,BAU,tmax,Buildings height,-0.017822
-2030,BAU,tmax,Buildings height,-0.0196042
-2031,BAU,tmax,Buildings height,-0.0211504
-2032,BAU,tmax,Buildings height,-0.0226967
-2033,BAU,tmax,Buildings height,-0.0242429
-2034,BAU,tmax,Buildings height,-0.0257892
-2035,BAU,tmax,Buildings height,-0.0273354
-2036,BAU,tmax,Buildings height,-0.0288817
-2037,BAU,tmax,Buildings height,-0.0304279
-2038,BAU,tmax,Buildings height,-0.0319742
-2039,BAU,tmax,Buildings height,-0.0335205
-2040,BAU,tmax,Buildings height,-0.0350667
-2041,BAU,tmax,Buildings height,-0.0350667
-2042,BAU,tmax,Buildings height,-0.0350667
-2043,BAU,tmax,Buildings height,-0.0350667
-2044,BAU,tmax,Buildings height,-0.0350667
-2045,BAU,tmax,Buildings height,-0.0350667
-2046,BAU,tmax,Buildings height,-0.0350667
-2047,BAU,tmax,Buildings height,-0.0350667
-2048,BAU,tmax,Buildings height,-0.0350667
-2049,BAU,tmax,Buildings height,-0.0350667
-2050,BAU,tmax,Buildings height,-0.0350667
+2020,BAU,tmax,Buildings height,-0.00414981
+2021,BAU,tmax,Buildings height,-0.00829963
+2022,BAU,tmax,Buildings height,-0.0124494
+2023,BAU,tmax,Buildings height,-0.0165993
+2024,BAU,tmax,Buildings height,-0.0207491
+2025,BAU,tmax,Buildings height,-0.0248989
+2026,BAU,tmax,Buildings height,-0.0290487
+2027,BAU,tmax,Buildings height,-0.0331985
+2028,BAU,tmax,Buildings height,-0.0373483
+2029,BAU,tmax,Buildings height,-0.0414981
+2030,BAU,tmax,Buildings height,-0.045648
+2031,BAU,tmax,Buildings height,-0.0492484
+2032,BAU,tmax,Buildings height,-0.0528488
+2033,BAU,tmax,Buildings height,-0.0564492
+2034,BAU,tmax,Buildings height,-0.0600497
+2035,BAU,tmax,Buildings height,-0.0636501
+2036,BAU,tmax,Buildings height,-0.0672505
+2037,BAU,tmax,Buildings height,-0.0708509
+2038,BAU,tmax,Buildings height,-0.0744514
+2039,BAU,tmax,Buildings height,-0.0780518
+2040,BAU,tmax,Buildings height,-0.0816522
+2041,BAU,tmax,Buildings height,-0.0816522
+2042,BAU,tmax,Buildings height,-0.0816522
+2043,BAU,tmax,Buildings height,-0.0816522
+2044,BAU,tmax,Buildings height,-0.0816522
+2045,BAU,tmax,Buildings height,-0.0816522
+2046,BAU,tmax,Buildings height,-0.0816522
+2047,BAU,tmax,Buildings height,-0.0816522
+2048,BAU,tmax,Buildings height,-0.0816522
+2049,BAU,tmax,Buildings height,-0.0816522
+2050,BAU,tmax,Buildings height,-0.0816522
 2019,BAU,tmax,Young Trees,-0
 2020,BAU,tmax,Young Trees,-0
 2021,BAU,tmax,Young Trees,-0
@@ -128,37 +128,37 @@ year,scenario,output,feature,dT_K
 2049,BAU,tmax,Mature Trees,-0
 2050,BAU,tmax,Mature Trees,-0
 2019,BAU,tmax,total,0
-2020,BAU,tmax,total,-0.0017822
-2021,BAU,tmax,total,-0.00356439
-2022,BAU,tmax,total,-0.00534659
-2023,BAU,tmax,total,-0.00712879
-2024,BAU,tmax,total,-0.00891098
-2025,BAU,tmax,total,-0.0106932
-2026,BAU,tmax,total,-0.0124754
-2027,BAU,tmax,total,-0.0142576
-2028,BAU,tmax,total,-0.0160398
-2029,BAU,tmax,total,-0.017822
-2030,BAU,tmax,total,-0.0196042
-2031,BAU,tmax,total,-0.0211504
-2032,BAU,tmax,total,-0.0226967
-2033,BAU,tmax,total,-0.0242429
-2034,BAU,tmax,total,-0.0257892
-2035,BAU,tmax,total,-0.0273354
-2036,BAU,tmax,total,-0.0288817
-2037,BAU,tmax,total,-0.0304279
-2038,BAU,tmax,total,-0.0319742
-2039,BAU,tmax,total,-0.0335205
-2040,BAU,tmax,total,-0.0350667
-2041,BAU,tmax,total,-0.0350667
-2042,BAU,tmax,total,-0.0350667
-2043,BAU,tmax,total,-0.0350667
-2044,BAU,tmax,total,-0.0350667
-2045,BAU,tmax,total,-0.0350667
-2046,BAU,tmax,total,-0.0350667
-2047,BAU,tmax,total,-0.0350667
-2048,BAU,tmax,total,-0.0350667
-2049,BAU,tmax,total,-0.0350667
-2050,BAU,tmax,total,-0.0350667
+2020,BAU,tmax,total,-0.00414981
+2021,BAU,tmax,total,-0.00829963
+2022,BAU,tmax,total,-0.0124494
+2023,BAU,tmax,total,-0.0165993
+2024,BAU,tmax,total,-0.0207491
+2025,BAU,tmax,total,-0.0248989
+2026,BAU,tmax,total,-0.0290487
+2027,BAU,tmax,total,-0.0331985
+2028,BAU,tmax,total,-0.0373483
+2029,BAU,tmax,total,-0.0414981
+2030,BAU,tmax,total,-0.045648
+2031,BAU,tmax,total,-0.0492484
+2032,BAU,tmax,total,-0.0528488
+2033,BAU,tmax,total,-0.0564492
+2034,BAU,tmax,total,-0.0600497
+2035,BAU,tmax,total,-0.0636501
+2036,BAU,tmax,total,-0.0672505
+2037,BAU,tmax,total,-0.0708509
+2038,BAU,tmax,total,-0.0744514
+2039,BAU,tmax,total,-0.0780518
+2040,BAU,tmax,total,-0.0816522
+2041,BAU,tmax,total,-0.0816522
+2042,BAU,tmax,total,-0.0816522
+2043,BAU,tmax,total,-0.0816522
+2044,BAU,tmax,total,-0.0816522
+2045,BAU,tmax,total,-0.0816522
+2046,BAU,tmax,total,-0.0816522
+2047,BAU,tmax,total,-0.0816522
+2048,BAU,tmax,total,-0.0816522
+2049,BAU,tmax,total,-0.0816522
+2050,BAU,tmax,total,-0.0816522
 2019,BAU,tmin,Sealed area percentage,0
 2020,BAU,tmin,Sealed area percentage,0
 2021,BAU,tmin,Sealed area percentage,0
@@ -192,37 +192,37 @@ year,scenario,output,feature,dT_K
 2049,BAU,tmin,Sealed area percentage,0
 2050,BAU,tmin,Sealed area percentage,0
 2019,BAU,tmin,Buildings height,-0
-2020,BAU,tmin,Buildings height,-0.00353022
-2021,BAU,tmin,Buildings height,-0.00706043
-2022,BAU,tmin,Buildings height,-0.0105906
-2023,BAU,tmin,Buildings height,-0.0141209
-2024,BAU,tmin,Buildings height,-0.0176511
-2025,BAU,tmin,Buildings height,-0.0211813
-2026,BAU,tmin,Buildings height,-0.0247115
-2027,BAU,tmin,Buildings height,-0.0282417
-2028,BAU,tmin,Buildings height,-0.0317719
-2029,BAU,tmin,Buildings height,-0.0353022
-2030,BAU,tmin,Buildings height,-0.0388324
-2031,BAU,tmin,Buildings height,-0.0418952
-2032,BAU,tmin,Buildings height,-0.0449581
-2033,BAU,tmin,Buildings height,-0.0480209
-2034,BAU,tmin,Buildings height,-0.0510838
-2035,BAU,tmin,Buildings height,-0.0541467
-2036,BAU,tmin,Buildings height,-0.0572095
-2037,BAU,tmin,Buildings height,-0.0602724
-2038,BAU,tmin,Buildings height,-0.0633352
-2039,BAU,tmin,Buildings height,-0.0663981
-2040,BAU,tmin,Buildings height,-0.0694609
-2041,BAU,tmin,Buildings height,-0.0694609
-2042,BAU,tmin,Buildings height,-0.0694609
-2043,BAU,tmin,Buildings height,-0.0694609
-2044,BAU,tmin,Buildings height,-0.0694609
-2045,BAU,tmin,Buildings height,-0.0694609
-2046,BAU,tmin,Buildings height,-0.0694609
-2047,BAU,tmin,Buildings height,-0.0694609
-2048,BAU,tmin,Buildings height,-0.0694609
-2049,BAU,tmin,Buildings height,-0.0694609
-2050,BAU,tmin,Buildings height,-0.0694609
+2020,BAU,tmin,Buildings height,-0.00386182
+2021,BAU,tmin,Buildings height,-0.00772363
+2022,BAU,tmin,Buildings height,-0.0115854
+2023,BAU,tmin,Buildings height,-0.0154473
+2024,BAU,tmin,Buildings height,-0.0193091
+2025,BAU,tmin,Buildings height,-0.0231709
+2026,BAU,tmin,Buildings height,-0.0270327
+2027,BAU,tmin,Buildings height,-0.0308945
+2028,BAU,tmin,Buildings height,-0.0347563
+2029,BAU,tmin,Buildings height,-0.0386182
+2030,BAU,tmin,Buildings height,-0.04248
+2031,BAU,tmin,Buildings height,-0.0458305
+2032,BAU,tmin,Buildings height,-0.0491811
+2033,BAU,tmin,Buildings height,-0.0525316
+2034,BAU,tmin,Buildings height,-0.0558822
+2035,BAU,tmin,Buildings height,-0.0592328
+2036,BAU,tmin,Buildings height,-0.0625833
+2037,BAU,tmin,Buildings height,-0.0659339
+2038,BAU,tmin,Buildings height,-0.0692844
+2039,BAU,tmin,Buildings height,-0.072635
+2040,BAU,tmin,Buildings height,-0.0759855
+2041,BAU,tmin,Buildings height,-0.0759855
+2042,BAU,tmin,Buildings height,-0.0759855
+2043,BAU,tmin,Buildings height,-0.0759855
+2044,BAU,tmin,Buildings height,-0.0759855
+2045,BAU,tmin,Buildings height,-0.0759855
+2046,BAU,tmin,Buildings height,-0.0759855
+2047,BAU,tmin,Buildings height,-0.0759855
+2048,BAU,tmin,Buildings height,-0.0759855
+2049,BAU,tmin,Buildings height,-0.0759855
+2050,BAU,tmin,Buildings height,-0.0759855
 2019,BAU,tmin,Young Trees,-0
 2020,BAU,tmin,Young Trees,-0
 2021,BAU,tmin,Young Trees,-0
@@ -288,133 +288,133 @@ year,scenario,output,feature,dT_K
 2049,BAU,tmin,Mature Trees,-0
 2050,BAU,tmin,Mature Trees,-0
 2019,BAU,tmin,total,0
-2020,BAU,tmin,total,-0.00353022
-2021,BAU,tmin,total,-0.00706043
-2022,BAU,tmin,total,-0.0105906
-2023,BAU,tmin,total,-0.0141209
-2024,BAU,tmin,total,-0.0176511
-2025,BAU,tmin,total,-0.0211813
-2026,BAU,tmin,total,-0.0247115
-2027,BAU,tmin,total,-0.0282417
-2028,BAU,tmin,total,-0.0317719
-2029,BAU,tmin,total,-0.0353022
-2030,BAU,tmin,total,-0.0388324
-2031,BAU,tmin,total,-0.0418952
-2032,BAU,tmin,total,-0.0449581
-2033,BAU,tmin,total,-0.0480209
-2034,BAU,tmin,total,-0.0510838
-2035,BAU,tmin,total,-0.0541467
-2036,BAU,tmin,total,-0.0572095
-2037,BAU,tmin,total,-0.0602724
-2038,BAU,tmin,total,-0.0633352
-2039,BAU,tmin,total,-0.0663981
-2040,BAU,tmin,total,-0.0694609
-2041,BAU,tmin,total,-0.0694609
-2042,BAU,tmin,total,-0.0694609
-2043,BAU,tmin,total,-0.0694609
-2044,BAU,tmin,total,-0.0694609
-2045,BAU,tmin,total,-0.0694609
-2046,BAU,tmin,total,-0.0694609
-2047,BAU,tmin,total,-0.0694609
-2048,BAU,tmin,total,-0.0694609
-2049,BAU,tmin,total,-0.0694609
-2050,BAU,tmin,total,-0.0694609
+2020,BAU,tmin,total,-0.00386182
+2021,BAU,tmin,total,-0.00772363
+2022,BAU,tmin,total,-0.0115854
+2023,BAU,tmin,total,-0.0154473
+2024,BAU,tmin,total,-0.0193091
+2025,BAU,tmin,total,-0.0231709
+2026,BAU,tmin,total,-0.0270327
+2027,BAU,tmin,total,-0.0308945
+2028,BAU,tmin,total,-0.0347563
+2029,BAU,tmin,total,-0.0386182
+2030,BAU,tmin,total,-0.04248
+2031,BAU,tmin,total,-0.0458305
+2032,BAU,tmin,total,-0.0491811
+2033,BAU,tmin,total,-0.0525316
+2034,BAU,tmin,total,-0.0558822
+2035,BAU,tmin,total,-0.0592328
+2036,BAU,tmin,total,-0.0625833
+2037,BAU,tmin,total,-0.0659339
+2038,BAU,tmin,total,-0.0692844
+2039,BAU,tmin,total,-0.072635
+2040,BAU,tmin,total,-0.0759855
+2041,BAU,tmin,total,-0.0759855
+2042,BAU,tmin,total,-0.0759855
+2043,BAU,tmin,total,-0.0759855
+2044,BAU,tmin,total,-0.0759855
+2045,BAU,tmin,total,-0.0759855
+2046,BAU,tmin,total,-0.0759855
+2047,BAU,tmin,total,-0.0759855
+2048,BAU,tmin,total,-0.0759855
+2049,BAU,tmin,total,-0.0759855
+2050,BAU,tmin,total,-0.0759855
 2019,PI = 1,tmax,Sealed area percentage,0
-2020,PI = 1,tmax,Sealed area percentage,0.000472267
-2021,PI = 1,tmax,Sealed area percentage,0.000944533
-2022,PI = 1,tmax,Sealed area percentage,0.0014168
-2023,PI = 1,tmax,Sealed area percentage,0.00188907
-2024,PI = 1,tmax,Sealed area percentage,0.00236133
-2025,PI = 1,tmax,Sealed area percentage,0.0028336
-2026,PI = 1,tmax,Sealed area percentage,0.00330587
-2027,PI = 1,tmax,Sealed area percentage,0.00377813
-2028,PI = 1,tmax,Sealed area percentage,0.0042504
-2029,PI = 1,tmax,Sealed area percentage,0.00472267
-2030,PI = 1,tmax,Sealed area percentage,0.00519493
-2031,PI = 1,tmax,Sealed area percentage,0.00386417
-2032,PI = 1,tmax,Sealed area percentage,0.00253341
-2033,PI = 1,tmax,Sealed area percentage,0.00120265
-2034,PI = 1,tmax,Sealed area percentage,-0.000128111
-2035,PI = 1,tmax,Sealed area percentage,-0.00145887
-2036,PI = 1,tmax,Sealed area percentage,-0.00278963
-2037,PI = 1,tmax,Sealed area percentage,-0.00412039
-2038,PI = 1,tmax,Sealed area percentage,-0.00545116
-2039,PI = 1,tmax,Sealed area percentage,-0.00678192
-2040,PI = 1,tmax,Sealed area percentage,-0.00811268
-2041,PI = 1,tmax,Sealed area percentage,-0.0107984
-2042,PI = 1,tmax,Sealed area percentage,-0.013484
-2043,PI = 1,tmax,Sealed area percentage,-0.0161697
-2044,PI = 1,tmax,Sealed area percentage,-0.0188554
-2045,PI = 1,tmax,Sealed area percentage,-0.021541
-2046,PI = 1,tmax,Sealed area percentage,-0.0242267
-2047,PI = 1,tmax,Sealed area percentage,-0.0269124
-2048,PI = 1,tmax,Sealed area percentage,-0.0295981
-2049,PI = 1,tmax,Sealed area percentage,-0.0322837
-2050,PI = 1,tmax,Sealed area percentage,-0.0349694
+2020,PI = 1,tmax,Sealed area percentage,0.00109966
+2021,PI = 1,tmax,Sealed area percentage,0.00219933
+2022,PI = 1,tmax,Sealed area percentage,0.00329899
+2023,PI = 1,tmax,Sealed area percentage,0.00439866
+2024,PI = 1,tmax,Sealed area percentage,0.00549832
+2025,PI = 1,tmax,Sealed area percentage,0.00659799
+2026,PI = 1,tmax,Sealed area percentage,0.00769765
+2027,PI = 1,tmax,Sealed area percentage,0.00879732
+2028,PI = 1,tmax,Sealed area percentage,0.00989698
+2029,PI = 1,tmax,Sealed area percentage,0.0109966
+2030,PI = 1,tmax,Sealed area percentage,0.0120963
+2031,PI = 1,tmax,Sealed area percentage,0.00899766
+2032,PI = 1,tmax,Sealed area percentage,0.005899
+2033,PI = 1,tmax,Sealed area percentage,0.00280035
+2034,PI = 1,tmax,Sealed area percentage,-0.000298304
+2035,PI = 1,tmax,Sealed area percentage,-0.00339696
+2036,PI = 1,tmax,Sealed area percentage,-0.00649561
+2037,PI = 1,tmax,Sealed area percentage,-0.00959427
+2038,PI = 1,tmax,Sealed area percentage,-0.0126929
+2039,PI = 1,tmax,Sealed area percentage,-0.0157916
+2040,PI = 1,tmax,Sealed area percentage,-0.0188902
+2041,PI = 1,tmax,Sealed area percentage,-0.0251438
+2042,PI = 1,tmax,Sealed area percentage,-0.0313973
+2043,PI = 1,tmax,Sealed area percentage,-0.0376509
+2044,PI = 1,tmax,Sealed area percentage,-0.0439044
+2045,PI = 1,tmax,Sealed area percentage,-0.050158
+2046,PI = 1,tmax,Sealed area percentage,-0.0564115
+2047,PI = 1,tmax,Sealed area percentage,-0.062665
+2048,PI = 1,tmax,Sealed area percentage,-0.0689186
+2049,PI = 1,tmax,Sealed area percentage,-0.0751721
+2050,PI = 1,tmax,Sealed area percentage,-0.0814257
 2019,PI = 1,tmax,Buildings height,-0
-2020,PI = 1,tmax,Buildings height,-0.0017822
-2021,PI = 1,tmax,Buildings height,-0.00356439
-2022,PI = 1,tmax,Buildings height,-0.00534659
-2023,PI = 1,tmax,Buildings height,-0.00712879
-2024,PI = 1,tmax,Buildings height,-0.00891098
-2025,PI = 1,tmax,Buildings height,-0.0106932
-2026,PI = 1,tmax,Buildings height,-0.0124754
-2027,PI = 1,tmax,Buildings height,-0.0142576
-2028,PI = 1,tmax,Buildings height,-0.0160398
-2029,PI = 1,tmax,Buildings height,-0.017822
-2030,PI = 1,tmax,Buildings height,-0.0196042
-2031,PI = 1,tmax,Buildings height,-0.0211504
-2032,PI = 1,tmax,Buildings height,-0.0226967
-2033,PI = 1,tmax,Buildings height,-0.0242429
-2034,PI = 1,tmax,Buildings height,-0.0257892
-2035,PI = 1,tmax,Buildings height,-0.0273354
-2036,PI = 1,tmax,Buildings height,-0.0288817
-2037,PI = 1,tmax,Buildings height,-0.0304279
-2038,PI = 1,tmax,Buildings height,-0.0319742
-2039,PI = 1,tmax,Buildings height,-0.0335205
-2040,PI = 1,tmax,Buildings height,-0.0350667
-2041,PI = 1,tmax,Buildings height,-0.0350667
-2042,PI = 1,tmax,Buildings height,-0.0350667
-2043,PI = 1,tmax,Buildings height,-0.0350667
-2044,PI = 1,tmax,Buildings height,-0.0350667
-2045,PI = 1,tmax,Buildings height,-0.0350667
-2046,PI = 1,tmax,Buildings height,-0.0350667
-2047,PI = 1,tmax,Buildings height,-0.0350667
-2048,PI = 1,tmax,Buildings height,-0.0350667
-2049,PI = 1,tmax,Buildings height,-0.0350667
-2050,PI = 1,tmax,Buildings height,-0.0350667
+2020,PI = 1,tmax,Buildings height,-0.00414981
+2021,PI = 1,tmax,Buildings height,-0.00829963
+2022,PI = 1,tmax,Buildings height,-0.0124494
+2023,PI = 1,tmax,Buildings height,-0.0165993
+2024,PI = 1,tmax,Buildings height,-0.0207491
+2025,PI = 1,tmax,Buildings height,-0.0248989
+2026,PI = 1,tmax,Buildings height,-0.0290487
+2027,PI = 1,tmax,Buildings height,-0.0331985
+2028,PI = 1,tmax,Buildings height,-0.0373483
+2029,PI = 1,tmax,Buildings height,-0.0414981
+2030,PI = 1,tmax,Buildings height,-0.045648
+2031,PI = 1,tmax,Buildings height,-0.0492484
+2032,PI = 1,tmax,Buildings height,-0.0528488
+2033,PI = 1,tmax,Buildings height,-0.0564492
+2034,PI = 1,tmax,Buildings height,-0.0600497
+2035,PI = 1,tmax,Buildings height,-0.0636501
+2036,PI = 1,tmax,Buildings height,-0.0672505
+2037,PI = 1,tmax,Buildings height,-0.0708509
+2038,PI = 1,tmax,Buildings height,-0.0744514
+2039,PI = 1,tmax,Buildings height,-0.0780518
+2040,PI = 1,tmax,Buildings height,-0.0816522
+2041,PI = 1,tmax,Buildings height,-0.0816522
+2042,PI = 1,tmax,Buildings height,-0.0816522
+2043,PI = 1,tmax,Buildings height,-0.0816522
+2044,PI = 1,tmax,Buildings height,-0.0816522
+2045,PI = 1,tmax,Buildings height,-0.0816522
+2046,PI = 1,tmax,Buildings height,-0.0816522
+2047,PI = 1,tmax,Buildings height,-0.0816522
+2048,PI = 1,tmax,Buildings height,-0.0816522
+2049,PI = 1,tmax,Buildings height,-0.0816522
+2050,PI = 1,tmax,Buildings height,-0.0816522
 2019,PI = 1,tmax,Young Trees,-0
-2020,PI = 1,tmax,Young Trees,-0.000374339
-2021,PI = 1,tmax,Young Trees,-0.000748677
-2022,PI = 1,tmax,Young Trees,-0.00112302
-2023,PI = 1,tmax,Young Trees,-0.00149735
-2024,PI = 1,tmax,Young Trees,-0.00187169
-2025,PI = 1,tmax,Young Trees,-0.00224603
-2026,PI = 1,tmax,Young Trees,-0.00262037
-2027,PI = 1,tmax,Young Trees,-0.00299471
-2028,PI = 1,tmax,Young Trees,-0.00336905
-2029,PI = 1,tmax,Young Trees,-0.00374339
-2030,PI = 1,tmax,Young Trees,-0.00411772
-2031,PI = 1,tmax,Young Trees,-0.00408288
-2032,PI = 1,tmax,Young Trees,-0.00404803
-2033,PI = 1,tmax,Young Trees,-0.00401318
-2034,PI = 1,tmax,Young Trees,-0.00397833
-2035,PI = 1,tmax,Young Trees,-0.00394348
-2036,PI = 1,tmax,Young Trees,-0.00390863
-2037,PI = 1,tmax,Young Trees,-0.00387378
-2038,PI = 1,tmax,Young Trees,-0.00383893
-2039,PI = 1,tmax,Young Trees,-0.00380408
-2040,PI = 1,tmax,Young Trees,-0.00376924
-2041,PI = 1,tmax,Young Trees,-0.00380879
-2042,PI = 1,tmax,Young Trees,-0.00384834
-2043,PI = 1,tmax,Young Trees,-0.00388789
-2044,PI = 1,tmax,Young Trees,-0.00392745
-2045,PI = 1,tmax,Young Trees,-0.003967
-2046,PI = 1,tmax,Young Trees,-0.00400655
-2047,PI = 1,tmax,Young Trees,-0.0040461
-2048,PI = 1,tmax,Young Trees,-0.00408565
-2049,PI = 1,tmax,Young Trees,-0.00412521
-2050,PI = 1,tmax,Young Trees,-0.00416476
+2020,PI = 1,tmax,Young Trees,-0.000871641
+2021,PI = 1,tmax,Young Trees,-0.00174328
+2022,PI = 1,tmax,Young Trees,-0.00261492
+2023,PI = 1,tmax,Young Trees,-0.00348656
+2024,PI = 1,tmax,Young Trees,-0.0043582
+2025,PI = 1,tmax,Young Trees,-0.00522984
+2026,PI = 1,tmax,Young Trees,-0.00610149
+2027,PI = 1,tmax,Young Trees,-0.00697313
+2028,PI = 1,tmax,Young Trees,-0.00784477
+2029,PI = 1,tmax,Young Trees,-0.00871641
+2030,PI = 1,tmax,Young Trees,-0.00958805
+2031,PI = 1,tmax,Young Trees,-0.0095069
+2032,PI = 1,tmax,Young Trees,-0.00942576
+2033,PI = 1,tmax,Young Trees,-0.00934461
+2034,PI = 1,tmax,Young Trees,-0.00926347
+2035,PI = 1,tmax,Young Trees,-0.00918232
+2036,PI = 1,tmax,Young Trees,-0.00910118
+2037,PI = 1,tmax,Young Trees,-0.00902003
+2038,PI = 1,tmax,Young Trees,-0.00893889
+2039,PI = 1,tmax,Young Trees,-0.00885774
+2040,PI = 1,tmax,Young Trees,-0.0087766
+2041,PI = 1,tmax,Young Trees,-0.0088687
+2042,PI = 1,tmax,Young Trees,-0.00896079
+2043,PI = 1,tmax,Young Trees,-0.00905289
+2044,PI = 1,tmax,Young Trees,-0.00914499
+2045,PI = 1,tmax,Young Trees,-0.00923708
+2046,PI = 1,tmax,Young Trees,-0.00932918
+2047,PI = 1,tmax,Young Trees,-0.00942128
+2048,PI = 1,tmax,Young Trees,-0.00951338
+2049,PI = 1,tmax,Young Trees,-0.00960547
+2050,PI = 1,tmax,Young Trees,-0.00969757
 2019,PI = 1,tmax,Mature Trees,-0
 2020,PI = 1,tmax,Mature Trees,-0
 2021,PI = 1,tmax,Mature Trees,-0
@@ -427,154 +427,154 @@ year,scenario,output,feature,dT_K
 2028,PI = 1,tmax,Mature Trees,-0
 2029,PI = 1,tmax,Mature Trees,-0
 2030,PI = 1,tmax,Mature Trees,-0
-2031,PI = 1,tmax,Mature Trees,-0.000100212
-2032,PI = 1,tmax,Mature Trees,-0.000200423
-2033,PI = 1,tmax,Mature Trees,-0.000300635
-2034,PI = 1,tmax,Mature Trees,-0.000400847
-2035,PI = 1,tmax,Mature Trees,-0.000501059
-2036,PI = 1,tmax,Mature Trees,-0.00060127
-2037,PI = 1,tmax,Mature Trees,-0.000701482
-2038,PI = 1,tmax,Mature Trees,-0.000801694
-2039,PI = 1,tmax,Mature Trees,-0.000901906
-2040,PI = 1,tmax,Mature Trees,-0.00100212
-2041,PI = 1,tmax,Mature Trees,-0.00109385
-2042,PI = 1,tmax,Mature Trees,-0.00118558
-2043,PI = 1,tmax,Mature Trees,-0.00127731
-2044,PI = 1,tmax,Mature Trees,-0.00136904
-2045,PI = 1,tmax,Mature Trees,-0.00146077
-2046,PI = 1,tmax,Mature Trees,-0.0015525
-2047,PI = 1,tmax,Mature Trees,-0.00164423
-2048,PI = 1,tmax,Mature Trees,-0.00173596
-2049,PI = 1,tmax,Mature Trees,-0.00182769
-2050,PI = 1,tmax,Mature Trees,-0.00191942
+2031,PI = 1,tmax,Mature Trees,-0.000233341
+2032,PI = 1,tmax,Mature Trees,-0.000466683
+2033,PI = 1,tmax,Mature Trees,-0.000700024
+2034,PI = 1,tmax,Mature Trees,-0.000933365
+2035,PI = 1,tmax,Mature Trees,-0.00116671
+2036,PI = 1,tmax,Mature Trees,-0.00140005
+2037,PI = 1,tmax,Mature Trees,-0.00163339
+2038,PI = 1,tmax,Mature Trees,-0.00186673
+2039,PI = 1,tmax,Mature Trees,-0.00210007
+2040,PI = 1,tmax,Mature Trees,-0.00233341
+2041,PI = 1,tmax,Mature Trees,-0.00254701
+2042,PI = 1,tmax,Mature Trees,-0.0027606
+2043,PI = 1,tmax,Mature Trees,-0.00297419
+2044,PI = 1,tmax,Mature Trees,-0.00318779
+2045,PI = 1,tmax,Mature Trees,-0.00340138
+2046,PI = 1,tmax,Mature Trees,-0.00361497
+2047,PI = 1,tmax,Mature Trees,-0.00382857
+2048,PI = 1,tmax,Mature Trees,-0.00404216
+2049,PI = 1,tmax,Mature Trees,-0.00425575
+2050,PI = 1,tmax,Mature Trees,-0.00446935
 2019,PI = 1,tmax,total,0
-2020,PI = 1,tmax,total,-0.00168427
-2021,PI = 1,tmax,total,-0.00336854
-2022,PI = 1,tmax,total,-0.00505281
-2023,PI = 1,tmax,total,-0.00673707
-2024,PI = 1,tmax,total,-0.00842134
-2025,PI = 1,tmax,total,-0.0101056
-2026,PI = 1,tmax,total,-0.0117899
-2027,PI = 1,tmax,total,-0.0134741
-2028,PI = 1,tmax,total,-0.0151584
-2029,PI = 1,tmax,total,-0.0168427
-2030,PI = 1,tmax,total,-0.018527
-2031,PI = 1,tmax,total,-0.0214693
-2032,PI = 1,tmax,total,-0.0244117
-2033,PI = 1,tmax,total,-0.0273541
-2034,PI = 1,tmax,total,-0.0302965
-2035,PI = 1,tmax,total,-0.0332388
-2036,PI = 1,tmax,total,-0.0361812
-2037,PI = 1,tmax,total,-0.0391236
-2038,PI = 1,tmax,total,-0.042066
-2039,PI = 1,tmax,total,-0.0450084
-2040,PI = 1,tmax,total,-0.0479507
-2041,PI = 1,tmax,total,-0.0507677
-2042,PI = 1,tmax,total,-0.0535847
-2043,PI = 1,tmax,total,-0.0564016
-2044,PI = 1,tmax,total,-0.0592186
-2045,PI = 1,tmax,total,-0.0620355
-2046,PI = 1,tmax,total,-0.0648525
-2047,PI = 1,tmax,total,-0.0676694
-2048,PI = 1,tmax,total,-0.0704864
-2049,PI = 1,tmax,total,-0.0733034
-2050,PI = 1,tmax,total,-0.0761203
+2020,PI = 1,tmax,total,-0.00392179
+2021,PI = 1,tmax,total,-0.00784358
+2022,PI = 1,tmax,total,-0.0117654
+2023,PI = 1,tmax,total,-0.0156872
+2024,PI = 1,tmax,total,-0.0196089
+2025,PI = 1,tmax,total,-0.0235307
+2026,PI = 1,tmax,total,-0.0274525
+2027,PI = 1,tmax,total,-0.0313743
+2028,PI = 1,tmax,total,-0.0352961
+2029,PI = 1,tmax,total,-0.0392179
+2030,PI = 1,tmax,total,-0.0431397
+2031,PI = 1,tmax,total,-0.049991
+2032,PI = 1,tmax,total,-0.0568422
+2033,PI = 1,tmax,total,-0.0636935
+2034,PI = 1,tmax,total,-0.0705448
+2035,PI = 1,tmax,total,-0.0773961
+2036,PI = 1,tmax,total,-0.0842474
+2037,PI = 1,tmax,total,-0.0910986
+2038,PI = 1,tmax,total,-0.0979499
+2039,PI = 1,tmax,total,-0.104801
+2040,PI = 1,tmax,total,-0.111652
+2041,PI = 1,tmax,total,-0.118212
+2042,PI = 1,tmax,total,-0.124771
+2043,PI = 1,tmax,total,-0.13133
+2044,PI = 1,tmax,total,-0.137889
+2045,PI = 1,tmax,total,-0.144449
+2046,PI = 1,tmax,total,-0.151008
+2047,PI = 1,tmax,total,-0.157567
+2048,PI = 1,tmax,total,-0.164126
+2049,PI = 1,tmax,total,-0.170686
+2050,PI = 1,tmax,total,-0.177245
 2019,PI = 1,tmin,Sealed area percentage,0
-2020,PI = 1,tmin,Sealed area percentage,0.00095708
-2021,PI = 1,tmin,Sealed area percentage,0.00191416
-2022,PI = 1,tmin,Sealed area percentage,0.00287124
-2023,PI = 1,tmin,Sealed area percentage,0.00382832
-2024,PI = 1,tmin,Sealed area percentage,0.0047854
-2025,PI = 1,tmin,Sealed area percentage,0.00574248
-2026,PI = 1,tmin,Sealed area percentage,0.00669956
-2027,PI = 1,tmin,Sealed area percentage,0.00765664
-2028,PI = 1,tmin,Sealed area percentage,0.00861372
-2029,PI = 1,tmin,Sealed area percentage,0.0095708
-2030,PI = 1,tmin,Sealed area percentage,0.0105279
-2031,PI = 1,tmin,Sealed area percentage,0.007831
-2032,PI = 1,tmin,Sealed area percentage,0.00513413
-2033,PI = 1,tmin,Sealed area percentage,0.00243725
-2034,PI = 1,tmin,Sealed area percentage,-0.000259625
-2035,PI = 1,tmin,Sealed area percentage,-0.0029565
-2036,PI = 1,tmin,Sealed area percentage,-0.00565338
-2037,PI = 1,tmin,Sealed area percentage,-0.00835025
-2038,PI = 1,tmin,Sealed area percentage,-0.0110471
-2039,PI = 1,tmin,Sealed area percentage,-0.013744
-2040,PI = 1,tmin,Sealed area percentage,-0.0164409
-2041,PI = 1,tmin,Sealed area percentage,-0.0218836
-2042,PI = 1,tmin,Sealed area percentage,-0.0273263
-2043,PI = 1,tmin,Sealed area percentage,-0.032769
-2044,PI = 1,tmin,Sealed area percentage,-0.0382117
-2045,PI = 1,tmin,Sealed area percentage,-0.0436544
-2046,PI = 1,tmin,Sealed area percentage,-0.0490971
-2047,PI = 1,tmin,Sealed area percentage,-0.0545398
-2048,PI = 1,tmin,Sealed area percentage,-0.0599825
-2049,PI = 1,tmin,Sealed area percentage,-0.0654252
-2050,PI = 1,tmin,Sealed area percentage,-0.0708679
+2020,PI = 1,tmin,Sealed area percentage,0.00104698
+2021,PI = 1,tmin,Sealed area percentage,0.00209396
+2022,PI = 1,tmin,Sealed area percentage,0.00314094
+2023,PI = 1,tmin,Sealed area percentage,0.00418792
+2024,PI = 1,tmin,Sealed area percentage,0.0052349
+2025,PI = 1,tmin,Sealed area percentage,0.00628188
+2026,PI = 1,tmin,Sealed area percentage,0.00732886
+2027,PI = 1,tmin,Sealed area percentage,0.00837584
+2028,PI = 1,tmin,Sealed area percentage,0.00942282
+2029,PI = 1,tmin,Sealed area percentage,0.0104698
+2030,PI = 1,tmin,Sealed area percentage,0.0115168
+2031,PI = 1,tmin,Sealed area percentage,0.00856659
+2032,PI = 1,tmin,Sealed area percentage,0.00561639
+2033,PI = 1,tmin,Sealed area percentage,0.00266619
+2034,PI = 1,tmin,Sealed area percentage,-0.000284012
+2035,PI = 1,tmin,Sealed area percentage,-0.00323421
+2036,PI = 1,tmin,Sealed area percentage,-0.00618441
+2037,PI = 1,tmin,Sealed area percentage,-0.00913461
+2038,PI = 1,tmin,Sealed area percentage,-0.0120848
+2039,PI = 1,tmin,Sealed area percentage,-0.015035
+2040,PI = 1,tmin,Sealed area percentage,-0.0179852
+2041,PI = 1,tmin,Sealed area percentage,-0.0239391
+2042,PI = 1,tmin,Sealed area percentage,-0.0298931
+2043,PI = 1,tmin,Sealed area percentage,-0.035847
+2044,PI = 1,tmin,Sealed area percentage,-0.041801
+2045,PI = 1,tmin,Sealed area percentage,-0.0477549
+2046,PI = 1,tmin,Sealed area percentage,-0.0537089
+2047,PI = 1,tmin,Sealed area percentage,-0.0596628
+2048,PI = 1,tmin,Sealed area percentage,-0.0656167
+2049,PI = 1,tmin,Sealed area percentage,-0.0715707
+2050,PI = 1,tmin,Sealed area percentage,-0.0775246
 2019,PI = 1,tmin,Buildings height,-0
-2020,PI = 1,tmin,Buildings height,-0.00353022
-2021,PI = 1,tmin,Buildings height,-0.00706043
-2022,PI = 1,tmin,Buildings height,-0.0105906
-2023,PI = 1,tmin,Buildings height,-0.0141209
-2024,PI = 1,tmin,Buildings height,-0.0176511
-2025,PI = 1,tmin,Buildings height,-0.0211813
-2026,PI = 1,tmin,Buildings height,-0.0247115
-2027,PI = 1,tmin,Buildings height,-0.0282417
-2028,PI = 1,tmin,Buildings height,-0.0317719
-2029,PI = 1,tmin,Buildings height,-0.0353022
-2030,PI = 1,tmin,Buildings height,-0.0388324
-2031,PI = 1,tmin,Buildings height,-0.0418952
-2032,PI = 1,tmin,Buildings height,-0.0449581
-2033,PI = 1,tmin,Buildings height,-0.0480209
-2034,PI = 1,tmin,Buildings height,-0.0510838
-2035,PI = 1,tmin,Buildings height,-0.0541467
-2036,PI = 1,tmin,Buildings height,-0.0572095
-2037,PI = 1,tmin,Buildings height,-0.0602724
-2038,PI = 1,tmin,Buildings height,-0.0633352
-2039,PI = 1,tmin,Buildings height,-0.0663981
-2040,PI = 1,tmin,Buildings height,-0.0694609
-2041,PI = 1,tmin,Buildings height,-0.0694609
-2042,PI = 1,tmin,Buildings height,-0.0694609
-2043,PI = 1,tmin,Buildings height,-0.0694609
-2044,PI = 1,tmin,Buildings height,-0.0694609
-2045,PI = 1,tmin,Buildings height,-0.0694609
-2046,PI = 1,tmin,Buildings height,-0.0694609
-2047,PI = 1,tmin,Buildings height,-0.0694609
-2048,PI = 1,tmin,Buildings height,-0.0694609
-2049,PI = 1,tmin,Buildings height,-0.0694609
-2050,PI = 1,tmin,Buildings height,-0.0694609
+2020,PI = 1,tmin,Buildings height,-0.00386182
+2021,PI = 1,tmin,Buildings height,-0.00772363
+2022,PI = 1,tmin,Buildings height,-0.0115854
+2023,PI = 1,tmin,Buildings height,-0.0154473
+2024,PI = 1,tmin,Buildings height,-0.0193091
+2025,PI = 1,tmin,Buildings height,-0.0231709
+2026,PI = 1,tmin,Buildings height,-0.0270327
+2027,PI = 1,tmin,Buildings height,-0.0308945
+2028,PI = 1,tmin,Buildings height,-0.0347563
+2029,PI = 1,tmin,Buildings height,-0.0386182
+2030,PI = 1,tmin,Buildings height,-0.04248
+2031,PI = 1,tmin,Buildings height,-0.0458305
+2032,PI = 1,tmin,Buildings height,-0.0491811
+2033,PI = 1,tmin,Buildings height,-0.0525316
+2034,PI = 1,tmin,Buildings height,-0.0558822
+2035,PI = 1,tmin,Buildings height,-0.0592328
+2036,PI = 1,tmin,Buildings height,-0.0625833
+2037,PI = 1,tmin,Buildings height,-0.0659339
+2038,PI = 1,tmin,Buildings height,-0.0692844
+2039,PI = 1,tmin,Buildings height,-0.072635
+2040,PI = 1,tmin,Buildings height,-0.0759855
+2041,PI = 1,tmin,Buildings height,-0.0759855
+2042,PI = 1,tmin,Buildings height,-0.0759855
+2043,PI = 1,tmin,Buildings height,-0.0759855
+2044,PI = 1,tmin,Buildings height,-0.0759855
+2045,PI = 1,tmin,Buildings height,-0.0759855
+2046,PI = 1,tmin,Buildings height,-0.0759855
+2047,PI = 1,tmin,Buildings height,-0.0759855
+2048,PI = 1,tmin,Buildings height,-0.0759855
+2049,PI = 1,tmin,Buildings height,-0.0759855
+2050,PI = 1,tmin,Buildings height,-0.0759855
 2019,PI = 1,tmin,Young Trees,-0
-2020,PI = 1,tmin,Young Trees,-0.00112258
-2021,PI = 1,tmin,Young Trees,-0.00224516
-2022,PI = 1,tmin,Young Trees,-0.00336773
-2023,PI = 1,tmin,Young Trees,-0.00449031
-2024,PI = 1,tmin,Young Trees,-0.00561289
-2025,PI = 1,tmin,Young Trees,-0.00673547
-2026,PI = 1,tmin,Young Trees,-0.00785804
-2027,PI = 1,tmin,Young Trees,-0.00898062
-2028,PI = 1,tmin,Young Trees,-0.0101032
-2029,PI = 1,tmin,Young Trees,-0.0112258
-2030,PI = 1,tmin,Young Trees,-0.0123484
-2031,PI = 1,tmin,Young Trees,-0.0122438
-2032,PI = 1,tmin,Young Trees,-0.0121393
-2033,PI = 1,tmin,Young Trees,-0.0120348
-2034,PI = 1,tmin,Young Trees,-0.0119303
-2035,PI = 1,tmin,Young Trees,-0.0118258
-2036,PI = 1,tmin,Young Trees,-0.0117213
-2037,PI = 1,tmin,Young Trees,-0.0116168
-2038,PI = 1,tmin,Young Trees,-0.0115123
-2039,PI = 1,tmin,Young Trees,-0.0114078
-2040,PI = 1,tmin,Young Trees,-0.0113033
-2041,PI = 1,tmin,Young Trees,-0.0114219
-2042,PI = 1,tmin,Young Trees,-0.0115405
-2043,PI = 1,tmin,Young Trees,-0.0116591
-2044,PI = 1,tmin,Young Trees,-0.0117777
-2045,PI = 1,tmin,Young Trees,-0.0118963
-2046,PI = 1,tmin,Young Trees,-0.012015
-2047,PI = 1,tmin,Young Trees,-0.0121336
-2048,PI = 1,tmin,Young Trees,-0.0122522
-2049,PI = 1,tmin,Young Trees,-0.0123708
-2050,PI = 1,tmin,Young Trees,-0.0124894
+2020,PI = 1,tmin,Young Trees,-0.00122802
+2021,PI = 1,tmin,Young Trees,-0.00245605
+2022,PI = 1,tmin,Young Trees,-0.00368407
+2023,PI = 1,tmin,Young Trees,-0.00491209
+2024,PI = 1,tmin,Young Trees,-0.00614012
+2025,PI = 1,tmin,Young Trees,-0.00736814
+2026,PI = 1,tmin,Young Trees,-0.00859616
+2027,PI = 1,tmin,Young Trees,-0.00982419
+2028,PI = 1,tmin,Young Trees,-0.0110522
+2029,PI = 1,tmin,Young Trees,-0.0122802
+2030,PI = 1,tmin,Young Trees,-0.0135083
+2031,PI = 1,tmin,Young Trees,-0.0133939
+2032,PI = 1,tmin,Young Trees,-0.0132796
+2033,PI = 1,tmin,Young Trees,-0.0131653
+2034,PI = 1,tmin,Young Trees,-0.013051
+2035,PI = 1,tmin,Young Trees,-0.0129366
+2036,PI = 1,tmin,Young Trees,-0.0128223
+2037,PI = 1,tmin,Young Trees,-0.012708
+2038,PI = 1,tmin,Young Trees,-0.0125937
+2039,PI = 1,tmin,Young Trees,-0.0124794
+2040,PI = 1,tmin,Young Trees,-0.012365
+2041,PI = 1,tmin,Young Trees,-0.0124948
+2042,PI = 1,tmin,Young Trees,-0.0126245
+2043,PI = 1,tmin,Young Trees,-0.0127543
+2044,PI = 1,tmin,Young Trees,-0.012884
+2045,PI = 1,tmin,Young Trees,-0.0130138
+2046,PI = 1,tmin,Young Trees,-0.0131435
+2047,PI = 1,tmin,Young Trees,-0.0132733
+2048,PI = 1,tmin,Young Trees,-0.0134031
+2049,PI = 1,tmin,Young Trees,-0.0135328
+2050,PI = 1,tmin,Young Trees,-0.0136626
 2019,PI = 1,tmin,Mature Trees,-0
 2020,PI = 1,tmin,Mature Trees,-0
 2021,PI = 1,tmin,Mature Trees,-0
@@ -587,55 +587,55 @@ year,scenario,output,feature,dT_K
 2028,PI = 1,tmin,Mature Trees,-0
 2029,PI = 1,tmin,Mature Trees,-0
 2030,PI = 1,tmin,Mature Trees,-0
-2031,PI = 1,tmin,Mature Trees,-0.000635675
-2032,PI = 1,tmin,Mature Trees,-0.00127135
-2033,PI = 1,tmin,Mature Trees,-0.00190702
-2034,PI = 1,tmin,Mature Trees,-0.0025427
-2035,PI = 1,tmin,Mature Trees,-0.00317837
-2036,PI = 1,tmin,Mature Trees,-0.00381405
-2037,PI = 1,tmin,Mature Trees,-0.00444972
-2038,PI = 1,tmin,Mature Trees,-0.0050854
-2039,PI = 1,tmin,Mature Trees,-0.00572107
-2040,PI = 1,tmin,Mature Trees,-0.00635675
-2041,PI = 1,tmin,Mature Trees,-0.00693862
-2042,PI = 1,tmin,Mature Trees,-0.0075205
-2043,PI = 1,tmin,Mature Trees,-0.00810238
-2044,PI = 1,tmin,Mature Trees,-0.00868425
-2045,PI = 1,tmin,Mature Trees,-0.00926613
-2046,PI = 1,tmin,Mature Trees,-0.00984801
-2047,PI = 1,tmin,Mature Trees,-0.0104299
-2048,PI = 1,tmin,Mature Trees,-0.0110118
-2049,PI = 1,tmin,Mature Trees,-0.0115936
-2050,PI = 1,tmin,Mature Trees,-0.0121755
+2031,PI = 1,tmin,Mature Trees,-0.000695385
+2032,PI = 1,tmin,Mature Trees,-0.00139077
+2033,PI = 1,tmin,Mature Trees,-0.00208615
+2034,PI = 1,tmin,Mature Trees,-0.00278154
+2035,PI = 1,tmin,Mature Trees,-0.00347692
+2036,PI = 1,tmin,Mature Trees,-0.00417231
+2037,PI = 1,tmin,Mature Trees,-0.00486769
+2038,PI = 1,tmin,Mature Trees,-0.00556308
+2039,PI = 1,tmin,Mature Trees,-0.00625846
+2040,PI = 1,tmin,Mature Trees,-0.00695385
+2041,PI = 1,tmin,Mature Trees,-0.00759038
+2042,PI = 1,tmin,Mature Trees,-0.00822692
+2043,PI = 1,tmin,Mature Trees,-0.00886345
+2044,PI = 1,tmin,Mature Trees,-0.00949998
+2045,PI = 1,tmin,Mature Trees,-0.0101365
+2046,PI = 1,tmin,Mature Trees,-0.010773
+2047,PI = 1,tmin,Mature Trees,-0.0114096
+2048,PI = 1,tmin,Mature Trees,-0.0120461
+2049,PI = 1,tmin,Mature Trees,-0.0126826
+2050,PI = 1,tmin,Mature Trees,-0.0133192
 2019,PI = 1,tmin,total,0
-2020,PI = 1,tmin,total,-0.00369571
-2021,PI = 1,tmin,total,-0.00739143
-2022,PI = 1,tmin,total,-0.0110871
-2023,PI = 1,tmin,total,-0.0147829
-2024,PI = 1,tmin,total,-0.0184786
-2025,PI = 1,tmin,total,-0.0221743
-2026,PI = 1,tmin,total,-0.02587
-2027,PI = 1,tmin,total,-0.0295657
-2028,PI = 1,tmin,total,-0.0332614
-2029,PI = 1,tmin,total,-0.0369571
-2030,PI = 1,tmin,total,-0.0406528
-2031,PI = 1,tmin,total,-0.0469437
-2032,PI = 1,tmin,total,-0.0532347
-2033,PI = 1,tmin,total,-0.0595256
-2034,PI = 1,tmin,total,-0.0658165
-2035,PI = 1,tmin,total,-0.0721074
-2036,PI = 1,tmin,total,-0.0783983
-2037,PI = 1,tmin,total,-0.0846892
-2038,PI = 1,tmin,total,-0.0909801
-2039,PI = 1,tmin,total,-0.097271
-2040,PI = 1,tmin,total,-0.103562
-2041,PI = 1,tmin,total,-0.109705
-2042,PI = 1,tmin,total,-0.115848
-2043,PI = 1,tmin,total,-0.121991
-2044,PI = 1,tmin,total,-0.128135
-2045,PI = 1,tmin,total,-0.134278
-2046,PI = 1,tmin,total,-0.140421
-2047,PI = 1,tmin,total,-0.146564
-2048,PI = 1,tmin,total,-0.152707
-2049,PI = 1,tmin,total,-0.158851
-2050,PI = 1,tmin,total,-0.164994
+2020,PI = 1,tmin,total,-0.00404286
+2021,PI = 1,tmin,total,-0.00808572
+2022,PI = 1,tmin,total,-0.0121286
+2023,PI = 1,tmin,total,-0.0161714
+2024,PI = 1,tmin,total,-0.0202143
+2025,PI = 1,tmin,total,-0.0242572
+2026,PI = 1,tmin,total,-0.0283
+2027,PI = 1,tmin,total,-0.0323429
+2028,PI = 1,tmin,total,-0.0363857
+2029,PI = 1,tmin,total,-0.0404286
+2030,PI = 1,tmin,total,-0.0444714
+2031,PI = 1,tmin,total,-0.0513533
+2032,PI = 1,tmin,total,-0.0582351
+2033,PI = 1,tmin,total,-0.0651169
+2034,PI = 1,tmin,total,-0.0719987
+2035,PI = 1,tmin,total,-0.0788805
+2036,PI = 1,tmin,total,-0.0857624
+2037,PI = 1,tmin,total,-0.0926442
+2038,PI = 1,tmin,total,-0.099526
+2039,PI = 1,tmin,total,-0.106408
+2040,PI = 1,tmin,total,-0.11329
+2041,PI = 1,tmin,total,-0.12001
+2042,PI = 1,tmin,total,-0.12673
+2043,PI = 1,tmin,total,-0.13345
+2044,PI = 1,tmin,total,-0.140171
+2045,PI = 1,tmin,total,-0.146891
+2046,PI = 1,tmin,total,-0.153611
+2047,PI = 1,tmin,total,-0.160331
+2048,PI = 1,tmin,total,-0.167051
+2049,PI = 1,tmin,total,-0.173772
+2050,PI = 1,tmin,total,-0.180492

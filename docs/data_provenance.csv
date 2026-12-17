@@ -64,7 +64,7 @@ Tallinn,energy demand (transport),od_energy_share,0.5,share,assumed,GPC induced-
 Tallinn,microclimate,calibration_csv,mc4_cal_tallinn.csv,,domain-model output,"PALM-4U land-cover class table (mc4_cal_tallinn.csv), D3.3 / D2.4",,
 Tallinn,microclimate,city_area_km2,159.2,km2,observed,D3.3 p. 1 gives 159.37 km2 (printed as m2),"the configuration uses 159.2 km2, 0.1 % less; origin of 159.2 not documented",
 Tallinn,microclimate,coupling,traffic_calming,,assumed,"D2.4 Table 14 (pathway coupling of greening with traffic calming, D60)",model option,
-Tallinn,microclimate,output_scale,"{'tmax': 0.481, 'tmin': 1.203}",factor,calibrated,"PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), domain means 2030/2040/2050",least squares over the three years,
+Tallinn,microclimate,output_scale,"{'tmax': 1.12, 'tmin': 1.316}",factor,calibrated,"PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), means within the city boundary (GISCO LAU 2021) 2030/2040/2050",least squares over the three years,
 Tallinn,microclimate,development_in_reference,True,,assumed,city_config.py [A],new buildings of the PALM-4U scenarios belong to BAU,
 Granollers,mobility,population_internal,60108,persons,observed,EN_MEADCityInput_0527_v6.xlsx row 35 (ICAEN/Ajuntament 2019),,
 Granollers,mobility,population_od,45000,persons,assumed,granollers_integrated_model.py (standalone v8),hard-coded in the v8 script,
