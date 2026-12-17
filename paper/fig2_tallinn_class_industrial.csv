@@ -1,37 +1,37 @@
 class,year,output,item,feature_change,contribution_K,contribution_scaled_K,class_area_pct
-"Industrial, commercial, public, military and private units",2030,tmax,Sealed area percentage,0.24824,0.00325,0.00545,16.57366
-"Industrial, commercial, public, military and private units",2030,tmax,Buildings height,1.46092,0.01008,0.01689,16.57366
-"Industrial, commercial, public, military and private units",2030,tmax,Young Trees,95.63365,-0.13568,-0.22726,16.57366
+"Industrial, commercial, public, military and private units",2030,tmax,Sealed area percentage,0.24824,0.00342,0.00679,16.57366
+"Industrial, commercial, public, military and private units",2030,tmax,Buildings height,1.46092,0.02697,0.05346,16.57366
+"Industrial, commercial, public, military and private units",2030,tmax,Young Trees,95.63365,-0.13416,-0.2659,16.57366
 "Industrial, commercial, public, military and private units",2030,tmax,Mature Trees,0.0,-0.0,-0.0,16.57366
-"Industrial, commercial, public, military and private units",2030,tmax,"SD model, sum of features",,-0.12234,-0.20493,16.57366
+"Industrial, commercial, public, military and private units",2030,tmax,"SD model, sum of features",,-0.10376,-0.20565,16.57366
 "Industrial, commercial, public, military and private units",2030,tmax,PALM-4U class change,,-0.08857,,16.57366
-"Industrial, commercial, public, military and private units",2030,tmin,Sealed area percentage,0.24824,0.00513,0.00815,16.57366
-"Industrial, commercial, public, military and private units",2030,tmin,Buildings height,1.46092,0.0188,0.02987,16.57366
-"Industrial, commercial, public, military and private units",2030,tmin,Young Trees,95.63365,-0.18937,-0.30091,16.57366
+"Industrial, commercial, public, military and private units",2030,tmin,Sealed area percentage,0.24824,0.00503,0.00444,16.57366
+"Industrial, commercial, public, military and private units",2030,tmin,Buildings height,1.46092,0.02629,0.02319,16.57366
+"Industrial, commercial, public, military and private units",2030,tmin,Young Trees,95.63365,-0.35246,-0.31087,16.57366
 "Industrial, commercial, public, military and private units",2030,tmin,Mature Trees,0.0,-0.0,-0.0,16.57366
-"Industrial, commercial, public, military and private units",2030,tmin,"SD model, sum of features",,-0.16544,-0.26289,16.57366
+"Industrial, commercial, public, military and private units",2030,tmin,"SD model, sum of features",,-0.32113,-0.28324,16.57366
 "Industrial, commercial, public, military and private units",2030,tmin,PALM-4U class change,,-0.07723,,16.57366
-"Industrial, commercial, public, military and private units",2040,tmax,Sealed area percentage,-2.80744,-0.03677,-0.06159,16.57366
-"Industrial, commercial, public, military and private units",2040,tmax,Buildings height,2.8106,0.0194,0.03249,16.57366
-"Industrial, commercial, public, military and private units",2040,tmax,Young Trees,136.6626,-0.19389,-0.32476,16.57366
-"Industrial, commercial, public, military and private units",2040,tmax,Mature Trees,0.95634,-0.04396,-0.07364,16.57366
-"Industrial, commercial, public, military and private units",2040,tmax,"SD model, sum of features",,-0.25522,-0.4275,16.57366
+"Industrial, commercial, public, military and private units",2040,tmax,Sealed area percentage,-2.80744,-0.03873,-0.07676,16.57366
+"Industrial, commercial, public, military and private units",2040,tmax,Buildings height,2.8106,0.05189,0.10285,16.57366
+"Industrial, commercial, public, military and private units",2040,tmax,Young Trees,136.6626,-0.19171,-0.37997,16.57366
+"Industrial, commercial, public, military and private units",2040,tmax,Mature Trees,0.95634,-0.04291,-0.08504,16.57366
+"Industrial, commercial, public, military and private units",2040,tmax,"SD model, sum of features",,-0.22146,-0.43893,16.57366
 "Industrial, commercial, public, military and private units",2040,tmax,PALM-4U class change,,-0.29364,,16.57366
-"Industrial, commercial, public, military and private units",2040,tmin,Sealed area percentage,-2.80744,-0.058,-0.09216,16.57366
-"Industrial, commercial, public, military and private units",2040,tmin,Buildings height,2.8106,0.03616,0.05747,16.57366
-"Industrial, commercial, public, military and private units",2040,tmin,Young Trees,136.6626,-0.27061,-0.43001,16.57366
-"Industrial, commercial, public, military and private units",2040,tmin,Mature Trees,0.95634,-0.00281,-0.00446,16.57366
-"Industrial, commercial, public, military and private units",2040,tmin,"SD model, sum of features",,-0.29525,-0.46916,16.57366
+"Industrial, commercial, public, military and private units",2040,tmin,Sealed area percentage,-2.80744,-0.05692,-0.0502,16.57366
+"Industrial, commercial, public, military and private units",2040,tmin,Buildings height,2.8106,0.05058,0.04461,16.57366
+"Industrial, commercial, public, military and private units",2040,tmin,Young Trees,136.6626,-0.50367,-0.44423,16.57366
+"Industrial, commercial, public, military and private units",2040,tmin,Mature Trees,0.95634,-0.00432,-0.00381,16.57366
+"Industrial, commercial, public, military and private units",2040,tmin,"SD model, sum of features",,-0.51432,-0.45363,16.57366
 "Industrial, commercial, public, military and private units",2040,tmin,PALM-4U class change,,-0.2773,,16.57366
-"Industrial, commercial, public, military and private units",2050,tmax,Sealed area percentage,-8.09681,-0.10605,-0.17764,16.57366
-"Industrial, commercial, public, military and private units",2050,tmax,Buildings height,2.8106,0.0194,0.03249,16.57366
-"Industrial, commercial, public, military and private units",2050,tmax,Young Trees,130.32724,-0.1849,-0.3097,16.57366
-"Industrial, commercial, public, military and private units",2050,tmax,Mature Trees,2.32296,-0.10679,-0.17887,16.57366
-"Industrial, commercial, public, military and private units",2050,tmax,"SD model, sum of features",,-0.37834,-0.63372,16.57366
+"Industrial, commercial, public, military and private units",2050,tmax,Sealed area percentage,-8.09681,-0.11169,-0.22137,16.57366
+"Industrial, commercial, public, military and private units",2050,tmax,Buildings height,2.8106,0.05189,0.10285,16.57366
+"Industrial, commercial, public, military and private units",2050,tmax,Young Trees,130.32724,-0.18282,-0.36236,16.57366
+"Industrial, commercial, public, military and private units",2050,tmax,Mature Trees,2.32296,-0.10422,-0.20657,16.57366
+"Industrial, commercial, public, military and private units",2050,tmax,"SD model, sum of features",,-0.34685,-0.68745,16.57366
 "Industrial, commercial, public, military and private units",2050,tmax,PALM-4U class change,,-0.57869,,16.57366
-"Industrial, commercial, public, military and private units",2050,tmin,Sealed area percentage,-8.09681,-0.16726,-0.26578,16.57366
-"Industrial, commercial, public, military and private units",2050,tmin,Buildings height,2.8106,0.03616,0.05747,16.57366
-"Industrial, commercial, public, military and private units",2050,tmin,Young Trees,130.32724,-0.25807,-0.41007,16.57366
-"Industrial, commercial, public, military and private units",2050,tmin,Mature Trees,2.32296,-0.00682,-0.01084,16.57366
-"Industrial, commercial, public, military and private units",2050,tmin,"SD model, sum of features",,-0.39599,-0.62923,16.57366
+"Industrial, commercial, public, military and private units",2050,tmin,Sealed area percentage,-8.09681,-0.16415,-0.14478,16.57366
+"Industrial, commercial, public, military and private units",2050,tmin,Buildings height,2.8106,0.05058,0.04461,16.57366
+"Industrial, commercial, public, military and private units",2050,tmin,Young Trees,130.32724,-0.48032,-0.42364,16.57366
+"Industrial, commercial, public, military and private units",2050,tmin,Mature Trees,2.32296,-0.01048,-0.00925,16.57366
+"Industrial, commercial, public, military and private units",2050,tmin,"SD model, sum of features",,-0.60438,-0.53306,16.57366
 "Industrial, commercial, public, military and private units",2050,tmin,PALM-4U class change,,-0.47659,,16.57366

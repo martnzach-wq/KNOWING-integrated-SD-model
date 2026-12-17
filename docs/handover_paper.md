@@ -288,7 +288,8 @@ cost path is a scenario assumption of the BAU, and it should be named in the tex
 
 ## Task F: Tallinn microclimate fit in the Vensim structure
 
-Branch `claude/kind-cerf-g4pz6m` from `main` at `1fb1b1a`; not merged (F6, see the end of this section).
+Branch `claude/kind-cerf-g4pz6m` from `main` at `1fb1b1a`. Configured: the Vensim values of `mc1.cin` (decision
+of 17 December 2026, F6).
 `scripts/microclimate_fit_tallinn.py` writes `data/microclimate_fit_tallinn/`.
 
 Code: `microclimate.calibrate(data, method, change_weight)` with the methods `within` (the default, unchanged; Naples
@@ -379,35 +380,36 @@ Contributions by feature to the city-average change against 2019, K, 2050 (2030 
 | final energy 2050, BAU / PI = 1 (GWh) | 9,568.80 / 6,933.72 | 9,568.81 / 6,933.72 | 9,568.81 / 6,933.72 |
 
 - **PI = 1.** The CDD of the full pathway stay at CETS, so mobility and energy do not change.
-- **BAU.** It now warms instead of cooling. Its CDD rise by 0.7 % (15.12 -> 15.22 in 2050), which changes BAU
-  cooling electricity, emissions and car shares by at most 1e-5 relative.
+- **BAU.** It now warms instead of cooling. Its CDD rise by 0.8 % with the Vensim values (15.12 -> 15.24 in 2050;
+  joint 0.7 %), which changes BAU cooling electricity by the same share and emissions and car shares by at most
+  4e-6 relative.
 - **Naples and Granollers.** They have their own class tables and the within method, so they are not affected.
 
-### F5 Paper data (joint variant, as on the branch)
+### F5 Paper data (Vensim values, as configured)
 
-The joint variant is configured on the branch. Regenerated: `paper/fig4_tallinn_microclimate.csv`, Figure 2,
-`paper/fig2_tallinn_class_industrial.csv`, `docs/calibration.md` (method text and PALM-4U table),
-`docs/data_provenance.csv` (`fit_method`, `change_weight`) and the golden files of Tallinn.
+Regenerated with the Vensim values: `paper/fig4_tallinn_microclimate.csv`, Figure 2,
+`paper/fig2_tallinn_class_industrial.csv`, the other Tallinn exports of `paper/`, `docs/calibration.md` (method text
+and PALM-4U table), `docs/data_provenance.csv` (`lam`, `output_scale`) and the golden files of Tallinn.
 
-Numbers for Sections 4.5 and 5.1, with the joint variant [Vensim variant in brackets]:
+Numbers for Sections 4.5 and 5.1 (Vensim values [joint fit in brackets]):
 - PALM-4U city means 2030 / 2040 / 2050: Tmax -0.087 / -0.097 / -0.176 K, Tmin -0.057 / -0.114 / -0.177 K.
-- Model 2050, PI = 1: Tmax -0.172 K [-0.178], Tmin -0.157 K [-0.141].
-- Largest deviation: 0.044 K, Tmin 2030 [0.054 K, Tmin 2030].
-- CDD reduction 2050: 1.33 % [1.31 %] against 1.2 % (D3.3).
-- Building development in the 2050 change: +0.013 K of -0.172 K Tmax and +0.023 K of -0.157 K Tmin, i.e. it
-  offsets 8 % and 15 % of the cooling [+0.041 of -0.178 and +0.018 of -0.141 K].
+- Model 2030 / 2040 / 2050, PI = 1: Tmax -0.078 / -0.102 / -0.178 K, Tmin -0.111 / -0.105 / -0.141 K
+  [2050: -0.172, -0.157 K].
+- Largest deviation: 0.054 K, Tmin 2030 [0.044 K, Tmin 2030].
+- CDD reduction 2030 / 2040 / 2050: 0.78 / 0.85 / 1.31 % against 0.8 / 1.0 / 1.2 % (D3.3) [0.73 / 0.86 / 1.33 %];
+  beta 0.082 per K.
+- Building development in the 2050 change: +0.041 K of -0.178 K Tmax and +0.018 K of -0.141 K Tmin, i.e. it
+  offsets 23 % and 13 % of the cooling [+0.013 of -0.172 and +0.023 of -0.157 K].
 
 ### F6 State
 
-The pooled fit as specified in F1 misses the tolerance (Tmax 2030: 0.102 K). Following F6, the branch is not
-merged. Both routes of F3 meet the tolerance with plausible signs. The branch configures the joint fit, with its
-golden files, paper data and documents. To use the Vensim values instead, set
-`lam={"tmax": [0.0137943, 0.0184623, -0.00140281, -0.0448671], "tmin": [0.0202739, 0.0179959, -0.00368548,
--0.00451301]}` and `output_scale={"tmax": 1.982, "tmin": 0.882}`, then regenerate. Decision for the authors:
-- the joint fit: smaller deviation, refitted in Python;
-- the Vensim values: identical to the published sub-model and to D2.4 Figure 28, best CDD match.
+The pooled fit as specified in F1 misses the tolerance (Tmax 2030: 0.102 K). Both routes of F3 meet it with
+plausible signs: the joint fit (0.044 K) and the published Vensim values (0.054 K). Martin Zach chose the Vensim
+values on 17 December 2026 (`city_config.py`, `MicroclimateConfig.lam`; output scale {tmax: 1.982, tmin: 0.882}):
+they are identical to the published sub-model and to D2.4 Figure 28 and match the D3.3 CDD best. The joint fit
+stays available (`fit_method="joint"`, without `lam`).
 
-After a merge, the dashboards pin moves. Only the Tallinn hot-day series and the BAU CDD change there.
+After the merge, the dashboards pin moves. Only the Tallinn hot-day series and the BAU CDD change there.
 
 ## City dashboards (only if the paper covers them)
 

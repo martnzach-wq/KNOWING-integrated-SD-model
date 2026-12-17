@@ -27,9 +27,11 @@ one of three estimators of lambda (MicroclimateConfig.fit_method):
     - "pooled": the structure of the mdl, one shift per output and no class
       effects, all classes and years (weighted R2 of the 2019 class levels
       0.73 tmax, 0.915 tmin).
-    - "joint": the pooled equations and the within-class changes together;
-      Tallinn (paper Task F), where the within fit alone gives building
-      development a cooling effect against D2.4 Figure 28 and D3.3 5.5.7.
+    - "joint": the pooled equations and the within-class changes together.
+A given lambda (MicroclimateConfig.lam) replaces the estimate: Tallinn uses
+the published Vensim calibration mc1.cin (paper Task F), whose signs follow
+D2.4 Figure 28 and D3.3 5.5.7; the within fit gives building development a
+cooling effect.
     - shift[o, c] reproduces each class level in 2019 exactly.
 
 Time: the mdl runs monthly from 2009 (Time 0) to 2050 (Time 492); the
@@ -64,7 +66,7 @@ city-average cooling dT_PI(t) (mean of tmax and tmin, area weighted):
 
 beta is cross-calibrated so that the full pathway reproduces the D3.3 CDD
 reductions from the modelled city-average cooling (Tallinn, after the output
-scale: beta = 0.081, i.e. 8.1 % per K).
+scale: beta = 0.082, i.e. 8.2 % per K).
 """
 
 from __future__ import annotations

@@ -24,7 +24,7 @@ year,scenario,contribution,kt,cumulative_Mt
 2041,BAU,transport fuels,363.127,8.29866
 2042,BAU,transport fuels,363.655,8.66232
 2043,BAU,transport fuels,364.241,9.02656
-2044,BAU,transport fuels,364.855,9.39141
+2044,BAU,transport fuels,364.855,9.39142
 2045,BAU,transport fuels,365.484,9.7569
 2046,BAU,transport fuels,366.119,10.123
 2047,BAU,transport fuels,366.758,10.4898
@@ -109,7 +109,7 @@ year,scenario,contribution,kt,cumulative_Mt
 2030,BAU,grid import,506.125,12.2967
 2031,BAU,grid import,489.972,12.7867
 2032,BAU,grid import,473.237,13.2599
-2033,BAU,grid import,455.918,13.7158
+2033,BAU,grid import,455.919,13.7158
 2034,BAU,grid import,438.013,14.1539
 2035,BAU,grid import,419.514,14.5734
 2036,BAU,grid import,400.417,14.9738

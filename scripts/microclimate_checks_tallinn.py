@@ -137,7 +137,8 @@ def coefficient_table(data: mcm.MicroclimateData) -> pd.DataFrame:
     variants = {"within": fit(data), "within + year terms": fit(data, year_terms=True),
                 "pooled with the mdl trend in the data (E1)": pooled_fit(data),
                 "pooled (microclimate.calibrate)": mcm.calibrate(data, "pooled").lam,
-                "joint, change weight 1 (microclimate.calibrate)": mcm.calibrate(data, "joint").lam}
+                "joint, change weight 1 (microclimate.calibrate)": mcm.calibrate(data, "joint").lam,
+                "Vensim mc1.cin (model)": {o: np.asarray(v, dtype=float) for o, v in TALLINN.microclimate.lam.items()}}
     for c in data.classes:
         variants[f"leave out: {c}"] = fit(data, drop=c)
     rows = []
@@ -153,7 +154,8 @@ def coefficient_table(data: mcm.MicroclimateData) -> pd.DataFrame:
 
 def industrial_panel(data: mcm.MicroclimateData) -> pd.DataFrame:
     mc = TALLINN.microclimate
-    lam = mcm.calibrate(data, mc.fit_method, mc.change_weight).lam
+    lam = ({o: np.asarray(v, dtype=float) for o, v in mc.lam.items()} if mc.lam
+           else mcm.calibrate(data, mc.fit_method, mc.change_weight).lam)
     scale = mc.output_scale
     i = data.classes.index(INDUSTRIAL)
     rows = []

@@ -283,9 +283,9 @@ Parameters per class (city: parameters):
   the base-year split is reproduced exactly rather than fitted.
 - **Tallinn energy and microclimate.** District-heat boiler efficiency (0.9) and the fossil emission factor of the
   waste CHP (379 t/GWh) are set so that the direct CO2 of 2019 matches MAED-City. The urban-feature effects per
-  land-cover class follow the structure of the Vensim sub-model (one shift per output and the 2019 level per
-  class) and are fitted jointly to the class levels and the within-class changes 2019 to 2030/2040/2050 of the
-  PALM-4U scenario runs (area-weighted, `fit_method="joint"`); an output scale per output matches the city means;
+  land-cover class are those of the published Vensim calibration (`mc1.cin`, Zenodo 10.5281/zenodo.18420255),
+  with a shift per class that reproduces the 2019 levels of the PALM-4U class table; an output scale per output
+  matches the city means of the PALM-4U scenario runs 2030/2040/2050;
   the CDD coefficient beta is a least-squares fit through the origin to the D3.3 CDD reductions
   (`microclimate.cross_calibrate_beta`).
 - **Granollers (transfer case).** No ABM light run exists. The measures at PI = 1 are those of the KNOWING
