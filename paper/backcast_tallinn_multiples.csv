@@ -1,0 +1,21 @@
+lever,label,multiple,kind,level
+capacity,Road capacity reduction,1.0103,intensity,car capacity −5.1 / −15 / −25 % (2030 / 2040 / 2050)
+parking,Parking management,1.0088,intensity,parking cost +10 / +20 / +30 % (2030 / 2040 / 2050)
+area_toll,Area toll,1.1014,intensity,11 / 17 / 22 EUR per entry (2030 / 2040 / 2050)
+road_pricing,Citywide road pricing,1.0204,intensity,0.10 / 0.31 / 0.51 EUR per km (2030 / 2040 / 2050)
+cycling,Cycling network,1.0082,intensity,"SUMP cycling measures 67 % by 2030, 101 % by 2040"
+pt_traveltime,"Rail, tram and bus services",1.0063,intensity,PT travel time −5 / −15 / −25 % (2030 / 2040 / 2050)
+distance,15-minute city,1.007,intensity,5 % shorter trips from 2030
+car_passenger,Car occupancy (ABM light),0.9935,intensity,99 % of the strategy level (strategy: car-passenger attractiveness of the ABM light optimised scenario [T])
+ev,Fleet transformation,1.195,intensity,zero-emission car share 21 / 54 / 96 % (2030 / 2040 / 2050)
+freight,Freight and other transport energy,1.0402,intensity,104 % of the way from the reference to the strategy path (strategy: MAED-City CETS path of freight and other transport fuels [T])
+buildings_efficiency,Refurbishment and efficiency,1.0334,intensity,103 % of the way from the reference to the strategy path (strategy: refurbishment rate 1.9-2.0 %/yr; CETS demand of households and services [T])
+heating_switch,Heating switch and fuel regulation,1.0,intensity,"fossil space heating replaced, mainly by heat pumps, by 2050; pre-treated bio-energy instead of firewood [T]"
+industry_efficiency,Industrial efficiency,1.0214,intensity,"102 % of the way from the reference to the strategy path (strategy: CETS demand of manufacturing, construction and agriculture [T])"
+industry_electrification,Industrial electrification,1.0,intensity,fossil process heat replaced by electric systems (CETS) [T]
+pv_size,PV expansion (size),1.0,intensity,105 MW 2050
+pv_tempo,PV expansion (tempo),1.0,timing (tempo),target year 2050
+district_heating_tempo,Power-to-heat in district heating (tempo),1.3093,timing (tempo),target year 2035
+other_supply_tempo,Other local supply (tempo),1.0388,timing (tempo),target year 2049
+trees,Tree planting,1.0,intensity,"3,805 trees by 2030, 2,527 more by 2040, 3,804 more by 2050"
+unsealing,Unsealing and renaturalisation,1.0,intensity,streets 22 ha and heat hotspots 122 ha unsealed by 2040

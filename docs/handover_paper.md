@@ -126,6 +126,129 @@ transferred effects are % changes of car trips in 2040 (the ABM light unit), not
   `docs/transfer_band.md` only. In 8 % of the draws of (a) the cycling effect lies beyond what the lever reaches
   (the single-measure effect of cycling saturates at -6.5 %) and takes the bound.
 
+## Task E: additional checks for draft v6
+
+Scripts on SD model commit `d609514` (model files identical to the paper-results commit `a3b5a24` and to the
+dashboard pin `ec5cad6`; the diffs touch comments and paper scripts only); regsim `8915d0d`, dashboards `fe1a278`.
+No change to the model or to the calibration.
+
+### E1 Tallinn microclimate
+
+`scripts/microclimate_checks_tallinn.py --rasters <folder of the PALM-4U GeoTIFFs of Zenodo 10.5281/zenodo.25017130>`;
+data in `data/microclimate_checks_tallinn/`.
+
+- **Source of the gap (E1.1).** The two sources are different PALM-4U evaluations, not one table aggregated in two
+  ways. Change of the full pathway against 2019 in 2030 / 2040 / 2050:
+
+  | Source | Tmax (K) | Tmin (K) | 2019 level |
+  |---|---|---|---|
+  | class table `mc4_cal_tallinn.csv`, area-weighted | -0.095 / -0.136 / -0.228 | -0.065 / -0.137 / -0.207 | Tmax 29.66, Tmin 21.14 °C |
+  | rasters, whole domain | -0.072 / -0.044 / -0.066 | -0.087 / -0.114 / -0.147 | Tmax 29.93, Tmin 21.03 °C |
+  | rasters, land cells | -0.082 / -0.049 / -0.084 | -0.093 / -0.128 / -0.168 | Tmax 31.25, Tmin 20.92 °C |
+  | rasters, water cells (18-23 % of the domain) | -0.039 / -0.024 / -0.006 | -0.067 / -0.066 / -0.074 | - |
+
+  The domain means reproduce `PALM_DT` of `calibration_targets.py` exactly. The class-table Tmax level lies 1.6 K
+  below the land mean of the rasters, and its 2040 value differs from 2050, so it is neither the land part of these
+  rasters nor the faulty 2040 record; it comes from another run version, output definition or area. Class means
+  cannot be recomputed from the rasters: the class mask (Urban Atlas classes on the PALM grid, or the PALM static
+  driver) is not in the Zenodo record or the repositories. No single consistent source exists therefore, and the
+  Tallinn results stay as they are (`output_scale = {tmax: 0.481, tmin: 1.203}` remains the link between the two).
+- **Common cooling (E1.2).** 96-99 % of all cells cool or warm by more than 0.01 K in 2030, including the open sea, and
+  almost the whole domain-mean change lies in the large-scale part (Gaussian filter, 1 km): local residual
+  0.000-0.008 K (domain and land). The maps show ±0.4 K bands along the coast (a shifted sea-breeze front) and smooth broad cooling far
+  from any measure. One 30-hour run per scenario with the same WRF forcing gives this pattern when the runs diverge
+  chaotically on the meso scale. It is a set-up artefact (run-to-run variability), not advection of the cooling of
+  the measures; the 2030 Tmax change of the domain (-0.07 K) is of the same size as this noise.
+- **Building coefficient (E1.3)** (K per unit of `Buildings height` = built area % x height / 10 m):
+
+  | Fit | Tmax | Tmin |
+  |---|---|---|
+  | within classes, area weights (model) | -0.065 | -0.051 |
+  | within classes + year terms | -0.060 | -0.043 |
+  | leave one class out (range over the 19 classes) | -0.123 to -0.056 | -0.119 to -0.046 |
+  | pooled, Vensim structure (one shift per output, no class effects) | +0.009 | +0.016 |
+
+  The negative sign holds in every within-class variant, for Tmax and Tmin, and the year terms (-0.09 / -0.08 /
+  -0.12 K Tmax) take up the common cooling without changing it much. It turns positive in the pooled fit, where
+  the coefficient compares classes with each other rather than changes within a class. The
+  within coefficient rests on a weak co-movement of three scenario runs: across the 19 classes the 2019-2050 change
+  of building volume correlates with the PALM-4U class change at -0.35 (Tmax) and -0.10 (Tmin); the largest increases
+  are on construction sites, unused land and open land, which change sealing and greenery at the same time. It is a
+  statistical association, not a physical night-time effect of buildings. With year terms the mature-tree coefficient changes
+  sign (-0.005 to +0.040 K), so the tree coefficients are not identified separately from the common cooling either.
+- **Industrial class (E1.4).** `paper/fig2_tallinn_class_industrial.csv`: λ x Δfeature with and without the output
+  scale, and the PALM-4U class change. 2050: Tmax sealed -0.361 K, buildings -0.183 K, young trees -0.029 K, mature
+  trees -0.013 K, sum -0.585 K (scaled -0.281 K) against PALM-4U -0.579 K; Tmin sum -0.504 K (scaled -0.606 K) against
+  -0.477 K. In 2030 the buildings term carries the class change (-0.095 of -0.105 K Tmax; PALM-4U -0.089 K).
+- **D3.3 and D2.4 (E1.5).** The PDFs of D3.3 and D2.4 are not in the repositories or on the project drive reachable
+  from here; the table uses what the repository takes from them and the Vensim file `Submodel_MicroClimate_v4.mdl`.
+
+  | Quantity | D3.3 | D2.4 / Vensim | Python | Explanation |
+  |---|---|---|---|---|
+  | model structure | - | TempOutput = PeakSummerTemp + TempShift[o] + Σ λ·UF, pooled, weights = class area share | within-class fit, class fixed effects, area weights; output scale on λ | the pooled fit gives buildings a positive sign (E1.3) |
+  | λ, TempShift | - | `CL Lambda UF = 0`, `CL TempShift = 1` (placeholders; the optimised data set `mc1` is referenced but not in the repository) | table above | no optimised Vensim values to compare |
+  | meteorological trend | - | PeakSummerTemp + 1.6 K over 2009-2050 | + 1.6 K x (year - 2019) / 41 | same |
+  | CDD reduction of the full pathway 2030 / 2040 / 2050 | -0.8 / -1.0 / -1.2 % | - | -0.34 / -0.87 / -1.39 % (β = 0.115 per K x city-average cooling -0.030 / -0.076 / -0.121 K) | β fitted to D3.3; the model cooling grows with the trees, D3.3 is nearly flat |
+  | city-average cooling | rasters (E1.1) | class table | class table x output scale | scale fitted to the raster domain means, residual up to 0.06 K |
+
+  The docstring of `microclimate.py` still gives β = 0.09 and "about 70 % of the PALM-4U cooling"; both describe the
+  fit before the output scale. To be updated with the next model release.
+  Pathway minus BAU at PI = 1 against PI = 0 (the dashboard comparison) is smaller, CDD -0.00 / -0.27 / -0.79 %,
+  because the new buildings of the scenarios belong to the reference (`development_in_reference`).
+- **Recommendation (E1.6).** Show the city average only, as the change of the full pathway against 2019 with the
+  PALM-4U raster means as reference points, and state that changes below about 0.1 K lie within the run-to-run
+  variability of single PALM-4U runs. A class panel would display coefficients that are not identified (the tree
+  terms change sign with year terms, the building term with the fit structure). Describe the building contribution
+  as a statistical association within the scenario runs ("in the PALM-4U runs, classes with new building volume
+  cool more"), not as a cooling effect of buildings at night; if Figure 2 keeps the industrial
+  class, label the terms as a decomposition of the fit.
+- Open: D3.3 and D2.4 as PDFs (Martin), the class mask of the PALM grid and a city boundary (GISCO, blocked here) for
+  a land-only city mean.
+
+### E2 Tallinn BAU car share against ABM light
+
+`scripts/bau_decomposition_tallinn.py`; data in `data/bau_decomposition_tallinn/`. Car (driver + passenger) pkm share,
+PI = 0, centroid:
+
+| | 2019 | 2030 | 2040 | 2050 | change |
+|---|---|---|---|---|---|
+| model | 53.11 % | 52.02 % | 51.11 % | 50.68 % | -2.43 pp |
+| ABM light reference | 53.11 % | 52.67 % | 52.19 % | 51.76 % | -1.35 pp |
+
+Effect of each driver in 2050 (full run minus run without the driver): car cost per km -2.68 pp (without it the share
+rises by +0.25 pp), population +0.34 pp (more internal pkm, which have the higher car share: internal pkm share
+0.370 -> 0.411), CDD +0.004 pp, EV fleet share +0.025 pp, partial adjustment (`logit_adjustment`) +0.05 pp; with all
+drivers off the share does not move. ABM light declines within the segments (internal 56.9 -> 55.6 %, OD 50.9 ->
+49.5 %) because its 2050 demand places the new residents differently, and its OD trips grow by 15 % (420,511 ->
+482,713), whereas the model holds the OD population constant (110,281).
+
+**Recommendation.** The model's stronger BAU decline comes from the car cost per km path (fuel 0.17 -> 0.20, electric
+0.20 -> 0.12 EUR/km), which the ABM light reference runs do not contain; a BAU correction is not justified because the
+cost path is a scenario assumption of the BAU, and it should be named in the text. Calibration unchanged.
+
+### E3 data for Table 4 and the backcast figure
+
+`scripts/paper_per_capita.py --dashboards <path of knowing-city-dashboards>`:
+
+- `paper/population_by_region.csv`: population of the energy balance (MAED-City CETS) and of the mobility zones
+  (internal, OD), 2019-2050, BAU and pathway (identical; population is exogenous). The bases differ: Tallinn 436,772
+  against 427,216 in 2019; Naples 954,300 against 1,065,939 (municipality against the internal zone of the ABM);
+  Granollers 60,108 -> 76,500 in the energy balance, constant 60,108 in mobility.
+- `paper/table4_per_capita.csv` on the energy-balance population, the basis of the D3.3 indicator (Tallinn 2019:
+  901 kt / 436,772 = 2.06 t). Within the city (without imported electricity), t per inhabitant 2019 / 2030 / 2050,
+  pathway: Tallinn 2.06 / 1.25 / 0.12, Naples 2.75 / 1.92 / 0.20, South Westphalia 6.94 / 4.62 / 0.15, Granollers
+  3.25 / 2.18 / 0.38; the file adds BAU, the totals with imported electricity, the change, the cumulative sum
+  2019-2050 and final energy per inhabitant 2050.
+- `paper/backcast_tallinn_series.csv`: change of CO2 per inhabitant within the city against 2019 for the dashboard
+  pathway and the backcast solution closest to it (`cities/tallinn/results/backcast_deviation.json` of the
+  dashboards; the handover's `backcast_deviation_check.json` does not exist), with the four D3.3 targets. The backcast
+  was solved on the mobility population; t per inhabitant on both bases are given. Pathway -39.4 / -57.4 / -74.0 /
+  -94.4 %, backcast -44.7 / -64.8 / -76.2 / -97.0 % against the targets -44.7 / -61.2 / -76.2 / -95.6 % (2030 / 2035 /
+  2040 / 2050).
+- `paper/backcast_tallinn_multiples.csv`: lever, multiple, natural-unit level and whether it shifts timing (tempo).
+  Largest moves: district heating tempo x1.31 (power-to-heat target year 2035), EV x1.195 (zero-emission car share
+  96 % by 2050), area toll x1.10; the other levers stay within 0.99-1.04.
+
 ## City dashboards (only if the paper covers them)
 
 Dashboard repository, decisions K43 to K49 in `docs/decisions.md`. SD pin `ec5cad6` (K46), regsim pin `0c7fb60`
