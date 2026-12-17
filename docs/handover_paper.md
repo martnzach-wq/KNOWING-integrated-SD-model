@@ -134,7 +134,8 @@ No change to the model or to the calibration.
 
 ### E1 Tallinn microclimate
 
-`scripts/microclimate_checks_tallinn.py --rasters <folder of the PALM-4U GeoTIFFs of Zenodo 10.5281/zenodo.25017130>`;
+`scripts/microclimate_checks_tallinn.py --rasters <folder of the PALM-4U GeoTIFFs of Zenodo 10.5281/zenodo.25017130>
+--boundary <GISCO LAU_RG_01M_2021_4326.parquet>`;
 data in `data/microclimate_checks_tallinn/`.
 
 - **Source of the gap (E1.1).** The two sources are different PALM-4U evaluations, not one table aggregated in two
@@ -146,13 +147,34 @@ data in `data/microclimate_checks_tallinn/`.
   | rasters, whole domain | -0.072 / -0.044 / -0.066 | -0.087 / -0.114 / -0.147 | Tmax 29.93, Tmin 21.03 °C |
   | rasters, land cells | -0.082 / -0.049 / -0.084 | -0.093 / -0.128 / -0.168 | Tmax 31.25, Tmin 20.92 °C |
   | rasters, water cells (18-23 % of the domain) | -0.039 / -0.024 / -0.006 | -0.067 / -0.066 / -0.074 | - |
+  | rasters, within the city boundary (GISCO LAU 2021) | -0.087 / -0.097 / -0.176 | -0.057 / -0.114 / -0.177 | Tmax 29.65, Tmin 21.18 °C |
+  | rasters, land cells within the city boundary | -0.089 / -0.102 / -0.185 | -0.061 / -0.122 / -0.187 | Tmax 30.33, Tmin 21.17 °C |
 
-  The domain means reproduce `PALM_DT` of `calibration_targets.py` exactly. The class-table Tmax level lies 1.6 K
-  below the land mean of the rasters, and its 2040 value differs from 2050, so it is neither the land part of these
-  rasters nor the faulty 2040 record; it comes from another run version, output definition or area. Class means
-  cannot be recomputed from the rasters: the class mask (Urban Atlas classes on the PALM grid, or the PALM static
-  driver) is not in the Zenodo record or the repositories. No single consistent source exists therefore, and the
-  Tallinn results stay as they are (`output_scale = {tmax: 0.481, tmin: 1.203}` remains the link between the two).
+  The domain means reproduce `PALM_DT` of `calibration_targets.py` exactly. The domain (about 481 km²) is three
+  times the city (159 km², of which the city mask covers 1.42 million 10 m cells) and includes sea and surroundings.
+  Within the city boundary the raster levels match the class table (Tmax 29.65 against 29.66 °C, Tmin 21.18 against
+  21.14 °C): the class table is an evaluation of the city area, and the city means of the rasters are the consistent
+  reference for its city average, not the domain means. The changes still differ (class table 2040 Tmax -0.136
+  against -0.097 K, 2050 Tmax -0.228 against -0.176 K), from the class weighting or an earlier record; class means
+  cannot be recomputed from the rasters without the class mask.
+
+  Consequence for `output_scale`: least squares of the unscaled model cooling (Tmax -0.039 / -0.100 / -0.158 K, Tmin
+  -0.034 / -0.086 / -0.137 K) on the city means gives {tmax: 1.12, tmin: 1.316} (residual up to 0.044 K Tmax, 0.012 K
+  Tmin) instead of {tmax: 0.481, tmin: 1.203} on the domain means (up to 0.053 / 0.046 K); on city land cells
+  {1.176, 1.395}. Effects of {1.12, 1.316}, computed without changing the configuration:
+
+  | | current | city scale |
+  |---|---|---|
+  | feature cooling PI = 1, Tmax 2030 / 2040 / 2050 (K) | -0.019 / -0.048 / -0.076 | -0.043 / -0.112 / -0.177 |
+  | feature cooling PI = 1, Tmin (K) | -0.041 / -0.104 / -0.165 | -0.044 / -0.113 / -0.180 |
+  | feature cooling BAU (development in reference), Tmax / Tmin 2050 (K) | -0.035 / -0.069 | -0.082 / -0.076 |
+  | β (cross-calibrated) | 0.116 per K | 0.078 per K |
+  | CDD 2050, BAU / PI = 1 | 15.120 / 15.000 | 15.118 / 15.000 |
+  | car pkm share, emissions, final energy | - | unchanged (to four decimals) |
+
+  Figure 2 changes (Tmax cooling of the pathway 2.3 times larger, Tmin 9 % larger); CDD, transport and energy do not,
+  because β is cross-calibrated to the D3.3 CDD reductions after the scaling. Not applied: it is a change of the
+  Tallinn configuration (golden files, Figure 2, `calibration_targets.PALM_DT`), to be decided by the authors.
 - **Common cooling (E1.2).** 96-99 % of all cells cool or warm by more than 0.01 K in 2030, including the open sea, and
   almost the whole domain-mean change lies in the large-scale part (Gaussian filter, 1 km): local residual
   0.000-0.008 K (domain and land). The maps show ±0.4 K bands along the coast (a shifted sea-breeze front) and smooth broad cooling far
@@ -186,7 +208,7 @@ data in `data/microclimate_checks_tallinn/`.
   trees -0.013 K, sum -0.585 K (scaled -0.281 K) against PALM-4U -0.579 K; Tmin sum -0.504 K (scaled -0.606 K) against
   -0.477 K. In 2030 the buildings term carries the class change (-0.095 of -0.105 K Tmax; PALM-4U -0.089 K).
 - **D3.3 and D2.4 (E1.5).** Final public versions of both deliverables (provided by Martin on 17 December 2026);
-  Vensim values from `Submodel_MicroClimate_v4.mdl`. Values read from figures are marked "fig.".
+  Vensim values from `Submodel_MicroClimate_v4.mdl`. City boundary: GISCO LAU 2021 (`--boundary`). Values read from figures are marked "fig.".
 
   | Quantity | D3.3 | D2.4 / Vensim | Python | Explanation |
   |---|---|---|---|---|
@@ -200,21 +222,21 @@ data in `data/microclimate_checks_tallinn/`.
   | meteorological trend | - | PeakSummerTemp + 1.6 K over 2009-2050 | + 1.6 K x (year - 2019) / 41 | same |
   | CDD | 8.6 (2019), 15 (CETS 2050), 38 (heatwave year; Table 7) | - | 8.6 -> 15.12 (BAU), 15.00 (pathway) | CETS trajectory taken over |
   | CDD reduction of the full pathway 2030 / 2040 / 2050 | -0.8 / -1.0 / -1.2 % (section 5.5.7.6) | - | -0.34 / -0.87 / -1.39 % (β = 0.115 per K x city-average cooling -0.030 / -0.076 / -0.121 K) | β fitted to D3.3; the model cooling grows with the trees, D3.3 rises less |
-  | city-average cooling | not given as a number | - | class table x output scale | scale fitted to the raster domain means, residual up to 0.06 K |
+  | city-average cooling | not given as a number | - | class table x output scale | scale fitted to the raster domain means; the city means would give {1.12, 1.316} (E1.1) |
 
   The docstring of `microclimate.py` still gives β = 0.09 and "about 70 % of the PALM-4U cooling"; both describe the
   fit before the output scale. To be updated with the next model release.
   Pathway minus BAU at PI = 1 against PI = 0 (the dashboard comparison) is smaller, CDD -0.00 / -0.27 / -0.79 %,
   because the new buildings of the scenarios belong to the reference (`development_in_reference`).
 - **Recommendation (E1.6).** Show the city average only, as the change of the full pathway against 2019 with the
-  PALM-4U raster means as reference points, and state that changes below about 0.1 K lie within the run-to-run
+  PALM-4U raster means within the city boundary as reference points, and state that changes below about 0.1 K lie within the run-to-run
   variability of single PALM-4U runs. A class panel would display coefficients that are not identified (the tree
   terms change sign with year terms, the building term with the fit structure). Describe the building contribution
   as a statistical association within the scenario runs ("in the PALM-4U runs, classes with new building volume
   cool more"), not as a cooling effect of buildings at night, and cite D3.3 for the physical
   effect (new, better insulated buildings warm the night). If Figure 2 keeps the industrial class, label the terms
   as a decomposition of the fit and note that D2.4 Figure 28 shows the building term with the opposite sign.
-- Open: the class mask of the PALM grid and a city boundary (GISCO, blocked here) for a land-only city mean.
+- Open: the class mask of the PALM grid (class means from the rasters); decision on the city scale above.
 
 ### E2 Tallinn BAU car share against ABM light
 

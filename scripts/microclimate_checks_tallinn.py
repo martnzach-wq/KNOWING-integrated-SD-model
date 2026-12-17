@@ -5,7 +5,9 @@ Checks of the Tallinn microclimate calibration (paper Task E1, docs/handover_pap
 
 1. city-average changes of the PALM-4U class table (mc4_cal_tallinn.csv) against the domain means of the PALM-4U
    scenario rasters (Zenodo 10.5281/zenodo.25017130, corrected Tmax 2040), for the whole domain, land and water
-   (optional, --rasters <dir with Tmax_ref.tif ... Tmin_2050.tif>; needs rasterio and scipy);
+   (optional, --rasters <dir with Tmax_ref.tif ... Tmin_2050.tif>; needs rasterio and scipy), and within the city
+   boundary of Tallinn, all cells and land cells (optional, --boundary <GISCO LAU 2021 GeoParquet, EPSG:4326,
+   LAU_RG_01M_2021_4326.parquet>; needs shapely);
 2. common cooling: the rasters split into a large-scale part (Gaussian filter, sigma 1 km) and the local rest;
 3. robustness of the feature coefficients: the within-class fit of the model, the fit with a cooling term per year
    common to all classes, leave one class out, and the pooled fit of the Vensim structure (one shift per output,
@@ -15,7 +17,7 @@ Checks of the Tallinn microclimate calibration (paper Task E1, docs/handover_pap
    2030, 2040 and 2050 (paper/fig2_tallinn_class_industrial.csv).
 
 Writes data/microclimate_checks_tallinn/*.csv and paper/fig2_tallinn_class_industrial.csv.
-Run (repository root): python scripts/microclimate_checks_tallinn.py [--rasters <dir>]
+Run (repository root): python scripts/microclimate_checks_tallinn.py [--rasters <dir> [--boundary <parquet>]]
 """
 
 from __future__ import annotations
@@ -51,9 +53,24 @@ def class_table_means(data: mcm.MicroclimateData) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def raster_means(directory: Path) -> pd.DataFrame:
+def city_mask(boundary: Path, raster: Path) -> np.ndarray:
+    """Cells of the raster grid inside the LAU boundary of Tallinn (GISCO LAU 2021)."""
     import rasterio
+    import shapely
+    from rasterio import features, warp
+
+    lau = pd.read_parquet(boundary, columns=["CNTR_CODE", "LAU_NAME", "Shape"])
+    row = lau[(lau.CNTR_CODE == "EE") & (lau.LAU_NAME == "Tallinn")].iloc[0]
+    geom = shapely.geometry.mapping(shapely.from_wkb(row.Shape))
+    with rasterio.open(raster) as r:
+        geom = warp.transform_geom("EPSG:4326", r.crs, geom)
+        return features.rasterize([(geom, 1)], out_shape=r.shape, transform=r.transform, fill=0).astype(bool)
+
+
+def raster_means(directory: Path, boundary: Path | None = None) -> pd.DataFrame:
     from scipy import ndimage
+
+    import rasterio
 
     def read(name: str) -> np.ndarray:
         with rasterio.open(directory / f"{name}.tif") as r:
@@ -63,6 +80,9 @@ def raster_means(directory: Path) -> pd.DataFrame:
 
     tx, tn = read("Tmax_ref"), read("Tmin_ref")
     masks = {"domain": np.isfinite(tx), "land": (tx - tn) >= LAND_RANGE_K, "water": (tx - tn) < LAND_RANGE_K}
+    if boundary is not None:
+        city = city_mask(boundary, directory / "Tmax_ref.tif")
+        masks |= {"city": city & masks["domain"], "city land": city & masks["land"]}
     rows = []
     for o, name in (("tmax", "Tmax"), ("tmin", "Tmin")):
         ref = read(f"{name}_ref")
@@ -79,7 +99,7 @@ def raster_means(directory: Path) -> pd.DataFrame:
                 rows.append({"source": f"rasters, {m}", "output": o, "year": y,
                              "level_K": float(np.nanmean(ref[k] + d[k])), "change_K": float(d[k].mean()),
                              "large_scale_K": float(large[k].mean()), "local_K": float((d - large)[k].mean()),
-                             "share_changed": float((np.abs(d[k]) > 0.01).mean())})
+                             "share_changed": float((np.abs(d[k]) > 0.01).mean()), "cells": int(k.sum())})
     return pd.DataFrame(rows)
 
 
@@ -152,12 +172,13 @@ def industrial_panel(data: mcm.MicroclimateData) -> pd.DataFrame:
 def main() -> None:
     a = argparse.ArgumentParser()
     a.add_argument("--rasters", type=Path, help="directory with the PALM-4U rasters of Zenodo 10.5281/zenodo.25017130")
+    a.add_argument("--boundary", type=Path, help="GISCO LAU 2021 GeoParquet (EPSG:4326) with the boundary of Tallinn")
     args = a.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     data = mcm.load_calibration(ROOT / "mc4_cal_tallinn.csv")
     means = class_table_means(data)
     if args.rasters:
-        means = pd.concat([means, raster_means(args.rasters)], ignore_index=True)
+        means = pd.concat([means, raster_means(args.rasters, args.boundary)], ignore_index=True)
         means.round(4).to_csv(OUT / "city_means.csv", index=False)
     coef = coefficient_table(data)
     coef.round(5).to_csv(OUT / "coefficients.csv", index=False)
