@@ -13,6 +13,8 @@ Paper figure -> data file:
                                             pathway shares (abm_base_year/abm_light_tallinn.csv)
     Fig. 4  fig4_tallinn_energy_emissions   fig6_tallinn_energy_demand.csv, fig6_tallinn_emissions.csv
     Fig. 5  fig5_granollers_transfer        granollers_emissions_band.csv, fig8b_granollers_car_share.csv
+            fig5_granollers_transfer_alt_a..c   the same with the 10-90 % band of a transfer-band variant
+                                                (docs/transfer_band.md) in place of the D69 band
 """
 
 from __future__ import annotations
@@ -468,6 +470,83 @@ def fig5(data, out):
     save(fig, out, "fig5_granollers_transfer")
 
 
+ALT_VARIANTS = {  # file suffix: (variant in the CSV files, legend label)
+    "a": ("(a) independent", "10-90 % band, independent ratios"),
+    "b": ("(b) common factor", "10-90 % band, common ratio"),
+    "c": ("(c) Tallinn-Naples pairs", "10-90 % band, Tallinn-Naples ratios"),
+}
+ALT_FILES = [f"fig5_granollers_transfer_alt_{k}" for k in ALT_VARIANTS]
+
+
+def fig5_alt(data, out, key):
+    """Figure 5 with the 10-90 % band of one transfer-band variant of docs/transfer_band.md shaded and its median
+    dashed (the D69 ends are named in the caption, not drawn)."""
+    variant, label = ALT_VARIANTS[key]
+    g = pd.read_csv(os.path.join(data, "granollers_emissions_band.csv"))
+    cs = pd.read_csv(os.path.join(data, "fig8b_granollers_car_share.csv"))
+    orange = OI[6]
+
+    def ser(v, pi, col):
+        d = g[(g.variant == v) & (g.pi == pi)].sort_values("year")
+        return d.year.values, d[col].values
+
+    def car(v, scen):
+        d = cs[(cs.variant == v) & (cs.scenario == scen)].sort_values("year")
+        return d.year.values, d.car_driver_pct.values
+
+    fig, axs = plt.subplots(1, 2, figsize=(190 * MM, 74 * MM))
+    ax = axs[0]
+    y, b = ser("current", 0.0, "total")
+    ax.plot(y, b, "k--", label="BAU, total")
+    y, tb = ser("current", 0.0, "transport")
+    ax.plot(y, tb, "k:", label="BAU, transport")
+    for col in ("total", "transport"):
+        y, lo = ser(f"{key}_q10", 1.0, col)
+        _, hi = ser(f"{key}_q90", 1.0, col)
+        ax.fill_between(y, lo, hi, color=orange, alpha=0.25, lw=0, label=label if col == "total" else None)
+    y, c = ser("current", 1.0, "total")
+    ax.plot(y, c, color=orange, label="pathway, total")
+    y, t = ser("current", 1.0, "transport")
+    ax.plot(y, t, color=orange, ls=":", label="pathway, transport")
+    ax.set_ylabel("Emissions (kt CO$_2$)")
+    ax.set_xlim(2019, 2050)
+    ax.set_ylim(0, 330)
+    ax.set_title("Emissions", loc="left")
+    panel(ax, "a")
+
+    ax = axs[1]
+    cur = "transferred, similarity-weighted (D56; current configuration)"
+    ax.plot(*car(cur, "BAU"), "k--")
+    y, lo = car(f"transfer band {variant}, 10 % quantile", "PI = 1")
+    _, hi = car(f"transfer band {variant}, 90 % quantile", "PI = 1")
+    ax.fill_between(y, lo, hi, color=orange, alpha=0.25, lw=0)
+    ax.plot(*car(f"transfer band {variant}, 50 % quantile", "PI = 1"), color=orange, ls="--", lw=0.9,
+            label="median of the draws")
+    ax.plot(*car(cur, "PI = 1"), color=orange)
+    ax.set_ylabel("Car-driver share of passenger-km (%)")
+    ax.set_xlim(2019, 2050)
+    ax.set_ylim(25, 62)
+    ax.set_title("Car-driver share", loc="left")
+    panel(ax, "b")
+
+    h, lab = axs[0].get_legend_handles_labels()
+    h2, lab2 = axs[1].get_legend_handles_labels()
+    fig.legend(h + h2, lab + lab2, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.06), fontsize=7)
+    fig.tight_layout(rect=(0, 0.11, 1, 1), w_pad=2)
+    save(fig, out, f"fig5_granollers_transfer_alt_{key}")
+
+
+def make_alternatives(
+    data: str | os.PathLike = ct.ROOT / "paper", out: str | os.PathLike = ct.ROOT / "paper" / "figures"
+) -> list[Path]:
+    """Draw the alternatives of Figure 5 (transfer-band variants (a)-(c)); returns the files written."""
+    data, out = str(data), str(out)
+    os.makedirs(out, exist_ok=True)
+    for k in ALT_VARIANTS:
+        fig5_alt(data, out, k)
+    return [Path(out) / f"{n}.{ext}" for n in ALT_FILES for ext in ("png", "pdf")]
+
+
 def make_all(
     data: str | os.PathLike = ct.ROOT / "paper", out: str | os.PathLike = ct.ROOT / "paper" / "figures"
 ) -> list[Path]:
@@ -487,5 +566,5 @@ if __name__ == "__main__":
     ap.add_argument("--data", default=str(ct.ROOT / "paper"))
     ap.add_argument("--out", default=str(ct.ROOT / "paper" / "figures"))
     a = ap.parse_args()
-    for f in make_all(a.data, a.out):
+    for f in [*make_all(a.data, a.out), *make_alternatives(a.data, a.out)]:
         print(f.relative_to(ct.ROOT) if f.is_relative_to(ct.ROOT) else f)

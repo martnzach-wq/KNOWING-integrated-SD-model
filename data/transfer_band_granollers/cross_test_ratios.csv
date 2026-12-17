@@ -1,0 +1,68 @@
+rule,target,donors,measure,abm_light_effect,transferred_effect,ratio
+single donor,TALLINN,NAPLES,traffic calming,-3.12452,-1.14691,2.72429
+single donor,TALLINN,NAPLES,parking management,-3.04714,-4.98657,0.61107
+single donor,TALLINN,NAPLES,area toll,-20.7452,-5.63058,3.68438
+single donor,TALLINN,NAPLES,road pricing,-6.05166,-15.8217,0.38249
+single donor,TALLINN,NAPLES,cycling optimisation,-1.62636,-2.24607,0.724093
+single donor,TALLINN,NAPLES,public transport optimisation,-2.56577,-4.26401,0.601726
+single donor,TALLINN,NAPLES,15-minute city,-2.09147,-0.446527,4.68385
+single donor,TALLINN,NAPLES,car occupancy incentives,-0.257479,-2.20179,0.116941
+single donor,TALLINN,SOUTH_WESTPHALIA,traffic calming,-3.12452,-0.849741,3.67703
+single donor,TALLINN,SOUTH_WESTPHALIA,parking management,-3.04714,-5.33197,0.571486
+single donor,TALLINN,SOUTH_WESTPHALIA,road pricing,-6.05166,-2.66199,2.27335
+single donor,TALLINN,SOUTH_WESTPHALIA,cycling optimisation,-1.62636,-0.553308,2.93934
+single donor,TALLINN,SOUTH_WESTPHALIA,public transport optimisation,-2.56577,-0.733895,3.49609
+single donor,TALLINN,SOUTH_WESTPHALIA,15-minute city,-2.09147,-1.67192,1.25093
+single donor,TALLINN,SOUTH_WESTPHALIA,car occupancy incentives,-0.257479,-0.109605,2.34915
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,traffic calming,-3.12452,-1.14691,2.72429
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,parking management,-3.04714,-4.98657,0.61107
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,area toll,-20.7452,-5.63058,3.68438
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,road pricing,-6.05166,-15.8217,0.382491
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,cycling optimisation,-1.62636,-2.24606,0.724094
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,public transport optimisation,-2.56577,-4.264,0.601727
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,15-minute city,-2.09147,-0.446529,4.68383
+"weighted, leave-one-out",TALLINN,NAPLES+SOUTH_WESTPHALIA,car occupancy incentives,-0.257479,-2.20178,0.116941
+single donor,NAPLES,TALLINN,traffic calming,-1.14691,-3.12452,0.367068
+single donor,NAPLES,TALLINN,parking management,-3.32438,-2.03143,1.63647
+single donor,NAPLES,TALLINN,area toll,-5.63058,-20.7452,0.271416
+single donor,NAPLES,TALLINN,road pricing,-13.3284,-5.09799,2.61445
+single donor,NAPLES,TALLINN,cycling optimisation,-0.748688,-0.54212,1.38104
+single donor,NAPLES,TALLINN,public transport optimisation,-4.26401,-2.56577,1.66189
+single donor,NAPLES,TALLINN,15-minute city,-0.446527,-2.09147,0.2135
+single donor,NAPLES,TALLINN,car occupancy incentives,-2.20179,-0.257479,8.55133
+single donor,NAPLES,SOUTH_WESTPHALIA,traffic calming,-1.14691,-0.849741,1.34972
+single donor,NAPLES,SOUTH_WESTPHALIA,parking management,-3.32438,-3.55464,0.935222
+single donor,NAPLES,SOUTH_WESTPHALIA,road pricing,-13.3284,-2.2425,5.94356
+single donor,NAPLES,SOUTH_WESTPHALIA,cycling optimisation,-0.748688,-0.184436,4.05934
+single donor,NAPLES,SOUTH_WESTPHALIA,public transport optimisation,-4.26401,-0.733895,5.81011
+single donor,NAPLES,SOUTH_WESTPHALIA,15-minute city,-0.446527,-1.67192,0.267074
+single donor,NAPLES,SOUTH_WESTPHALIA,car occupancy incentives,-2.20179,-0.109605,20.0884
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,traffic calming,-1.14691,-3.12452,0.367068
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,parking management,-3.32438,-2.03143,1.63647
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,area toll,-5.63058,-20.7452,0.271416
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,road pricing,-13.3284,-5.09799,2.61445
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,cycling optimisation,-0.748688,-0.54212,1.38104
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,public transport optimisation,-4.26401,-2.56577,1.66189
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,15-minute city,-0.446527,-2.09147,0.2135
+"weighted, leave-one-out",NAPLES,TALLINN+SOUTH_WESTPHALIA,car occupancy incentives,-2.20179,-0.257479,8.55133
+single donor,SOUTH_WESTPHALIA,TALLINN,traffic calming,-0.849741,-3.12452,0.271959
+single donor,SOUTH_WESTPHALIA,TALLINN,parking management,-5.33197,-3.04714,1.74982
+single donor,SOUTH_WESTPHALIA,TALLINN,road pricing,-1.43016,-3.25126,0.439879
+single donor,SOUTH_WESTPHALIA,TALLINN,cycling optimisation,-0.553308,-1.62636,0.340213
+single donor,SOUTH_WESTPHALIA,TALLINN,public transport optimisation,-0.733895,-2.56577,0.286033
+single donor,SOUTH_WESTPHALIA,TALLINN,15-minute city,-1.67192,-2.09147,0.799403
+single donor,SOUTH_WESTPHALIA,TALLINN,car occupancy incentives,-0.109605,-0.257479,0.425686
+single donor,SOUTH_WESTPHALIA,NAPLES,traffic calming,-0.849741,-1.14691,0.740894
+single donor,SOUTH_WESTPHALIA,NAPLES,parking management,-5.33197,-4.98657,1.06927
+single donor,SOUTH_WESTPHALIA,NAPLES,road pricing,-1.43016,-8.50025,0.168249
+single donor,SOUTH_WESTPHALIA,NAPLES,cycling optimisation,-0.553308,-2.24607,0.246346
+single donor,SOUTH_WESTPHALIA,NAPLES,public transport optimisation,-0.733895,-4.26401,0.172114
+single donor,SOUTH_WESTPHALIA,NAPLES,15-minute city,-1.67192,-0.446527,3.74428
+single donor,SOUTH_WESTPHALIA,NAPLES,car occupancy incentives,-0.109605,-2.20179,0.0497801
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,traffic calming,-0.849741,-3.06698,0.277061
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,parking management,-5.33197,-3.49397,1.52605
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,road pricing,-1.43016,-4.4606,0.320621
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,cycling optimisation,-0.553308,-1.64439,0.336482
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,public transport optimisation,-0.733895,-2.61518,0.280629
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,15-minute city,-1.67192,-2.0436,0.818125
+"weighted, leave-one-out",SOUTH_WESTPHALIA,TALLINN+NAPLES,car occupancy incentives,-0.109605,-0.314051,0.349005

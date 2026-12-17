@@ -93,6 +93,39 @@ Figure data `paper/*.csv` and `paper/figures/` are regenerated (`paper/README.md
 - D3.5 p. 21 gives the no-change baseline as 1.89 "t C ha-1 yr-1"; with p. 17 (2.15 Mt C per year = +13.8 %) it is
   1.89 Mt C per year, so the unit on p. 21 is probably a typing error.
 
+## Task D: transfer band of Granollers (Figure 5b)
+
+Re-analysis of the band after author comment [29] on draft v6.3: `docs/transfer_band.md`, written by
+`scripts/transfer_band_analysis.py` (regsim `de03f78`, seed 20261216, 1,000 draws per variant); data in
+`data/transfer_band_granollers/`. No change to `city_config.GRANOLLERS`, to the other cities or to regsim. The
+transferred effects are % changes of car trips in 2040 (the ABM light unit), not pp of the pkm share.
+
+- **Origin of the band.** The pooled band 0.27-3.47 (median 0.61) of D56 is the spread of the 23 cross-test ratios of
+  the similarity-weighted leave-one-out rule, the Granollers rule (reproduced: 0.27 / 0.61 / 3.49 as 10/50/90 %
+  quantiles); the 44 single-donor ratios spread wider (0.22 / 1.00 / 4.50). `cross_test_ratios.csv` lists all of them.
+- **Recommendation.** Draw the band of Figure 5 as the 10-90 % range of variant (a), one ratio per measure drawn
+  independently from the 23 ratios (`paper/figures/fig5_granollers_transfer_alt_a.png`), and name the D69 ends in the
+  caption only (authors' decision of 17 December 2026). The cross test supports independence: only 11 % of the variance of the log
+  ratios lies between the target cities, so a city's measures do not err together, and setting all five measures
+  to the same end at once (D69 ends) is the extreme case. The band stays wide: the ratios span an order of
+  magnitude, and public transport optimisation and road pricing carry most of it (one measure at its D69 end moves
+  the 2050 car-driver share by 10.5 and 10.1 pp, parking management by 0.5 pp). A narrower band needs ABM light runs
+  for Granollers or more donor cities, not another statistic; the common factor (b) and the Tallinn-Naples pairs (c)
+  are not narrower.
+- **Numbers for Section 6.3 and the caption** (variant (a), PI = 1, 10-90 %; current configuration in brackets):
+  car-driver pkm share 2030 53.1-57.9 % (56.8 %), 2040 35.8-56.3 % (51.9 %), 2050 31.9-56.4 % (51.1 %), median of the
+  draws 48.9 % in 2050; BAU 58.1 % in 2050. Total emissions 2050 28.8-34.2 kt (33.0 kt), transport emissions
+  13.3-18.6 kt (17.5 kt); BAU 249.1 kt. D69 ends for comparison: 29.3-58.2 % and 28.0-34.6 kt. Caption proposal:
+  "Shaded: 10-90 % range of 1,000 draws of the cross-test ratios, one per measure; dashed: median of the draws. With
+  all five measures at the weak or strong end of their transfer band at once, the 2050 car-driver share would be
+  58.2 % or 29.3 % and the emissions 34.6 or 28.0 kt."
+- **"Large for the modal split but small for the emission pathway"** still holds: the 10-90 % range is 24.5 pp of
+  car-driver share but 5.4 kt of emissions in 2050, 2.2 % of the BAU emissions; the pathway cuts the 2050 emissions
+  by 86-88 % of BAU across the range. Only transport emissions depend on the band, and they are small in 2050.
+- Centring the band at the median ratio (d) would raise the 2050 car-driver share to 55.0 % (33.9 kt); reported in
+  `docs/transfer_band.md` only. In 8 % of the draws of (a) the cycling effect lies beyond what the lever reaches
+  (the single-measure effect of cycling saturates at -6.5 %) and takes the bound.
+
 ## City dashboards (only if the paper covers them)
 
 Dashboard repository, decisions K43 to K49 in `docs/decisions.md`. SD pin `ec5cad6` (K46), regsim pin `0c7fb60`

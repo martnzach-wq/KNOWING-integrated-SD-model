@@ -1,0 +1,206 @@
+measure,lever,factor,effect
+cycling optimisation,cycling,0.01,-0.00884665
+cycling optimisation,cycling,0.0125893,-0.011143
+cycling optimisation,cycling,0.0158489,-0.0140373
+cycling optimisation,cycling,0.0199526,-0.0176863
+cycling optimisation,cycling,0.0251189,-0.0222885
+cycling optimisation,cycling,0.0316228,-0.0280959
+cycling optimisation,cycling,0.0398107,-0.0354285
+cycling optimisation,cycling,0.0501187,-0.0446938
+cycling optimisation,cycling,0.0630957,-0.0564126
+cycling optimisation,cycling,0.0794328,-0.071253
+cycling optimisation,cycling,0.1,-0.0900758
+cycling optimisation,cycling,0.125893,-0.113997
+cycling optimisation,cycling,0.158489,-0.144476
+cycling optimisation,cycling,0.199526,-0.183435
+cycling optimisation,cycling,0.251189,-0.233443
+cycling optimisation,cycling,0.316228,-0.297984
+cycling optimisation,cycling,0.398107,-0.381872
+cycling optimisation,cycling,0.501187,-0.49193
+cycling optimisation,cycling,0.630957,-0.638137
+cycling optimisation,cycling,0.794328,-0.835695
+cycling optimisation,cycling,1,-1.109
+cycling optimisation,cycling,1.25893,-1.49994
+cycling optimisation,cycling,1.58489,-2.08682
+cycling optimisation,cycling,1.99526,-3.0314
+cycling optimisation,cycling,2.51189,-4.70232
+cycling optimisation,cycling,3.16228,-6.42732
+cycling optimisation,cycling,3.98107,-6.48695
+cycling optimisation,cycling,5.01187,-6.48919
+cycling optimisation,cycling,6.30957,-6.48961
+cycling optimisation,cycling,7.94328,-6.48974
+cycling optimisation,cycling,10,-6.48978
+cycling optimisation,cycling,12.5893,-6.4898
+cycling optimisation,cycling,15.8489,-6.48981
+cycling optimisation,cycling,19.9526,-6.48982
+cycling optimisation,cycling,25.1189,-6.48982
+cycling optimisation,cycling,31.6228,-6.48982
+cycling optimisation,cycling,39.8107,-6.48982
+cycling optimisation,cycling,50.1187,-6.48982
+cycling optimisation,cycling,63.0957,-6.48982
+cycling optimisation,cycling,79.4328,-6.48982
+cycling optimisation,cycling,100,-6.48982
+parking management,parking,0.01,-0.00193438
+parking management,parking,0.0125893,-0.00243524
+parking management,parking,0.0158489,-0.00306579
+parking management,parking,0.0199526,-0.00385961
+parking management,parking,0.0251189,-0.00485897
+parking management,parking,0.0316228,-0.0061171
+parking management,parking,0.0398107,-0.007701
+parking management,parking,0.0501187,-0.00969502
+parking management,parking,0.0630957,-0.0122054
+parking management,parking,0.0794328,-0.0153658
+parking management,parking,0.1,-0.0193445
+parking management,parking,0.125893,-0.0243535
+parking management,parking,0.158489,-0.0306597
+parking management,parking,0.199526,-0.0385989
+parking management,parking,0.251189,-0.0485941
+parking management,parking,0.316228,-0.061178
+parking management,parking,0.398107,-0.077021
+parking management,parking,0.501187,-0.0969677
+parking management,parking,0.630957,-0.122081
+parking management,parking,0.794328,-0.153701
+parking management,parking,1,-0.193514
+parking management,parking,1.25893,-0.243645
+parking management,parking,1.58489,-0.30677
+parking management,parking,1.99526,-0.386263
+parking management,parking,2.51189,-0.486375
+parking management,parking,3.16228,-0.612465
+parking management,parking,3.98107,-0.771293
+parking management,parking,5.01187,-0.971385
+parking management,parking,6.30957,-1.22351
+parking management,parking,7.94328,-1.54125
+parking management,parking,10,-1.9418
+parking management,parking,12.5893,-2.44688
+parking management,parking,15.8489,-3.08399
+parking management,parking,19.9526,-3.88796
+parking management,parking,25.1189,-4.90291
+parking management,parking,31.6228,-6.18471
+parking management,parking,39.8107,-7.80402
+parking management,parking,50.1187,-9.84987
+parking management,parking,63.0957,-12.4335
+parking management,parking,79.4328,-15.6918
+parking management,parking,100,-19.7882
+public transport optimisation,pt_traveltime,0.01,-0.0428844
+public transport optimisation,pt_traveltime,0.0125893,-0.0539997
+public transport optimisation,pt_traveltime,0.0158489,-0.0679997
+public transport optimisation,pt_traveltime,0.0199526,-0.0856352
+public transport optimisation,pt_traveltime,0.0251189,-0.107854
+public transport optimisation,pt_traveltime,0.0316228,-0.135852
+public transport optimisation,pt_traveltime,0.0398107,-0.171142
+public transport optimisation,pt_traveltime,0.0501187,-0.215637
+public transport optimisation,pt_traveltime,0.0630957,-0.271758
+public transport optimisation,pt_traveltime,0.0794328,-0.342578
+public transport optimisation,pt_traveltime,0.1,-0.432002
+public transport optimisation,pt_traveltime,0.125893,-0.545002
+public transport optimisation,pt_traveltime,0.158489,-0.687929
+public transport optimisation,pt_traveltime,0.199526,-0.868923
+public transport optimisation,pt_traveltime,0.251189,-1.09846
+public transport optimisation,pt_traveltime,0.316228,-1.39009
+public transport optimisation,pt_traveltime,0.398107,-1.76143
+public transport optimisation,pt_traveltime,0.501187,-2.23556
+public transport optimisation,pt_traveltime,0.630957,-2.84295
+public transport optimisation,pt_traveltime,0.794328,-3.62413
+public transport optimisation,pt_traveltime,1,-4.63344
+public transport optimisation,pt_traveltime,1.25893,-5.94434
+public transport optimisation,pt_traveltime,1.58489,-7.65647
+public transport optimisation,pt_traveltime,1.99526,-9.90483
+public transport optimisation,pt_traveltime,2.51189,-12.8697
+public transport optimisation,pt_traveltime,3.16228,-16.7829
+public transport optimisation,pt_traveltime,3.98107,-21.9174
+public transport optimisation,pt_traveltime,5.01187,-28.536
+public transport optimisation,pt_traveltime,6.30957,-36.7665
+public transport optimisation,pt_traveltime,7.94328,-46.4258
+public transport optimisation,pt_traveltime,10,-56.932
+public transport optimisation,pt_traveltime,12.5893,-67.4546
+public transport optimisation,pt_traveltime,15.8489,-77.1419
+public transport optimisation,pt_traveltime,19.9526,-85.2524
+public transport optimisation,pt_traveltime,25.1189,-91.3259
+public transport optimisation,pt_traveltime,31.6228,-95.3497
+public transport optimisation,pt_traveltime,39.8107,-97.7539
+public transport optimisation,pt_traveltime,50.1187,-99.0857
+public transport optimisation,pt_traveltime,63.0957,-99.7114
+public transport optimisation,pt_traveltime,79.4328,-99.9259
+public transport optimisation,pt_traveltime,100,-99.9814
+road pricing,road_pricing,0.01,-0.0463561
+road pricing,road_pricing,0.0125893,-0.0583647
+road pricing,road_pricing,0.0158489,-0.073486
+road pricing,road_pricing,0.0199526,-0.092528
+road pricing,road_pricing,0.0251189,-0.116509
+road pricing,road_pricing,0.0316228,-0.146713
+road pricing,road_pricing,0.0398107,-0.184758
+road pricing,road_pricing,0.0501187,-0.232689
+road pricing,road_pricing,0.0630957,-0.293083
+road pricing,road_pricing,0.0794328,-0.3692
+road pricing,road_pricing,0.1,-0.46516
+road pricing,road_pricing,0.125893,-0.586179
+road pricing,road_pricing,0.158489,-0.738868
+road pricing,road_pricing,0.199526,-0.931624
+road pricing,road_pricing,0.251189,-1.17513
+road pricing,road_pricing,0.316228,-1.483
+road pricing,road_pricing,0.398107,-1.87268
+road pricing,road_pricing,0.501187,-2.36651
+road pricing,road_pricing,0.630957,-2.99332
+road pricing,road_pricing,0.794328,-3.79037
+road pricing,road_pricing,1,-4.80606
+road pricing,road_pricing,1.25893,-6.1034
+road pricing,road_pricing,1.58489,-7.76448
+road pricing,road_pricing,1.99526,-9.89567
+road pricing,road_pricing,2.51189,-12.6326
+road pricing,road_pricing,3.16228,-16.1419
+road pricing,road_pricing,3.98107,-20.6128
+road pricing,road_pricing,5.01187,-26.2286
+road pricing,road_pricing,6.30957,-33.1084
+road pricing,road_pricing,7.94328,-41.2293
+road pricing,road_pricing,10,-50.3475
+road pricing,road_pricing,12.5893,-59.9404
+road pricing,road_pricing,15.8489,-69.2448
+road pricing,road_pricing,19.9526,-77.4908
+road pricing,road_pricing,25.1189,-84.1922
+road pricing,road_pricing,31.6228,-89.2428
+road pricing,road_pricing,39.8107,-92.8167
+road pricing,road_pricing,50.1187,-95.2234
+road pricing,road_pricing,63.0957,-96.7993
+road pricing,road_pricing,79.4328,-97.8339
+road pricing,road_pricing,100,-98.5271
+traffic calming,capacity,0.01,-0.051335
+traffic calming,capacity,0.0125893,-0.06465
+traffic calming,capacity,0.0158489,-0.081426
+traffic calming,capacity,0.0199526,-0.102567
+traffic calming,capacity,0.0251189,-0.129216
+traffic calming,capacity,0.0316228,-0.162819
+traffic calming,capacity,0.0398107,-0.205209
+traffic calming,capacity,0.0501187,-0.258711
+traffic calming,capacity,0.0630957,-0.326283
+traffic calming,capacity,0.0794328,-0.411697
+traffic calming,capacity,0.1,-0.51978
+traffic calming,capacity,0.125893,-0.656731
+traffic calming,capacity,0.158489,-0.83056
+traffic calming,capacity,0.199526,-1.05167
+traffic calming,capacity,0.251189,-1.33372
+traffic calming,capacity,0.316228,-1.69475
+traffic calming,capacity,0.398107,-2.15898
+traffic calming,capacity,0.501187,-2.75941
+traffic calming,capacity,0.630957,-3.54186
+traffic calming,capacity,0.794328,-4.57158
+traffic calming,capacity,1,-5.9443
+traffic calming,capacity,1.25893,-7.80577
+traffic calming,capacity,1.58489,-10.3882
+traffic calming,capacity,1.99526,-14.0819
+traffic calming,capacity,2.51189,-19.5818
+traffic calming,capacity,3.16228,-28.1793
+traffic calming,capacity,3.98107,-42.1657
+traffic calming,capacity,5.01187,-64.1967
+traffic calming,capacity,6.30957,-89.8632
+traffic calming,capacity,7.94328,-98.278
+traffic calming,capacity,10,-99.5368
+traffic calming,capacity,12.5893,-99.819
+traffic calming,capacity,15.8489,-99.91
+traffic calming,capacity,19.9526,-99.9473
+traffic calming,capacity,25.1189,-99.9561
+traffic calming,capacity,31.6228,-99.9583
+traffic calming,capacity,39.8107,-99.9592
+traffic calming,capacity,50.1187,-99.9595
+traffic calming,capacity,63.0957,-99.9596
+traffic calming,capacity,79.4328,-99.9597
+traffic calming,capacity,100,-99.9598
