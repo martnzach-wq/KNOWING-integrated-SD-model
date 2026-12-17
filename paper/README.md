@@ -32,7 +32,7 @@ The "Figure" column gives the numbering of the earlier drafts; the CSV names kee
 | Fig. 3 | `fig3_tallinn_transport` | `fig5_tallinn_interventions.csv`, `fig5_tallinn_car_share.csv`, ABM light pathway shares |
 | Fig. 4 | `fig4_tallinn_energy_emissions` | `fig6_tallinn_energy_demand.csv`, `fig6_tallinn_emissions.csv` |
 | Fig. 5 | `fig5_granollers_transfer` | `granollers_emissions_band.csv` (a), `fig8b_granollers_car_share.csv` (b; current configuration and the D69 band; the variant with Tallinn's parameters is kept in the CSV but not drawn) |
-| Fig. 5, alternatives | `fig5_granollers_transfer_alt_a`, `_alt_b`, `_alt_c` | as Fig. 5, with the 10-90 % band of variant (a), (b) or (c) of `docs/transfer_band.md` shaded and the D69 ends as thin lines |
+| Fig. 5, alternatives | `fig5_granollers_transfer_alt_a`, `_alt_b`, `_alt_c` | as Fig. 5, with the 10-90 % band of variant (a), (b) or (c) of `docs/transfer_band.md` shaded and its median dashed (D69 ends named in the caption) |
 
 ## Fig. 8b (Fig. 5 of draft v5): variants
 

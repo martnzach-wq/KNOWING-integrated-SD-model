@@ -479,8 +479,8 @@ ALT_FILES = [f"fig5_granollers_transfer_alt_{k}" for k in ALT_VARIANTS]
 
 
 def fig5_alt(data, out, key):
-    """Figure 5 with the 10-90 % band of one transfer-band variant of docs/transfer_band.md shaded, its median dashed
-    and the D69 ends as thin lines."""
+    """Figure 5 with the 10-90 % band of one transfer-band variant of docs/transfer_band.md shaded and its median
+    dashed (the D69 ends are named in the caption, not drawn)."""
     variant, label = ALT_VARIANTS[key]
     g = pd.read_csv(os.path.join(data, "granollers_emissions_band.csv"))
     cs = pd.read_csv(os.path.join(data, "fig8b_granollers_car_share.csv"))
@@ -504,9 +504,6 @@ def fig5_alt(data, out, key):
         y, lo = ser(f"{key}_q10", 1.0, col)
         _, hi = ser(f"{key}_q90", 1.0, col)
         ax.fill_between(y, lo, hi, color=orange, alpha=0.25, lw=0, label=label if col == "total" else None)
-        for e in ("weak", "strong"):
-            y, v = ser(e, 1.0, col)
-            ax.plot(y, v, color=orange, lw=0.5, label="D69 ends" if (col, e) == ("total", "weak") else None)
     y, c = ser("current", 1.0, "total")
     ax.plot(y, c, color=orange, label="pathway, total")
     y, t = ser("current", 1.0, "transport")
@@ -525,8 +522,6 @@ def fig5_alt(data, out, key):
     ax.fill_between(y, lo, hi, color=orange, alpha=0.25, lw=0)
     ax.plot(*car(f"transfer band {variant}, 50 % quantile", "PI = 1"), color=orange, ls="--", lw=0.9,
             label="median of the draws")
-    for e in ("weak", "strong"):
-        ax.plot(*car(f"transfer band (D69), {e} end", "PI = 1"), color=orange, lw=0.5)
     ax.plot(*car(cur, "PI = 1"), color=orange)
     ax.set_ylabel("Car-driver share of passenger-km (%)")
     ax.set_xlim(2019, 2050)
