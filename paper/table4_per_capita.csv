@@ -1,6 +1,6 @@
 region,scenario,emissions,t_per_inhabitant_2019,t_per_inhabitant_2030,t_per_inhabitant_2050,change_2019_2050_t,change_2019_2050_pct,cumulative_2019_2050_t,final_energy_2050_MWh_per_inhabitant
-tallinn,BAU,total (with imported electricity),5.9241,3.0907,2.0147,-3.9094,-65.9913,102.7418,18.3617
-tallinn,BAU,within the city (without imported electricity),2.0631,1.9923,1.8887,-0.1744,-8.4531,62.937,18.3617
+tallinn,BAU,total (with imported electricity),5.9241,3.0907,2.0147,-3.9094,-65.9913,102.7418,18.3618
+tallinn,BAU,within the city (without imported electricity),2.0631,1.9923,1.8887,-0.1744,-8.453,62.9371,18.3618
 tallinn,pathway,total (with imported electricity),5.9241,2.5523,0.2853,-5.6388,-95.1847,76.1575,13.3052
 tallinn,pathway,within the city (without imported electricity),2.0631,1.2521,0.1163,-1.9468,-94.3637,31.5364,13.3052
 naples,BAU,total (with imported electricity),2.549,2.7494,2.6942,0.1452,5.6955,86.5248,10.0254

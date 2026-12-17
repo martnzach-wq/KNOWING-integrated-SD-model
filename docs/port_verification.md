@@ -212,9 +212,9 @@ Python `city_temperatures` and the Vensim `CL TempChangeContribution`), PI = 1.
   `x 0`); the port follows the PALM-4U tree pathway and adds tree planting as a lever (D60). The difference
   (0.004 to 0.010 K in 2050) is this extension.
 - **Calibration method** (not compared above): `mc1.cin` holds a pooled Vensim fit with one shift per output; the
-  port estimates lambda from the within-class changes with one shift per class (`microclimate.py`). The two
-  lambda sets differ, for instance sealed area 0.0138 (Vensim) against 0.0446 K per percentage point (Python) for
-  `tmax`.
+  port takes these lambda values (`city_config.py`, `MicroclimateConfig.lam`), with one shift per class that
+  reproduces the 2019 levels and an output scale per output fitted to the PALM-4U city means
+  (`scripts/microclimate_fit_tallinn.py`).
 
 ## Energy demand
 

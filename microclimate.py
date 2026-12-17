@@ -18,17 +18,21 @@ the features:
 
     T[o, c, t] = T_met[o](t) + shift[o, c] + sum_f lambda[o, f] * UF[f, c, t]
 
-Calibration (mdl: CL Lambda UF = 0, CL TempShift = 1 as placeholders):
-    - lambda from the WITHIN-class changes 2019 -> 2030/2040/2050 of the
-      PALM-4U scenario runs (class fixed effects), weighted by the class
-      share of the city area (CL CalibrationWeight). The within estimator
-      targets the response to interventions, which is what the SD model is
-      used for; a pooled cross-section fit reproduces the class levels
-      (weighted R2 0.72 tmax, 0.91 tmin) but only about a quarter of the
-      temporal response.
+Calibration (mdl: CL Lambda UF = 0, CL TempShift = 1 as placeholders),
+weighted by the class share of the city area (CL CalibrationWeight), with
+one of three estimators of lambda (MicroclimateConfig.fit_method):
+    - "within": the within-class changes 2019 -> 2030/2040/2050 of the
+      PALM-4U scenario runs (class fixed effects); Naples and Granollers
+      (one class each).
+    - "pooled": the structure of the mdl, one shift per output and no class
+      effects, all classes and years (weighted R2 of the 2019 class levels
+      0.73 tmax, 0.915 tmin).
+    - "joint": the pooled equations and the within-class changes together.
+A given lambda (MicroclimateConfig.lam) replaces the estimate: Tallinn uses
+the published Vensim calibration mc1.cin (paper Task F), whose signs follow
+D2.4 Figure 28 and D3.3 5.5.7; the within fit gives building development a
+cooling effect.
     - shift[o, c] reproduces each class level in 2019 exactly.
-    The within fit reproduces about 70 % of the PALM-4U city-average cooling
-    by 2050 (tmax -0.16 of -0.23 K, tmin -0.14 of -0.21 K).
 
 Time: the mdl runs monthly from 2009 (Time 0) to 2050 (Time 492); the
 calibration file gives values at Time 120/252/372/492 = 2019/2030/2040/2050.
@@ -62,7 +66,7 @@ city-average cooling dT_PI(t) (mean of tmax and tmin, area weighted):
 
 beta is cross-calibrated so that the full pathway reproduces the D3.3 CDD
 reductions from the modelled city-average cooling (Tallinn, after the output
-scale: beta = 0.078, i.e. 7.8 % per K).
+scale: beta = 0.082, i.e. 8.2 % per K).
 """
 
 from __future__ import annotations
@@ -131,18 +135,57 @@ class MicroclimateFit:
     shift: dict[str, np.ndarray]  # output -> [class] (incl. 2019 meteorology)
 
 
-def calibrate(data: MicroclimateData) -> MicroclimateFit:
-    """Within-class weighted least squares for lambda; class shifts from 2019."""
+FIT_METHODS = ("within", "pooled", "joint")
+
+
+def calibrate(data: MicroclimateData, method: str = "within", change_weight: float = 1.0) -> MicroclimateFit:
+    """Weighted least squares for lambda (weights: class share of the city area); class shifts from 2019.
+
+    method "within": the within-class changes 2019 -> 2030/2040/2050 (class fixed effects).
+    method "pooled": the structure of Submodel_MicroClimate_v4.mdl, T[o, c, t] = TempShift[o] + sum_f lambda[o, f]
+    x UF[f, c, t] over all classes and years, one shift per output and no class effects. The meteorology is the
+    same in every PALM-4U run, so PeakSummerTemp is a constant here (the mdl adds its 1.6 K trend, which the
+    PALM-4U runs do not contain).
+    method "joint": the pooled equations and the within-class changes together, the changes weighted by
+    ``change_weight``.
+    In every method the class shifts reproduce each class level in 2019 exactly; lambda alone differs."""
+    if method not in FIT_METHODS:
+        raise ValueError(f"unknown fit method {method!r}; expected one of {FIT_METHODS}")
+    n_c, n_f, n_t = data.uf.shape
     lam, shift = {}, {}
-    w = np.repeat(data.area, len(CAL_YEARS) - 1)
-    du = (data.uf - data.uf[:, :, :1])[:, :, 1:].transpose(0, 2, 1).reshape(-1, len(FEATURES))
+    w_d = np.sqrt(np.repeat(data.area, n_t - 1))
+    du = (data.uf - data.uf[:, :, :1])[:, :, 1:].transpose(0, 2, 1).reshape(-1, n_f)
+    w_l = np.sqrt(np.repeat(data.area, n_t))
+    x = np.hstack([np.ones((n_c * n_t, 1)), data.uf.transpose(0, 2, 1).reshape(-1, n_f)])
     for o in OUTPUTS:
         t = data.temp[o]
         dt = (t - t[:, :1])[:, 1:].ravel()
-        sw = np.sqrt(w)
-        lam[o], *_ = np.linalg.lstsq(du * sw[:, None], dt * sw, rcond=None)
+        if method == "within":
+            lam[o], *_ = np.linalg.lstsq(du * w_d[:, None], dt * w_d, rcond=None)
+        else:
+            a, y = x * w_l[:, None], t.ravel() * w_l
+            if method == "joint":
+                k = np.sqrt(change_weight)
+                a = np.vstack([a, np.hstack([np.zeros((len(du), 1)), du]) * (k * w_d)[:, None]])
+                y = np.concatenate([y, dt * k * w_d])
+            lam[o] = np.linalg.lstsq(a, y, rcond=None)[0][1:]
         shift[o] = t[:, 0] - data.uf[:, :, 0] @ lam[o]
     return MicroclimateFit(data, lam, shift)
+
+
+def calibrate_city(mc) -> MicroclimateFit:
+    """The fit of a city's microclimate configuration (fit method and output scale applied)."""
+    fit = calibrate(load_calibration(mc.calibration_csv), getattr(mc, "fit_method", "within"),
+                    getattr(mc, "change_weight", 1.0))
+    given = getattr(mc, "lam", None) or {}
+    if given:
+        lam = {o: np.asarray(given[o], dtype=float) for o in OUTPUTS}
+        shift = {o: fit.data.temp[o][:, 0] - fit.data.uf[:, :, 0] @ lam[o] for o in OUTPUTS}
+        fit = MicroclimateFit(fit.data, lam, shift)
+    scale = getattr(mc, "output_scale", None) or {}
+    if scale:
+        fit = MicroclimateFit(fit.data, {o: v * float(scale.get(o, 1.0)) for o, v in fit.lam.items()}, fit.shift)
+    return fit
 
 
 def _feature_path(data: MicroclimateData, intensity, years=YEARS, delta=None) -> np.ndarray:
@@ -328,10 +371,7 @@ def run_microclimate(city, pi_scenario: float = 1.0, removed=()) -> dict:
         out = cdd_series(cdd_cets, None, 0.0, 0.0)
         out["years"] = np.array(YEARS)
         return _with_reference(city, out)
-    fit = calibrate(load_calibration(mc.calibration_csv))
-    scale = getattr(mc, "output_scale", None) or {}
-    if scale:
-        fit = MicroclimateFit(fit.data, {o: v * float(scale.get(o, 1.0)) for o, v in fit.lam.items()}, fit.shift)
+    fit = calibrate_city(mc)
     beta = mc.beta if mc.beta is not None else cross_calibrate_beta(fit)
     if mc.class_area_pct:
         fit = with_class_areas(fit, mc.class_area_pct)

@@ -32,6 +32,18 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Changed
 
+- Tallinn microclimate (paper Task F): the feature effects are those of the published Vensim calibration
+  (`mc1.cin` of Submodel_MicroClimate_v4, Zenodo 10.5281/zenodo.18420255; new `MicroclimateConfig.lam`), with one
+  shift per class that reproduces the 2019 levels; decided by Martin Zach on 17 December 2026. Before, lambda came
+  from the within-class changes of the PALM-4U runs and gave building development a cooling effect; now sealed area
+  and buildings warm and trees cool, as in D2.4 Figure 28. `output_scale` refitted to the city means of the rasters,
+  {tmax: 1.982, tmin: 0.882}; largest deviation 0.054 K (Tmin 2030; tolerance 0.06 K). Beta 0.078 -> 0.082 per K.
+  `microclimate.calibrate` gains the estimators `pooled` and `joint` (`MicroclimateConfig.fit_method`, default
+  `within`); `scripts/microclimate_fit_tallinn.py` compares them with the Vensim values. Golden files change for
+  Tallinn only: microclimate at PI = 0 and 1 (2050 BAU Tmax -0.082 -> +0.041 K, Tmin -0.076 -> +0.018 K; PI = 1
+  Tmax -0.177 -> -0.178 K, Tmin -0.180 -> -0.141 K), cooling degree days at PI = 0 and with them the electric
+  cooling demand (at most +0.9 %, 2050 15.118 -> 15.236 CDD); other outputs at PI = 0 change by at most 4e-6
+  relative. Results at PI = 1 outside the microclimate are unchanged.
 - Tallinn microclimate: `output_scale` fitted to the means of the PALM-4U scenario rasters within the city boundary
   (GISCO LAU 2021) instead of the whole model domain, {tmax: 1.12, tmin: 1.316} instead of {0.481, 1.203}. Within the
   boundary the raster levels match the class table the model is calibrated on (2019 Tmax 29.65 against 29.66 °C,

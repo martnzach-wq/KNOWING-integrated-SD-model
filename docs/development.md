@@ -70,7 +70,7 @@ Findings of the publication preparation (no code change; listed in `docs/data_pr
   lengths per zone, class and mode), decided by Martin Zach on 4 December 2026 (`CHANGELOG.md`).
 - **Tallinn energy and microclimate.** District-heat boiler efficiency 0.9 and fossil emission factor of the waste
   CHP 379 t/GWh, so that direct CO2 in 2019 is 901 kt (MAED-City, D3.3); district heat reaches the IESopt state by
-  2040 (D3.3 Table 6). Feature effects from the within-class changes of the PALM-4U scenario runs; output scale
+  2040 (D3.3 Table 6). Feature effects of the Vensim calibration `mc1.cin`; output scale
   fitted to the PALM-4U rasters; CDD coefficient fitted to the D3.3 CDD reductions.
 - **BAU.** Energy-demand groups follow the MAED-City BAU growth where `bau_growth` is set (Tallinn, Naples, South
   Westphalia) and the CETS row otherwise (Granollers). The BAU EV fleet share follows the MAED-City BAU (D59)

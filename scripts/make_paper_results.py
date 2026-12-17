@@ -86,13 +86,12 @@ def long(df: pd.DataFrame, cols: dict, name: str, value: str) -> pd.DataFrame:
 
 
 # --- Fig. 4 -------------------------------------------------------------------------------------------------
-def tallinn_microclimate() -> pd.DataFrame:
+def tallinn_microclimate(city=None) -> pd.DataFrame:
     """Temperature change against 2019 per urban feature (linear model: the parts add up to the total)."""
-    city = get_city("tallinn")
+    city = city or get_city("tallinn")
     mc = city.microclimate
-    fit = mcm.calibrate(mcm.load_calibration(mc.calibration_csv))
-    scale = mc.output_scale or {}
-    lam = {o: v * float(scale.get(o, 1.0)) for o, v in fit.lam.items()}
+    fit = mcm.calibrate_city(mc)
+    lam = fit.lam
     if mc.class_area_pct:
         fit = mcm.with_class_areas(fit, mc.class_area_pct)
     rows = []

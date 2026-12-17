@@ -440,6 +440,14 @@ class MicroclimateConfig:
     # within the city boundary; the CDD coupling (beta) is cross-calibrated after the scaling, so the CDD stay unchanged.
     # Empty: the effects of the class-table fit
     output_scale: dict = field(default_factory=dict)
+    # estimator of lambda (microclimate.calibrate): "within" (class fixed effects), "pooled" (the structure of
+    # Submodel_MicroClimate_v4.mdl, one shift per output) or "joint" (pooled levels and within changes, the changes
+    # weighted by change_weight)
+    fit_method: str = "within"
+    change_weight: float = 1.0
+    # lambda per output given instead of fitted ({"tmax": [sealed, buildings, young trees, mature trees], ...}),
+    # e.g. the published Vensim calibration mc1.cin; empty: fitted with fit_method
+    lam: dict = field(default_factory=dict)
     # True: building heights follow the PALM-4U pathway at every PI, i.e. the urban development of the scenarios
     # belongs to the reference and is no measure; False: they follow the PI like the other features
     development_in_reference: bool = False
@@ -780,13 +788,19 @@ TALLINN = CityConfig(
     # demonstrator runs keep the pathway-design coupling of D2.4 Table 14 (D60)
     microclimate=MicroclimateConfig(
         calibration_csv=_resolve_data_path("mc4_cal_tallinn.csv"), city_area_km2=159.2, coupling="traffic_calming",
-        # feature effects fitted to the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130 with the corrected
+        # lambda of the published Vensim calibration (mc1.cin, Zenodo 10.5281/zenodo.18420255; features: sealed area,
+        # buildings, young trees, mature trees): the signs of D2.4 Figure 28 and D3.3 5.5.7 (sealed area and buildings
+        # warm, trees cool), the shift per class reproduces the 2019 levels; decided by Martin Zach on 17 December
+        # 2026 against the joint Python fit (paper Task F, scripts/microclimate_fit_tallinn.py) [T]
+        lam={"tmax": [0.0137943, 0.0184623, -0.00140281, -0.0448671],
+             "tmin": [0.0202739, 0.0179959, -0.00368548, -0.00451301]},
+        # feature effects scaled to the PALM-4U scenario rasters (Zenodo 10.5281/zenodo.25017130 with the corrected
         # Tmax 2040) within the city boundary (GISCO LAU 2021; the area of the class table: 2019 levels Tmax 29.65,
         # Tmin 21.18 against 29.66, 21.14 °C), 2030/2040/2050 against the reference, same forcing: Tmax
-        # -0.09/-0.10/-0.18 K, Tmin -0.06/-0.11/-0.18 K; least squares over the three years, residual up to 0.044 K
-        # (PALM's 2030 cooling is in part run-to-run variability); CDD unchanged (beta cross-calibrated after the
-        # scaling; scripts/microclimate_checks_tallinn.py) [T]
-        output_scale={"tmax": 1.12, "tmin": 1.316},
+        # -0.09/-0.10/-0.18 K, Tmin -0.06/-0.11/-0.18 K; least squares over the three years, residual up to 0.054 K
+        # (Tmin 2030; PALM's 2030 cooling is in part run-to-run variability); CDD of the full pathway unchanged
+        # (beta cross-calibrated after the scaling; scripts/microclimate_fit_tallinn.py) [T]
+        output_scale={"tmax": 1.982, "tmin": 0.882},
         # the new buildings of the PALM-4U scenarios happen in BAU as well (urban development, not a measure) [A]
         development_in_reference=True,
     ),

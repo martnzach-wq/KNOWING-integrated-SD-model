@@ -1,0 +1,241 @@
+year,scenario,output,feature,dT_K,method
+2030,BAU,tmax,Sealed area percentage,0.0,within
+2040,BAU,tmax,Sealed area percentage,0.0,within
+2050,BAU,tmax,Sealed area percentage,0.0,within
+2030,BAU,tmax,Buildings height,-0.0456,within
+2040,BAU,tmax,Buildings height,-0.0817,within
+2050,BAU,tmax,Buildings height,-0.0817,within
+2030,BAU,tmax,Young Trees,-0.0,within
+2040,BAU,tmax,Young Trees,-0.0,within
+2050,BAU,tmax,Young Trees,-0.0,within
+2030,BAU,tmax,Mature Trees,-0.0,within
+2040,BAU,tmax,Mature Trees,-0.0,within
+2050,BAU,tmax,Mature Trees,-0.0,within
+2030,BAU,tmax,total,-0.0456,within
+2040,BAU,tmax,total,-0.0817,within
+2050,BAU,tmax,total,-0.0817,within
+2030,BAU,tmin,Sealed area percentage,0.0,within
+2040,BAU,tmin,Sealed area percentage,0.0,within
+2050,BAU,tmin,Sealed area percentage,0.0,within
+2030,BAU,tmin,Buildings height,-0.0425,within
+2040,BAU,tmin,Buildings height,-0.076,within
+2050,BAU,tmin,Buildings height,-0.076,within
+2030,BAU,tmin,Young Trees,-0.0,within
+2040,BAU,tmin,Young Trees,-0.0,within
+2050,BAU,tmin,Young Trees,-0.0,within
+2030,BAU,tmin,Mature Trees,-0.0,within
+2040,BAU,tmin,Mature Trees,-0.0,within
+2050,BAU,tmin,Mature Trees,-0.0,within
+2030,BAU,tmin,total,-0.0425,within
+2040,BAU,tmin,total,-0.076,within
+2050,BAU,tmin,total,-0.076,within
+2030,PI = 1,tmax,Sealed area percentage,0.0121,within
+2040,PI = 1,tmax,Sealed area percentage,-0.0189,within
+2050,PI = 1,tmax,Sealed area percentage,-0.0814,within
+2030,PI = 1,tmax,Buildings height,-0.0456,within
+2040,PI = 1,tmax,Buildings height,-0.0817,within
+2050,PI = 1,tmax,Buildings height,-0.0817,within
+2030,PI = 1,tmax,Young Trees,-0.0096,within
+2040,PI = 1,tmax,Young Trees,-0.0088,within
+2050,PI = 1,tmax,Young Trees,-0.0097,within
+2030,PI = 1,tmax,Mature Trees,-0.0,within
+2040,PI = 1,tmax,Mature Trees,-0.0023,within
+2050,PI = 1,tmax,Mature Trees,-0.0045,within
+2030,PI = 1,tmax,total,-0.0431,within
+2040,PI = 1,tmax,total,-0.1117,within
+2050,PI = 1,tmax,total,-0.1772,within
+2030,PI = 1,tmin,Sealed area percentage,0.0115,within
+2040,PI = 1,tmin,Sealed area percentage,-0.018,within
+2050,PI = 1,tmin,Sealed area percentage,-0.0775,within
+2030,PI = 1,tmin,Buildings height,-0.0425,within
+2040,PI = 1,tmin,Buildings height,-0.076,within
+2050,PI = 1,tmin,Buildings height,-0.076,within
+2030,PI = 1,tmin,Young Trees,-0.0135,within
+2040,PI = 1,tmin,Young Trees,-0.0124,within
+2050,PI = 1,tmin,Young Trees,-0.0137,within
+2030,PI = 1,tmin,Mature Trees,-0.0,within
+2040,PI = 1,tmin,Mature Trees,-0.007,within
+2050,PI = 1,tmin,Mature Trees,-0.0133,within
+2030,PI = 1,tmin,total,-0.0445,within
+2040,PI = 1,tmin,total,-0.1133,within
+2050,PI = 1,tmin,total,-0.1805,within
+2030,BAU,tmax,Sealed area percentage,0.0,pooled
+2040,BAU,tmax,Sealed area percentage,0.0,pooled
+2050,BAU,tmax,Sealed area percentage,0.0,pooled
+2030,BAU,tmax,Buildings height,0.0146,pooled
+2040,BAU,tmax,Buildings height,0.0262,pooled
+2050,BAU,tmax,Buildings height,0.0262,pooled
+2030,BAU,tmax,Young Trees,-0.0,pooled
+2040,BAU,tmax,Young Trees,-0.0,pooled
+2050,BAU,tmax,Young Trees,-0.0,pooled
+2030,BAU,tmax,Mature Trees,-0.0,pooled
+2040,BAU,tmax,Mature Trees,-0.0,pooled
+2050,BAU,tmax,Mature Trees,-0.0,pooled
+2030,BAU,tmax,total,0.0146,pooled
+2040,BAU,tmax,total,0.0262,pooled
+2050,BAU,tmax,total,0.0262,pooled
+2030,BAU,tmin,Sealed area percentage,0.0,pooled
+2040,BAU,tmin,Sealed area percentage,0.0,pooled
+2050,BAU,tmin,Sealed area percentage,0.0,pooled
+2030,BAU,tmin,Buildings height,0.0127,pooled
+2040,BAU,tmin,Buildings height,0.0227,pooled
+2050,BAU,tmin,Buildings height,0.0227,pooled
+2030,BAU,tmin,Young Trees,-0.0,pooled
+2040,BAU,tmin,Young Trees,-0.0,pooled
+2050,BAU,tmin,Young Trees,-0.0,pooled
+2030,BAU,tmin,Mature Trees,-0.0,pooled
+2040,BAU,tmin,Mature Trees,-0.0,pooled
+2050,BAU,tmin,Mature Trees,-0.0,pooled
+2030,BAU,tmin,total,0.0127,pooled
+2040,BAU,tmin,total,0.0227,pooled
+2050,BAU,tmin,total,0.0227,pooled
+2030,PI = 1,tmax,Sealed area percentage,0.0106,pooled
+2040,PI = 1,tmax,Sealed area percentage,-0.0166,pooled
+2050,PI = 1,tmax,Sealed area percentage,-0.0715,pooled
+2030,PI = 1,tmax,Buildings height,0.0146,pooled
+2040,PI = 1,tmax,Buildings height,0.0262,pooled
+2050,PI = 1,tmax,Buildings height,0.0262,pooled
+2030,PI = 1,tmax,Young Trees,-0.0107,pooled
+2040,PI = 1,tmax,Young Trees,-0.0098,pooled
+2050,PI = 1,tmax,Young Trees,-0.0108,pooled
+2030,PI = 1,tmax,Mature Trees,-0.0,pooled
+2040,PI = 1,tmax,Mature Trees,-0.0643,pooled
+2050,PI = 1,tmax,Mature Trees,-0.1232,pooled
+2030,PI = 1,tmax,total,0.0146,pooled
+2040,PI = 1,tmax,total,-0.0645,pooled
+2050,PI = 1,tmax,total,-0.1793,pooled
+2030,PI = 1,tmin,Sealed area percentage,0.0075,pooled
+2040,PI = 1,tmin,Sealed area percentage,-0.0117,pooled
+2050,PI = 1,tmin,Sealed area percentage,-0.0505,pooled
+2030,PI = 1,tmin,Buildings height,0.0127,pooled
+2040,PI = 1,tmin,Buildings height,0.0227,pooled
+2050,PI = 1,tmin,Buildings height,0.0227,pooled
+2030,PI = 1,tmin,Young Trees,-0.1222,pooled
+2040,PI = 1,tmin,Young Trees,-0.1118,pooled
+2050,PI = 1,tmin,Young Trees,-0.1236,pooled
+2030,PI = 1,tmin,Mature Trees,-0.0,pooled
+2040,PI = 1,tmin,Mature Trees,-0.0018,pooled
+2050,PI = 1,tmin,Mature Trees,-0.0034,pooled
+2030,PI = 1,tmin,total,-0.102,pooled
+2040,PI = 1,tmin,total,-0.1026,pooled
+2050,PI = 1,tmin,total,-0.1548,pooled
+2030,BAU,tmax,Sealed area percentage,0.0,joint
+2040,BAU,tmax,Sealed area percentage,0.0,joint
+2050,BAU,tmax,Sealed area percentage,0.0,joint
+2030,BAU,tmax,Buildings height,0.0072,joint
+2040,BAU,tmax,Buildings height,0.013,joint
+2050,BAU,tmax,Buildings height,0.013,joint
+2030,BAU,tmax,Young Trees,-0.0,joint
+2040,BAU,tmax,Young Trees,-0.0,joint
+2050,BAU,tmax,Young Trees,-0.0,joint
+2030,BAU,tmax,Mature Trees,-0.0,joint
+2040,BAU,tmax,Mature Trees,-0.0,joint
+2050,BAU,tmax,Mature Trees,-0.0,joint
+2030,BAU,tmax,total,0.0072,joint
+2040,BAU,tmax,total,0.013,joint
+2050,BAU,tmax,total,0.013,joint
+2030,BAU,tmin,Sealed area percentage,0.0,joint
+2040,BAU,tmin,Sealed area percentage,0.0,joint
+2050,BAU,tmin,Sealed area percentage,0.0,joint
+2030,BAU,tmin,Buildings height,0.0128,joint
+2040,BAU,tmin,Buildings height,0.0229,joint
+2050,BAU,tmin,Buildings height,0.0229,joint
+2030,BAU,tmin,Young Trees,-0.0,joint
+2040,BAU,tmin,Young Trees,-0.0,joint
+2050,BAU,tmin,Young Trees,-0.0,joint
+2030,BAU,tmin,Mature Trees,-0.0,joint
+2040,BAU,tmin,Mature Trees,-0.0,joint
+2050,BAU,tmin,Mature Trees,-0.0,joint
+2030,BAU,tmin,total,0.0128,joint
+2040,BAU,tmin,total,0.0229,joint
+2050,BAU,tmin,total,0.0229,joint
+2030,PI = 1,tmax,Sealed area percentage,0.0053,joint
+2040,PI = 1,tmax,Sealed area percentage,-0.0083,joint
+2050,PI = 1,tmax,Sealed area percentage,-0.0358,joint
+2030,PI = 1,tmax,Buildings height,0.0072,joint
+2040,PI = 1,tmax,Buildings height,0.013,joint
+2050,PI = 1,tmax,Buildings height,0.013,joint
+2030,PI = 1,tmax,Young Trees,-0.0915,joint
+2040,PI = 1,tmax,Young Trees,-0.0838,joint
+2050,PI = 1,tmax,Young Trees,-0.0926,joint
+2030,PI = 1,tmax,Mature Trees,-0.0,joint
+2040,PI = 1,tmax,Mature Trees,-0.0297,joint
+2050,PI = 1,tmax,Mature Trees,-0.0568,joint
+2030,PI = 1,tmax,total,-0.079,joint
+2040,PI = 1,tmax,total,-0.1088,joint
+2050,PI = 1,tmax,total,-0.1722,joint
+2030,PI = 1,tmin,Sealed area percentage,0.008,joint
+2040,PI = 1,tmin,Sealed area percentage,-0.0124,joint
+2050,PI = 1,tmin,Sealed area percentage,-0.0535,joint
+2030,PI = 1,tmin,Buildings height,0.0128,joint
+2040,PI = 1,tmin,Buildings height,0.0229,joint
+2050,PI = 1,tmin,Buildings height,0.0229,joint
+2030,PI = 1,tmin,Young Trees,-0.1212,joint
+2040,PI = 1,tmin,Young Trees,-0.1109,joint
+2050,PI = 1,tmin,Young Trees,-0.1226,joint
+2030,PI = 1,tmin,Mature Trees,-0.0,joint
+2040,PI = 1,tmin,Mature Trees,-0.0018,joint
+2050,PI = 1,tmin,Mature Trees,-0.0034,joint
+2030,PI = 1,tmin,total,-0.1004,joint
+2040,PI = 1,tmin,total,-0.1022,joint
+2050,PI = 1,tmin,total,-0.1566,joint
+2030,BAU,tmax,Sealed area percentage,0.0,vensim
+2040,BAU,tmax,Sealed area percentage,0.0,vensim
+2050,BAU,tmax,Sealed area percentage,0.0,vensim
+2030,BAU,tmax,Buildings height,0.0229,vensim
+2040,BAU,tmax,Buildings height,0.041,vensim
+2050,BAU,tmax,Buildings height,0.041,vensim
+2030,BAU,tmax,Young Trees,-0.0,vensim
+2040,BAU,tmax,Young Trees,-0.0,vensim
+2050,BAU,tmax,Young Trees,-0.0,vensim
+2030,BAU,tmax,Mature Trees,-0.0,vensim
+2040,BAU,tmax,Mature Trees,-0.0,vensim
+2050,BAU,tmax,Mature Trees,-0.0,vensim
+2030,BAU,tmax,total,0.0229,vensim
+2040,BAU,tmax,total,0.041,vensim
+2050,BAU,tmax,total,0.041,vensim
+2030,BAU,tmin,Sealed area percentage,0.0,vensim
+2040,BAU,tmin,Sealed area percentage,0.0,vensim
+2050,BAU,tmin,Sealed area percentage,0.0,vensim
+2030,BAU,tmin,Buildings height,0.0099,vensim
+2040,BAU,tmin,Buildings height,0.0178,vensim
+2050,BAU,tmin,Buildings height,0.0178,vensim
+2030,BAU,tmin,Young Trees,-0.0,vensim
+2040,BAU,tmin,Young Trees,-0.0,vensim
+2050,BAU,tmin,Young Trees,-0.0,vensim
+2030,BAU,tmin,Mature Trees,-0.0,vensim
+2040,BAU,tmin,Mature Trees,-0.0,vensim
+2050,BAU,tmin,Mature Trees,-0.0,vensim
+2030,BAU,tmin,total,0.0099,vensim
+2040,BAU,tmin,total,0.0178,vensim
+2050,BAU,tmin,total,0.0178,vensim
+2030,PI = 1,tmax,Sealed area percentage,0.0066,vensim
+2040,PI = 1,tmax,Sealed area percentage,-0.0103,vensim
+2050,PI = 1,tmax,Sealed area percentage,-0.0446,vensim
+2030,PI = 1,tmax,Buildings height,0.0229,vensim
+2040,PI = 1,tmax,Buildings height,0.041,vensim
+2050,PI = 1,tmax,Buildings height,0.041,vensim
+2030,PI = 1,tmax,Young Trees,-0.1071,vensim
+2040,PI = 1,tmax,Young Trees,-0.098,vensim
+2050,PI = 1,tmax,Young Trees,-0.1083,vensim
+2030,PI = 1,tmax,Mature Trees,-0.0,vensim
+2040,PI = 1,tmax,Mature Trees,-0.0343,vensim
+2050,PI = 1,tmax,Mature Trees,-0.0656,vensim
+2030,PI = 1,tmax,total,-0.0775,vensim
+2040,PI = 1,tmax,total,-0.1016,vensim
+2050,PI = 1,tmax,total,-0.1775,vensim
+2030,PI = 1,tmin,Sealed area percentage,0.0043,vensim
+2040,PI = 1,tmin,Sealed area percentage,-0.0068,vensim
+2050,PI = 1,tmin,Sealed area percentage,-0.0292,vensim
+2030,PI = 1,tmin,Buildings height,0.0099,vensim
+2040,PI = 1,tmin,Buildings height,0.0178,vensim
+2050,PI = 1,tmin,Buildings height,0.0178,vensim
+2030,PI = 1,tmin,Young Trees,-0.1252,vensim
+2040,PI = 1,tmin,Young Trees,-0.1146,vensim
+2050,PI = 1,tmin,Young Trees,-0.1266,vensim
+2030,PI = 1,tmin,Mature Trees,-0.0,vensim
+2040,PI = 1,tmin,Mature Trees,-0.0015,vensim
+2050,PI = 1,tmin,Mature Trees,-0.0029,vensim
+2030,PI = 1,tmin,total,-0.1109,vensim
+2040,PI = 1,tmin,total,-0.1051,vensim
+2050,PI = 1,tmin,total,-0.1409,vensim
