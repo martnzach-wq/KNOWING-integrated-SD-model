@@ -176,20 +176,31 @@ data in `data/microclimate_checks_tallinn/`.
   are on construction sites, unused land and open land, which change sealing and greenery at the same time. It is a
   statistical association, not a physical night-time effect of buildings. With year terms the mature-tree coefficient changes
   sign (-0.005 to +0.040 K), so the tree coefficients are not identified separately from the common cooling either.
+  D3.3 (section 5.5.7.3) states the opposite sign for the night: city growth and new buildings raise the minimum
+  temperature, because better insulated buildings keep more heat in the urban fabric; by day the new buildings come
+  with tree planting, so their cooling in the class table is that of the trees (section 5.5.7.2). D2.4 (Figure 28)
+  shows a positive building term (about +0.7 K, read from the figure) for the industrial class. The negative
+  within coefficient therefore contradicts both deliverables, while the pooled fit agrees with them in sign.
 - **Industrial class (E1.4).** `paper/fig2_tallinn_class_industrial.csv`: λ x Δfeature with and without the output
   scale, and the PALM-4U class change. 2050: Tmax sealed -0.361 K, buildings -0.183 K, young trees -0.029 K, mature
   trees -0.013 K, sum -0.585 K (scaled -0.281 K) against PALM-4U -0.579 K; Tmin sum -0.504 K (scaled -0.606 K) against
   -0.477 K. In 2030 the buildings term carries the class change (-0.095 of -0.105 K Tmax; PALM-4U -0.089 K).
-- **D3.3 and D2.4 (E1.5).** The PDFs of D3.3 and D2.4 are not in the repositories or on the project drive reachable
-  from here; the table uses what the repository takes from them and the Vensim file `Submodel_MicroClimate_v4.mdl`.
+- **D3.3 and D2.4 (E1.5).** Final public versions of both deliverables (provided by Martin on 17 December 2026);
+  Vensim values from `Submodel_MicroClimate_v4.mdl`. Values read from figures are marked "fig.".
 
   | Quantity | D3.3 | D2.4 / Vensim | Python | Explanation |
   |---|---|---|---|---|
-  | model structure | - | TempOutput = PeakSummerTemp + TempShift[o] + Σ λ·UF, pooled, weights = class area share | within-class fit, class fixed effects, area weights; output scale on λ | the pooled fit gives buildings a positive sign (E1.3) |
-  | λ, TempShift | - | `CL Lambda UF = 0`, `CL TempShift = 1` (placeholders; the optimised data set `mc1` is referenced but not in the repository) | table above | no optimised Vensim values to compare |
+  | model structure | - | O_j = f(I_met) + Σ_i g_ij(I_ij), linear (section 4.2.4); mdl: PeakSummerTemp + TempShift[o] + Σ λ·UF, pooled, weights = class area share | within-class fit with class fixed effects, area weights, output scale on λ | the pooled fit reproduces the D2.4 signs, the within fit does not (E1.3) |
+  | classes | - | Corine Land Cover classes (section 4.2.4, Figure 9) | 19 classes of `mc4_cal_tallinn.csv` (names include Urban Atlas classes such as "land without current use") | the class table is the D2.4 calibration table |
+  | PALM-4U set-up | four 30-h runs, same WRF day (28 July 2014) in every scenario, 10 m grid (sections 5.5.1-5.5.3) | - | - | identical forcing: the common cooling of E1.2 is run-to-run variability, not climate |
+  | industrial class, Tmax terms (level) | - | sealed ≈ +1.0 -> +0.85 K, buildings ≈ +0.7 K, young trees 0 -> ≈ -0.1 K, mature trees ≈ -1.3 -> -1.4 K (Figure 28, fig.) | pooled fit: +1.18 -> +1.04, +0.31 -> +0.33, 0 -> -0.69, -1.49 -> -1.60 K; within fit (changes 2019-2050): -0.361, -0.183, -0.029, -0.013 K | Vensim levels close to the pooled fit except young trees; the within fit gives changes only |
+  | industrial class, Tmax 2050, pathway against BAU | - | ≈ 31.9 against ≈ 32.2 °C (Figure 28, fig.), about -0.3 K | PALM-4U class table -0.579 K against 2019; model -0.585 K unscaled, -0.281 K scaled | similar size; D2.4 compares with BAU, the model with 2019 |
+  | new buildings, night | warmer (insulation; section 5.5.7.3) | - (Figure 28 shows Tmax only) | negative coefficient (within fit) | Python contradicts D3.3 |
+  | local effect of the measures | up to 3 K on Tmax (section 5.5.7.2) | - | class means, ≤ 0.6 K | averaging over classes |
   | meteorological trend | - | PeakSummerTemp + 1.6 K over 2009-2050 | + 1.6 K x (year - 2019) / 41 | same |
-  | CDD reduction of the full pathway 2030 / 2040 / 2050 | -0.8 / -1.0 / -1.2 % | - | -0.34 / -0.87 / -1.39 % (β = 0.115 per K x city-average cooling -0.030 / -0.076 / -0.121 K) | β fitted to D3.3; the model cooling grows with the trees, D3.3 is nearly flat |
-  | city-average cooling | rasters (E1.1) | class table | class table x output scale | scale fitted to the raster domain means, residual up to 0.06 K |
+  | CDD | 8.6 (2019), 15 (CETS 2050), 38 (heatwave year; Table 7) | - | 8.6 -> 15.12 (BAU), 15.00 (pathway) | CETS trajectory taken over |
+  | CDD reduction of the full pathway 2030 / 2040 / 2050 | -0.8 / -1.0 / -1.2 % (section 5.5.7.6) | - | -0.34 / -0.87 / -1.39 % (β = 0.115 per K x city-average cooling -0.030 / -0.076 / -0.121 K) | β fitted to D3.3; the model cooling grows with the trees, D3.3 rises less |
+  | city-average cooling | not given as a number | - | class table x output scale | scale fitted to the raster domain means, residual up to 0.06 K |
 
   The docstring of `microclimate.py` still gives β = 0.09 and "about 70 % of the PALM-4U cooling"; both describe the
   fit before the output scale. To be updated with the next model release.
@@ -200,10 +211,10 @@ data in `data/microclimate_checks_tallinn/`.
   variability of single PALM-4U runs. A class panel would display coefficients that are not identified (the tree
   terms change sign with year terms, the building term with the fit structure). Describe the building contribution
   as a statistical association within the scenario runs ("in the PALM-4U runs, classes with new building volume
-  cool more"), not as a cooling effect of buildings at night; if Figure 2 keeps the industrial
-  class, label the terms as a decomposition of the fit.
-- Open: D3.3 and D2.4 as PDFs (Martin), the class mask of the PALM grid and a city boundary (GISCO, blocked here) for
-  a land-only city mean.
+  cool more"), not as a cooling effect of buildings at night, and cite D3.3 for the physical
+  effect (new, better insulated buildings warm the night). If Figure 2 keeps the industrial class, label the terms
+  as a decomposition of the fit and note that D2.4 Figure 28 shows the building term with the opposite sign.
+- Open: the class mask of the PALM grid and a city boundary (GISCO, blocked here) for a land-only city mean.
 
 ### E2 Tallinn BAU car share against ABM light
 
@@ -239,6 +250,10 @@ cost path is a scenario assumption of the BAU, and it should be named in the tex
   pathway: Tallinn 2.06 / 1.25 / 0.12, Naples 2.75 / 1.92 / 0.20, South Westphalia 6.94 / 4.62 / 0.15, Granollers
   3.25 / 2.18 / 0.38; the file adds BAU, the totals with imported electricity, the change, the cumulative sum
   2019-2050 and final energy per inhabitant 2050.
+  Check against D3.3 (sections 5.3.3.3-5.3.3.5): population 436,772 -> 521,127 (same); CO2 per inhabitant
+  without electricity supply 2.06 -> 0.09 t (CETS) and 2.06 -> 2.03 t (BAU, 994 kt) against the model 2.06 -> 0.12 t
+  and 2.06 -> 1.89 t (984 kt); final energy per inhabitant 2050 13.5 (CETS) and 18.7 MWh (BAU, from 18.2) against
+  13.3 and 18.4 MWh.
 - `paper/backcast_tallinn_series.csv`: change of CO2 per inhabitant within the city against 2019 for the dashboard
   pathway and the backcast solution closest to it (`cities/tallinn/results/backcast_deviation.json` of the
   dashboards; the handover's `backcast_deviation_check.json` does not exist), with the four D3.3 targets. The backcast
