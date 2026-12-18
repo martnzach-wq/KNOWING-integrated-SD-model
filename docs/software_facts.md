@@ -7,13 +7,13 @@ the script: Python 3.11.18, x86_64, Linux, numpy 1.24.4, pandas 2.0.3.
 
 | part | files | lines | code lines |
 |---|---:|---:|---:|
-| model modules (repository root) | 21 | 6,856 | 4,337 |
-| scripts | 26 | 6,248 | 4,660 |
-| tests | 19 | 1,158 | 798 |
+| model modules (repository root) | 21 | 6,913 | 4,364 |
+| scripts | 31 | 7,409 | 5,499 |
+| tests | 19 | 1,164 | 802 |
 
-Python without tests: 13,104 lines, 8,997 code lines (without
-blank lines, comments and docstrings). Repository: 216 tracked files, 4.4 MB;
-git objects 10.2 MB.
+Python without tests: 14,322 lines, 9,863 code lines (without
+blank lines, comments and docstrings). Repository: 249 tracked files, 5.7 MB;
+git objects 14.3 MB.
 
 ## Python and packages
 
@@ -42,10 +42,10 @@ One model run (all sub-models, 2019-2050, PI = 1, pkm method `centroid`), fastes
 |---|---:|
 | tallinn | 0.06 |
 | naples | 0.05 |
-| south_westphalia | 0.28 |
+| south_westphalia | 0.27 |
 | granollers | 0.05 |
 
-Test suite: 331 passed, 16 xfailed; 2.4 min (Python 3.11.18, PySD installed, commit `7a792f4`).
+Test suite: 332 passed, 16 xfailed; 2.2 min (Python 3.11.18, PySD installed, commit `b03e3a5`).
 
 ## Contact
 
