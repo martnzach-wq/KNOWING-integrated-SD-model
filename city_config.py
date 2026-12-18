@@ -151,7 +151,8 @@ class MobilityConfig:
     logit_scale: float = 0.3  # 1/EUR
     logit_adjustment: float = 0.5  # share of the gap closed per year
     # mode split of the trips of new residents (Vensim TR DemandIncreasePop): "base_year" splits them as the
-    # base-year trips, "current" as the trips of the previous year; both keep the base-year trips per person
+    # base-year trips, "current" as the trips of the previous year; both keep the base-year trips per person.
+    # "base_year" kept by decision of Martin Zach, 18 December 2026 (paper Task G1: at most 0.1 pp difference)
     new_resident_split: str = "base_year"
     # road pricing charged on the in-city part of OD trips only (km); None charges the full length
     road_pricing_od_km: Optional[float] = None
@@ -1482,11 +1483,17 @@ for _k, _v in dict(
     setattr(_g, _k, _v)
 # transferred (D55, D56): similarity-weighted donors, scale and adjustment as their weighted means, lever factors
 # fitted to the single-measure effects implied by their semi-elasticities at the intensities of the pathway figure
-# (knowing-city-dashboards cities/granollers/scripts/transfer.py); car occupancy (v8 factor kept) and street greening
-# are not measures of the pathway
+# (knowing-city-dashboards cities/granollers/scripts/transfer.py); car occupancy (v8 factor kept) is not a measure of
+# the pathway. The pathway figure: measures partly taken over from other demonstrators, aligned with the available city
+# strategy and discussed with stakeholders (Martin Zach, 18 December 2026); D3.4b lists the actions only qualitatively.
 # rerun on 12 December 2026 with the donor values after the adjustment-rate decision of 11 December 2026
 _g.logit_scale, _g.logit_adjustment = 0.1922, 0.5000  # donor weights Tallinn 0.73, Naples 0.27, South Westphalia 0.00 (D56)
-_g.lever_calibration = {"capacity": 0.473, "parking": 2.208, "road_pricing": 0.827, "cycling": 1.193, "pt_traveltime": 0.669, "car_passenger": 0.758, "street_green": 0.0}
+# street greening is part of the pathway (decision of Martin Zach, 18 December 2026, paper Task G2): adaptation
+# measure (1) of the pathway figure (at least 2,000 trees and 7,300 m² shrubs by 2030, continued) and D3.4b section 4.2
+# (Avinguda Sant Esteve 4 to 2 lanes with trees, greening of the centre's streets with 2,000 trees, green axes by
+# 2030); the transfer has no donor effect, so the v8 utility shift (+2 active, +1 PT, -2 car, ramp 0.5 / 0.75 / 1 in
+# 2030 / 2040 / 2050) is taken at factor 1 [A]
+_g.lever_calibration = {"capacity": 0.473, "parking": 2.208, "road_pricing": 0.827, "cycling": 1.193, "pt_traveltime": 0.669, "car_passenger": 0.758, "street_green": 1.0}
 
 # MAED-City BAU of D3.x as reference trajectories of the energy levers (D58): annual growth per sector group from
 # the BAU results (Tallinn D3.3 5.3.3.2: households 2,893 -> 3,044 GWh, services 2,028 -> 2,723 GWh,

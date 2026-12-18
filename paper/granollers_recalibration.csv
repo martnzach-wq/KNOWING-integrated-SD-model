@@ -1,20 +1,20 @@
 variant,kind,name,value
-transfer,fit,sum of squared log errors,5.78011
+transfer,fit,sum of squared log errors,5.09671
 transfer,error_pct,car fossil 2019,2.54191
-transfer,error_pct,car fossil 2025,16.0424
-transfer,error_pct,car fossil 2030,27.895
-transfer,error_pct,car fossil 2040,120.785
-transfer,error_pct,car fossil 2050,571.214
+transfer,error_pct,car fossil 2025,12.4858
+transfer,error_pct,car fossil 2030,18.7136
+transfer,error_pct,car fossil 2040,88.1325
+transfer,error_pct,car fossil 2050,430.99
 transfer,error_pct,public transport 2019,2.86566
-transfer,error_pct,public transport 2025,63.9439
-transfer,error_pct,public transport 2030,86.2552
-transfer,error_pct,public transport 2040,58.7614
-transfer,error_pct,public transport 2050,21.2696
+transfer,error_pct,public transport 2025,76.3171
+transfer,error_pct,public transport 2030,117.843
+transfer,error_pct,public transport 2040,100.392
+transfer,error_pct,public transport 2050,63.188
 transfer,error_pct,active 2019,0.464893
-transfer,error_pct,active 2025,-13.171
-transfer,error_pct,active 2030,-21.1994
-transfer,error_pct,active 2040,-34.1063
-transfer,error_pct,active 2050,-42.7477
+transfer,error_pct,active 2025,-9.59567
+transfer,error_pct,active 2030,-13.6536
+transfer,error_pct,active 2040,-22.9135
+transfer,error_pct,active 2050,-28.7401
 free,parameter,logit_scale,0.282875
 free,parameter,logit_adjustment,0.0968962
 free,lever factor,capacity,0.0134262
@@ -47,34 +47,34 @@ free,pkm share PI = 1 (%),car driver 2030,51.7843
 free,pkm share PI = 1 (%),car driver + passenger 2030,60.0525
 free,pkm share PI = 1 (%),car driver 2050,11.7782
 free,pkm share PI = 1 (%),car driver + passenger 2050,13.6885
-band,parameter,logit_scale,1.99998
-band,parameter,logit_adjustment,0.126206
-band,lever factor,capacity,0.12771
-band,lever factor,parking,0.596204
-band,lever factor,road_pricing,1.94865
-band,lever factor,cycling,0.454816
-band,lever factor,pt_traveltime,0.18063
+band,parameter,logit_scale,0.361325
+band,parameter,logit_adjustment,0.0908278
+band,lever factor,capacity,0.127723
+band,lever factor,parking,0.614659
+band,lever factor,road_pricing,2.8945
+band,lever factor,cycling,4.17549
+band,lever factor,pt_traveltime,1.86273
 band,lever factor,car_passenger,2.52524
-band,fit,sum of squared log errors,1.87752
-band,fit,starts reaching the optimum (of 5),1
+band,fit,sum of squared log errors,2.1257
+band,fit,starts reaching the optimum (of 5),4
 band,error_pct,car fossil 2019,2.54191
-band,error_pct,car fossil 2025,16.1556
-band,error_pct,car fossil 2030,26.9437
-band,error_pct,car fossil 2040,17.5912
-band,error_pct,car fossil 2050,27.3536
+band,error_pct,car fossil 2025,12.7572
+band,error_pct,car fossil 2030,5.26165
+band,error_pct,car fossil 2040,3.46925
+band,error_pct,car fossil 2050,61.7294
 band,error_pct,public transport 2019,2.86566
-band,error_pct,public transport 2025,61.4403
-band,error_pct,public transport 2030,71.2842
-band,error_pct,public transport 2040,60.9431
-band,error_pct,public transport 2050,3.10371
+band,error_pct,public transport 2025,70.2468
+band,error_pct,public transport 2030,85.928
+band,error_pct,public transport 2040,32.963
+band,error_pct,public transport 2050,20.3097
 band,error_pct,active 2019,0.464893
-band,error_pct,active 2025,-11.7445
-band,error_pct,active 2030,-10.4184
-band,error_pct,active 2040,74.4034
-band,error_pct,active 2050,120.955
+band,error_pct,active 2025,-6.49131
+band,error_pct,active 2030,37.326
+band,error_pct,active 2040,104.213
+band,error_pct,active 2050,99.4906
 band,pkm share PI = 1 (%),car driver 2019,58.0673
 band,pkm share PI = 1 (%),car driver + passenger 2019,67.3061
-band,pkm share PI = 1 (%),car driver 2030,56.8341
-band,pkm share PI = 1 (%),car driver + passenger 2030,65.9054
-band,pkm share PI = 1 (%),car driver 2050,11.2913
-band,pkm share PI = 1 (%),car driver + passenger 2050,13.137
+band,pkm share PI = 1 (%),car driver 2030,48.342
+band,pkm share PI = 1 (%),car driver + passenger 2030,56.0563
+band,pkm share PI = 1 (%),car driver 2050,14.0253
+band,pkm share PI = 1 (%),car driver + passenger 2050,16.3099

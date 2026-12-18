@@ -35,6 +35,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Changed
 
+- Granollers mobility (paper Task G2): street greening, adaptation measure (1) of the pathway figure, enters the
+  pathway with the utility shift of the first Granollers model v8 (+2 walking and cycling, +1 PT, -2 car, ramp 0.5 /
+  0.75 / 1 in 2030 / 2040 / 2050); its lever factor rises from 0 to 1 (`lever_calibration["street_green"]`), decided
+  by Martin Zach on 18 December 2026. Golden files of Granollers change: at PI = 1 in 2050 the fossil car km per
+  resident fall from 745 to 589, the car pkm share (driver and passenger) from 59.3 % to 46.8 % and the total emissions
+  from 33.04 to 30.59 kt. PI = 0 is unchanged.
 - Tallinn microclimate (paper Task F): the feature effects are those of the published Vensim calibration
   (`mc1.cin` of Submodel_MicroClimate_v4, Zenodo 10.5281/zenodo.18420255; new `MicroclimateConfig.lam`), with one
   shift per class that reproduces the 2019 levels; decided by Martin Zach on 17 December 2026. Before, lambda came

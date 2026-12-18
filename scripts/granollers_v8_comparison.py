@@ -4,10 +4,13 @@ granollers_v8_comparison.py
 Paper Task G2: the first Granollers model (v8, granollers_integrated_model.py) against the transferred model
 (city_config.GRANOLLERS). Runs the transferred model with the v8 measures added one at a time, then with the v8
 calibration and structure, and reports the fossil car km per resident, the car pkm share (driver and passenger) and
-the active pkm share at PI = 1 in 2030, 2040 and 2050 for each step. GRANOLLERS itself is not changed.
+the active pkm share at PI = 1 in 2030, 2040 and 2050 for each step. GRANOLLERS itself is not changed. The
+configuration carries street greening with factor 1 since 18 December 2026; T0 switches it off so that the steps
+keep their order, and the configuration equals T0 plus street greening (row "C").
 
 Steps (cumulative):
-  T0  transferred model as configured (pathway-figure measures, logit transferred from Tallinn and Naples)
+  T0  transferred model before street greening (pathway-figure measures, logit transferred from Tallinn and Naples,
+        street greening factor 0; the configuration before 18 December 2026)
   T1  + v8 timing: each measure ramps with RP = 0 / 0.5 / 0.75 / 1 (2019 / 2030 / 2040 / 2050) as in v8,
         road pricing 0.10 EUR/km in 2030 x RP
   T2  + car occupancy of v8 (car-passenger attractiveness 0.5 / 1.5 / 1.5 x RP), transferred factor 0.758
@@ -57,10 +60,14 @@ def _ramp(series: dict, neutral: float) -> dict:
 
 
 def step_configs() -> list[tuple[str, str, city_config.CityConfig]]:
-    base = city_config.GRANOLLERS
-    steps = [("T0", "transferred model as configured", base)]
+    configured = city_config.GRANOLLERS
+    m0 = copy.deepcopy(configured.mobility)
+    m0.lever_calibration = {**m0.lever_calibration, "street_green": 0.0}
+    base = dataclasses.replace(configured, mobility=m0)
+    steps = [("T0", "transferred model before street greening (factor 0)", base),
+             ("C", "transferred model as configured (T0 + street greening, factor 1)", configured)]
 
-    m = copy.deepcopy(base.mobility)
+    m = copy.deepcopy(m0)
     m.policy_capacity_adaptation = _ramp({2019: 1, 2030: 0.95, 2040: 0.85, 2050: 0.85}, 1.0)
     m.policy_parking_cost_adaptation = _ramp({2019: 1, 2030: 1.1, 2040: 1.2, 2050: 1.2}, 1.0)
     m.policy_pt_traveltime_adaptation = _ramp({2019: 1, 2030: 0.95, 2040: 0.85, 2050: 0.85}, 1.0)

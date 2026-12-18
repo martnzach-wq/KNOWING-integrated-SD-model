@@ -1,11 +1,11 @@
 measure,end,effect_2040,central_effect_2040,car_driver_pct_2050,emissions_kt_2050
-cycling optimisation,weak,-0.404534,-1.39494,51.8933,33.2687
-cycling optimisation,strong,-4.12903,-1.39494,48.3319,32.1652
-parking management,weak,-0.141038,-0.427387,51.3628,33.0919
-parking management,strong,-0.953074,-0.427387,50.8447,32.9764
-public transport optimisation,weak,-0.733895,-3.02379,53.6962,33.5726
-public transport optimisation,strong,-10.4321,-3.02379,43.1906,31.3635
-road pricing,weak,-1.06661,-3.9504,53.5519,33.5783
-road pricing,strong,-13.4708,-3.9504,43.4913,31.3332
-traffic calming,weak,-0.777344,-2.59115,52.6589,33.3757
-traffic calming,strong,-7.33294,-2.59115,47.1654,32.1634
+cycling optimisation,weak,-0.404534,-1.39494,41.2542,30.8718
+cycling optimisation,strong,-4.12903,-1.39494,37.0441,29.5613
+parking management,weak,-0.141038,-0.427387,40.5803,30.6455
+parking management,strong,-0.953074,-0.427387,40.0372,30.5231
+public transport optimisation,weak,-0.733895,-3.02379,43.1536,31.1789
+public transport optimisation,strong,-10.4321,-3.02379,32.2612,28.867
+road pricing,weak,-1.06661,-3.9504,42.9618,31.1806
+road pricing,strong,-13.4708,-3.9504,32.6781,28.8611
+traffic calming,weak,-0.777344,-2.59115,41.9812,30.9601
+traffic calming,strong,-7.33294,-2.59115,36.2378,29.6645
