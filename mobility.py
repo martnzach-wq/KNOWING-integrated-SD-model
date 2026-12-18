@@ -595,14 +595,25 @@ class MobilityModel:
             demand_increase_ct = prev * (ratio - 1)[None, None, None, :]
 
             # --- Trips of the population change (Vensim TR DemandIncreasePop) ---
-            # new residents make the trips of the base year per person, split as the base-year trips; the Vensim
+            # new residents make the trips of the base year per person, split as the base-year trips
+            # (new_resident_split "base_year", Vensim) or as the trips of the previous year ("current"); the Vensim
             # factor 12 converts its monthly population data, the port's data are annual
             demand_increase_pop = np.zeros_like(prev)
+            split = getattr(self.m, "new_resident_split", "base_year")
+            if split not in ("base_year", "current"):
+                raise ValueError(f"new_resident_split must be 'base_year' or 'current', not {split!r}")
             for tt in TRAFFIC_TYPES:
                 tti = TT_IDX[tt]
                 pop = self.population[tt]
                 if pop[0] > 0:
-                    demand_increase_pop[:, :, tti, :] = trips[0][:, :, tti, :] * (pop[t] - pop[t - 1]) / pop[0]
+                    base = trips[0][:, :, tti, :]
+                    if split == "current":
+                        now = prev[:, :, tti, :]
+                        tot = now.sum(axis=0, keepdims=True)
+                        share = np.divide(now, tot, out=np.zeros_like(now), where=tot > 0)
+                        share = np.where(tot > 0, share, base / np.maximum(base.sum(axis=0, keepdims=True), 1e-300))
+                        base = share * base.sum(axis=0, keepdims=True)
+                    demand_increase_pop[:, :, tti, :] = base * (pop[t] - pop[t - 1]) / pop[0]
 
             new_trips = prev + demand_change + mode_change + demand_increase_ct + demand_increase_pop
             new_trips = np.maximum(new_trips, 0)
@@ -644,7 +655,7 @@ class MobilityModel:
             parking_cost_base = m.parking_cost_base
             pt_cost_internal, pt_cost_od = m.pt_cost_by_zone
             street_green_term = self.street_green[t_idx] if hasattr(self, "street_green") else 0.0
-            if m.street_green_by_pi:  # coupled with the capacity measures and scaled by the PI (D55)
+            if m.street_green_by_pi:  # scaled by the PI (D55) and its own lever (lever_pi, lever_calibration "street_green")
                 street_green_term *= self.pi_street_green * m.lever_calibration.get("street_green", 1.0)
         else:
             # Tallinn-style: flat per-mode base attractiveness (no zone

@@ -43,7 +43,6 @@ INACTIVE = {
     ("tallinn", "electrolysis"): "no electrolyser demand in the IESopt table",
     ("granollers", "area_toll"): "no area toll (area_toll_applicable False)",
     ("granollers", "distance"): "no distance-adaptation policy series",
-    ("granollers", "street_green"): "lever factor 0 (lever_calibration)",
     ("granollers", "car_passenger"): "not a measure of the pathway figure (empty policy series)",
     ("granollers", "wind"): "no wind capacity", ("granollers", "hydro"): "no hydro capacity",
     ("granollers", "district_heating"): "no district heating", ("granollers", "electrolysis"): "no electrolyser demand",
@@ -181,8 +180,8 @@ Total emissions 2050: BAU {tot0:.1f} kt, PI = 1 {tot1:.1f} kt.
 - **Local power supply.** The supply levers carry {-em["em_elec_prod"]:.1f} kt (local fossil power); removing the
   `other` group (gas CHP) alone adds {sup["other"]:.1f} kt, the PV group {sup["pv"]:.1f} kt.
 - **Mobility.** The mode shift lowers the car-driver pkm share from {car0:.1f} % to {car1:.1f} % and transport
-  emissions by {-em["em_transport"]:.1f} kt; street greening is off (lever factor 0) and there is no area toll or
-  distance lever.
+  emissions by {-em["em_transport"]:.1f} kt; the mode shift includes street greening (v8 utility
+  shift, lever factor 1, decision of 18 December 2026); there is no area toll or distance lever.
 
 Buildings and industry carry most of the gap, followed by transport (mode shift and EV fleet) and local supply.
 """

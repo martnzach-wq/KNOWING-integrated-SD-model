@@ -6,6 +6,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Mobility: `MobilityConfig.new_resident_split` ("base_year", default, as Vensim; or "current"): mode split of the
+  trips of new residents (paper Task G1, `scripts/new_resident_split.py`). The default keeps every result; golden
+  files unchanged.
 - Energy supply: district heat from heat imports, heat-only biomass boilers and fossil CHP plants of the supply
   table (`EnergySupplyConfig.dh_chp_boiler_import_heat`, default False as in Vensim). Switched on, they fill the gap
   between heat demand and the other sources in this order, each at most its stated or capacity-scaled output,
@@ -32,6 +35,12 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Changed
 
+- Granollers mobility (paper Task G2): street greening, adaptation measure (1) of the pathway figure, enters the
+  pathway with the utility shift of the first Granollers model v8 (+2 walking and cycling, +1 PT, -2 car, ramp 0.5 /
+  0.75 / 1 in 2030 / 2040 / 2050); its lever factor rises from 0 to 1 (`lever_calibration["street_green"]`), decided
+  by Martin Zach on 18 December 2026. Golden files of Granollers change: at PI = 1 in 2050 the fossil car km per
+  resident fall from 745 to 589, the car pkm share (driver and passenger) from 59.3 % to 46.8 % and the total emissions
+  from 33.04 to 30.59 kt. PI = 0 is unchanged.
 - Tallinn microclimate (paper Task F): the feature effects are those of the published Vensim calibration
   (`mc1.cin` of Submodel_MicroClimate_v4, Zenodo 10.5281/zenodo.18420255; new `MicroclimateConfig.lam`), with one
   shift per class that reproduces the 2019 levels; decided by Martin Zach on 17 December 2026. Before, lambda came

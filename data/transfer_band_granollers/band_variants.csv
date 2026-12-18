@@ -1,85 +1,85 @@
 variant,assumption,quantity,year,pi,q10,q50,q90
-current configuration,central transferred effects,car-driver pkm share (%),2030,1,56.8296,56.8296,56.8296
+current configuration,central transferred effects,car-driver pkm share (%),2030,1,52.6431,52.6431,52.6431
 current configuration,central transferred effects,car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-current configuration,central transferred effects,total emissions (kt CO2),2030,1,190.611,190.611,190.611
+current configuration,central transferred effects,total emissions (kt CO2),2030,1,187.31,187.31,187.31
 current configuration,central transferred effects,total emissions (kt CO2),2030,0,254.566,254.566,254.566
-current configuration,central transferred effects,car-driver pkm share (%),2040,1,51.9278,51.9278,51.9278
+current configuration,central transferred effects,car-driver pkm share (%),2040,1,44.0977,44.0977,44.0977
 current configuration,central transferred effects,car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-current configuration,central transferred effects,total emissions (kt CO2),2040,1,107.444,107.444,107.444
+current configuration,central transferred effects,total emissions (kt CO2),2040,1,103.603,103.603,103.603
 current configuration,central transferred effects,total emissions (kt CO2),2040,0,253.346,253.346,253.346
-current configuration,central transferred effects,car-driver pkm share (%),2050,1,51.1182,51.1182,51.1182
+current configuration,central transferred effects,car-driver pkm share (%),2050,1,40.3201,40.3201,40.3201
 current configuration,central transferred effects,car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-current configuration,central transferred effects,total emissions (kt CO2),2050,1,33.0365,33.0365,33.0365
+current configuration,central transferred effects,total emissions (kt CO2),2050,1,30.5856,30.5856,30.5856
 current configuration,central transferred effects,total emissions (kt CO2),2050,0,249.104,249.104,249.104
-D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2030,1,58.0755,58.0755,58.0755
+D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2030,1,54.0121,54.0121,54.0121
 D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2030,1,191.594,191.594,191.594
+D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2030,1,188.401,188.401,188.401
 D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2030,0,254.566,254.566,254.566
-D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2040,1,57.6855,57.6855,57.6855
+D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2040,1,50.5226,50.5226,50.5226
 D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2040,1,110.206,110.206,110.206
+D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2040,1,106.728,106.728,106.728
 D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2040,0,253.346,253.346,253.346
-D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2050,1,58.1791,58.1791,58.1791
+D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2050,1,48.3962,48.3962,48.3962
 D69 weak end,all five measures at the same end of their D69 band,car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2050,1,34.6199,34.6199,34.6199
+D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2050,1,32.4314,32.4314,32.4314
 D69 weak end,all five measures at the same end of their D69 band,total emissions (kt CO2),2050,0,249.104,249.104,249.104
-D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2030,1,53.4697,53.4697,53.4697
+D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2030,1,49.0034,49.0034,49.0034
 D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2030,1,187.958,187.958,187.958
+D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2030,1,184.406,184.406,184.406
 D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2030,0,254.566,254.566,254.566
-D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2040,1,33.7898,33.7898,33.7898
+D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2040,1,26.3102,26.3102,26.3102
 D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2040,1,98.5241,98.5241,98.5241
+D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2040,1,94.7513,94.7513,94.7513
 D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2040,0,253.346,253.346,253.346
-D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2050,1,29.2782,29.2782,29.2782
+D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2050,1,20.0316,20.0316,20.0316
 D69 strong end,all five measures at the same end of their D69 band,car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2050,1,28.0314,28.0314,28.0314
+D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2050,1,25.8871,25.8871,25.8871
 D69 strong end,all five measures at the same end of their D69 band,total emissions (kt CO2),2050,0,249.104,249.104,249.104
-(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2030,1,53.133,56.5743,57.8678
+(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2030,1,48.4555,52.3618,53.7859
 (a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2030,1,186.968,190.389,191.426
+(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2030,1,183.263,187.068,188.213
 (a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2030,0,254.566,254.566,254.566
-(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2040,1,35.7564,50.0003,56.319
+(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2040,1,28.2283,42.0314,48.8997
 (a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2040,1,99.6361,106.466,109.501
+(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2040,1,95.8529,102.538,105.907
 (a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2040,0,253.346,253.346,253.346
-(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2050,1,31.8945,48.9482,56.3643
+(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2050,1,22.3153,37.9596,46.218
 (a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2050,1,28.8103,32.5013,34.2033
+(a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2050,1,26.5441,29.9922,31.9277
 (a) independent,"one ratio per measure, drawn independently from the 23 weighted leave-one-out ratios",total emissions (kt CO2),2050,0,249.104,249.104,249.104
-(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2030,1,52.6416,57.4939,58.0776
+(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2030,1,48.1164,53.372,54.0144
 (b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2030,1,187.264,191.137,191.597
+(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2030,1,183.653,187.893,188.405
 (b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2030,0,254.566,254.566,254.566
-(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2040,1,30.5202,55.0778,57.6812
+(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2040,1,23.4375,47.5634,50.5173
 (b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2040,1,96.7964,108.964,110.207
+(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2040,1,93.2126,105.299,106.73
 (b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2040,0,253.346,253.346,253.346
-(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2050,1,26.1883,55.0351,58.1795
+(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2050,1,17.6315,44.7022,48.3967
 (b) common factor,"one ratio per draw for all measures, from the same 23 ratios",car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2050,1,27.3405,33.9231,34.6218
+(b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2050,1,25.3498,31.5973,32.4341
 (b) common factor,"one ratio per draw for all measures, from the same 23 ratios",total emissions (kt CO2),2050,0,249.104,249.104,249.104
-(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2030,1,51.7008,55.8847,57.6541
+(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2030,1,47.0744,51.6184,53.5424
 (c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2030,1,186.22,189.889,191.248
+(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2030,1,182.388,186.522,188.004
 (c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2030,0,254.566,254.566,254.566
-(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2040,1,32.1592,47.0717,54.8358
+(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2040,1,25.0464,39.0444,47.2677
 (c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2040,1,97.6218,105.021,108.809
+(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2040,1,94.0388,101.01,105.108
 (c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2040,0,253.346,253.346,253.346
-(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2050,1,27.5299,45.2839,54.5233
+(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2050,1,18.8018,34.2171,43.9951
 (c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2050,1,27.7453,31.6289,33.7777
+(c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2050,1,25.721,29.1006,31.4229
 (c) Tallinn-Naples pairs,"as (a), ratios of the Tallinn-Naples pairs only",total emissions (kt CO2),2050,0,249.104,249.104,249.104
-(d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2030,1,57.4939,57.4939,57.4939
+(d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2030,1,53.372,53.372,53.372
 (d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2030,0,58.0673,58.0673,58.0673
-(d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2030,1,191.137,191.137,191.137
+(d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2030,1,187.893,187.893,187.893
 (d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2030,0,254.566,254.566,254.566
-(d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2040,1,55.0778,55.0778,55.0778
+(d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2040,1,47.5634,47.5634,47.5634
 (d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2040,0,58.0673,58.0673,58.0673
-(d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2040,1,108.964,108.964,108.964
+(d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2040,1,105.299,105.299,105.299
 (d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2040,0,253.346,253.346,253.346
-(d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2050,1,55.0351,55.0351,55.0351
+(d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2050,1,44.7022,44.7022,44.7022
 (d) centre at the median ratio,central effects x 0.61 (report only),car-driver pkm share (%),2050,0,58.0673,58.0673,58.0673
-(d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2050,1,33.9231,33.9231,33.9231
+(d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2050,1,31.5973,31.5973,31.5973
 (d) centre at the median ratio,central effects x 0.61 (report only),total emissions (kt CO2),2050,0,249.104,249.104,249.104

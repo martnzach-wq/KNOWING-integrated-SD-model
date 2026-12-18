@@ -1,0 +1,22 @@
+step,description,year,car_fossil_km_cap,v8_car_fossil_km_cap,car_pkm_share_pct,active_pkm_share_pct
+T0,transferred model before street greening (factor 0),2030,3308.643,2587,65.894,11.375
+T0,transferred model before street greening (factor 0),2040,1706.667,773,60.269,12.408
+T0,transferred model before street greening (factor 0),2050,745.048,111,59.339,13.251
+C,"transferred model as configured (T0 + street greening, factor 1)",2030,3071.12,2587,61.033,12.437
+C,"transferred model as configured (T0 + street greening, factor 1)",2040,1454.264,773,51.172,14.464
+C,"transferred model as configured (T0 + street greening, factor 1)",2050,589.399,111,46.792,16.44
+T1,+ v8 timing (RP ramp) and v8 values of cycling and road pricing in 2030,2030,3324.287,2587,66.247,11.442
+T1,+ v8 timing (RP ramp) and v8 values of cycling and road pricing in 2030,2040,1764.575,773,62.44,12.286
+T1,+ v8 timing (RP ramp) and v8 values of cycling and road pricing in 2030,2050,751.335,111,59.867,13.211
+T2,+ car occupancy of v8 (transferred factor 0.758),2030,3327.978,2587,66.324,11.428
+T2,+ car occupancy of v8 (transferred factor 0.758),2040,1775.494,773,62.846,12.21
+T2,+ car occupancy of v8 (transferred factor 0.758),2050,759.13,111,60.514,13.083
+T3,"+ street greening of v8 (utility +-2, factor 1)",2030,3092.278,2587,61.501,12.505
+T3,"+ street greening of v8 (utility +-2, factor 1)",2040,1529.732,773,53.971,14.282
+T3,"+ street greening of v8 (utility +-2, factor 1)",2050,604.688,111,48.053,16.276
+T4,+ all lever factors 1,2030,3062.267,2587,60.866,12.528
+T4,+ all lever factors 1,2040,1437.876,773,50.545,14.365
+T4,+ all lever factors 1,2050,541.606,111,42.761,16.241
+T5,v8 structure: mode-change flows of the class-R port of v8,2030,2698.225,2587,60.092,24.886
+T5,v8 structure: mode-change flows of the class-R port of v8,2040,968.297,773,38.338,39.364
+T5,v8 structure: mode-change flows of the class-R port of v8,2050,181.519,111,16.171,53.956

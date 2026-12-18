@@ -1,0 +1,9 @@
+split,city,emissions_2050_BAU_kt,emissions_2050_PI = 1_kt,pathway_rmse_pp,pathway_max_abs_pp,effect_rmse_pp
+base_year,tallinn,1049.9178,148.6569,0.7304,1.4039,0.9783
+base_year,naples,2323.7612,194.9196,1.4198,2.8095,0.4693
+base_year,south_westphalia,8363.1966,196.4585,1.5668,3.9626,1.2231
+base_year,granollers,249.1039,33.0365,,,
+current,tallinn,1049.8538,148.4366,0.7615,1.4862,0.9867
+current,naples,2323.756,195.0164,1.4273,2.8089,0.4735
+current,south_westphalia,8363.229,196.493,1.5678,3.9661,1.2228
+current,granollers,249.1039,33.0365,,,

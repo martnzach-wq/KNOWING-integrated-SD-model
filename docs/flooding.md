@@ -101,6 +101,27 @@ indicators (`run_flooding`):
 Measure paths (event levers and uptake) are pathway paths and scale with the scenario PI: the event levers as value without the measure + PI × (path - that value). The scenario events of SFINCS are not used as a climate trend; the trend comes from the climate driver, and SFINCS
 gives the city scale and the effect of its measures. The sub-model is off unless a city sets `CityConfig.flooding`.
 
+### Decision: annual coupling (Python implementation)
+
+D2.4 (section 4.2.8) describes the Simile model as an event model: hourly steps over single events or short
+sequences of events (a few hours to several days), forced by WRF, wave models, design events or historical data, with
+aggregated indicators "that can be used as inputs to the overall SD framework". Its experiments (D2.4 section 6.3, the
+SD runs of D3.4 section 5.2) drive it with an ensemble of 59 WRF events above 50 mm/day in 11-day windows (24
+hindcast, 35 SSP5-8.5 after 2040). D3.4a (section 5.2) uses the sub-model "with the sole purpose of representing the
+functional dependencies between precipitation extremes and flood depth" on these events, and proposes to pass flood
+risk to the SD model as a probability of occurrence times damage, since the probability "is a continuous and conserved
+variable" (section 5.2.2; all events fall into the lowest damage class, so damage is set qualitatively to 0.2 now and
+0.4 for future extremes). The integrated pathway of D3.4a (section 6) leaves coastal flooding out. Neither D2.4 nor
+D3.4a sets an annual design event.
+
+The annual coupling is therefore a decision of this implementation (paper Task G3, 18 December 2026): each year of the
+integrated model runs one design event, the reference event scaled by `rain_scale`, and maps its volume to flooded
+areas through the SFINCS volume-area curve (or the risk table of a domain model). Reason: the integrated model runs
+in annual steps, and its pathways change land cover, measure uptake and climate from year to year; one design event
+per year carries these changes into an annual indicator while the event model, its calibration and the SFINCS
+scale stay as published. An event ensemble per year would add the spread of events but needs event series for each
+climate member, which the climate driver does not provide.
+
 ### Naples (`NAPLES_FLOODING`)
 
 | Item | Value | Basis |
