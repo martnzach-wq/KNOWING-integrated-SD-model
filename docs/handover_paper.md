@@ -469,10 +469,27 @@ its comments [L]):
 By 2050 the two models apply the same values for capacity, parking, road pricing, cycling, PT and EVs. They differ in
 the timing (v8 ramps every measure with RP; the configuration takes the pathway-figure values of 2030 and 2040) and in
 two measures: car occupancy, which the configuration leaves out, and street greening, which it carries but switches
-off (factor 0) because the transfer has no donor effect for it. The configuration takes the
-pathway-figure values from the dashboard documentation of D3.4b (traffic calming, parking, road pricing after 2030,
-cycling and PT at 66 % of the SUMP measures in 2030 and 100 % in 2040). Whether the pathway of D3.4b contains street
-greening and car occupancy as mobility measures needs D3.4b itself, which is not in this session.
+off (factor 0) because the transfer has no donor effect for it.
+
+What D3.4b says (in `KNOWING_D3.4_Final_PU.pdf`):
+- Section 6 states that no integrated pathway of mitigation and adaptation was developed for Granollers, for lack of
+  quantitative data; mitigation is left to the SD model and the transferability approach (section 6.1, T3.5).
+- Section 4.2 lists the planned actions qualitatively, without values:
+  - remodelling of Avinguda Sant Esteve, 4 to 2 traffic lanes with trees and greening (2023-2025);
+  - new cycling lanes (2023-2024);
+  - a low emission zone with pedestrian zones and less road traffic (2020-2023);
+  - the splitting of the R3 railway (2024-2026);
+  - greening of the centre's streets with 2,000 trees (2024-2027);
+  - green axes by 2030.
+- Neither the 2009 mobility plan (PMUS) nor road pricing, an EV path or car occupancy appear in D3.4b. The behaviour
+  model (section 5.3.4) includes urban greening that removes parking spaces.
+- Car occupancy ("car occupancy bonus, carpooling incentives") is a measure of the Naples pathway (D3.4a Table A-32),
+  not of Granollers.
+
+The values of the "KNOWING pathway figure" in the configuration are thus not from D3.4b. Capacity, parking and PT
+equal the v8 series, and cycling and road pricing carry the comment "pathway figure". Martin should give the source of
+that figure. Street greening has a qualitative basis in D3.4b (lane reduction with trees, street greening), car
+occupancy has none.
 
 Decomposition of fossil car km per resident in 2050 (v8 111; transferred model 745), each step added to the previous:
 
@@ -493,34 +510,47 @@ its hand-tuned attractiveness against the logit with the scale of 0.19 transferr
 as car. Fitting the logit to the v8 checkpoints needs a scale at the upper bound of 2.0
 (`docs/calibration.md`, "Granollers: fits to the v8 checkpoints").
 
-Representation of the two measures, if Martin decides to add them to the pathway: street greening through the existing
+Representation of the two measures, if Martin decides to add them (street greening has a qualitative basis in
+D3.4b, car occupancy has none): street greening through the existing
 `street_green` lever (`street_green_by_pi`, factor 1 as in v8, or a factor from the microclimate-transport coupling
 once a donor effect exists); car occupancy through `policy_car_passenger_attractiveness` with the transferred
 car-passenger factor 0.758. With both, the 2050 fossil car km fall from 745 to 605 per resident. `GRANOLLERS` is
 unchanged.
 
-Paper sentence (Section 6.3): "Both models apply the measures of the Granollers pathway at the same 2050 values;
+Paper sentence (Section 6.3): "D3.4b describes the planned mobility actions of Granollers only qualitatively. Both
+models apply the same 2050 values for capacity, parking, road pricing, cycling, public transport and electric cars;
 v8 adds street greening and car-occupancy measures and lets travellers change mode through hand-tuned pairwise flows.
 Most of the difference in fossil car kilometres in 2050 (111 against 745 km per resident) comes from that mode-change
 structure (57 %); street greening adds 24 % and the transferred lever factors 10 %."
 
 ### G3 Flooding: annual coupling
 
-- **D2.4** (section 4.2.8) describes the Simile model as an event model, with hourly steps over single events or short
-  sequences of events. Its aggregated indicators can be inputs to the SD framework. The experiments of section 6.3 run
-  59 WRF events above 50 mm/day in 11-day windows. D2.4 does not set how the event results enter the annual model.
-- **D3.4a** (Naples): `docs/flooding.md` cites D3.4 sections 4.3 and 5.2 and Table A-9 for the SFINCS forcing, one
-  peak rain event per scenario selected over 2015-2100 and the SD runs on WRF events. D3.4a is not in this session, so
-  this could not be checked again.
+Sources: D2.4 sections 4.2.8 and 6.3; D3.4a (in `KNOWING_D3.4_Final_PU.pdf`) sections 4.3.3, 5.2 and 6.
+
+- **D2.4** describes the Simile model as an event model, with hourly steps over single events or short sequences of
+  events. Its aggregated indicators "can be used as inputs to the overall SD framework". Section 6.3 runs 59 WRF
+  events above 50 mm/day in 11-day windows.
+- **D3.4a.**
+  - Section 4.3.3 calls the sub-model a statistical characterisation of pluvial flooding, calibrated against SFINCS
+    for prescribed rain events.
+  - Section 5.2 uses it "with the sole purpose of representing the functional dependencies between precipitation
+    extremes and flood depth" on the 59 WRF events. Sponge-city settings have no significant effect.
+  - For the link to the SD model, D3.4a proposes flood risk as probability of occurrence times damage, because the
+    probability "is a continuous and conserved variable" that an SD model can carry (section 5.2).
+  - All events fall into the lowest damage class, so damage is set qualitatively to 0.2 for baseline events and
+    0.4 for future extremes (section 5.2.2).
+  - The integrated pathway of section 6 leaves coastal flooding out.
+  - Neither D2.4 nor D3.4a describes an annual design event.
 - **Decision.** The annual coupling is a decision of the Python implementation. Each model year runs one design event,
   scaled by `rain_scale`, and maps its volume to flooded areas through the SFINCS volume-area curve (or a risk table).
-  It is now recorded with its reason in `docs/flooding.md`, section "Decision: annual coupling (Python
-  implementation)".
-- **Paper wording (Section 7.1).** "D2.4 describes the flooding sub-model as an event model run over single events or
-  short event sequences, whose aggregated indicators can feed the SD framework, and applies it to an ensemble of
-  WRF rain events. The coupling to the annual integrated model is a choice of the Python implementation: each model
-  year runs one design event, scaled by the change of the annual maximum precipitation of the climate driver, and the
-  event volume is mapped to flooded areas through the volume-area relation of the SFINCS runs."
+  It departs from the probability-times-damage route that D3.4a proposes. It is recorded with its reason in
+  `docs/flooding.md`, section "Decision: annual coupling (Python implementation)".
+- **Paper wording (Section 7.1).** "D2.4 and D3.4a describe the flooding sub-model as an event model, run over
+  single events or short event sequences and applied to an ensemble of 59 WRF rain events to relate precipitation
+  extremes to water depth; D3.4a proposes to pass flood risk to the SD model as probability of occurrence times
+  damage. The coupling to the annual integrated model is a choice of the Python implementation: each model year runs
+  one design event, scaled by the change of the annual maximum precipitation of the climate driver, and the event
+  volume is mapped to flooded areas through the volume-area relation of the SFINCS runs."
 
 ## City dashboards (only if the paper covers them)
 

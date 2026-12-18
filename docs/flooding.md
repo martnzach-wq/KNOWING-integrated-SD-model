@@ -107,7 +107,12 @@ D2.4 (section 4.2.8) describes the Simile model as an event model: hourly steps 
 sequences of events (a few hours to several days), forced by WRF, wave models, design events or historical data, with
 aggregated indicators "that can be used as inputs to the overall SD framework". Its experiments (D2.4 section 6.3, the
 SD runs of D3.4 section 5.2) drive it with an ensemble of 59 WRF events above 50 mm/day in 11-day windows (24
-hindcast, 35 SSP5-8.5 after 2040). D2.4 does not set how the event results enter the annual model.
+hindcast, 35 SSP5-8.5 after 2040). D3.4a (section 5.2) uses the sub-model "with the sole purpose of representing the
+functional dependencies between precipitation extremes and flood depth" on these events, and proposes to pass flood
+risk to the SD model as a probability of occurrence times damage, since the probability "is a continuous and conserved
+variable" (section 5.2.2; all events fall into the lowest damage class, so damage is set qualitatively to 0.2 now and
+0.4 for future extremes). The integrated pathway of D3.4a (section 6) leaves coastal flooding out. Neither D2.4 nor
+D3.4a sets an annual design event.
 
 The annual coupling is therefore a decision of this implementation (paper Task G3, 18 December 2026): each year of the
 integrated model runs one design event, the reference event scaled by `rain_scale`, and maps its volume to flooded
