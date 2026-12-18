@@ -6,6 +6,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Mobility: `MobilityConfig.new_resident_split` ("base_year", default, as Vensim; or "current"): mode split of the
+  trips of new residents (paper Task G1, `scripts/new_resident_split.py`). The default keeps every result; golden
+  files unchanged.
 - Energy supply: district heat from heat imports, heat-only biomass boilers and fossil CHP plants of the supply
   table (`EnergySupplyConfig.dh_chp_boiler_import_heat`, default False as in Vensim). Switched on, they fill the gap
   between heat demand and the other sources in this order, each at most its stated or capacity-scaled output,

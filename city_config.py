@@ -150,6 +150,9 @@ class MobilityConfig:
     mode_choice: str = "flow"
     logit_scale: float = 0.3  # 1/EUR
     logit_adjustment: float = 0.5  # share of the gap closed per year
+    # mode split of the trips of new residents (Vensim TR DemandIncreasePop): "base_year" splits them as the
+    # base-year trips, "current" as the trips of the previous year; both keep the base-year trips per person
+    new_resident_split: str = "base_year"
     # road pricing charged on the in-city part of OD trips only (km); None charges the full length
     road_pricing_od_km: Optional[float] = None
     # scale of the charged km so that the mean charged km per car trip equals ABM light's in-area car

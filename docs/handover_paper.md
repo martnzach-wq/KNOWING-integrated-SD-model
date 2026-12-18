@@ -411,6 +411,117 @@ stays available (`fit_method="joint"`, without `lam`).
 
 After the merge, the dashboards pin moves. Only the Tallinn hot-day series and the BAU CDD change there.
 
+## Task G: three model checks from the comments on draft v6.11
+
+Branch `claude/kind-cerf-g4pz6m` from `main` at `06e26f2`. No default configuration changed.
+
+### G1 Trips of new residents
+
+New option `MobilityConfig.new_resident_split`: `"base_year"` (default, Vensim `TR DemandIncreasePop`) splits the
+trips of new residents as the base-year trips, `"current"` as the trips of the previous year; both keep the base-year
+trips per person. `scripts/new_resident_split.py` writes `data/new_resident_split/`.
+
+Car-driver pkm share, change `"current"` minus `"base_year"` (pp), 2030 / 2040 / 2050:
+
+| Region | BAU | PI = 1 |
+|---|---|---|
+| Tallinn | -0.002 / -0.004 / -0.006 | -0.025 / -0.065 / -0.097 |
+| Naples | 0.000 / 0.000 / -0.001 | +0.019 / +0.050 / +0.086 |
+| South Westphalia | +0.000 / +0.001 / +0.001 | +0.003 / +0.007 / +0.011 |
+| Granollers | 0 / 0 / 0 | 0 / 0 / 0 |
+
+| Region | pathway RMSE (pp) | single-measure RMSE (pp) | emissions 2050 BAU (kt) | emissions 2050 PI = 1 (kt) |
+|---|---|---|---|---|
+| Tallinn | 0.730 -> 0.762 | 0.978 -> 0.987 | 1,049.92 -> 1,049.85 | 148.66 -> 148.44 |
+| Naples | 1.420 -> 1.427 | 0.469 -> 0.474 | 2,323.76 -> 2,323.76 | 194.92 -> 195.02 |
+| South Westphalia | 1.567 -> 1.568 | 1.223 -> 1.223 | 8,363.20 -> 8,363.23 | 196.46 -> 196.49 |
+| Granollers | no ABM light run | no ABM light run | 249.10 (unchanged) | 33.04 (unchanged) |
+
+Granollers has no population change in the model, so the option has no effect there. The Tallinn BAU offset against
+ABM light (car, driver and passenger: -0.66 / -1.08 / -1.09 pp in 2030 / 2040 / 2050) stays: -0.66 / -1.09 /
+-1.10 pp with `"current"`. The option does not explain it.
+
+Recommendation: keep `"base_year"`. The difference is at most 0.1 pp, because the population grows by under 1 % a
+year and the logit moves every trip, including those of new residents, towards the current shares at 0.5 per year. The
+pathway fit gets slightly worse in all three ABM light cities, so no refit of the logit scale or the adjustment rate
+is needed.
+
+### G2 Granollers: v8 against the transferred model
+
+`scripts/granollers_v8_comparison.py` writes `data/granollers_v8_comparison/` (`measures.csv`, `steps.csv`).
+
+Measures at PI = 1, 2030 / 2040 / 2050 (v8: `granollers_integrated_model.py`, each series multiplied by its ramp
+RP = 0.5 / 0.75 / 1; configuration: `city_config.GRANOLLERS`, values of the KNOWING pathway figure as stated in
+its comments [L]):
+
+| Measure | v8 series | v8 effective (x RP) | configured | transferred factor |
+|---|---|---|---|---|
+| capacity (factor) | 0.95 / 0.85 / 0.85 | 0.975 / 0.8875 / 0.85 | 0.95 / 0.85 / 0.85 | 0.473 |
+| parking cost (factor) | 1.1 / 1.2 / 1.2 | 1.05 / 1.15 / 1.2 | 1.1 / 1.2 / 1.2 | 2.208 |
+| road pricing (EUR/km) | 0.10 / 0.30 / 0.30 | 0.05 / 0.225 / 0.30 | 0 / 0.30 / 0.30 | 0.827 |
+| cycling attractiveness | 0.5 / 1.5 / 1.5 | 0.25 / 1.125 / 1.5 | 1.0 / 1.5 / 1.5 | 1.193 |
+| PT travel time (factor) | 0.95 / 0.85 / 0.85 | 0.975 / 0.8875 / 0.85 | 0.95 / 0.85 / 0.85 | 0.669 |
+| car-passenger attractiveness | 0.5 / 1.5 / 1.5 | 0.25 / 1.125 / 1.5 | none | 0.758 |
+| street greening (utility, +2 active, +1 PT, -2 car) | 1 | 0.5 / 0.75 / 1 | 0.5 / 0.75 / 1 | 0 (off) |
+| area toll | none | none | none | - |
+| EV share (%) | 20 / 55 / 80 | 20 / 55 / 80 | 20 / 55 / 80 | - |
+
+By 2050 the two models apply the same values for capacity, parking, road pricing, cycling, PT and EVs. They differ in
+the timing (v8 ramps every measure with RP; the configuration takes the pathway-figure values of 2030 and 2040) and in
+two measures: car occupancy, which the configuration leaves out, and street greening, which it carries but switches
+off (factor 0) because the transfer has no donor effect for it. The configuration takes the
+pathway-figure values from the dashboard documentation of D3.4b (traffic calming, parking, road pricing after 2030,
+cycling and PT at 66 % of the SUMP measures in 2030 and 100 % in 2040). Whether the pathway of D3.4b contains street
+greening and car occupancy as mobility measures needs D3.4b itself, which is not in this session.
+
+Decomposition of fossil car km per resident in 2050 (v8 111; transferred model 745), each step added to the previous:
+
+| Step | 2030 | 2040 | 2050 | car pkm share 2050 (driver + passenger) | change 2050 |
+|---|---|---|---|---|---|
+| T0 transferred model as configured | 3,309 | 1,707 | 745 | 59.3 % | |
+| T1 + v8 timing (RP ramp) | 3,324 | 1,765 | 751 | 59.9 % | +6 |
+| T2 + v8 car occupancy (factor 0.758) | 3,328 | 1,776 | 759 | 60.5 % | +8 |
+| T3 + v8 street greening (factor 1) | 3,092 | 1,530 | 605 | 48.1 % | -154 |
+| T4 + all lever factors 1 | 3,062 | 1,438 | 542 | 42.8 % | -63 |
+| T5 v8 structure (mode-change flows, class-R port of v8) | 2,698 | 968 | 182 | 16.2 % | -360 |
+| v8 | 2,587 | 773 | 111 | 16 % (slides) | -71 (rest) |
+
+Sources of the gap of 634 km: measures 140 km (22 %: street greening -154, car occupancy +8, timing +6), calibration
+63 km (10 %, the transferred lever factors), model structure 360 km (57 %, the pairwise mode-change flows of v8 with
+its hand-tuned attractiveness against the logit with the scale of 0.19 transferred from Tallinn and Naples), and 71 km
+(11 %) that the class-R port of v8 does not reproduce. Car occupancy raises the car share, because car passengers count
+as car. Fitting the logit to the v8 checkpoints needs a scale at the upper bound of 2.0
+(`docs/calibration.md`, "Granollers: fits to the v8 checkpoints").
+
+Representation of the two measures, if Martin decides to add them to the pathway: street greening through the existing
+`street_green` lever (`street_green_by_pi`, factor 1 as in v8, or a factor from the microclimate-transport coupling
+once a donor effect exists); car occupancy through `policy_car_passenger_attractiveness` with the transferred
+car-passenger factor 0.758. With both, the 2050 fossil car km fall from 745 to 605 per resident. `GRANOLLERS` is
+unchanged.
+
+Paper sentence (Section 6.3): "Both models apply the measures of the Granollers pathway at the same 2050 values;
+v8 adds street greening and car-occupancy measures and lets travellers change mode through hand-tuned pairwise flows.
+Most of the difference in fossil car kilometres in 2050 (111 against 745 km per resident) comes from that mode-change
+structure (57 %); street greening adds 24 % and the transferred lever factors 10 %."
+
+### G3 Flooding: annual coupling
+
+- **D2.4** (section 4.2.8) describes the Simile model as an event model, with hourly steps over single events or short
+  sequences of events. Its aggregated indicators can be inputs to the SD framework. The experiments of section 6.3 run
+  59 WRF events above 50 mm/day in 11-day windows. D2.4 does not set how the event results enter the annual model.
+- **D3.4a** (Naples): `docs/flooding.md` cites D3.4 sections 4.3 and 5.2 and Table A-9 for the SFINCS forcing, one
+  peak rain event per scenario selected over 2015-2100 and the SD runs on WRF events. D3.4a is not in this session, so
+  this could not be checked again.
+- **Decision.** The annual coupling is a decision of the Python implementation. Each model year runs one design event,
+  scaled by `rain_scale`, and maps its volume to flooded areas through the SFINCS volume-area curve (or a risk table).
+  It is now recorded with its reason in `docs/flooding.md`, section "Decision: annual coupling (Python
+  implementation)".
+- **Paper wording (Section 7.1).** "D2.4 describes the flooding sub-model as an event model run over single events or
+  short event sequences, whose aggregated indicators can feed the SD framework, and applies it to an ensemble of
+  WRF rain events. The coupling to the annual integrated model is a choice of the Python implementation: each model
+  year runs one design event, scaled by the change of the annual maximum precipitation of the climate driver, and the
+  event volume is mapped to flooded areas through the volume-area relation of the SFINCS runs."
+
 ## City dashboards (only if the paper covers them)
 
 Dashboard repository, decisions K43 to K49 in `docs/decisions.md`. SD pin `ec5cad6` (K46), regsim pin `0c7fb60`

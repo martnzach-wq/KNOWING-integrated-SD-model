@@ -1,0 +1,25 @@
+city,scenario,year,base_year,current,change_pp
+granollers,BAU,2030,58.0673,58.0673,0.0
+granollers,BAU,2040,58.0673,58.0673,0.0
+granollers,BAU,2050,58.0673,58.0673,0.0
+granollers,PI = 1,2030,56.8296,56.8296,0.0
+granollers,PI = 1,2040,51.9278,51.9278,0.0
+granollers,PI = 1,2050,51.1182,51.1182,0.0
+naples,BAU,2030,47.3967,47.3965,-0.0001
+naples,BAU,2040,47.4421,47.4417,-0.0003
+naples,BAU,2050,47.4876,47.487,-0.0005
+naples,PI = 1,2030,41.5076,41.5264,0.0188
+naples,PI = 1,2040,33.8653,33.9158,0.0505
+naples,PI = 1,2050,26.1235,26.2099,0.0864
+south_westphalia,BAU,2030,67.3214,67.3216,0.0002
+south_westphalia,BAU,2040,66.9771,66.9776,0.0005
+south_westphalia,BAU,2050,66.5715,66.5722,0.0008
+south_westphalia,PI = 1,2030,64.7221,64.7246,0.0025
+south_westphalia,PI = 1,2040,59.4239,59.4308,0.0069
+south_westphalia,PI = 1,2050,53.135,53.1464,0.0114
+tallinn,BAU,2030,43.3765,43.3747,-0.0018
+tallinn,BAU,2040,42.5869,42.5824,-0.0045
+tallinn,BAU,2050,42.1905,42.1845,-0.006
+tallinn,PI = 1,2030,36.0935,36.0684,-0.0251
+tallinn,PI = 1,2040,29.0659,29.0007,-0.0653
+tallinn,PI = 1,2050,24.1635,24.0669,-0.0966
