@@ -6,6 +6,9 @@ All changes of model behaviour or of the golden files in `tests/golden/` are lis
 
 ### Added
 
+- Mobility: `MobilityConfig.reference_utility_trend_traffic_types` (default: internal and origin-destination trips, as
+  before) restricts the reference trend to a traffic type, for a trend fitted to a survey of residents (Graz). The
+  default keeps every result; golden files unchanged.
 - Mobility: `MobilityConfig.new_resident_split` ("base_year", default, as Vensim; or "current"): mode split of the
   trips of new residents (paper Task G1, `scripts/new_resident_split.py`). The default keeps every result; golden
   files unchanged.
