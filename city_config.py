@@ -127,6 +127,8 @@ class MobilityConfig:
     # logit mode choice: trend of the reference as a utility shift of a mode against the car ({mode: {year:
     # value}}, interpolated), fitted to the ABM light reference where it drifts without measures; empty: none
     reference_utility_trend: dict = field(default_factory=dict)
+    # traffic types the trend applies to; residents' trips only for a trend fitted to a survey of residents
+    reference_utility_trend_traffic_types: tuple = ("internal", "origin destination")
 
     # If set, BAU follows a damped version of the PI=1 EV curve from this
     # pivot year onward (see mobility.py run() docstring). None = same EV

@@ -496,6 +496,8 @@ class MobilityModel:
             share_base = trips[0] / np.maximum(trips[0].sum(axis=0, keepdims=True), 1e-12)
             ref_trend = None
             if getattr(self.m, "reference_utility_trend", None):
+                trend_zone = np.array([1.0 if tt in self.m.reference_utility_trend_traffic_types else 0.0
+                                       for tt in TRAFFIC_TYPES])[None, None, :, None]
                 ref_trend = np.zeros((N_MODE, n))
                 for mode, pts in self.m.reference_utility_trend.items():
                     p = sorted(pts.items())
@@ -556,7 +558,7 @@ class MobilityModel:
                 utility = np.log(np.maximum(share_base, 1e-300)) - self.m.logit_scale * (gc - gc_base)
                 utility += np.log(heat)[:, None, None, None]
                 if ref_trend is not None:  # trend of the reference (mode-specific utility shift against car)
-                    utility += ref_trend[:, t][:, None, None, None]
+                    utility += ref_trend[:, t][:, None, None, None] * trend_zone
                 utility -= utility.max(axis=0, keepdims=True)
                 target = np.exp(utility) * (share_base > 0)
                 target /= np.maximum(target.sum(axis=0, keepdims=True), 1e-300)
